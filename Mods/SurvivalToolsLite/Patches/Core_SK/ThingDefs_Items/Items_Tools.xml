@@ -74,7 +74,6 @@
 					<li Class="SurvivalToolsLite.SurvivalToolProperties">
                         <baseWorkStatFactors>
                             <ConstructionSpeed>1.0</ConstructionSpeed>
-                            <SmithingSpeed>1.0</SmithingSpeed>
                         </baseWorkStatFactors>
                         <defaultSurvivalToolAssignmentTags>
                             <li>Constructor</li>
@@ -139,7 +138,7 @@
 			</li>
 
 			<li Class="PatchOperationRemove">
-				<xpath>Defs/ThingDef[defName="Tool_Building_Hammer"]/equippedStatOffsets</xpath>
+				<xpath>Defs/ThingDef[defName="Tool_Building_Hammer"]/equippedStatOffsets/ConstructionSpeed</xpath>
 			</li>
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/ThingDef[defName="Tool_Building_Hammer"]</xpath>
@@ -247,9 +246,6 @@
             <!--Monkeywrench-->
 			<li Class="PatchOperationRemove">
 				<xpath>Defs/ThingDef[defName="MeleeWeapon_Monkeywrench"]/equippedStatOffsets/ConstructionSpeed</xpath>
-			</li>
-            <li Class="PatchOperationRemove">
-				<xpath>Defs/ThingDef[defName="MeleeWeapon_Monkeywrench"]/equippedStatOffsets/SmithingSpeed</xpath>
 			</li>
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/ThingDef[defName="MeleeWeapon_Monkeywrench"]</xpath>
