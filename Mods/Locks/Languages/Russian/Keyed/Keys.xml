@@ -6,20 +6,24 @@
   <!-- EN: Child lock minimal age: {0} -->
   <Locks_ChildrenLock>Блокировка от детей, минимальный возраст: {0}</Locks_ChildrenLock>
   <!-- EN: Minimal age needed for humanlike pawn to open doors -->
-  <Lock_ChildrenLock_Description>Требуемый минимальный возраст ребёнка для открытия дверей</Lock_ChildrenLock_Description>
+  <Lock_ChildrenLock_Description>Минимальный возраст, с которого можно открывать двери.</Lock_ChildrenLock_Description>
   <!-- EN: Always pens door -->
-  <Locks_AlwaysPensDoor>Дверная ручка</Locks_AlwaysPensDoor>
+  <Locks_AlwaysPensDoor>Всегда дверь загона</Locks_AlwaysPensDoor>
   <!-- EN: When enabled every door will has "pens door" option turn on after construction. -->
-  <Locks_AlwaysPensDoor_Description>При включении у каждой двери будет "Дверная ручка" после завершения строительства.</Locks_AlwaysPensDoor_Description>
+  <Locks_AlwaysPensDoor_Description>Если включено, у каждой двери после постройки включается режим "загон".</Locks_AlwaysPensDoor_Description>
   <!-- EN: Anomalies ignore locks -->
   <Locks_AnomaliesIgnoreLocks>Аномалии игнорируют замки</Locks_AnomaliesIgnoreLocks>
-  <!-- EN: When disables anomalies will respects door locks settings. -->
-  <Locks_AnomaliesIgnoreLocks_Description>При отключении, Аномалии учитывают настройки замка двери.</Locks_AnomaliesIgnoreLocks_Description>
+  <!-- EN: When disables anomalies will respect door locks settings. -->
+  <Locks_AnomaliesIgnoreLocks_Description>Если выключено, аномалии подчиняются настройкам замка.</Locks_AnomaliesIgnoreLocks_Description>
+  <!-- EN: Debug widget -->
+  <Locks_DebugWidget>Отладочная кнопка</Locks_DebugWidget>
+  <!-- EN: Enable debug button on each player door to help check door status for selected pawn -->
+  <Locks_DebugWidget_Description>Кнопка на каждой двери игрока: проверка, пройдёт ли выбранный персонаж.</Locks_DebugWidget_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>Замок</Locks_Label>
   <!-- EN: When unlocked all pawn will be allowed to use this door.\n[Right click for more options] -->
-  <Locks_Description>Когда дверь будет отперта, всем поселенцам будет разрешено пользоваться этой дверью.\n[Нажмите правой кнопкой мыши для получения дополнительных опций]</Locks_Description>
+  <Locks_Description>Если дверь не заперта, ей может пользоваться кто угодно.\n[Правая кнопка мыши - дополнительные настройки]</Locks_Description>
 
   <!-- EN: Escaping prisoners respecting locks -->
   <Locks_PrisonBreak>Сбежавшие заключённые учитывают замки</Locks_PrisonBreak>
@@ -36,60 +40,59 @@
   <Locks_StateChanging>смена замка...</Locks_StateChanging>
 
   <!-- EN: Locked -->
-  <Locks_ITabLocked>Установить замок</Locks_ITabLocked>
+  <!--<Locks_ITabLocked>Установить замок</Locks_ITabLocked>-->
   <!-- EN: When unlocked door settings do not apply, therefore all humanoids capable of opening doors can pass. -->
-  <Locks_ITabLockedDesc>При отсутствии замка настройки не применяются. Поэтому, все поселенцы, способные открывать двери, смогут их использовать.</Locks_ITabLockedDesc>
+  <!--<Locks_ITabLockedDesc>При отсутствии замка настройки не применяются. Поэтому, все поселенцы, способные открывать двери, смогут их использовать.</Locks_ITabLockedDesc>-->
   <!-- EN: Visitors allowed -->
-  <Locks_ITabVisitorsAllowed>Разрешить использовать гостям</Locks_ITabVisitorsAllowed>
+  <!--<Locks_ITabVisitorsAllowed>Разрешить использовать гостям</Locks_ITabVisitorsAllowed>-->
   <!-- EN: When disabled, allies and traders will not be allowed to pass through this door. This setting do not apply when owners are set. -->
-  <Locks_ITabVisitorsAllowedDesc>При отключении, союзникам и торговцам не будет разрешено проходить через эту дверь. Эта функция не применяется, когда установлены владельцы двери.</Locks_ITabVisitorsAllowedDesc>
+  <!--<Locks_ITabVisitorsAllowedDesc>При отключении, союзникам и торговцам не будет разрешено проходить через эту дверь. Эта функция не применяется, когда установлены владельцы двери.</Locks_ITabVisitorsAllowedDesc>-->
   <!-- EN: Pet door -->
-  <Locks_ITabPetDoor>Дверь для домашних животных</Locks_ITabPetDoor>
+  <!--<Locks_ITabPetDoor>Дверь для домашних животных</Locks_ITabPetDoor>-->
   <!-- EN: When enabled small animals, like dogs can pass through door. This setting is not required for doors without owners. -->
-  <Locks_ITabPetDoorDesc>При включении, маленькие животные, такие как собаки, смогут проходить через эту дверь. Эта функция не требуется для дверей без владельцев.</Locks_ITabPetDoorDesc>
+  <!--<Locks_ITabPetDoorDesc>При включении, маленькие животные, такие как собаки, смогут проходить через эту дверь. Эта функция не требуется для дверей без владельцев.</Locks_ITabPetDoorDesc>-->
   <!-- EN: Pens door -->
-  <Locks_ITabPensDoor>Дверь загона</Locks_ITabPensDoor>
+  <!--<Locks_ITabPensDoor>Дверь загона</Locks_ITabPensDoor>-->
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
-  <Locks_ITabPensDoorDesc>При включении, загонные животные не смогут пройти через эту дверь. Некоторые двери, такие как Завеса, не могут останавливать животных. За это отвечает параметр "roamerCanOpen" в Defs.</Locks_ITabPensDoorDesc>
+  <!--<Locks_ITabPensDoorDesc>При включении, загонные животные не смогут пройти через эту дверь. Некоторые двери, такие как Завеса, не могут останавливать животных. За это отвечает параметр "roamerCanOpen" в Defs.</Locks_ITabPensDoorDesc>-->
   <!-- EN: Slaves allowed -->
-  <Locks_ITabSlaveDoors>Разрешить использовать рабам</Locks_ITabSlaveDoors>
+  <!--<Locks_ITabSlaveDoors>Разрешить использовать рабам</Locks_ITabSlaveDoors>-->
   <!-- EN: When disabled slaves are not allowed to pass through this door. This setting do not apply when owners are set. -->
-  <Locks_ITabSlaveDoorsDesc>При отключении, рабам не будет позволено проходить через эту дверь. Эта функция не применяется, когда установлены владельцы двери.</Locks_ITabSlaveDoorsDesc>
+  <!--<Locks_ITabSlaveDoorsDesc>При отключении, рабам не будет позволено проходить через эту дверь. Эта функция не применяется, когда установлены владельцы двери.</Locks_ITabSlaveDoorsDesc>-->
   <!-- EN: Animals allowed -->
-  <Locks_ITabAnimalAllowed>Разрешить использовать животным</Locks_ITabAnimalAllowed>
+  <!--<Locks_ITabAnimalAllowed>Разрешить использовать животным</Locks_ITabAnimalAllowed>-->
   <!-- EN: When disabled all animals will not be allowed to pass through this door. This setting is checked after pens and pet door settings. -->
-  <Locks_ITabAnimalAllowedDesc>При отключении, любые животные не смогут пройти через эту дверь. Эта функция проверяется только после настроек дверей для загона и дверей для домашних животных.</Locks_ITabAnimalAllowedDesc>
+  <!--<Locks_ITabAnimalAllowedDesc>При отключении, любые животные не смогут пройти через эту дверь. Эта функция проверяется только после настроек дверей для загона и дверей для домашних животных.</Locks_ITabAnimalAllowedDesc>-->
   <!-- EN: Children lock -->
   <Locks_ITabChildrenLock>Блокировка от детей</Locks_ITabChildrenLock>
   <!-- EN: When enabled only humanlike pawn over age (check options) are allowed to pass through this door. Works only on pawn from that same faction as door. -->
-  <Locks_ITabChildrenLockDesc>Если эта функция включена, только детям старше определённого возраста (настраиваемо) разрешается проходить через эту дверь. Действует только на поселенцев из той же фракции, что и дверь.</Locks_ITabChildrenLockDesc>
-
+  <!--<Locks_ITabChildrenLockDesc>Если эта функция включена, только детям старше определённого возраста (настраиваемо) разрешается проходить через эту дверь. Действует только на поселенцев из той же фракции, что и дверь.</Locks_ITabChildrenLockDesc>-->
 
   <!-- EN: Owners -->
-  <Locks_ITabOwners>Владельцы</Locks_ITabOwners>
+  <!--<Locks_ITabOwners>Владельцы</Locks_ITabOwners>-->
   <!-- EN: Change lock in order to apply settings! -->
-  <Locks_ITabChangeLocksNotification>Необходимо сменить замок!</Locks_ITabChangeLocksNotification>
+  <!--<Locks_ITabChangeLocksNotification>Необходимо сменить замок!</Locks_ITabChangeLocksNotification>-->
 
   <!-- EN: Lock -->
-  <Locks_LockToggle>Запереть дверь</Locks_LockToggle>
+  <!--<Locks_LockToggle>Запереть дверь</Locks_LockToggle>-->
   <!-- EN: Unlock -->
-  <Locks_UnlockToggle>Отпереть дверь</Locks_UnlockToggle>
+  <!--<Locks_UnlockToggle>Отпереть дверь</Locks_UnlockToggle>-->
   <!-- EN: Allow visitors to use -->
-  <Locks_AllowVisitors>Разрешить гостям использовать эту дверь</Locks_AllowVisitors>
+  <!--<Locks_AllowVisitors>Разрешить гостям использовать эту дверь</Locks_AllowVisitors>-->
   <!-- EN: Forbid visitors from using -->
-  <Locks_ForbidVisitors>Запретить гостям использовать эту дверь</Locks_ForbidVisitors>
+  <!--<Locks_ForbidVisitors>Запретить гостям использовать эту дверь</Locks_ForbidVisitors>-->
   <!-- EN: Add pet door -->
-  <Locks_AddPetDoor>Установить как дверь для домашних животных</Locks_AddPetDoor>
+  <!--<Locks_AddPetDoor>Установить как дверь для домашних животных</Locks_AddPetDoor>-->
   <!-- EN: Remove pet door -->
-  <Locks_RemovePetDoor>Убрать дверь для домашних животных</Locks_RemovePetDoor>
+  <!--<Locks_RemovePetDoor>Убрать дверь для домашних животных</Locks_RemovePetDoor>-->
   <!-- EN: Set as pens door -->
-  <Locks_AddPensDoor>Установить как дверь загона</Locks_AddPensDoor>
+  <!--<Locks_AddPensDoor>Установить как дверь загона</Locks_AddPensDoor>-->
   <!-- EN: Remove pens door -->
-  <Locks_RemovePensDoor>Убрать дверь загона</Locks_RemovePensDoor>
+  <!--<Locks_RemovePensDoor>Убрать дверь загона</Locks_RemovePensDoor>-->
   <!-- EN: Set owners -->
-  <Locks_SetOwners>Назначить владельцев</Locks_SetOwners>
+  <!--<Locks_SetOwners>Назначить владельцев</Locks_SetOwners>-->
   <!-- EN: Clear owners -->
-  <Locks_ClearOwners>Очистить владельцев</Locks_ClearOwners>
+  <!--<Locks_ClearOwners>Очистить владельцев</Locks_ClearOwners>-->
 
   <!-- EN: Lock does not belong to {0} -->
   <Locks_FailOnWrongUser>Замок не принадлежит {0}</Locks_FailOnWrongUser>
@@ -97,15 +100,107 @@
   <!-- EN: Locks can't be changed -->
   <Locks_AlertLocksCantBeChanged>Замки не могут быть сменены</Locks_AlertLocksCantBeChanged>
   <!-- EN: Some locks can't be changed, because owners of those locks do not perform flick jobs:\n\n{0} -->
-  <Locks_AlertLocksCantBeChangedDesc>Некоторые замки не могут быть сменены, потому что владельцы замков не выполняют работу по их замене:\n\n{0}</Locks_AlertLocksCantBeChangedDesc>
+  <Locks_AlertLocksCantBeChangedDesc>Некоторые замки не могут быть сменены, потому что владельцы замков не выполняют работу "Переключение":\n\n{0}</Locks_AlertLocksCantBeChangedDesc>
   <!-- EN: Some locks can't be changed, because owners of those locks do not perform flick jobs. -->
-  <Locks_AlertLocksCantBeChangedDefaultDesc>Некоторые замки не могут быть сменены, потому что владельцы замков не выполняют работу по их замене.</Locks_AlertLocksCantBeChangedDefaultDesc>
+  <Locks_AlertLocksCantBeChangedDefaultDesc>Некоторые замки не могут быть сменены, потому что владельцы замков не выполняют работу "Переключение".</Locks_AlertLocksCantBeChangedDefaultDesc>
 
   <!-- EN: Cancel -->
-  <Locks_Cancel>Отмена</Locks_Cancel>
+  <!--<Locks_Cancel>Отмена</Locks_Cancel>-->
+  <!-- EN: Close -->
+  <Locks_Close>Закрыть</Locks_Close>
   <!-- EN: Copy -->
   <Locks_Copy>Копировать</Locks_Copy>
   <!-- EN: Paste -->
   <Locks_Paste>Вставить</Locks_Paste>
+  <!-- EN: Edit -->
+  <Locks_Edit>Изменить</Locks_Edit>
+
+  <!-- EN: Locked -->
+  <Locks_Locked>Заперта</Locks_Locked>
+  <!-- EN: Unlocked -->
+  <Locks_Unlocked>Отперта</Locks_Unlocked>
+  <!-- EN: Allies allowed -->
+  <Locks_Allies>Союзники разрешены</Locks_Allies>
+  <!-- EN: Colony only -->
+  <Locks_ColonyOnly>Только колония</Locks_ColonyOnly>
+  <!-- EN: Colonists: any -->
+  <Locks_AnyColonistAllowed>Поселенцы: любые</Locks_AnyColonistAllowed>
+  <!-- EN: Colonists: none -->
+  <Locks_ColonistNone>Поселенцы: нет</Locks_ColonistNone>
+  <!-- EN: Colonists: {0} allowed -->
+  <Locks_FewColonist>Поселенцы: разрешено {0}</Locks_FewColonist>
+  <!-- EN: Colonists allowed: \n{0} -->
+  <Locks_AllowedColonist>Разрешённые поселенцы:\n{0}</Locks_AllowedColonist>
+  <!-- EN: Slaves: any -->
+  <Locks_AnySlaveAllowed>Рабы: любые</Locks_AnySlaveAllowed>
+  <!-- EN: Slaves: none -->
+  <Locks_SlaveNone>Рабы: нет</Locks_SlaveNone>
+  <!-- EN: Slaves: {0} allowed -->
+  <Locks_FewSlave>Рабы: разрешено {0}</Locks_FewSlave>
+  <!-- EN: Slaves allowed: \n{0} -->
+  <Locks_AllowedSlaves>Разрешённые рабы:\n{0}</Locks_AllowedSlaves>
+  <!-- EN: Mechs: any -->
+  <Locks_AnyMechanoidAllowed>Мехи: любые</Locks_AnyMechanoidAllowed>
+  <!-- EN: Mechs: only mechanitors -->
+  <Locks_OnlyMechanitorsMechs>Мехи: только механиторы</Locks_OnlyMechanitorsMechs>
+  <!-- EN: Mechs: {0} types allowed -->
+  <Locks_OnlyAllowedMechs>Мехи: разрешено {0} типов</Locks_OnlyAllowedMechs>
+  <!-- EN: Types allowed: \n{0} -->
+  <Locks_AllowedMechsToolTip>Разрешённые типы:\n{0}</Locks_AllowedMechsToolTip>
+  <!-- EN: Animals: none -->
+  <Locks_NoneAnimalLabel>Животные: нет</Locks_NoneAnimalLabel>
+  <!-- EN: Animals: pens -->
+  <Locks_PensDoorLabel>Животные: загон</Locks_PensDoorLabel>
+  <!-- EN: Animals: pets -->
+  <Locks_OnlyPetLabel>Животные: питомцы</Locks_OnlyPetLabel>
+  <!-- EN: Animals: any -->
+  <Locks_AnyAnimalLabel>Животные: любые</Locks_AnyAnimalLabel>
+  <!-- EN: Any -->
+  <Locks_Any>Любые</Locks_Any>
+  <!-- EN: None -->
+  <Locks_None>Нет</Locks_None>
+  <!-- EN: Selected -->
+  <Locks_Selected>Выбранные</Locks_Selected>
+  <!-- EN: Allowed:  -->
+  <Locks_Allowed>Разрешены: </Locks_Allowed>
+  <!-- EN: Mechanitors -->
+  <Locks_MechanitorsOwned>Механиторы</Locks_MechanitorsOwned>
+  <!-- EN: Animals mode: -->
+  <Locks_AnimalMode>Режим животных:</Locks_AnimalMode>
+  <!-- EN: Pets door -->
+  <Locks_PetDoor>Дверь для питомцев</Locks_PetDoor>
+  <!-- EN: Pens door -->
+  <Locks_PensDoor>Дверь загона</Locks_PensDoor>
+  <!-- EN: Visitors allowed -->
+  <Locks_VisitorsAllowed>Гости разрешены</Locks_VisitorsAllowed>
+
+  <!-- EN: Child lock enabled -->
+  <Locks_ChildrenLockEnabled>Блокировка от детей включена</Locks_ChildrenLockEnabled>
+  <!-- EN: Child lock disabled -->
+  <Locks_ChildrenLockDisabled>Блокировка от детей выключена</Locks_ChildrenLockDisabled>
+
+  <!-- EN: General -->
+  <Locks_GeneralRow>Общие</Locks_GeneralRow>
+  <!-- EN: Colonist -->
+  <Locks_ColonistRow>Поселенцы</Locks_ColonistRow>
+  <!-- EN: Slaves -->
+  <Locks_SlavesRow>Рабы</Locks_SlavesRow>
+  <!-- EN: Mechs -->
+  <Locks_MechsRow>Мехи</Locks_MechsRow>
+
+  <!-- EN: Update -->
+  <Locks_UpdateButton>Применить</Locks_UpdateButton>
+  <!-- EN: Cancel -->
+  <Locks_CancelButton>Отмена</Locks_CancelButton>
+  <!-- EN: Locks: Debug Check -->
+  <Locks_DebugCheck>Locks: проверка</Locks_DebugCheck>
+  <!-- EN: Check if selected pawn can use door. Window also contains debug information which should be shared with locks developer. -->
+  <Locks_DebugCheck_Desc>Проверяет, может ли выбранный персонаж пройти в дверь. В окне есть сведения для автора мода.</Locks_DebugCheck_Desc>
+  <!-- EN: Save -->
+  <Locks_SaveDebug>Сохранить</Locks_SaveDebug>
+  <!-- EN: Locks: Debug Reset -->
+  <Locks_ForceReset>Locks: сброс</Locks_ForceReset>
+  <!-- EN: DEBUG: Force reinitialize locks data to default state -->
+  <Locks_ForceReset_Desc>Отладка: вернуть данные замков к значениям по умолчанию.</Locks_ForceReset_Desc>
 
 </LanguageData>
