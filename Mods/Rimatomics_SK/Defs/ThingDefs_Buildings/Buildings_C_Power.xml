@@ -414,6 +414,7 @@
       <allowFlip>false</allowFlip>
       <color>(0.23, 0.23, 0.23, 1)</color>
     </graphicData>
+    <uiIconPath>Rimatomics/Things/RimatomicsBuildings/nukeRadiator</uiIconPath>
     <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
@@ -478,7 +479,7 @@
       <shaderType>CutoutComplex</shaderType>
       <drawSize>(5,6)</drawSize>
     </graphicData>
-    <uiIconScale>0.8</uiIconScale>
+    <uiIconScale>0.7</uiIconScale>
     <rotatable>true</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
@@ -519,11 +520,13 @@
     </comps>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <placeWorkers>
+      <li>PlaceWorker_InvalidOverSubstructure</li>
       <li>Rimatomics.PlaceWorker_WaterStation</li>
       <li>Rimatomics.PlaceWorker_ResearchStage</li>
     </placeWorkers>
     <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
     <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+
   </ThingDef>
 
   <ThingDef ParentName="BasedPower"  Class="Rimatomics.RimatomicsThingDef">
@@ -585,6 +588,7 @@
       <allowAutoroof>false</allowAutoroof>
     </building>
     <placeWorkers>
+      <li>PlaceWorker_InvalidOverSubstructure</li>
       <li>Rimatomics.PlaceWorker_ResearchStage</li>
       <li>PlaceWorker_NotUnderRoof</li>
     </placeWorkers>

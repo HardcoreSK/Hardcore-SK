@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
   <ThingDef Name="RadSuitBase" Abstract="True"   Class="Rimatomics.RimatomicsThingDef">
@@ -157,6 +157,11 @@
     </graphicData>
     <apparel>
       <wornGraphicPath>Rimatomics/Things/MopMask/MopMask</wornGraphicPath>
+      <!-- the mask covers the whole face; by default only hair is hidden and the beard showed around it (#50) -->
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
       <defaultOutfitTags>
         <li>Soldier</li>
       </defaultOutfitTags>
