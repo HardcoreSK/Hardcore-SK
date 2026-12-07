@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/RecipeDef[defName="Make_BeamGraser"]</xpath>
+		<value>
+			<recipeUsers Merge="true">
+				<li>AdvToolBench</li>
+			</recipeUsers>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="Gun_BeamRepeater"]/recipeMaker</xpath>
+		<value>
+			<recipeUsers Merge="true">
+				<li>AdvToolBench</li>
+			</recipeUsers>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="PilotAssistant"]/recipeMaker</xpath>
+		<value>
+			<recipeUsers Merge="true">
+				<li>AdvToolBench</li>
+			</recipeUsers>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="VacskinGland"]/recipeMaker</xpath>
+		<value>
+			<recipeUsers Merge="true">
+				<li>AdvToolBench</li>
+			</recipeUsers>
+		</value>
+	</Operation>
+</Patch>
