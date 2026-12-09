@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <Operation Class="PatchOperation.FindModByID">
+    <mods>
+        <li>Ogliss.TheWhiteCrayon.Quarry</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="QRY_Platform"]</xpath>
+        <value>
+            <researchPrerequisites>
+                <li>Mining_B1</li>
+            </researchPrerequisites>
+        </value>
+    </match>
+    </Operation>
+
+</Patch>
