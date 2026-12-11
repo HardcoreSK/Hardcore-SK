@@ -332,6 +332,45 @@
 	</RecipeDef>
 
 	<RecipeDef>
+		<defName>BrewCoffeeSingleBulk</defName>
+		<label>brew bulk cups of coffee</label>
+		<description>Brews cups of coffee. Don't overdose on caffeine! Produces 4.</description>
+		<jobString>Brewing coffee.</jobString>
+		<workSpeedStat>CookSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Brewing</soundWorking>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<workAmount>1000</workAmount>
+		<targetCountAdjustment>1</targetCountAdjustment>
+		<recipeUsers>
+			<li>ElectricStove_Pro</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>GroundCoffee</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>GroundCoffee</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<CupCoffee>4</CupCoffee>
+		</products>
+		<skillRequirements>
+			<Cooking>8</Cooking>
+		</skillRequirements>
+		<workSkill>Cooking</workSkill>
+		<researchPrerequisite>PackagedSurvivalMeal</researchPrerequisite>
+	</RecipeDef>
+
+	<RecipeDef>
 		<defName>MakeFruitDrink</defName>
 		<label>press fruit drinks</label>
 		<description>Press fruit to make some tasty fruit drinks. Produces 3.</description>
