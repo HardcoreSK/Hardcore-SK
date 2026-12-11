@@ -2,10 +2,10 @@
 <Patch>
 
     <Operation Class="PatchOperationFindMod">
-    <mods>
-        <li>MineralsFrozen_SK</li>
-    </mods>
-    <match Class="PatchOperationSequence">
+        <mods>
+            <li>Minerals: Frozen</li>
+        </mods>
+        <match Class="PatchOperationSequence">
             <operations>
                 <li Class="PatchOperationRemove">
                     <xpath>Defs/ResearchProjectDef[
@@ -86,7 +86,7 @@
                 <li Class="PatchOperationReplace">
                     <xpath>Defs/RecipeDef[defName="Make_IceFromSnow"]/researchPrerequisite</xpath>
                     <value>
-						<researchPrerequisite>Ice_Stuff_A2</researchPrerequisite>
+                        <researchPrerequisite>Ice_Stuff_A2</researchPrerequisite>
                     </value>
                 </li>
                 <li Class="PatchOperationReplace">
@@ -114,7 +114,7 @@
                     </value>
                 </li>
             </operations>
-    </match>
+        </match>
     </Operation>
 
 </Patch>
