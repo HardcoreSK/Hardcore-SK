@@ -1,0 +1,1318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Flee" or
+            defName="Wait_Combat" or
+            defName="ManTurret" or
+            defName="FleeAndCower" or
+            defName="AttackStatic" or
+            defName="AttackMelee" or
+            defName="CastAbilityOnThing" or
+            defName="CastAbilityOnThingMelee" or
+            defName="CastAbilityOnThingUninterruptible" or
+            defName="CastAbilityTouch" or
+            defName="CastAbilityOnWorldTile" or
+            defName="UseVerbOnThingStatic" or
+            defName="UseVerbOnThingStaticReserve"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/combat</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="FinishOffPawn" or
+            defName="KAU_FinishOffPawn" or
+            defName="KAU_StripFinishOffPawn" or
+            defName="OpportunisticAttack" or
+            defName="HunkerDown" or
+            defName="RunForCover" or
+            defName="CastAbilityGoToThing" or
+            defName="CastAbilityOnThingWithoutWeapon" or
+            defName="CastAbilityOnThingWithoutWeaponInterruptible" or
+            defName="FleeADS" or
+            defName="FleeAndCowerShort" or
+            defName="JobDef_SetUpBipod" or
+            defName="RK_Job_ShieldFaceDirection"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/combat</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Reload"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/gun</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="ReloadWeapon" or
+            defName="ReloadTurret" or
+            defName="ReloadAutoLoader" or
+            defName="LoadRailgunMagazine" or
+            defName="GiveAmmo" or
+            defName="MTA_TakeAmmo" or
+            defName="JobDef_ShootUpinTheAirFeast"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/gun</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="ArcheryShootArrows"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/bow</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="UseShootingRange" or
+            defName="UseShootingRange_NonJoy" or
+            defName="UseShootingRange_NonJoy_Work"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/bullseye</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="SocialFight"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/fist</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="UseMartialArtsTarget" or
+            defName="UseMartialArtsTarget_NonJoy" or
+            defName="UseMartialArtsTarget_NonJoy_Work"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/fist</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="VisitSickPawn" or
+            defName="TendPatient" or
+            defName="TakeToBedToOperate" or
+            defName="Rescue" or
+            defName="FeedPatient" or
+            defName="CarryDownedPawnDrafted" or
+            defName="TakeDownedPawnToBedDrafted" or
+            defName="CarryToCryptosleepCasketDrafted"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/health</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="Stabilize" or
+            defName="TendSelf" or
+            defName="TendPawnOnGround" or
+            defName="TendEntity" or
+            defName="washPatient" or
+            defName="DBHAdministerFluids" or
+            defName="BringBabyToSafety" or
+            defName="BringBabyToSafetyUnforced" or
+            defName="CreateAndEnterHealingPod" or
+            defName="EnterBiosculpterPod" or
+            defName="CarryToBiosculpterPod"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/health</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="InstallImplant" or
+            defName="Resurrect"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/syringe</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="GetReimplanted" or
+            defName="AbsorbXenogerm" or
+            defName="FertilizeOvum" or
+            defName="InstallMechlink" or
+            defName="RemoveMechlink" or
+            defName="GetNeuralSupercharge"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/syringe</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="ExtractSkull"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/blood</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="PrisonerBloodfeed" or
+            defName="Blind" or
+            defName="Scarify"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/blood</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="GuiltyColonistExecution" or
+            defName="CarryDownedPawnToExit" or
+            defName="Kidnap" or
+            defName="TakeWoundedPrisonerToBed" or
+            defName="ReleasePrisoner" or
+            defName="PrisonerExecution" or
+            defName="PrisonerAttemptRecruit" or
+            defName="EscortPrisonerToBed" or
+            defName="Capture" or
+            defName="Arrest" or
+            defName="CarryToPrisonerBedDrafted" or
+            defName="InducePrisonerToEscape"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/handcuffs</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="PrisonerInterrogateIdentity" or
+            defName="PrisonerConvert" or
+            defName="PrisonerEnslave" or
+            defName="PrisonerReduceWill" or
+            defName="InduceSlaveToRebel" or
+            defName="SlaveEmancipation" or
+            defName="SlaveExecution" or
+            defName="SlaveSuppress" or
+            defName="CarryToEntityHolder" or
+            defName="CarryToEntityHolderAlreadyHolding" or
+            defName="TransferBetweenEntityHolders" or
+            defName="ReleaseEntity" or
+            defName="ExecuteEntity" or
+            defName="Sacrifice"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/handcuffs</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="TradeWithPawn" or
+            defName="ReturnedCaravan_PenAnimals" or
+            defName="PrepareCaravan_GatherAnimals" or
+            defName="PrepareCaravan_CollectAnimals" or
+            defName="GiveToPackAnimal" or
+            defName="PrepareCaravan_GatherDownedPawns" or
+            defName="PrepareCaravan_GatherItems" or
+            defName="DismissTrader"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/business</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="BrowseItems" or
+            defName="BuyItem" or
+            defName="RK_Job_DismissCaravanLeader" or
+            defName="RK_Job_TalkToCaravanLeader"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/business</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="VendingMachine_EmptyVendingMachine"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/money</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="UseCommsConsole" or
+            defName="Insult" or
+            defName="StandAndBeSociallyActive" or
+            defName="SpectateCeremony" or
+            defName="GiveSpeech" or
+            defName="OfferHelp" or
+            defName="SocialRelax"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/social</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/*[self::JobDef or self::jobDef][
+            defName="OfferRescueLGE" or
+            defName="ChatOnComms" or
+            defName="CharmGuest" or
+            defName="GuestImproveRelationship" or
+            defName="TalkCreepJoiner" or
+            defName="AcceptRole" or
+            defName="GotoAndBeSociallyActive" or
+            defName="SocialRelaxCommonSense" or
+            defName="Dance" or
+            defName="JobDef_DanceFeast" or
+            defName="JobDef_StartFeast" or
+            defName="JobDef_UpdateThoughtFeast" or
+            defName="BestowingCeremony" or
+            defName="Reign" or
+            defName="SnapOut_CalmDownJob" or
+            defName="SnapOut_SnappingOutJob" or
+            defName="Lessongiving" or
+            defName="Radiotalking"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/social</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Lovin"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/suits-hearts</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="TryRomance"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/suits-hearts</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="BuildSnowman" or
+            defName="Play_Horseshoes" or
+            defName="Play_Chess" or
+            defName="Play_Billiards" or
+            defName="Play_GameOfUr" or
+            defName="Play_Hoopstone" or
+            defName="Play_MusicalInstrument" or
+            defName="Play_Poker"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/dice</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="PlayArcadeBG" or
+            defName="PlayArcadeCB" or
+            defName="PlayArcadeES" or
+            defName="PlayArcadeHL" or
+            defName="PlayArcadeMC" or
+            defName="PlayArcadePK" or
+            defName="PlayArcadePS" or
+            defName="PlayArcadeRS" or
+            defName="PlayArcadeSP" or
+            defName="PlayArcadeTV" or
+            defName="PlayArcadeTZ" or
+            defName="PlayCards" or
+            defName="PlayGo" or
+            defName="PlayReversi" or
+            defName="PlayRimColony" or
+            defName="GoldenCubePlay" or
+            defName="BabyPlay" or
+            defName="PlayStatic" or
+            defName="PlayToys" or
+            defName="PlayWalking" or
+            defName="AAFC_PlayFetch" or
+            defName="RK_Job_HamsterWheel" or
+            defName="JobDef_PlayTheGuitarFeast"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/dice</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="AL_PlayWithAnimal" or
+            defName="AAFC_WalkPet"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/paw-print</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/*[self::JobDef or self::jobDef][
+            defName="BuildCubeSculpture" or
+            defName="Doodle" or
+            defName="Floordrawing"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/art</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="ViewArt" or
+            defName="UseTelescope" or
+            defName="WatchTelevision" or
+            defName="Skygaze"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/eye</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/*[self::JobDef or self::jobDef][
+            defName="LookAtWater" or
+            defName="WatchGlassTelevision" or
+            defName="PyromaniacJob_WatchFlame" or
+            defName="Skydreaming" or
+            defName="SolarWeb-Stratum-GreenhouseGaze" or
+            defName="InterpretArt" or
+            defName="WatchWashingMachine" or
+            defName="Workwatching"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/eye</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="VisitGrave" or
+            defName="Meditate" or
+            defName="Pray"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/pray</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="MeditatePray" or
+            defName="HateChanting" or
+            defName="RK_Job_PrayerService" or
+            defName="RK_Job_SpectatePray" or
+            defName="LinkPsylinkable"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/pray</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Research" or
+            defName="AnalyzeItem" or
+            defName="ApplyTechprint" or
+            defName="StudyInteract" or
+            defName="StudyItem" or
+            defName="Hack" or
+            defName="Reading"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/research</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/*[self::JobDef or self::jobDef][
+            defName="ReadDatacore" or
+            defName="RimatomicsResearch" or
+            defName="SuperviseResearch" or
+            defName="JobDef_StudyAncientStargate" or
+            defName="JobDef_StudyStrangeArtifact" or
+            defName="ERR_ApplyResearchItem" or
+            defName="InvestigateMonolith" or
+            defName="InspectGravEngine" or
+            defName="ReadBook" or
+            defName="Lessontaking"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/research</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="CreateXenogerm" or
+            defName="ExtractBioferrite"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/science</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="RearmTurretAtomic" or
+            defName="RearmTurret" or
+            defName="TakeBeerOutOfFermentingBarrel" or
+            defName="FillFermentingBarrel" or
+            defName="Refuel" or
+            defName="HaulToContainer" or
+            defName="HaulToCell" or
+            defName="HaulCorpseToPublicPlace" or
+            defName="CarryToCryptosleepCasket" or
+            defName="CarryDownedPawnToPortal" or
+            defName="DeliverToBed" or
+            defName="DeliverToCell" or
+            defName="EmptyThingContainer" or
+            defName="HaulToPortal" or
+            defName="HaulToTransporter" or
+            defName="RefuelAtomic" or
+            defName="EjectFuel"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/haul</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="CarryToBuilding" or
+            defName="CarryGenepackToContainer" or
+            defName="HaulMechToCharger" or
+            defName="HaulToAtomizer" or
+            defName="EmptyWasteContainer" or
+            defName="DeliverToAltar" or
+            defName="HaulExplicitly" or
+            defName="HaulToInventory" or
+            defName="HaulModuletoCore" or
+            defName="LoadSilo" or
+            defName="LoadSpentFuel" or
+            defName="UnloadPlutonium" or
+            defName="RemoveFuelModule" or
+            defName="SolarWeb-Stratum-DeliverRoofIngredients" or
+            defName="DBHStockpileWaterBottles" or
+            defName="LoadComposter" or
+            defName="UnloadComposter" or
+            defName="LoadWashing" or
+            defName="UnloadWashing" or
+            defName="ChJFillAndroidPrinter" or
+            defName="ChJFillDroidCrafter" or
+            defName="FillUniversalFermenter" or
+            defName="TakeProductOutOfUniversalFermenter" or
+            defName="TakeBioferriteOutOfHarvester" or
+            defName="RefuelBurner" or
+            defName="BreastfeedCarryToMom" or
+            defName="CarryToMomAfterBirth" or
+            defName="PutApparelOnOutfitStand" or
+            defName="OutfitStandsPlus_JobReturnToStand" or
+            defName="GiveToPawn"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/haul</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="TakeInventory" or
+            defName="TakeCountToInventory" or
+            defName="TakeFromOtherInventory" or
+            defName="PickupToHold"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/take</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="TakeFromOther" or
+            defName="ExtractToInventory" or
+            defName="DBHPackWaterBottle"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/take</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="UnloadYourInventory" or
+            defName="UnloadInventory"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/drop</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="DropSurvivalTool" or
+            defName="UnloadYourHauledInventory" or
+            defName="UnloadMarkedItems" or
+            defName="CE_Extended_UnloadLoadoutItem" or
+            defName="ReturnInventorySeed" or
+            defName="MTA_UnloadAmmo"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/drop</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Wear" or
+            defName="Equip" or
+            defName="ForceTargetWear"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/wear</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="EquipFromInventory" or
+            defName="EquipSecondary" or
+            defName="ReequipSecondary" or
+            defName="ReequipSecondaryCombat" or
+            defName="UseOutfitStand"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/wear</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="DropEquipment" or
+            defName="Strip" or
+            defName="RemoveApparel"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/undress</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="NonUnoPinata_StripEquipment" or
+            defName="JobDef_DropClothesFeast"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/undress</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="RemoveRoof" or
+            defName="BuildRoof" or
+            defName="Deconstruct" or
+            defName="Uninstall" or
+            defName="SmoothWall" or
+            defName="SmoothFloor" or
+            defName="RemoveFloor" or
+            defName="PlaceNoCostFrame" or
+            defName="FinishFrame" or
+            defName="DeconstructForBlueprint" or
+            defName="RemoveFoundation"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/hammer</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="SolarWeb-Stratum-BuildCustomRoof" or
+            defName="SolarWeb-Stratum-SmoothRoof" or
+            defName="SuperviseConstruction" or
+            defName="UpgradeBuilding" or
+            defName="DeployTent" or
+            defName="PackTent" or
+            defName="InstallDetonator"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/hammer</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="FillIn"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/shovel</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="CollectClay" or
+            defName="CollectCrushedstone" or
+            defName="CollectPeat" or
+            defName="CollectSand"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/shovel</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="PaintBuilding" or
+            defName="PaintFloor" or
+            defName="RemovePaintBuilding" or
+            defName="RemovePaintFloor"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/paint-brush</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="RecolorApparel" or
+            defName="DyeHair"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/paint-brush</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Maintain" or
+            defName="Repair" or
+            defName="FixBrokenDownBuilding"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/wrench</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="RepairMech" or
+            defName="RepairMechRemote" or
+            defName="RepairTent" or
+            defName="SolarWeb-Stratum-RepairCustomRoof" or
+            defName="RepairNaturalArmor" or
+            defName="ModifyWeapon" or
+            defName="clearBlockage" or
+            defName="DrainWaterTankJob" or
+            defName="JobDef_ReroutePower" or
+            defName="JobDef_DisableBeacon"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/wrench</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="DisassembleMech"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/spanner</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="Mend"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/thread-ball</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="OperateScanner"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/cog</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="PilotConsole" or
+            defName="UseReactorConsole" or
+            defName="OperateResourceConsole" or
+            defName="SolarWeb-Stratum-OperateRetractableRoofConsole" or
+            defName="ControlMech" or
+            defName="ReleaseMechs" or
+            defName="Recycle"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/cog</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="ClearSnow" or
+            defName="Clean"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/clean</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="SolarWeb-Stratum-CleanSkylight" or
+            defName="Clean_Prioritized" or
+            defName="ClearPollution" or
+            defName="CleanOil" or
+            defName="cleanBedpan" or
+            defName="emptyLatrine" or
+            defName="emptySeptictank" or
+            defName="RemoveSewage" or
+            defName="TipOverSewage" or
+            defName="HollyWash" or
+            defName="washHands" or
+            defName="washAtCell" or
+            defName="useWashBucket" or
+            defName="RefillTub" or
+            defName="RefillWater" or
+            defName="UseToilet" or
+            defName="haveWildPoo"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/clean</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Sow" or
+            defName="Harvest" or
+            defName="CutPlant" or
+            defName="CutPlantDesignated" or
+            defName="HarvestDesignated" or
+            defName="PlantSeed" or
+            defName="Replant"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/farming</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="SowWithSeeds" or
+            defName="PlaceFertilizer" or
+            defName="HarvestHoney"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/farming</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="Forage"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/gardening-rake</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="PruneGauranlenTree"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/sickle</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="ChangeTreeMode"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/flower</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="ExtractTree"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/wood-axe</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="FellTree" or
+            defName="FellTreeDesignated" or
+            defName="HarvestTree" or
+            defName="HarvestTreeDesignated"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/wood-axe</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="ReleaseAnimalToWild" or
+            defName="Unrope" or
+            defName="RopeRoamerToUnenclosedPen" or
+            defName="RopeToPen" or
+            defName="Train" or
+            defName="Tame" or
+            defName="Slaughter" or
+            defName="Shear" or
+            defName="Milk" or
+            defName="RopeRoamerToHitchingPost"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/livestock</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="JobDef_AquacultureBasinChangeSpecies" or
+            defName="JobDef_AquacultureBasinHarvest" or
+            defName="JobDef_AquacultureBasinMaintain"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/livestock</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Hunt"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/hunt</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="Fish" or
+            defName="JobDef_FishAtFishingPier"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/hunt</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="OperateDeepDrill" or
+            defName="Mine"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/mine</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="QRY_MineQuarry" or
+            defName="SuperviseDrilling"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/mine</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="LayDown" or
+            defName="LayDownAwake" or
+            defName="LayDownResting" or
+            defName="Wait_Asleep"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/zzz</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="Deathrest" or
+            defName="Wait_WithSleeping" or
+            defName="ChJDroidHibernate" or
+            defName="EnterAndroidPrinterCasket"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/zzz</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Ingest"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/eat</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="EatAtCannibalPlatter" or
+            defName="SK_IngestQuantity" or
+            defName="DBHDrinkFromBasin" or
+            defName="DBHDrinkFromGround" or
+            defName="BabySuckle" or
+            defName="BottleFeedBaby" or
+            defName="Breastfeed" or
+            defName="ScroungeFood" or
+            defName="SwipeFood" or
+            defName="DrawEnergyFromFire" or
+            defName="JobDef_IngestDrugFeast" or
+            defName="ChJAndroidRecharge" or
+            defName="ChJAndroidRechargeEnergyComp" or
+            defName="ChJAndroidRefillPowerSource"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/eat</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="ExtinguishSelf" or
+            defName="BeatFire" or
+            defName="ExtinguishFiresNearby"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/extinguish</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="BeatFireWithTool" or
+            defName="TriggerFireSprinkler"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/extinguish</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/*[self::JobDef or self::jobDef][
+            defName="Steal" or
+            defName="Ignite" or
+            defName="UseItem" or
+            defName="EnterTransporter" or
+            defName="Flick" or
+            defName="UseNeurotrainer" or
+            defName="EnterCryptosleepCasket" or
+            defName="Open" or
+            defName="InteractThing" or
+            defName="EnterPortal" or
+            defName="TriggerObject" or
+            defName="UseArtifact"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/hand</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="IgniteFire" or
+            defName="UseSignalFire" or
+            defName="OpenStylingStationDialog" or
+            defName="UseStylingStation" or
+            defName="UseStylingStationAutomatic" or
+            defName="ActivateArchonexusCore" or
+            defName="ActivateMonolith" or
+            defName="EnterBuilding" or
+            defName="LockerBasic" or
+            defName="LockingDoorBasic" or
+            defName="Locks_Flick" or
+            defName="ArmDetonatorJob" or
+            defName="DisarmDetonatorJob" or
+            defName="JobDef_ExtractWeatherController" or
+            defName="JobDef_SecureStrangeArtifact" or
+            defName="ExtractRelic" or
+            defName="InstallRelic" or
+            defName="PrepareSkylantern" or
+            defName="Seal"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/hand</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="GoForWalk" or
+            defName="GotoWander" or
+            defName="GotoSafeTemperature" or
+            defName="Goto" or
+            defName="CastJump" or
+            defName="Follow" or
+            defName="FollowClose" or
+            defName="ExitMapFlying"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/move</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="DPDraftToPosition" or
+            defName="GotoOxygenatedArea" or
+            defName="GotoPatrolDest" or
+            defName="GotoShip" or
+            defName="LeaveShip" or
+            defName="GoSwimming" or
+            defName="NatureRunning" or
+            defName="JobDef_WanderAroundFeast" or
+            defName="SnapOut_GoToSafetyJob" or
+            defName="JobDef_ScoutStrangeArtifact"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/move</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Vomit" or
+            defName="Wait_Downed"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/sick</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/JobDef[
+            defName="WaitKnockdown"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/sick</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="MarryAdjacentPawn"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/rings</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="Wait_Wander" or
+            defName="Wait_SafeTemperature" or
+            defName="Wait_MaintainPosture" or
+            defName="Wait"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/clock</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="DeliverFood"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/chef</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/JobDef[
+            defName="DoBill"
+        ]</xpath>
+		<value>
+			<li Class="WorkTab.JobExt">
+				<uiIconPath>UI/Icons/Various/star</uiIconPath>
+			</li>
+		</value>
+	</Operation>
+</Patch>
