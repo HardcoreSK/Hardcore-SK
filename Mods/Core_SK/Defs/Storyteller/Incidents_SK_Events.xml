@@ -1177,4 +1177,40 @@
   </IncidentDef>
   -->
 
+	<IncidentDef>
+		<defName>TributeDemand</defName>
+		<label>tribute demand</label>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>SK.Events.IncidentWorker_TributeDemand</workerClass>
+		<letterLabel>Tribute demand</letterLabel>
+		<letterDef>TributeDemand</letterDef>
+		<baseChance>1.5</baseChance>
+		<category>ThreatBig</category>
+		<pointsScaleable>true</pointsScaleable>
+		<earliestDay>5</earliestDay>
+		<minRefireDays>15</minRefireDays>
+		<modExtensions>
+			<li Class="SK.Events.TributeDemandExtension">
+				<goodsValueFactor>0.7</goodsValueFactor>
+				<acceptedGoods>
+					<categories>
+						<li>Foods</li>
+						<li>Medicine</li>
+						<li>Drugs</li>
+						<li>Weapons</li>
+					</categories>
+					<disallowedCategories>
+						<li>StoneBlocks</li>
+					</disallowedCategories>
+					<specialFiltersToDisallow>
+						<li>AllowDeadmansApparel</li>
+					</specialFiltersToDisallow>
+					<allowedHitPointsPercents>0.6~1</allowedHitPointsPercents>
+				</acceptedGoods>
+			</li>
+		</modExtensions>
+	</IncidentDef>
+
 </Defs>
