@@ -7,5 +7,83 @@
 			<stuff>Steel</stuff>
 		</value>
 	</Operation>
-	
+
+	<!-- HSK makes these buildings stuffable; vanilla Odyssey prefabs list them without stuff, so every spawn logs "is madeFromStuff but stuff=null". -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="AutoturretBarricade"]/things/Battery[not(stuff)]</xpath>
+		<value>
+			<stuff>LeadBar</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="AutoturretBarricade"]/things/SolarGenerator[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="AutoturretBarricade"]/things/Turret_Autocannon[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="AutoturretBarricade"]/things/Turret_Sniper[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="SolarArray"]/things/Battery[not(stuff)]</xpath>
+		<value>
+			<stuff>LeadBar</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="SolarArray"]/things/SolarGenerator[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="SolarArray"]/things/Turret_Sniper[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="FueledStove"]/things/FueledStove[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="Subroom_ElectricStove"]/things/ElectricStove[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="HydroponicsBasin_Cluster"]/things/HydroponicsBasin[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PrefabDef[defName="Subroom_LootInVents"]/things/Vent[not(stuff)]</xpath>
+		<value>
+			<stuff>Steel</stuff>
+		</value>
+	</Operation>
+
 </Patch>
