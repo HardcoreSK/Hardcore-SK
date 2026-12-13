@@ -126,7 +126,7 @@
   <GenStepDef>
     <defName>ScatterAncientStargate</defName>
     <order>1601</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="SK.GenStep_ScatterThingsWithFallback">
       <thingDef>AncientStargate</thingDef>
       <stuff>AlphaPoly</stuff>
 
@@ -146,6 +146,13 @@
         </li>
         <li Class="ScattererValidator_AvoidSpecialThings"/>
       </validators>
+      <fallbackValidators>
+        <li Class="ScattererValidator_Buildable">
+          <radius>1</radius>
+          <affordance>Heavy</affordance>
+        </li>
+        <li Class="ScattererValidator_AvoidSpecialThings"/>
+      </fallbackValidators>
     </genStep>
   </GenStepDef>
 
