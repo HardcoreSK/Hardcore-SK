@@ -77,7 +77,20 @@
       </costList>
       <building Merge="true">
         <uninstallWork>700</uninstallWork>
+		<isEdifice>false</isEdifice>
+		<canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
       </building>
+      <placeWorkers>
+      	<li>SK.PlaceWorker_AllowOnSurface</li>
+		<li>SK.PlaceWorker_NotOnWall</li>
+      </placeWorkers>
+	  <clearBuildingArea>false</clearBuildingArea>
+	  <altitudeLayer>BuildingOnTop</altitudeLayer>
+	  <comps>
+	  	<li Class="SK.CompProperties_RestrictedPlacement">
+	  		<AllowPlacementOnSurfaces>true</AllowPlacementOnSurfaces>
+	  	</li>
+	  </comps>
       <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
       <researchPrerequisites>
         <li>Enjoyment_A1</li>
