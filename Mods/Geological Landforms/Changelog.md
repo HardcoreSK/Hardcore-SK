@@ -1,4 +1,27 @@
 
+v1.8.1
+
+- Fixed compatibility with Harmony 3.0
+
+v1.8.0
+
+- Support for RimWorld 1.7
+- The landform editor is not available in 1.7 for now
+
+v1.7.14
+
+- Startup performance improvements (submitted by mrbeverage)
+- Fixed inconsistent conditions for settlements and quest sites on impassable tiles
+
+v1.7.13.1
+
+- Fix backwards compatibility with previous Map Preview versions
+
+v1.7.13
+
+- Fixed compatibility patch for Vanilla Events Expanded v2.x
+- Added option to hide content source labels for map features
+
 v1.7.12
 
 - Fixed compatibility with river-related features from Vanilla Landmarks Expanded
