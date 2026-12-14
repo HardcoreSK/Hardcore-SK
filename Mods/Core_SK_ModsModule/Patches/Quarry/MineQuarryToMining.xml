@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperation.FindModByID">
+		<mods>
+			<li>Ogliss.TheWhiteCrayon.Quarry</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WorkGiverDef[defName="QRY_MineQuarry"]/workType</xpath>
+					<value>
+						<workType>Mining</workType>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/WorkGiverDef[defName="QRY_MineQuarry"]/priorityInType</xpath>
+					<value>
+						<priorityInType>40</priorityInType>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/WorkTypeDef[defName="QuarryMining"]</xpath>
+					<value>
+						<visible>false</visible>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+</Patch>

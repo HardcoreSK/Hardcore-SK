@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/WorkTypeDef[defName="DarkStudy"]</xpath>
+		<value>
+			<visible>false</visible>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/WorkGiverDef[defName="StudyInteract"]/workType</xpath>
+		<value>
+			<workType>Research</workType>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/WorkGiverDef[defName="StudyInteract"]/priorityInType</xpath>
+		<value>
+			<priorityInType>140</priorityInType>
+		</value>
+	</Operation>
+
+</Patch>
