@@ -85,11 +85,11 @@
                 <li>HeaddressCat</li>
                 <li>SetBandit</li>
             </thingCategories>
-            <recipeMaker>
-                <researchPrerequisite>Apparel_C2</researchPrerequisite>
-                <displayPriority>105</displayPriority>
-            </recipeMaker>
         </value>
+    </Operation>
+
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[defName="Apparel_Tuque"]/recipeMaker</xpath>
     </Operation>
 
     <Operation Class="PatchOperationAttributeSet">
@@ -267,10 +267,11 @@
             <thingCategories>
                 <li>HeaddressCat</li>
             </thingCategories>
-            <recipeMaker>
-                <researchPrerequisite>Apparel_C2</researchPrerequisite>
-            </recipeMaker>
         </value>
+    </Operation>
+
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[defName="Apparel_BowlerHat"]/recipeMaker</xpath>
     </Operation>
 
     <Operation Class="PatchOperationAttributeSet">
