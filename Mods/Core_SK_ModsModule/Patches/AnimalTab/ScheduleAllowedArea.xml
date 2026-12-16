@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Animal Tab replaces the Animals tab allowed area column with its own AnimalTabAllowedArea column.
+Holding Shift turns its header into a row of area swatches; clicking one assigns that area to every pawn in the table.
+-->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Animal Tab</li>
+        </mods>
+        <match Class="PatchOperationReplace">
+            <xpath>Defs/PawnTableDef[defName="Restrict"]/columns/li[text()="AllowedArea"]</xpath>
+            <value>
+                <li>AnimalTabAllowedArea</li>
+            </value>
+        </match>
+    </Operation>
+</Patch>

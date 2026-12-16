@@ -22,6 +22,9 @@
 		<tickerType>Rare</tickerType>
 		<designationCategory>SK_category_terraform</designationCategory>
 		<clearBuildingArea>false</clearBuildingArea>
+		<building>
+			<isEdifice>false</isEdifice>
+		</building>
 	</ThingDef>
 
 	<ThingDef Abstract="True" Name="RFF_TerraformBasicBase" ParentName="RFF_TerraformBase">
@@ -137,7 +140,9 @@
 			<WorkToBuild>3900</WorkToBuild>
 		</statBases>
 		<costList>
-			<CrushedStone>2</CrushedStone>
+			<CrushedStone>20</CrushedStone>
+			<SoftClay>4</SoftClay>
+			<SandResource>6</SandResource>
 		</costList>
 	</ThingDef>
 
@@ -158,7 +163,9 @@
 			<WorkToBuild>1140</WorkToBuild>
 		</statBases>
 		<costList>
-			<SandResource>3</SandResource>
+			<CrushedStone>4</CrushedStone>
+			<Dirt>2</Dirt>
+			<SandResource>20</SandResource>
 		</costList>
 	</ThingDef>
 
@@ -180,7 +187,7 @@
 		</statBases>
 		<costList>
 			<Dirt>2</Dirt>
-			<CrushedStone>2</CrushedStone>
+			<CrushedStone>20</CrushedStone>
 		</costList>
 	</ThingDef>
 
@@ -198,7 +205,9 @@
 				</above>
 				<result>RockySoil</result>
 				<products>
-					<SandResource>3</SandResource>
+					<CrushedStone>2</CrushedStone>
+					<Dirt>2</Dirt>
+					<SandResource>16</SandResource>
 				</products>
 			</li>
 		</modExtensions>
@@ -225,8 +234,9 @@
 			<WorkToBuild>1140</WorkToBuild>
 		</statBases>
 		<costList>
-			<CrushedStone>2</CrushedStone>
+			<CrushedStone>16</CrushedStone>
 			<Dirt>2</Dirt>
+			<SoftClay>4</SoftClay>
 		</costList>
 	</ThingDef>
 
@@ -248,8 +258,9 @@
 			<WorkToBuild>720</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>1</Fertilizer>
+			<Fertilizer>6</Fertilizer>
 			<Dirt>2</Dirt>
+			<SoftClay>4</SoftClay>
 		</costList>
 	</ThingDef>
 
@@ -271,7 +282,10 @@
 				</near>
 				<result>WaterShallow</result>
 				<products>
-					<SandResource>5</SandResource>
+					<CrushedStone>4</CrushedStone>
+					<Dirt>2</Dirt>
+					<SoftClay>15</SoftClay>
+					<SandResource>32</SandResource>
 				</products>
 			</li>
 		</modExtensions>
@@ -294,8 +308,9 @@
 				</above>
 				<result>RockySoil</result>
 				<products>
-					<CrushedStone>2</CrushedStone>
+					<CrushedStone>12</CrushedStone>
 					<Dirt>2</Dirt>
+					<SandResource>3</SandResource>
 				</products>
 			</li>
 		</modExtensions>
@@ -316,7 +331,8 @@
 				</above>
 				<result>Sand</result>
 				<products>
-					<CrushedStone>2</CrushedStone>
+					<CrushedStone>20</CrushedStone>
+					<Dirt>2</Dirt>
 				</products>
 			</li>
 		</modExtensions>
@@ -369,7 +385,13 @@
 				</above>
 				<result>RockySoil</result>
 				<products>
-					<Dirt>3</Dirt>
+					<CrushedStone>4</CrushedStone>
+					<Dirt>2</Dirt>
+					<SoftClay>8</SoftClay>
+					<Peat>4</Peat>
+					<SandResource>6</SandResource>
+					<Compost>2</Compost>
+					<Fertilizer>1</Fertilizer>
 				</products>
 			</li>
 		</modExtensions>
@@ -399,7 +421,12 @@
 				</above>
 				<result>Sand</result>
 				<products>
+					<CrushedStone>8</CrushedStone>
 					<Dirt>2</Dirt>
+					<SoftClay>15</SoftClay>
+					<Peat>12</Peat>
+					<Compost>4</Compost>
+					<Fertilizer>2</Fertilizer>
 				</products>
 			</li>
 		</modExtensions>
@@ -428,6 +455,9 @@
 				<result>Gravel</result>
 				<products>
 					<Dirt>2</Dirt>
+					<SoftClay>15</SoftClay>
+					<Peat>4</Peat>
+					<SandResource>4</SandResource>
 				</products>
 			</li>
 		</modExtensions>
@@ -455,7 +485,13 @@
 				</above>
 				<result>MarshyTerrain</result>
 				<products>
+					<CrushedStone>4</CrushedStone>
 					<Dirt>3</Dirt>
+					<SoftClay>20</SoftClay>
+					<Peat>4</Peat>
+					<SandResource>8</SandResource>
+					<Compost>2</Compost>
+					<Fertilizer>1</Fertilizer>
 				</products>
 			</li>
 		</modExtensions>
@@ -510,7 +546,10 @@
 			<WorkToBuild>4800</WorkToBuild>
 		</statBases>
 		<costList>
-			<SandResource>6</SandResource>
+			<CrushedStone>12</CrushedStone>
+			<Dirt>2</Dirt>
+			<SoftClay>15</SoftClay>
+			<SandResource>40</SandResource>
 		</costList>
 		<terrainAffordanceNeeded>ShallowWater</terrainAffordanceNeeded>
 	</ThingDef>
@@ -534,7 +573,11 @@
 			<WorkToBuild>4380</WorkToBuild>
 		</statBases>
 		<costList>
-			<Dirt>6</Dirt>
+			<CrushedStone>2</CrushedStone>
+			<Dirt>2</Dirt>
+			<SoftClay>15</SoftClay>
+			<Peat>12</Peat>
+			<SandResource>14</SandResource>
 		</costList>
 		<terrainAffordanceNeeded>ShallowWater</terrainAffordanceNeeded>
 	</ThingDef>
@@ -555,7 +598,11 @@
 				</above>
 				<result>WaterDeep</result>
 				<products>
-					<Dirt>10</Dirt>
+					<CrushedStone>2</CrushedStone>
+					<Dirt>2</Dirt>
+					<SoftClay>50</SoftClay>
+					<Peat>30</Peat>
+					<SandResource>48</SandResource>
 				</products>
 			</li>
 		</modExtensions>
@@ -585,8 +632,11 @@
 			<WorkToBuild>720</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>1</Fertilizer>
-			<Dirt>1</Dirt>
+			<CrushedStone>4</CrushedStone>
+			<Dirt>2</Dirt>
+			<SoftClay>12</SoftClay>
+			<Peat>8</Peat>
+			<SandResource>6</SandResource>
 		</costList>
 	</ThingDef>
 
@@ -602,7 +652,12 @@
 				</above>
 				<result>RockySoil</result>
 				<products>
+					<CrushedStone>6</CrushedStone>
 					<Dirt>2</Dirt>
+					<SoftClay>4</SoftClay>
+					<Peat>4</Peat>
+					<SandResource>10</SandResource>
+					<Compost>2</Compost>
 				</products>
 			</li>
 		</modExtensions>
@@ -623,7 +678,12 @@
 				</above>
 				<result>Marsh</result>
 				<products>
-					<Dirt>2</Dirt>
+					<Dirt>4</Dirt>
+					<SoftClay>15</SoftClay>
+					<Peat>15</Peat>
+					<SandResource>2</SandResource>
+					<Compost>4</Compost>
+					<Fertilizer>2</Fertilizer>
 				</products>
 			</li>
 		</modExtensions>
@@ -652,8 +712,12 @@
 			<WorkToBuild>4380</WorkToBuild>
 		</statBases>
 		<costList>
-			<Dirt>1</Dirt>
-			<Fertilizer>1</Fertilizer>
+			<CrushedStone>4</CrushedStone>
+			<Dirt>2</Dirt>
+			<SoftClay>12</SoftClay>
+			<Peat>4</Peat>
+			<SandResource>10</SandResource>
+			<Fertilizer>4</Fertilizer>
 		</costList>
 		<terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
 	</ThingDef>
@@ -670,7 +734,13 @@
 				</above>
 				<result>WaterShallow</result>
 				<products>
-					<Dirt>5</Dirt>
+					<CrushedStone>8</CrushedStone>
+					<Dirt>3</Dirt>
+					<SoftClay>8</SoftClay>
+					<Peat>12</Peat>
+					<SandResource>4</SandResource>
+					<Compost>4</Compost>
+					<Fertilizer>2</Fertilizer>
 				</products>
 			</li>
 		</modExtensions>
@@ -699,7 +769,11 @@
 			<WorkToBuild>240</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>1</Fertilizer>
+			<CrushedStone>2</CrushedStone>
+			<Dirt>2</Dirt>
+			<SoftClay>4</SoftClay>
+			<SandResource>4</SandResource>
+			<Fertilizer>4</Fertilizer>
 		</costList>
 	</ThingDef>
 
@@ -722,7 +796,11 @@
 			<WorkToBuild>240</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>2</Fertilizer>
+			<CrushedStone>2</CrushedStone>
+			<Dirt>2</Dirt>
+			<SoftClay>4</SoftClay>
+			<SandResource>4</SandResource>
+			<Fertilizer>4</Fertilizer>
 		</costList>
 	</ThingDef>
 
@@ -762,7 +840,9 @@
 			<WorkToBuild>900</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>1</Fertilizer>
+			<Fertilizer>4</Fertilizer>
+			<Dirt>2</Dirt>
+			<SoftClay>4</SoftClay>
 		</costList>
 	</ThingDef>
 
@@ -787,8 +867,11 @@
 			<WorkToBuild>1020</WorkToBuild>
 		</statBases>
 		<costList>
-			<Dirt>2</Dirt>
-			<Fertilizer>2</Fertilizer>
+			<Dirt>3</Dirt>
+			<SoftClay>12</SoftClay>
+			<Peat>6</Peat>
+			<SandResource>8</SandResource>
+			<Fertilizer>8</Fertilizer>
 		</costList>
 	</ThingDef>
 
@@ -809,7 +892,11 @@
 			<WorkToBuild>240</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>2</Fertilizer>
+			<Dirt>2</Dirt>
+			<SoftClay>8</SoftClay>
+			<Peat>6</Peat>
+			<SandResource>6</SandResource>
+			<Fertilizer>6</Fertilizer>
 		</costList>
 	</ThingDef>
 
@@ -833,7 +920,11 @@
 			<WorkToBuild>240</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>2</Fertilizer>
+			<Dirt>2</Dirt>
+			<SoftClay>8</SoftClay>
+			<Peat>4</Peat>
+			<SandResource>2</SandResource>
+			<Fertilizer>4</Fertilizer>
 		</costList>
 	</ThingDef>
 
@@ -855,7 +946,11 @@
 			<WorkToBuild>420</WorkToBuild>
 		</statBases>
 		<costList>
-			<Fertilizer>3</Fertilizer>
+			<Dirt>2</Dirt>
+			<SoftClay>4</SoftClay>
+			<Peat>4</Peat>
+			<SandResource>2</SandResource>
+			<Fertilizer>4</Fertilizer>
 		</costList>
 	</ThingDef>
 
@@ -918,7 +1013,8 @@
 			<WorkToBuild>1980</WorkToBuild>
 		</statBases>
 		<costList>
-			<CrushedStone>2</CrushedStone>
+			<Dirt>2</Dirt>
+			<CrushedStone>24</CrushedStone>
 		</costList>
 	</ThingDef>
 
@@ -941,7 +1037,10 @@
 			<WorkToBuild>4380</WorkToBuild>
 		</statBases>
 		<costList>
-			<Dirt>10</Dirt>
+			<CrushedStone>20</CrushedStone>
+			<Dirt>2</Dirt>
+			<SoftClay>15</SoftClay>
+			<SandResource>40</SandResource>
 		</costList>
 		<terrainAffordanceNeeded>DeepWater</terrainAffordanceNeeded>
 	</ThingDef>
@@ -964,142 +1063,142 @@
 		</statBases>
 	</ThingDef>
 
-	<!--
+	<ThingDef ParentName="RFF_TerraformBasicBase">
+		<defName>Peat-WaterShallow</defName>
+		<label>Peat from soil</label>
+		<description>↑ Lichen-covered dirt\n↑ Marsh\n↑ Mud\n\n↓ Shallow water\n\n  ▪ 2 rubble\n  ▪ 4 dirt\n  ▪ 15 clay\n  ▪ 15 peat\n  ▪ 2 sand</description>
+		<uiIconPath>UI/Icons/Terraforming/Peat-WaterShallow</uiIconPath>
+		<modExtensions>
+			<li Class="FertileFields.Terrain">
+				<above>
+					<li>MarshyTerrain</li>
+					<li>Marsh</li>
+					<li>Mud</li>
+				</above>
+				<result>WaterShallow</result>
+				<products>
+					<CrushedStone>2</CrushedStone>
+					<Dirt>4</Dirt>
+					<SoftClay>15</SoftClay>
+					<Peat>15</Peat>
+					<SandResource>2</SandResource>
+				</products>
+			</li>
+		</modExtensions>
+		<statBases>
+			<WorkToBuild>960</WorkToBuild>
+		</statBases>
+		<terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
+	</ThingDef>
 
-  <ThingDef ParentName="RFF_TerraformBasicBase">
-    <defName>Peat-WaterShallow</defName>
-    <label>Peat from soil</label>
-    <description>↑ Lichen-covered dirt\n↑ Marsh\n↑ Mud\n\n↓ Shallow water\n\n  ▪ 2 rubble\n  ▪ 4 dirt\n  ▪ 15 clay\n  ▪ 15 peat\n  ▪ 2 sand</description>
-    <uiIconPath>UI/Icons/Terraforming/Peat-WaterShallow</uiIconPath>
-    <modExtensions>
-      <li Class="FertileFields.Terrain">
-        <above>
-          <li>MarshyTerrain</li>
-          <li>Marsh</li>
-          <li>Mud</li>
-        </above>
-        <result>WaterShallow</result>
-        <products>
-          <CrushedStone>2</CrushedStone>
-          <Dirt>4</Dirt>
-          <SoftClay>15</SoftClay>
-          <Peat>15</Peat>
-          <SandResource>2</SandResource>
-        </products>
-      </li>
-    </modExtensions>
-    <statBases>
-      <WorkToBuild>960</WorkToBuild>
-    </statBases>
-    <terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
-  </ThingDef>
+	<ThingDef ParentName="RFF_TerraformBasicBase">
+		<defName>Peat-SoilRich</defName>
+		<label>Peat from rich soil</label>
+		<description>↑ Rich soil\n↑ Lichen-covered dirt\n\n↓ Rocky soil\n\n  ▪ 4 rubble\n  ▪ 5 dirt\n  ▪ 5 clay\n  ▪ 15 peat\n  ▪ 6 sand</description>
+		<uiIconPath>UI/Icons/Terraforming/Peat-SoilRich</uiIconPath>
+		<modExtensions>
+			<li Class="FertileFields.Terrain">
+				<above>
+					<li>SoilRich</li>
+					<li>MossyTerrain</li>
+				</above>
+				<result>RockySoil</result>
+				<products>
+					<CrushedStone>4</CrushedStone>
+					<Dirt>5</Dirt>
+					<SoftClay>5</SoftClay>
+					<Peat>15</Peat>
+					<SandResource>6</SandResource>
+				</products>
+			</li>
+		</modExtensions>
+		<statBases>
+			<WorkToBuild>480</WorkToBuild>
+		</statBases>
+		<terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
+	</ThingDef>
 
-  <ThingDef ParentName="RFF_TerraformBasicBase">
-    <defName>Peat-SoilRich</defName>
-    <label>Peat from rich soil</label>
-    <description>↑ Rich soil\n↑ Lichen-covered dirt\n\n↓ Rocky soil\n\n  ▪ 4 rubble\n  ▪ 5 dirt\n  ▪ 5 clay\n  ▪ 15 peat\n  ▪ 6 sand</description>
-    <uiIconPath>UI/Icons/Terraforming/Peat-SoilRich</uiIconPath>
-    <modExtensions>
-      <li Class="FertileFields.Terrain">
-        <above>
-          <li>SoilRich</li>
-          <li>MossyTerrain</li>
-        </above>
-        <result>RockySoil</result>
-        <products>
-          <CrushedStone>4</CrushedStone>
-          <Dirt>5</Dirt>
-          <SoftClay>5</SoftClay>
-          <Peat>15</Peat>
-          <SandResource>6</SandResource>
-        </products>
-      </li>
-    </modExtensions>
-    <statBases>
-      <WorkToBuild>480</WorkToBuild>
-    </statBases>
-    <terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
-  </ThingDef>
+	<ThingDef ParentName="RFF_TerraformBasicBase">
+		<defName>Peat-SavannaSoil</defName>
+		<label>Peat from savanna soil</label>
+		<description>↑ Marginal soil\n↑ Savanna soil\n\n↓ Rocky soil\n\n  ▪ 2 rubble\n  ▪ 4 dirt\n  ▪ 15 clay\n  ▪ 10 peat\n  ▪ 2 sand</description>
+		<uiIconPath>UI/Icons/Terraforming/Peat-SavannaSoil</uiIconPath>
+		<modExtensions>
+			<li Class="FertileFields.Terrain">
+				<above>
+					<li>MarginalSoil</li>
+					<li>SavannaSoil</li>
+				</above>
+				<result>RockySoil</result>
+				<products>
+					<CrushedStone>2</CrushedStone>
+					<Dirt>4</Dirt>
+					<SoftClay>15</SoftClay>
+					<Peat>10</Peat>
+					<SandResource>2</SandResource>
+				</products>
+			</li>
+		</modExtensions>
+		<statBases>
+			<WorkToBuild>180</WorkToBuild>
+		</statBases>
+	</ThingDef>
 
-  <ThingDef ParentName="RFF_TerraformBasicBase">
-    <defName>Peat-SavannaSoil</defName>
-    <label>Peat from savanna soil</label>
-    <description>↑ Marginal soil\n↑ Savanna soil\n\n↓ Rocky soil\n\n  ▪ 2 rubble\n  ▪ 4 dirt\n  ▪ 15 clay\n  ▪ 10 peat\n  ▪ 2 sand</description>
-    <uiIconPath>UI/Icons/Terraforming/Peat-SavannaSoil</uiIconPath>
-    <modExtensions>
-      <li Class="FertileFields.Terrain">
-        <above>
-          <li>MarginalSoil</li>
-          <li>SavannaSoil</li>
-        </above>
-        <result>RockySoil</result>
-        <products>
-          <CrushedStone>2</CrushedStone>
-          <Dirt>4</Dirt>
-          <SoftClay>15</SoftClay>
-          <Peat>10</Peat>
-          <SandResource>2</SandResource>
-        </products>
-      </li>
-    </modExtensions>
-    <statBases>
-      <WorkToBuild>180</WorkToBuild>
-    </statBases>
-  </ThingDef>
+	<ThingDef ParentName="RFF_TerraformBasicBase">
+		<defName>SoftClay-WaterShallow</defName>
+		<label>Clay from swamps</label>
+		<description>↑ Marshy terrain\n↑ Marsh\n↑ Mud\n\n↓ Shallow water\n\n  ▪ 4 dirt\n  ▪ 50 clay\n  ▪ 5 peat\n  ▪ 8 sand</description>
+		<uiIconPath>UI/Icons/Terraforming/SoftClay-WaterShallow</uiIconPath>
+		<modExtensions>
+			<li Class="FertileFields.Terrain">
+				<above>
+					<li>MarshyTerrain</li>
+					<li>Marsh</li>
+					<li>Mud</li>
+				</above>
+				<result>WaterShallow</result>
+				<products>
+					<Dirt>4</Dirt>
+					<SoftClay>50</SoftClay>
+					<Peat>5</Peat>
+					<SandResource>8</SandResource>
+				</products>
+			</li>
+		</modExtensions>
+		<statBases>
+			<WorkToBuild>720</WorkToBuild>
+		</statBases>
+		<terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
+	</ThingDef>
 
-  <ThingDef ParentName="RFF_TerraformBasicBase">
-    <defName>SoftClay-WaterShallow</defName>
-    <label>Clay from swamps</label>
-    <description>↑ Marshy terrain\n↑ Marsh\n↑ Mud\n\n↓ Shallow water\n\n  ▪ 4 dirt\n  ▪ 50 clay\n  ▪ 5 peat\n  ▪ 8 sand</description>
-    <uiIconPath>UI/Icons/Terraforming/SoftClay-WaterShallow</uiIconPath>
-    <modExtensions>
-      <li Class="FertileFields.Terrain">
-        <above>
-          <li>MarshyTerrain</li>
-          <li>Marsh</li>
-          <li>Mud</li>
-        </above>
-        <result>WaterShallow</result>
-        <products>
-          <Dirt>4</Dirt>
-          <SoftClay>50</SoftClay>
-          <Peat>5</Peat>
-          <SandResource>8</SandResource>
-        </products>
-      </li>
-    </modExtensions>
-    <statBases>
-      <WorkToBuild>720</WorkToBuild>
-    </statBases>
-    <terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
-  </ThingDef>
-
-  <ThingDef ParentName="RFF_TerraformBasicBase">
-    <defName>SoftClay-SoilRich</defName>
-    <label>Clay from soil</label>
-    <description>↑ Rich soil\n↑ Soil\n↑ Lichen-covered dirt\n\n↓ Rocky dirt\n\n  ▪ 4 rubble\n  ▪ 4 dirt\n  ▪ 30 clay\n  ▪ 5 peat\n  ▪ 4 sand</description>
-    <uiIconPath>UI/Icons/Terraforming/SoftClay-SoilRich</uiIconPath>
-    <modExtensions>
-      <li Class="FertileFields.Terrain">
-        <above>
-          <li>SoilRich</li>
-		  <li>Soil</li>
-          <li>MossyTerrain</li>
-        </above>
-        <result>RockySoil</result>
-        <products>
-          <CrushedStone>4</CrushedStone>
-          <Dirt>4</Dirt>
-          <SoftClay>30</SoftClay>
-          <Peat>5</Peat>
-          <SandResource>4</SandResource>
-        </products>
-      </li>
-    </modExtensions>
-    <statBases>
-      <WorkToBuild>420</WorkToBuild>
-    </statBases>
-  </ThingDef>-->
+	<ThingDef ParentName="RFF_TerraformBasicBase">
+		<defName>SoftClay-SoilRich</defName>
+		<label>Clay from soil</label>
+		<description>↑ Rich soil\n↑ Soil\n↑ Lichen-covered dirt\n\n↓ Rocky dirt\n\n  ▪ 4 rubble\n  ▪ 4 dirt\n  ▪ 30 clay\n  ▪ 5 peat\n  ▪ 4 sand</description>
+		<uiIconPath>UI/Icons/Terraforming/SoftClay-SoilRich</uiIconPath>
+		<modExtensions>
+			<li Class="FertileFields.Terrain">
+				<above>
+					<li>SoilRich</li>
+					<li>Soil</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">GrasslandSoil</li>
+					<li MayRequire="Ludeon.RimWorld.Odyssey">GlowforestSoil</li>
+					<li>MossyTerrain</li>
+				</above>
+				<result>RockySoil</result>
+				<products>
+					<CrushedStone>4</CrushedStone>
+					<Dirt>4</Dirt>
+					<SoftClay>30</SoftClay>
+					<Peat>5</Peat>
+					<SandResource>4</SandResource>
+				</products>
+			</li>
+		</modExtensions>
+		<statBases>
+			<WorkToBuild>420</WorkToBuild>
+		</statBases>
+	</ThingDef>
 
 <!--––––––––––––––––––––––––––––––––   Terraform for defend   ––––––––––––––––––––––––––––––-->
 

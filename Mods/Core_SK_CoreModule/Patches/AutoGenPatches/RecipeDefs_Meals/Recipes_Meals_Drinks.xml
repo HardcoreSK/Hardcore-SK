@@ -40,4 +40,18 @@
     </value>
   </Operation>
 
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PsychiteTea"]/recipeMaker/workSpeedStat</xpath>
+    <value>
+      <workSpeedStat>CookSpeed</workSpeedStat>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PsychiteTea"]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <li>TableCoffee</li>
+    </value>
+  </Operation>
+
 </Patch>

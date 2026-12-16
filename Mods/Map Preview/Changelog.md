@@ -1,4 +1,28 @@
 
+v1.13.3
+
+- Fixed compatibility with Harmony 3.0
+
+v1.13.2
+
+- Added XML extension that allows overriding the preview color of terrains
+- Fixed compatibility with Waylith's new map component field injection feature
+- Added French translation (thanks to XtaZiiy for submitting)
+- Updated Russian translation (thanks to Antyhc for submitting)
+
+v1.13.1
+
+- Fixed inaccurate previews caused by JIT inlining of patch targets in 1.7
+- Fixed OnGUI hook breaking some custom UI components of other mods in 1.7
+
+v1.13.0
+
+- Added support for RimWorld 1.7
+
+v1.12.26.1
+
+- Fix backwards compatibility of API assembly
+
 v1.12.26
 
 - Fixed compatibility patch for Vanilla Events Expanded v2.x

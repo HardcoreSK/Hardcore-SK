@@ -160,15 +160,17 @@
 		<label>brew cups of tea</label>
 		<description>Prepare tea leaves and brew them into cups of tea. Produces 3.</description>
 		<jobString>Brewing cups of tea.</jobString>
-		<workSpeedStat>DrugCookingSpeed</workSpeedStat>
+		<workSpeedStat>CookSpeed</workSpeedStat>
 		<effectWorking>Cook</effectWorking>
 		<soundWorking>Recipe_Brewing</soundWorking>
 		<workAmount>1200</workAmount>
 		<allowMixingIngredients>true</allowMixingIngredients>
+		<requiredGiverWorkType>Cooking</requiredGiverWorkType>
 		<recipeUsers>
 			<li>Campfire</li>
 			<li>FueledStove</li>
 			<li>ElectricStove</li>
+			<li>TableCoffee</li>
 		</recipeUsers>
 		<ingredients>
 			<li>
@@ -209,7 +211,7 @@
 		<label>brew bulk cups of tea</label>
 		<description>Prepare tea leaves and brew them into cups of tea. Produces 12.</description>
 		<jobString>Brewing cups of tea.</jobString>
-		<workSpeedStat>DrugCookingSpeed</workSpeedStat>
+		<workSpeedStat>CookSpeed</workSpeedStat>
 		<effectWorking>Cook</effectWorking>
 		<soundWorking>Recipe_Brewing</soundWorking>
 		<workAmount>2400</workAmount>
@@ -254,15 +256,16 @@
 
 	<RecipeDef>
 		<defName>BrewCoffee</defName>
-		<label>brew cups of coffee</label>
-		<description>Brews cups of coffee. Don't overdose on caffeine! Produces 5.</description>
+		<label>brew bulk cups of coffee from roasted beans</label>
+		<description>Grinds roasted coffee beans and brews them into cups of coffee. Don't overdose on caffeine! Produces 12.</description>
 		<jobString>Brewing coffee.</jobString>
 		<workSpeedStat>CookSpeed</workSpeedStat>
 		<effectWorking>Cook</effectWorking>
 		<soundWorking>Recipe_Brewing</soundWorking>
 		<allowMixingIngredients>true</allowMixingIngredients>
-		<workAmount>1800</workAmount>
+		<workAmount>3600</workAmount>
 		<targetCountAdjustment>1</targetCountAdjustment>
+		<requiredGiverWorkType>Cooking</requiredGiverWorkType>
 		<recipeUsers>
 			<li>TableCoffee</li>
 		</recipeUsers>
@@ -273,7 +276,7 @@
 						<li>RoastedCoffeeBeans</li>
 					</thingDefs>
 				</filter>
-				<count>15</count>
+				<count>60</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -282,29 +285,29 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<CupCoffee>5</CupCoffee>
+			<CupCoffee>12</CupCoffee>
 		</products>
 		<skillRequirements>
-			<Cooking>2</Cooking>
+			<Cooking>8</Cooking>
 		</skillRequirements>
 		<workSkill>Cooking</workSkill>
 		<researchPrerequisite>Food_C3</researchPrerequisite>
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>BrewCoffeeSingle</defName>
-		<label>brew cup of coffee</label>
-		<description>Brews cup of coffee. Don't overdose on caffeine! Produces 1.</description>
+		<defName>BrewCoffeeGround</defName>
+		<label>brew bulk cups of coffee from ground coffee</label>
+		<description>Brews cups of coffee from ground coffee. Don't overdose on caffeine! Produces 12.</description>
 		<jobString>Brewing coffee.</jobString>
 		<workSpeedStat>CookSpeed</workSpeedStat>
 		<effectWorking>Cook</effectWorking>
 		<soundWorking>Recipe_Brewing</soundWorking>
 		<allowMixingIngredients>true</allowMixingIngredients>
-		<workAmount>500</workAmount>
+		<workAmount>2400</workAmount>
 		<targetCountAdjustment>1</targetCountAdjustment>
+		<requiredGiverWorkType>Cooking</requiredGiverWorkType>
 		<recipeUsers>
-			<li>ElectricStove</li>
-			<li>FueledStove</li>
+			<li>TableCoffee</li>
 		</recipeUsers>
 		<ingredients>
 			<li>
@@ -313,7 +316,7 @@
 						<li>GroundCoffee</li>
 					</thingDefs>
 				</filter>
-				<count>5</count>
+				<count>60</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
@@ -322,13 +325,56 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<CupCoffee>1</CupCoffee>
+			<CupCoffee>12</CupCoffee>
 		</products>
 		<skillRequirements>
 			<Cooking>8</Cooking>
 		</skillRequirements>
 		<workSkill>Cooking</workSkill>
-		<researchPrerequisite>Food_B2</researchPrerequisite>
+		<researchPrerequisite>Food_C3</researchPrerequisite>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>BrewCoffeeSingle</defName>
+		<label>brew cups of coffee</label>
+		<description>Brews cups of coffee. Don't overdose on caffeine! Produces 3.</description>
+		<jobString>Brewing coffee.</jobString>
+		<workSpeedStat>CookSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Brewing</soundWorking>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<workAmount>1200</workAmount>
+		<targetCountAdjustment>1</targetCountAdjustment>
+		<requiredGiverWorkType>Cooking</requiredGiverWorkType>
+		<recipeUsers>
+			<li>Campfire</li>
+			<li>FueledStove</li>
+			<li>ElectricStove</li>
+			<li>TableCoffee</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>GroundCoffee</li>
+					</thingDefs>
+				</filter>
+				<count>15</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>GroundCoffee</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<CupCoffee>3</CupCoffee>
+		</products>
+		<skillRequirements>
+			<Cooking>2</Cooking>
+		</skillRequirements>
+		<workSkill>Cooking</workSkill>
+		<researchPrerequisite>Pemmican</researchPrerequisite>
 	</RecipeDef>
 
 	<RecipeDef>
@@ -454,42 +500,5 @@
 		</comps>
 	</ThingDef>
 -->
-	<RecipeDef>
-		<defName>BrewPsychiteTeaBulk</defName>
-		<label>brew bulk cups of psychite tea</label>
-		<description>Prepare psychite tea leaves and brew them into cups of psychite tea. Produces 12.</description>
-		<jobString>Brewing cups of psychite tea.</jobString>
-		<workSpeedStat>DrugCookingSpeed</workSpeedStat>
-		<effectWorking>Cook</effectWorking>
-		<soundWorking>Recipe_Brewing</soundWorking>
-		<workAmount>2400</workAmount>
-		<allowMixingIngredients>true</allowMixingIngredients>
-		<recipeUsers>
-			<li>TableCoffee</li>
-		</recipeUsers>
-		<ingredients>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>PsychoidLeaves</li>
-					</thingDefs>
-				</filter>
-				<count>48</count>
-			</li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>PsychoidLeaves</li>
-			</thingDefs>
-		</fixedIngredientFilter>
-		<products>
-			<PsychiteTea>12</PsychiteTea>
-		</products>
-		<skillRequirements>
-			<Cooking>8</Cooking>
-		</skillRequirements>
-		<workSkill>Cooking</workSkill>
-		<researchPrerequisite>Food_C3</researchPrerequisite>
-	</RecipeDef>
 
 </Defs>

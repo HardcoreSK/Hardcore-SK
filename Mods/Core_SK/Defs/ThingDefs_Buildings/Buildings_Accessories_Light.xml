@@ -149,7 +149,7 @@
                 <offset>(0,0,0)</offset>
             </shadowData>
         </graphicData>
-        <altitudeLayer>PawnUnused</altitudeLayer>
+        <altitudeLayer>BuildingOnTop</altitudeLayer>
         <fillPercent>0</fillPercent>
         <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
         <rotatable>false</rotatable>
@@ -189,7 +189,16 @@
             <isEdifice>false</isEdifice>
             <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
         </building>
-        <clearBuildingArea>false</clearBuildingArea>
+		<placeWorkers>
+			<li>SK.PlaceWorker_AllowOnSurface</li>
+			<li>SK.PlaceWorker_NotOnWall</li>
+		</placeWorkers>
+		<clearBuildingArea>false</clearBuildingArea>
+		<comps>
+		<li Class="SK.CompProperties_RestrictedPlacement">
+			<AllowPlacementOnSurfaces>true</AllowPlacementOnSurfaces>
+		</li>
+		</comps>
         <researchPrerequisites>
             <li>Light_B2</li>
         </researchPrerequisites>
@@ -618,6 +627,7 @@
             <texPath>Things/Building/Furniture/Lights/Candle</texPath>
             <graphicClass>Graphic_Single</graphicClass>
             <drawRotated>false</drawRotated>
+			<drawOffset>(0,0,0.35)</drawOffset>
             <damageData>
                 <rect>(0.35,0.35,0.3,0.3)</rect>
             </damageData>
@@ -650,6 +660,7 @@
         <placeWorkers>
             <li>PlaceWorker_Heater</li>
             <li>PlaceWorker_MeditationOffsetBuildingsNear</li>
+			<li>SK.PlaceWorker_AllowOnSurface</li>
         </placeWorkers>
         <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
         <comps>
@@ -711,10 +722,17 @@
                     </li>
                 </offsets>
             </li>
+			<li Class="SK.CompProperties_RestrictedPlacement">
+				<AllowPlacementOnSurfaces>true</AllowPlacementOnSurfaces>
+			</li>
         </comps>
         <building>
             <uninstallWork>150</uninstallWork>
+            <isEdifice>false</isEdifice>
+            <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
         </building>
+        <clearBuildingArea>false</clearBuildingArea>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
         <researchPrerequisites>
             <li>Light_B2</li>
         </researchPrerequisites>

@@ -116,10 +116,19 @@
 		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
 		<building>
 			<uninstallWork>150</uninstallWork>
-		</building>
+            <isEdifice>false</isEdifice>
+            <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+        </building>
+        <placeWorkers>
+			<li>SK.PlaceWorker_AllowOnSurface</li>
+        </placeWorkers>
+        <clearBuildingArea>false</clearBuildingArea>
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
 		<comps>
 			<li Class="CompProperties_Flickable"/>
-
+			<li Class="SK.CompProperties_RestrictedPlacement">
+				<AllowPlacementOnSurfaces>true</AllowPlacementOnSurfaces>
+			</li>
 		</comps>
 		<rotatable>false</rotatable>
 		<filthLeaving>Filth_BrokenGlass</filthLeaving>

@@ -59,6 +59,13 @@
 								<Checked bind="settings.patchLoadPatches" />
 							</properties>
 						</CCheckboxLabeled>
+						<CCheckboxLabeled Id="logdock">
+							<properties>
+								<Title>Dock log window (requires restart)</Title>
+								<Tip>Docks the log window as a full-height panel taking a quarter of screen width and hides its close button</Tip>
+								<Checked bind="settings.dockLogWindow" />
+							</properties>
+						</CCheckboxLabeled>
 						<CLabel Id="noexamples">
 							<properties>
 								<Title>Examples was moved to separate mod</Title>
@@ -72,7 +79,8 @@
 						<constraint>sticky.top == lognull.bottom+2</constraint>
 						<constraint>aaass.top == sticky.bottom+2</constraint>
 						<constraint>xmlpa.top == aaass.bottom+2</constraint>
-						<constraint>noexamples.top == xmlpa.bottom+20</constraint>
+						<constraint>logdock.top == xmlpa.bottom+2</constraint>
+						<constraint>noexamples.top == logdock.bottom+20</constraint>
 						
 						<constraint>dlayout.height == dlayout.intrinsicHeight</constraint>
 						<constraint>vlogging.height == vlogging.intrinsicHeight</constraint>
@@ -80,6 +88,7 @@
 						<constraint>sticky.height == sticky.intrinsicHeight</constraint>
 						<constraint>aaass.height == aaass.intrinsicHeight</constraint>
 						<constraint>xmlpa.height == xmlpa.intrinsicHeight</constraint>
+						<constraint>logdock.height == logdock.intrinsicHeight</constraint>
 						<constraint>noexamples.height == noexamples.intrinsicHeight</constraint>
 	
 						<constraint>dlayout.left == root.left</constraint>
@@ -88,6 +97,7 @@
 						<constraint>sticky.left == root.left</constraint>
 						<constraint>aaass.left == root.left</constraint>
 						<constraint>xmlpa.left == root.left</constraint>
+						<constraint>logdock.left == root.left</constraint>
 						<constraint>noexamples.left == root.left</constraint>
 	
 						<constraint>dlayout.right == root.right</constraint>
@@ -96,6 +106,7 @@
 						<constraint>sticky.right == root.right</constraint>
 						<constraint>aaass.right == root.right</constraint>
 						<constraint>xmlpa.right == root.right</constraint>
+						<constraint>logdock.right == root.right</constraint>
 						<constraint>noexamples.right == root.right</constraint>
 					</constraints>
 				</CElement>

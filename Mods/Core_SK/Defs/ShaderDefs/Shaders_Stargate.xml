@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<ShaderDef>
+		<defName>SK_Stargate</defName>
+		<shaderProgram>
+			<vertexShaderFileName>Transparent.vert.glsl</vertexShaderFileName>
+			<fragmentShaderFileName>Stargate.frag.glsl</fragmentShaderFileName>
+			<blendMode>Custom</blendMode>
+			<blendSrcFactor>One</blendSrcFactor>
+			<blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+			<depthWrite>false</depthWrite>
+			<renderQueue>3151</renderQueue>
+			<textureWrapOverrides>
+				<li>
+					<key>_MainTex</key>
+					<value>Clamp</value>
+				</li>
+			</textureWrapOverrides>
+		</shaderProgram>
+	</ShaderDef>
+
+</Defs>
