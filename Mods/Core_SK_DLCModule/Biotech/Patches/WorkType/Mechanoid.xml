@@ -39,19 +39,13 @@
 
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/WorkGiverDef[defName="HaulToGeneBank" or
-                defName="EmptyWasteContainer"]/workType</xpath>
-        <value>
-            <workType>BasicWorker</workType>
-        </value>
-    </Operation>
-
-    <Operation Class="PatchOperationReplace">
-        <xpath>Defs/WorkGiverDef[defName="CarryToGeneExtractor" or
+                defName="CarryToGeneExtractor" or 
                 defName="CarryToGrowthVat" or
+                defName="EmptyWasteContainer" or
                 defName="HaulMechsToCharger" or
                 defName="CarryToSubcoreScanner"]/workType</xpath>
         <value>
-            <workType>Hauling</workType>
+            <workType>BiotechHauling</workType>
         </value>
     </Operation>
 

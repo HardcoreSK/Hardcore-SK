@@ -8,10 +8,10 @@
   <ResearchTreeSK.AllowsPlantingX>Позволяет выращивать {0}</ResearchTreeSK.AllowsPlantingX>
   <ResearchTreeSK.AllowsAndroidUpgradeX>Открывает улучшение андроидов {0}</ResearchTreeSK.AllowsAndroidUpgradeX>
 
-  <ResearchTreeSK.BtnPatchAllMessage>Координаты всех SK исследований помещены в xml-патч и скопированы в буфер обмена.</ResearchTreeSK.BtnPatchAllMessage>
-  <ResearchTreeSK.BtnPatchAllTooltip>Скопировать координаты всех SK исследований в буфер обмена как xml-патч</ResearchTreeSK.BtnPatchAllTooltip>
-  <ResearchTreeSK.BtnPatchChangedMessage>Координаты изменённых SK исследований скопированы в буфер обмена.</ResearchTreeSK.BtnPatchChangedMessage>
-  <ResearchTreeSK.BtnPatchChangedTooltip>Скопировать координаты изменённых SK исследований в буфер обмена</ResearchTreeSK.BtnPatchChangedTooltip>
+  <ResearchTreeSK.BtnPatchAllMessage>Координаты всех исследований SK и исследований, размещённых вручную, скопированы в буфер обмена как xml-патч.</ResearchTreeSK.BtnPatchAllMessage>
+  <ResearchTreeSK.BtnPatchAllTooltip>Скопировать координаты всех исследований SK и исследований, размещённых вручную, в буфер обмена как xml-патч</ResearchTreeSK.BtnPatchAllTooltip>
+  <ResearchTreeSK.BtnPatchChangedMessage>Координаты изменённых исследований скопированы в буфер обмена.</ResearchTreeSK.BtnPatchChangedMessage>
+  <ResearchTreeSK.BtnPatchChangedTooltip>Скопировать координаты изменённых исследований в буфер обмена</ResearchTreeSK.BtnPatchChangedTooltip>
 
   <ResearchTreeSK.LClickShowDetails>ЛКМ для просмотра подробностей</ResearchTreeSK.LClickShowDetails>
   <ResearchTreeSK.LClickRemoveFromQueue>ЛКМ для удаления из очереди</ResearchTreeSK.LClickRemoveFromQueue>
@@ -19,7 +19,7 @@
   <ResearchTreeSK.SLClickAddToQueue>Shift-ЛКМ для добавления в очередь</ResearchTreeSK.SLClickAddToQueue>
   <ResearchTreeSK.CLClickAddToQueue>Ctrl-ЛКМ для добавления в начало очереди</ResearchTreeSK.CLClickAddToQueue>
   <ResearchTreeSK.ALClickOpenInfoCard>Alt-ЛКМ для просмотра информации</ResearchTreeSK.ALClickOpenInfoCard>
-  <ResearchTreeSK.CLClickDragInQueue>Удерживать ЛКМ, для перетаскивания в очереди</ResearchTreeSK.CLClickDragInQueue>
+  <ResearchTreeSK.CLClickDragInQueue>Удерживайте ЛКМ, чтобы перетащить в очереди</ResearchTreeSK.CLClickDragInQueue>
   <ResearchTreeSK.ClickEditMode>ЛКМ для выделения</ResearchTreeSK.ClickEditMode>
   <ResearchTreeSK.DragToQueue>Перетащите на панель очереди, чтобы поставить в очередь на это место</ResearchTreeSK.DragToQueue>
   <ResearchTreeSK.DragToMoveInQueue>Перетащите на панель очереди, чтобы переместить на это место</ResearchTreeSK.DragToMoveInQueue>
@@ -48,7 +48,7 @@
   <ResearchTreeSK.QueuePosition>Место в очереди: {0}</ResearchTreeSK.QueuePosition>
   <ResearchTreeSK.FinishInstantly>(DEBUG) Изучить сейчас</ResearchTreeSK.FinishInstantly>
 
-  <ResearchTreeSK.ShowScrollbars>Отображать полосы прокрутки</ResearchTreeSK.ShowScrollbars>
+  <ResearchTreeSK.ShowScrollbars>Показывать горизонтальную и вертикальную полосы прокрутки в дереве исследований</ResearchTreeSK.ShowScrollbars>
   <ResearchTreeSK.ShowCompletedCheckmark>Показывать зелёную галочку на завершённых исследованиях вместо их стоимости</ResearchTreeSK.ShowCompletedCheckmark>
   <ResearchTreeSK.ShowSparks>Пускать искры по стрелкам к исследованию под курсором или выбранному</ResearchTreeSK.ShowSparks>
   <ResearchTreeSK.FlashSparkNodes>Подсвечивать рамку выбранного исследования (или исследования под курсором, если ничего не выбрано), когда до него доходят искры</ResearchTreeSK.FlashSparkNodes>
@@ -64,9 +64,9 @@
 
   <ResearchTreeSK.QueuedNode>Уже в очереди</ResearchTreeSK.QueuedNode>
   <ResearchTreeSK.MissingFacilities>Отсутствует: {0}</ResearchTreeSK.MissingFacilities>
-  <ResearchTreeSK.NotPoweredFacilities>Не подключено: {0}</ResearchTreeSK.NotPoweredFacilities>
+  <ResearchTreeSK.NotPoweredFacilities>Нет питания: {0}</ResearchTreeSK.NotPoweredFacilities>
   <ResearchTreeSK.MissingFacilitiesList>Отсутствуют:</ResearchTreeSK.MissingFacilitiesList>
-  <ResearchTreeSK.NotPoweredFacilitiesList>Не подключено:</ResearchTreeSK.NotPoweredFacilitiesList>
+  <ResearchTreeSK.NotPoweredFacilitiesList>Нет питания:</ResearchTreeSK.NotPoweredFacilitiesList>
   <ResearchTreeSK.MissingTechprints>Отсутствуют чертежи {0}/{1}</ResearchTreeSK.MissingTechprints>
   <ResearchTreeSK.MissingHiddenPrerequisites>Не завершено скрытое предварительное исследование</ResearchTreeSK.MissingHiddenPrerequisites>
   <ResearchTreeSK.TabLocked>Исследования «{0}» ещё не открыты</ResearchTreeSK.TabLocked>
@@ -77,12 +77,21 @@
   <ResearchTreeSK.ZoomReset>Сбросить масштаб до 100% (сейчас {0})</ResearchTreeSK.ZoomReset>
   <ResearchTreeSK.ZoomFit>Показать всё дерево исследований</ResearchTreeSK.ZoomFit>
   <ResearchTreeSK.TechAdvancingConfigTip>Настройки Tech Advancing: когда колония переходит на следующий технологический уровень</ResearchTreeSK.TechAdvancingConfigTip>
-  <ResearchTreeSK.PreparingTree>Подготовка дерева исследований...</ResearchTreeSK.PreparingTree>
+  <ResearchTreeSK.PreparingTree>Подготовка дерева исследований</ResearchTreeSK.PreparingTree>
   <ResearchTreeSK.NothingQueued>исследования не назначены</ResearchTreeSK.NothingQueued>
+  <ResearchTreeSK.QueueList>Очередь исследований</ResearchTreeSK.QueueList>
+  <ResearchTreeSK.QueueListTip>Нажмите, чтобы изменить порядок или удалить проекты</ResearchTreeSK.QueueListTip>
   <ResearchTreeSK.NextInQueue>Следующее на очереди: {0}</ResearchTreeSK.NextInQueue>
 
-  <ResearchTreeSK.NoColonistMechaniator>Механиатор не найден в колонии</ResearchTreeSK.NoColonistMechaniator>
+  <ResearchTreeSK.NoColonistMechaniator>В колонии нет механитора</ResearchTreeSK.NoColonistMechaniator>
   <ResearchTreeSK.MissingStudiedThings>Недоступен: {0}</ResearchTreeSK.MissingStudiedThings>
   <ResearchTreeSK.NotStudiedList>Не изучено:</ResearchTreeSK.NotStudiedList>
+
+  <ResearchTreeSK.MergeVanillaResearch>Объединить ванильные исследования</ResearchTreeSK.MergeVanillaResearch>
+  <ResearchTreeSK.MergeVanillaResearchTooltip>Размещать исследования из других вкладок в основном дереве Hardcore SK на панели исследований.</ResearchTreeSK.MergeVanillaResearchTooltip>
+
+  <ResearchTreeSK.Autoresolve>Автоматически устранять проблемы расположения</ResearchTreeSK.Autoresolve>
+  <ResearchTreeSK.AutoresolveTooltip>Перемещать проекты, которые выходят за границы, заходят за свой технологический уровень, стоят не правее своих предварительных исследований или занимают место другого проекта.\n\nМаксимальное вертикальное смещение задаёт, на сколько строк вверх и вниз проект может сместиться в своём столбце. Если там нет свободной строки, он переходит в следующий столбец, а если занят и тот, все столбцы справа сдвигаются на один.</ResearchTreeSK.AutoresolveTooltip>
+  <ResearchTreeSK.MaxVerticalDisplacement>Максимальное вертикальное смещение</ResearchTreeSK.MaxVerticalDisplacement>
 
 </LanguageData>
