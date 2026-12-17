@@ -1,4 +1,4 @@
-# Rimworld Hardcore SK v.1.6
+# Rimworld Hardcore SK 1.7
 
 [![Logo](https://i.imgur.com/WP7w2sM.png)](https://github.com/skyarkhangel/Hardcore-SK)
 <!-- you cant center markdown images -->
@@ -28,8 +28,9 @@ Outdated Chinese translation available via separate mods: [Core](https://steamco
 * Built-in proxy if github is unavailable.
 * Optional ModsConfig update if needed.
 * Launch game via Steam or from custom location.
-* Ability to check for new updates at startup.
 * Install HSK from archive (if you need some specific version).
+* Library of community addons with auto updates.
+* Lightweight mod manager.
 
 #### Requirements
 
@@ -40,15 +41,15 @@ Launcher will ask for the RimWorld executable location.
 
 For Windows users:
 
-* Steam usually stores it in `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64.exe`
+* Steam usually stores it in `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorld.exe`
 
 ### Manual installation
 
-[Master:](https://github.com/HardcoreSK/Hardcore-SK/tree/master) - The stable version/branch of the project usually a version behind the latest Rimworld. Currently for version 1.5.
+[Master](https://github.com/HardcoreSK/Hardcore-SK/tree/master) - Stable version/branch of the project usually a version behind the latest Rimworld. Currently for version 1.6.
 
-[Alpha:](https://github.com/HardcoreSK/Hardcore-SK/tree/alpha) - The work-in-progress version for 1.6. Since this is an alpha version, expect game-breaking bugs and always make a backup before updating.
+[Development](https://github.com/HardcoreSK/Hardcore-SK/tree/development) - Work-in-progress version for 1.7. Development branch gets regular updates and usually less stable than Master.
 
-1. Install the [master](https://github.com/HardcoreSK/Hardcore-SK/tree/master) for Game version 1.5.4409, or [alpha](https://github.com/HardcoreSK/Hardcore-SK/tree/alpha) for Game version 1.6.
+1. Install [master](https://github.com/HardcoreSK/Hardcore-SK/tree/master) for Rimworld version 1.6, or [development](https://github.com/HardcoreSK/Hardcore-SK/tree/development) for Rimworld version 1.7.
 
 2. Go to the folder you installed the game in and delete all mods inside your `Rimworld\Mods\` folder.
 
@@ -98,11 +99,10 @@ A big thank you to all those that help donate to those on the project!
 
 ### Active members of SK Team
 
-* **Lead developers** - TheLoneTec
 * **Coordinators** - Zakhad, Sidfu, A.Ziemens(Duotian)
 * **Discord moderators** - Ziemens, Xx-Nelson-xX, AndreiAvinov (Kiri), Pacas
 * **Artists** - Vile Heathen, ABAHrAPD
-* **Coders** - AndreiAvinov (Kiri), MasakiTenchi, Lightwave 
+* **Coders** - AndreiAvinov (Kiri), MasakiTenchi, Lightwave, TheLoneTec
 * **XML modders** - ArpoMo6, Vile Heathen, Pacas, Xx-Nelson-xX, Elldar, Watcher 011
 
 ### Previous members of SK Team
