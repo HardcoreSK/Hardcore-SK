@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="BasedFixture"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="BasedHygieneMom"]/defaultStuff</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyBasinBase"]</xpath>
+		<value>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">CentralHeating</li>
+			</researchPrerequisites>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyBathtubBase"]/researchPrerequisites</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyBathtubBase"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyShowerBase"]/researchPrerequisites</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyShowerBase"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyTerletBase"]/researchPrerequisites</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyTerletBase"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<thingClass>DubsBadHygiene.Building_toilet</thingClass>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="BasinStuff"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<costList>
+				<Mechanism>1</Mechanism>
+				<ComponentIndustrial>4</ComponentIndustrial>
+			</costList>
+			<costStuffCount>50</costStuffCount>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">CentralHeating</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="BathMat"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="BathtubStuff"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<costList>
+				<ComponentIndustrial>4</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<costStuffCount>75</costStuffCount>
+			<researchPrerequisites Inherit="False">
+				<li>Hygiene_13</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="BurnPit"]/constructEffect</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="BurnPit"]/comps/li[@Class="CompProperties_Refuelable"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="BurnPit"]/comps/li[@Class="CompProperties_HeatPusher"]</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="BurnPit"]</xpath>
+		<value>
+			<costList>
+				<SandResource>30</SandResource>
+			</costList>
+			<comps Merge="true">
+				<li Class="SK.CompFueled_Properties">
+					<operatingTemp>300</operatingTemp>
+					<fireDrawOffset>(0,0.5,0.275)</fireDrawOffset>
+					<smokeDrawOffset>(0,0,0.15)</smokeDrawOffset>
+					<fuelDrawOffset>(0,0.1,0.01)</fuelDrawOffset>
+					<fuelDrawScale>0.9</fuelDrawScale>
+					<smokesize>0.8</smokesize>
+					<fuelCapacity>10</fuelCapacity>
+					<burnFuelMultiplier>2.175</burnFuelMultiplier>
+					<canAutoBurn>true</canAutoBurn>
+					<effectOnWeather>true</effectOnWeather>
+					<smokeDensity>2</smokeDensity>
+					<fuelFilter>
+						<thingDefs>
+							<li>FecalSludge</li>
+						</thingDefs>
+					</fuelFilter>
+					<showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+				</li>
+				<li Class="SK.CompProperties_HeatPusherAdvanced">
+					<compClass>SK.CompHeatPusherAdvanced</compClass>
+					<heatPerSecond>18</heatPerSecond>
+					<heatPushMaxTemperature>28</heatPushMaxTemperature>
+				</li>
+			</comps>
+			<recipes Merge="true">
+				<li>BurnWeapon</li>
+			</recipes>
+			<inspectorTabs Merge="true">
+				<li>SK.ITab_Fuel</li>
+			</inspectorTabs>
+			<stuffCategories>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costStuffCount>50</costStuffCount>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Fountain"]/rotatable</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="Fountain"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<costList>
+				<Mechanism>1</Mechanism>
+				<ComponentIndustrial>4</ComponentIndustrial>
+			</costList>
+			<costStuffCount>100</costStuffCount>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">CentralHeating</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="KitchenSink"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>8</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+			</stuffCategories>
+			<costStuffCount>75</costStuffCount>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">CentralHeating</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="LitterBox"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="PetWaterBowl"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="PitLatrine"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Woody</li>
+				<li>WoodLogs</li>
+				<li>Stony</li>
+				<li>Bricks</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="PrimitiveWell"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Woody</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<defaultStuff>BlocksGranite</defaultStuff>
+			<costList>
+				<ComponentMedieval>1</ComponentMedieval>
+			</costList>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="ShowerAdvStuff"]/comps/li[@Class="CompProperties_Power"]</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ShowerAdvStuff"]</xpath>
+		<value>
+			<comps Merge="true">
+				<li Class="SK.CompProperties_IdlePower">
+					<basePowerConsumption>75</basePowerConsumption>
+					<idlePowerDraw>7.5</idlePowerDraw>
+				</li>
+			</comps>
+			<costList>
+				<ElectronicComponents>2</ElectronicComponents>
+				<Mechanism>4</Mechanism>
+				<ComponentIndustrial>10</ComponentIndustrial>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costStuffCount>100</costStuffCount>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Hygiene_31</li>
+			</researchPrerequisites>
+			<tickerType>Normal</tickerType>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ShowerSimple"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>1</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costStuffCount>25</costStuffCount>
+			<researchPrerequisites Inherit="False">
+				<li>LogBoilers</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ShowerStuff"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>4</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costStuffCount>50</costStuffCount>
+			<researchPrerequisites Inherit="False">
+				<li>CentralHeating</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="ToiletAdv"]/comps/li[@Class="CompProperties_Power"]</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ToiletAdv"]</xpath>
+		<value>
+			<comps Merge="true">
+				<li Class="SK.CompProperties_IdlePower">
+					<basePowerConsumption>75</basePowerConsumption>
+					<idlePowerDraw>7.5</idlePowerDraw>
+				</li>
+			</comps>
+			<tickerType>Normal</tickerType>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ToiletAdvStuff"]</xpath>
+		<value>
+			<costList>
+				<ElectronicComponents>2</ElectronicComponents>
+				<Mechanism>1</Mechanism>
+				<ComponentIndustrial>4</ComponentIndustrial>
+				<Wire>4</Wire>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<costStuffCount>100</costStuffCount>
+			<defaultStuff>Ceramics</defaultStuff>
+			<researchPrerequisites Inherit="False">
+				<li>Hygiene_31</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ToiletStallDoor"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Woody</li>
+			</stuffCategories>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ToiletStuff"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<costList>
+				<Mechanism>1</Mechanism>
+				<ComponentIndustrial>4</ComponentIndustrial>
+			</costList>
+			<costStuffCount>50</costStuffCount>
+			<defaultStuff>Ceramics</defaultStuff>
+			<researchPrerequisites Inherit="False">
+				<li>CentralHeating</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="WashBucket"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Woody</li>
+			</stuffCategories>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<defaultStuff>WoodPlank</defaultStuff>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="WaterTrough"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>1</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<costStuffCount>30</costStuffCount>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+</Patch>

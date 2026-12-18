@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="BaseAircon"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<designationCategory>Hygiene</designationCategory>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="BaseRadiator"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="BasedCeilingFan"]/costList</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="BasedCeilingFan"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<designationCategory>Hygiene</designationCategory>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="BasedHeating"]/designationCategory</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="AirConOutdoorUnit"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>10</ComponentIndustrial>
+				<ElectronicComponents>6</ElectronicComponents>
+				<Mechanism>5</Mechanism>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Temperature_control_C2</li>
+			</researchPrerequisites>
+			<designationCategory>Hygiene</designationCategory>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>100</costStuffCount>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="AirconIndoorUnit"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>8</ComponentIndustrial>
+				<ElectronicComponents>2</ElectronicComponents>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>75</costStuffCount>
+			<researchPrerequisites Inherit="False">
+				<li>Temperature_control_C2</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="CeilingFan"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>100</costStuffCount>
+			<costList>
+				<ComponentIndustrial>10</ComponentIndustrial>
+				<ElectronicComponents>1</ElectronicComponents>
+				<Mechanism>2</Mechanism>
+			</costList>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="CeilingFanS"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>50</costStuffCount>
+			<costList>
+				<ComponentIndustrial>5</ComponentIndustrial>
+				<ElectronicComponents>1</ElectronicComponents>
+				<Mechanism>1</Mechanism>
+			</costList>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ElectricBoiler"]</xpath>
+		<value>
+			<costList>
+				<ElectronicComponents>2</ElectronicComponents>
+				<Mechanism>4</Mechanism>
+				<ComponentIndustrial>10</ComponentIndustrial>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">AirConditioning</li>
+			</researchPrerequisites>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>130</costStuffCount>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="FreezerUnit"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>10</ComponentIndustrial>
+				<ElectronicComponents>6</ElectronicComponents>
+				<Mechanism>5</Mechanism>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>130</costStuffCount>
+			<researchPrerequisites Inherit="False">
+				<li>Temperature_control_C3</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="GasBoiler"]</xpath>
+		<value>
+			<costList>
+				<Mechanism>5</Mechanism>
+				<ComponentIndustrial>5</ComponentIndustrial>
+			</costList>
+			<comps Merge="true">
+				<li Class="CompProperties_Refuelable">
+					<fuelConsumptionRate>25</fuelConsumptionRate>
+					<fuelCapacity>50.0</fuelCapacity>
+					<showFuelGizmo>true</showFuelGizmo>
+					<fuelFilter>
+						<thingDefs>
+							<li>Chemfuel</li>
+						</thingDefs>
+					</fuelFilter>
+					<initialFuelPercent>0</initialFuelPercent>
+					<showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+				</li>
+				<li Class="SK.CompProperties_HeatPusherAdvanced">
+					<compClass>SK.CompHeatPusherAdvanced</compClass>
+					<heatPerSecond>20</heatPerSecond>
+					<heatPushMaxTemperature>33</heatPushMaxTemperature>
+				</li>
+			</comps>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">AirConditioning</li>
+			</researchPrerequisites>
+			<costStuffCount>150</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="GeothermHeater"]/designationCategory</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="GeothermHeater"]</xpath>
+		<value>
+			<costList>
+				<Mechanism>5</Mechanism>
+				<ComponentIndustrial>5</ComponentIndustrial>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">AirConditioning</li>
+			</researchPrerequisites>
+			<costStuffCount>200</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="HotWaterTank"]/designationCategory</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="HotWaterTank"]</xpath>
+		<value>
+			<costList>
+				<Mechanism>5</Mechanism>
+				<ComponentIndustrial>6</ComponentIndustrial>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">LogBoilers</li>
+			</researchPrerequisites>
+			<costStuffCount>60</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="LogBoiler"]/comps/li[@Class="CompProperties_Refuelable"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="LogBoiler"]/comps/li[@Class="CompProperties_HeatPusher"]</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="LogBoiler"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>5</ComponentIndustrial>
+			</costList>
+			<comps Merge="true">
+				<li Class="SK.CompFueled_Properties">
+					<operatingTemp>500</operatingTemp>
+					<canAutoBurn>true</canAutoBurn>
+					<drawfirefuel>false</drawfirefuel>
+					<smokesize>0.5</smokesize>
+					<fuelCapacity>30</fuelCapacity>
+					<burnFuelMultiplier>1.1</burnFuelMultiplier>
+					<effectOnWeather>true</effectOnWeather>
+					<smokeEnabled>true</smokeEnabled>
+					<smokeDensity>1</smokeDensity>
+					<fuelFilter>
+						<thingDefs>
+							<li>Coal</li>
+							<li>Charcoal</li>
+							<li>Peat</li>
+							<li>Kindling</li>
+						</thingDefs>
+						<categories>
+							<li>Wooden</li>
+							<li>Woody</li>
+						</categories>
+					</fuelFilter>
+				</li>
+				<li Class="SK.CompProperties_HeatPusherAdvanced">
+					<compClass>SK.CompHeatPusherAdvanced</compClass>
+					<heatPerSecond>15</heatPerSecond>
+					<heatPushMaxTemperature>28</heatPushMaxTemperature>
+				</li>
+			</comps>
+			<costStuffCount>80</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<inspectorTabs>
+				<li>SK.ITab_Fuel</li>
+			</inspectorTabs>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="RadiatorLarge"]</xpath>
+		<value>
+			<costList>
+				<Mechanism>2</Mechanism>
+				<ComponentIndustrial>3</ComponentIndustrial>
+			</costList>
+			<costStuffCount>100</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<researchPrerequisites Inherit="False">
+				<li>Temperature_control_C3</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="RadiatorStuffed"]</xpath>
+		<value>
+			<costList>
+				<Mechanism>1</Mechanism>
+				<ComponentIndustrial>3</ComponentIndustrial>
+			</costList>
+			<costStuffCount>25</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<researchPrerequisites Inherit="False">
+				<li>AirConditioning</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="RadiatorTowelRail"]</xpath>
+		<value>
+			<costList>
+				<Mechanism>1</Mechanism>
+				<ComponentIndustrial>1</ComponentIndustrial>
+			</costList>
+			<costStuffCount>50</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+			</stuffCategories>
+			<researchPrerequisites Inherit="False">
+				<li>Temperature_control_C3</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="SolarHeater"]/designationCategory</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="SolarHeater"]</xpath>
+		<value>
+			<costList>
+				<Glass>10</Glass>
+				<ComponentIndustrial>2</ComponentIndustrial>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">AirConditioning</li>
+			</researchPrerequisites>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>50</costStuffCount>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="Thermostat"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<costList>
+				<ComponentIndustrial>5</ComponentIndustrial>
+				<Mechanism>2</Mechanism>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">AirConditioning</li>
+			</researchPrerequisites>
+			<costStuffCount>10</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+</Patch>
