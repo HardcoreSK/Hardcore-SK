@@ -6,7 +6,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>chevalDeFrise</defName>
     <label>cheval de frise</label>
-    <description>A defensive barrier made of sharpened sticks. It is weak but slow to climb over.</description>
+    <description>A defensive barrier made of sharpened sticks. It is weak but slow to climb over and can hurt those that do.</description>
     <graphicData>
       <texPath>Things/Building/Security/ChevalDeFrise</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -29,10 +29,15 @@
       <WorkToBuild>500</WorkToBuild>
       <Flammability>1</Flammability>
       <Mass>60</Mass>
+      <TrapMeleeDamage>3</TrapMeleeDamage>
+      <TrapSpringChance>0.3</TrapSpringChance>
     </statBases>
     <size>(2,1)</size>
     <building>
       <uninstallWork>800</uninstallWork>
+      <isTrap>true</isTrap>
+      <trapDestroyOnSpring>false</trapDestroyOnSpring>
+      <trapDamageCategory>Sharp</trapDamageCategory>
       <ai_chillDestination>false</ai_chillDestination>
       <isInert>true</isInert>
       <buildingTags>
