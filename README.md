@@ -4,6 +4,7 @@
 <!-- you cant center markdown images -->
 
 **Discord:** <https://discord.gg/FMPRSKr> **(Validated Account Required)**
+**Website:** <https://hardcore-sk.com>
 
 First, I would like to thank the artists and developers of all the mods used in Hardcore SK.
 
