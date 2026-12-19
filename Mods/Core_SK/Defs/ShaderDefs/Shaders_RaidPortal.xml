@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<ShaderDef>
+		<defName>SK_RaidPortal</defName>
+		<shaderProgram>
+			<vertexShaderFileName>Transparent.vert.glsl</vertexShaderFileName>
+			<fragmentShaderFileName>RaidPortal.frag.glsl</fragmentShaderFileName>
+			<useTexture>false</useTexture>
+			<blendMode>Custom</blendMode>
+			<blendSrcFactor>One</blendSrcFactor>
+			<blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+			<depthWrite>false</depthWrite>
+			<renderQueue>3152</renderQueue>
+			<sceneGrab>
+				<name>Distortion</name>
+				<queue>3152</queue>
+			</sceneGrab>
+		</shaderProgram>
+	</ShaderDef>
+
+</Defs>

@@ -151,10 +151,10 @@
 		<constructionSkillPrerequisite>13</constructionSkillPrerequisite>
 	</ThingDef>
 
-	<ThingDef Class="SK.ThingDef_AnimatedWorktable" ParentName="SK_WorkTable">
+	<ThingDef ParentName="SK_WorkTable">
 		<defName>RobAssem</defName>
 		<label>robotic assembler</label>
-		<thingClass>SK.Building_AnimatedWorktable</thingClass>
+		<thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
 		<description>A machine that applies state of the art robotics to construct machine components too intricate for simple human hands. Requires 5000W power when active.</description>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
@@ -172,11 +172,6 @@
 				<cornerBR>Damage/Corner</cornerBR>
 			</damageData>
 		</graphicData>
-
-		<FramePath>Things/Building/Production/RoboticAssembler/Assembler_anim</FramePath>
-		<AnimationType>revert</AnimationType>
-		<FrameCount>26</FrameCount>
-		<multispeed>5</multispeed>
 
 		<uiIconPath>Things/Building/Production/RoboticAssembler/AssemblerBench_ico</uiIconPath>
 		<stuffCategories>
@@ -202,6 +197,17 @@
 		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
 		<tickerType>Normal</tickerType>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<onlyWhenInteracting>true</onlyWhenInteracting>
+				<layers>
+					<li>
+						<framePath>Things/Building/Production/RoboticAssembler/Assembler_anim</framePath>
+						<frameCount>26</frameCount>
+						<ticksPerFrame>5</ticksPerFrame>
+						<mode>PingPong</mode>
+					</li>
+				</layers>
+			</li>
 			<li Class="SK.CompProperties_IdlePower">
 				<basePowerConsumption>5000</basePowerConsumption>
 				<shortCircuitInRain>true</shortCircuitInRain>

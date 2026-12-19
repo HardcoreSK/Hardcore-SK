@@ -152,7 +152,7 @@
 
     <ThingDef ParentName="StrikeIncomingBase">
         <defName>MechanoidTerraformerIncoming</defName>
-        <label>Mechanoid terraformer (incoming)</label>
+        <label>mechanoid terraformer (incoming)</label>
         <thingClass>SK.Events.MechanoidTerraformerIncoming</thingClass>
         <graphicData>
             <texPath>Things/Special/MechanoidTerraformerIncoming</texPath>
@@ -424,6 +424,34 @@
 			<drawSize>(4,4)</drawSize>
 		</graphicData>
 		<size>(4,4)</size>
+		<comps>
+			<li Class="SK.CompProperties_RaidPortalEffects">
+				<shader>SK_RaidPortal</shader>
+				<drawScale>1.6</drawScale>
+				<portalRadius>0.55</portalRadius>
+				<swirlColor>(0.12, 0.38, 1)</swirlColor>
+				<rimColor>(0.55, 0.9, 1)</rimColor>
+				<coreColor>(0.02, 0, 0.1)</coreColor>
+				<sparkColor>(0.8, 0.95, 1)</sparkColor>
+				<swirlSpeed>1</swirlSpeed>
+				<twist>4</twist>
+				<arms>3</arms>
+				<distortion>0.08</distortion>
+				<sparkDensity>0.3</sparkDensity>
+				<chargeTicks>90</chargeTicks>
+				<openTicks>60</openTicks>
+				<flashTicks>20</flashTicks>
+				<surgeTicks>60</surgeTicks>
+				<closeTicks>120</closeTicks>
+				<openEffecter>SK_RaidPortalOpen</openEffecter>
+				<arrivalEffecter>SK_RaidPortalArrival</arrivalEffecter>
+				<collapseEffecter>SK_RaidPortalCollapse</collapseEffecter>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>8</glowRadius>
+				<glowColor>(60, 130, 255, 0)</glowColor>
+			</li>
+		</comps>
 	</ThingDef>
 
 </Defs>

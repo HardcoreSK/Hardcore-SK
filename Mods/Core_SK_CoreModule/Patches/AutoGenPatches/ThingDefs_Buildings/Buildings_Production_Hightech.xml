@@ -78,17 +78,11 @@
         </value>
     </Operation>
 
-    <Operation Class="PatchOperationAttributeSet">
-        <xpath>Defs/ThingDef[defName="ElectricSmelter"]</xpath>
-        <attribute>Class</attribute>
-        <value>SK.ThingDef_AnimatedWorktable</value>
-    </Operation>
-
     <Operation Class="SK.PatchOperationReplaceExtended">
         <xpath>Defs/ThingDef[defName="ElectricSmelter"]</xpath>
         <value>
             <label>electric smelting furnace</label>
-            <thingClass>SK.Building_AnimatedWorktable</thingClass>
+            <thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
             <description>A furnace used for smelting more advanced metal ores, slag, and sand into metal alloys and silicon-based alloys. Can make metal cans and produce charcoal from logs. Requires power.</description>
             <drawerType>MapMeshAndRealTime</drawerType>
             <graphicData>
@@ -264,16 +258,10 @@
         </value>
     </Operation>
 
-    <Operation Class="PatchOperationAttributeSet">
-        <xpath>Defs/ThingDef[defName="ElectricSmithy"]</xpath>
-        <attribute>Class</attribute>
-        <value>SK.ThingDef_AnimatedWorktable</value>
-    </Operation>
-
     <Operation Class="SK.PatchOperationReplaceExtended">
         <xpath>Defs/ThingDef[defName="ElectricSmithy"]</xpath>
         <value>
-            <thingClass>SK.Building_AnimatedWorktable</thingClass>
+            <thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
             <description>A smithing table equipped for basic weapon and protective apparel production. Requires power.</description>
             <drawerType>MapMeshAndRealTime</drawerType>
             <graphicData>
@@ -453,7 +441,7 @@
         <value>
             <pathCost>50</pathCost>
             <label>crematorium</label>
-            <thingClass>SK.Building_Crematorium</thingClass>
+            <thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
             <description>Cremates corpses, apparel or various resources into ashes. Requires power.</description>
             <drawerType>MapMeshAndRealTime</drawerType>
             <graphicData>
@@ -499,6 +487,17 @@
             </recipes>
             <tickerType>Normal</tickerType>
             <comps>
+                <li Class="SK.CompProperties_AnimatedGraphic">
+                    <onlyWhenInteracting>true</onlyWhenInteracting>
+                    <layers>
+                        <li>
+                            <framePath>Things/Building/Production/Crematorium/Crematorium_anim</framePath>
+                            <frameCount>6</frameCount>
+                            <ticksPerFrame>7</ticksPerFrame>
+                            <mode>PingPong</mode>
+                        </li>
+                    </layers>
+                </li>
                 <li Class="CompProperties_Flickable" />
                 <li Class="SK.CompProperties_IdlePower">
                     <basePowerConsumption>650</basePowerConsumption>

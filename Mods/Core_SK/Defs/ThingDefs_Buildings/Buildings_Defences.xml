@@ -68,6 +68,7 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
+    <drawerType>MapMeshAndRealTime</drawerType>
     <altitudeLayer>Building</altitudeLayer>
     <hasInteractionCell>True</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
@@ -91,6 +92,18 @@
         <transmitsPower>true</transmitsPower>
       </li>
       <li Class="CompProperties_Flickable" />
+      <li Class="SK.CompProperties_AnimatedGraphic">
+        <layers>
+          <li>
+            <framePath>Things/Building/IonController/IonGunController_plate</framePath>
+            <frameCount>1</frameCount>
+            <idleFrame>1</idleFrame>
+            <spinSpeed>2</spinSpeed>
+            <drawOffset>(0, 1, 0)</drawOffset>
+            <useParentColor>false</useParentColor>
+          </li>
+        </layers>
+      </li>
     </comps>
     <size>(2,2)</size>
     <passability>Impassable</passability>
@@ -177,8 +190,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>SkywrathController</defName>
-    <label>Skywrath controller</label>
-    <description>A powerful weather controller device. It is able to unleash the sky's wrath on your ennemies.</description>
+    <label>skywrath controller</label>
+    <description>A powerful weather controller device. It is able to unleash the sky's wrath on your enemies.</description>
     <thingClass>SK.Events.Building_SkywrathController</thingClass>
     <graphicData>
       <texPath>Things/Building/MechanoidTerraformer</texPath>
@@ -289,6 +302,22 @@
       <li Class="CompProperties_Flickable" />
       <li Class="SK.Events.CompProperties_Shield" />
       <li Class="CompProperties_Breakdownable" />
+      <li Class="SK.CompProperties_AnimatedGraphic">
+        <layers>
+          <li>
+            <framePath>Things/Building/OrbitalShield/Shield_On</framePath>
+            <frameCount>1</frameCount>
+          </li>
+          <li>
+            <framePath>Things/Building/OrbitalShield/ShieldAnim</framePath>
+            <frameCount>1</frameCount>
+            <idleFrame>1</idleFrame>
+            <shaderType>Cutout</shaderType>
+            <spinSpeed>8</spinSpeed>
+            <useParentColor>false</useParentColor>
+          </li>
+        </layers>
+      </li>
     </comps>
     <researchPrerequisites>
       <li>Fortification_E2</li>
