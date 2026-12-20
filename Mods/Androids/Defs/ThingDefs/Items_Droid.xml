@@ -125,7 +125,7 @@
 		<defName>ChjAndroid_ChemfuelGenerator</defName>
 		<label>droid fuel generator belt</label>
 		<description>A portable fuel generator which can be worn by Droids and Androids alike. Lasts for days on a single tank.</description>
-		<thingClass>Androids.ApparelWithGizmos</thingClass>
+		<thingClass>Apparel</thingClass>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ShieldBelt/ShieldBelt</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -154,6 +154,32 @@
 			<!--	<BioDiesel>3</BioDiesel>	-->
 				</fuels>
 				<refillJob>ChJAndroidRefillPowerSource</refillJob>
+				<fuelUseFactorsByQuality>
+					<li>
+						<quality>Awful</quality>
+						<factor>2</factor>
+					</li>
+					<li>
+						<quality>Poor</quality>
+						<factor>1.5</factor>
+					</li>
+					<li>
+						<quality>Good</quality>
+						<factor>0.9</factor>
+					</li>
+					<li>
+						<quality>Excellent</quality>
+						<factor>0.7</factor>
+					</li>
+					<li>
+						<quality>Masterwork</quality>
+						<factor>0.5</factor>
+					</li>
+					<li>
+						<quality>Legendary</quality>
+						<factor>0.25</factor>
+					</li>
+				</fuelUseFactorsByQuality>
 			</li>
 		</comps>
 		<recipeMaker>

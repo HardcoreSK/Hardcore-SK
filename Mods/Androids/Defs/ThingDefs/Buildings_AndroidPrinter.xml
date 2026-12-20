@@ -9,6 +9,10 @@
 			<texPath>Things/Building/Production/AndroidPod</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
 			<drawSize>(3.0,3.0)</drawSize>
+			<drawOffsetNorth>(-0.07,0,0)</drawOffsetNorth>
+			<drawOffsetEast>(0,0,0.07)</drawOffsetEast>
+			<drawOffsetSouth>(0.07,0,0)</drawOffsetSouth>
+			<drawOffsetWest>(0,0,-0.07)</drawOffsetWest>
 			<damageData>
 				<cornerTL>Damage/Corner</cornerTL>
 				<cornerTR>Damage/Corner</cornerTR>
@@ -62,6 +66,7 @@
 				<compClass>CompPowerTrader</compClass>
 				<shortCircuitInRain>true</shortCircuitInRain>
 				<basePowerConsumption>1500</basePowerConsumption>
+				<idlePowerDraw>150</idlePowerDraw>
 			</li>
 			<li Class="CompProperties_Glower">
 				<glowRadius>5</glowRadius>
@@ -72,47 +77,8 @@
 		</comps>
 		<constructionSkillPrerequisite>16</constructionSkillPrerequisite>
 		<building>
-			<fixedStorageSettings>
-				<priority>Critical</priority>
-				<filter>
-					<categories>
-						<li>Foods</li>
-						<li>Corpses</li>
-					</categories>
-					<disallowedThingDefs>
-						<li>Hay</li>
-					</disallowedThingDefs>
-					<disallowedCategories>
-						<li>CorpsesMechanoid</li>
-					</disallowedCategories>
-				</filter>
-			</fixedStorageSettings>
-			<defaultStorageSettings>
-				<priority>Critical</priority>
-				<filter>
-					<categories>
-						<li>Foods</li>
-						<li>Corpses</li>
-					</categories>
-					<disallowedThingDefs>
-						<li>Chocolate</li>
-						<li>Pemmican</li>
-						<li>InsectJelly</li>
-					</disallowedThingDefs>
-					<disallowedCategories>
-						<li>FoodMeals</li>
-						<li>EggsFertilized</li>
-						<li>CorpsesMechanoid</li>
-					</disallowedCategories>
-					<specialFiltersToDisallow>
-						<li>AllowCorpsesColonist</li>
-					</specialFiltersToDisallow>
-				</filter>
-			</defaultStorageSettings>
+			<isPlayerEjectable>true</isPlayerEjectable>
 		</building>
-		<inspectorTabs>
-			<li>Androids.ITab_AndroidPrinter</li>
-		</inspectorTabs>
 		<researchPrerequisites>
 			<li>ChJAndroidPrinter</li>
 		</researchPrerequisites>
@@ -127,6 +93,14 @@
 				<ticksToCraft>60000</ticksToCraft>
 				<resourceTick>2500</resourceTick>
 				<craftingSound>Recipe_Machining</craftingSound>
+				<hediffOnPawnCrafted>CryptosleepSickness</hediffOnPawnCrafted>
+				<thoughtOnPawnCrafted>ChJAndroidSpawned</thoughtOnPawnCrafted>
+				<filthOnPawnCrafted>Filth_Slime</filthOnPawnCrafted>
+				<filthOnPawnCraftedCount>5</filthOnPawnCraftedCount>
+				<pawnCraftedLetterLabel>AndroidPrintedLetterLabel</pawnCraftedLetterLabel>
+				<pawnCraftedLetterText>AndroidPrintedLetterDescription</pawnCraftedLetterText>
+				<pawnUpgradedLetterLabel>AndroidUpgradedLetterLabel</pawnUpgradedLetterLabel>
+				<pawnUpgradedLetterText>AndroidUpgradedLetterDescription</pawnUpgradedLetterText>
 				<disabledRaces>
 					<!-- 
 						Add your race here through XML patching if you don't want it to be printable. 
@@ -135,6 +109,35 @@
 						<li>Test</li>
 					-->
 				</disabledRaces>
+			</li>
+			<li Class="Androids.AndroidCustomizationProperties">
+				<pawnKind>ChjAndroidColonist</pawnKind>
+				<printedAge>20</printedAge>
+				<bandageApparel>ChJAndroidThermalBandages</bandageApparel>
+				<bandageStuff>Synthread</bandageStuff>
+				<hairColors>
+					<li>(0.17, 0.17, 0.17, 1)</li>
+					<li>(0.02, 0.02, 0.02, 1)</li>
+					<li>(0.90, 0.90, 0.90, 1)</li>
+					<li>(0.51, 0.25, 0.25, 1)</li>
+					<li>(1.00, 0.66, 0.32, 1)</li>
+					<li>(0.0, 0.5, 1.0, 1)</li>
+					<li>(1.0, 0.0, 0.5, 1)</li>
+					<li>(1, 0, 0, 1)</li>
+					<li>(0, 1, 0, 1)</li>
+					<li>(0, 1, 1, 1)</li>
+					<li>(0.78, 0.78, 0.78, 1)</li>
+					<li>(0.92, 0.92, 0.29, 1)</li>
+					<li>(0.63, 0.28, 0.64, 1)</li>
+				</hairColors>
+				<extraBackstoryCategories>
+					<li>ChjAndroid</li>
+				</extraBackstoryCategories>
+				<hairStyleChangeTicks>10000</hairStyleChangeTicks>
+				<hairColorChangeTicks>5000</hairColorChangeTicks>
+				<traitChangeTicks>45000</traitChangeTicks>
+				<maxTraits>7</maxTraits>
+				<upgradeIconSize>48</upgradeIconSize>
 			</li>
 		</modExtensions>
 	</ThingDef>
