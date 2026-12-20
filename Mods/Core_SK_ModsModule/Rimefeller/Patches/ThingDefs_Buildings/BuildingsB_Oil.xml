@@ -17,7 +17,7 @@
 	<Operation Class="SK.PatchOperationReplaceExtended">
 		<xpath>Defs/ThingDef[@Name="BasedWell"]</xpath>
 		<value>
-			<comps>
+			<comps DeepReplace="true">
 				<li Class="CompProperties_Power">
 					<compClass>CompPowerTrader</compClass>
 					<basePowerConsumption>1000</basePowerConsumption>
@@ -199,7 +199,7 @@
 				<ElectronicComponents>10</ElectronicComponents>
 				<Mechanism>10</Mechanism>
 			</costList>
-			<comps>
+			<comps DeepReplace="true">
 				<li Class="CompProperties_Flickable" />
 				<li Class="CompProperties_Breakdownable" />
 				<li Class="CompProperties_Power">
