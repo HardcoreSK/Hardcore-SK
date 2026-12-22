@@ -113,6 +113,12 @@
 	</Operation>
 
 	<!-- Gun_AutocannonTurret to Gun_HeavyTurret (both uses 145x114mm)-->
+	<Operation Class="PatchOperationAttributeSet">
+		<xpath>Defs/ThingDef[defName="Gun_HeavyTurret"]</xpath>
+		<attribute>ParentName</attribute>
+		<value>BaseTurretGun</value>
+	</Operation>
+
 	<Operation Class="SK.PatchOperationReplaceExtended">
 		<xpath>Defs/ThingDef[defName="Gun_HeavyTurret"]</xpath>
 		<value>
@@ -154,7 +160,7 @@
 				<li Class="CombatExtended.CompProperties_FireModes">
 					<aimedBurstShotCount>3</aimedBurstShotCount>
 					<aiUseBurstMode>FALSE</aiUseBurstMode>
-					<aiAimMode>Snapshot</aiAimMode>
+					<aiAimMode>AimedShot</aiAimMode>
 					<noSnapshot>true</noSnapshot>
 					<noSingleShot>true</noSingleShot>
 				</li>
@@ -432,11 +438,16 @@
 					<ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
 				</li>
 			</verbs>
-			<comps>
+			<comps Merge="true">
 				<li Class="CombatExtended.CompProperties_AmmoUser">
 					<magazineSize>15</magazineSize>
 					<reloadTime>5.8</reloadTime>
 					<ammoSet>AmmoSet_30x29mmGrenade</ammoSet>
+				</li>
+				<li Class="CombatExtended.CompProperties_FireModes">
+					<aiUseBurstMode>FALSE</aiUseBurstMode>
+					<aiAimMode>SuppressFire</aiAimMode>
+					<aimedBurstShotCount>2</aimedBurstShotCount>
 				</li>
 			</comps>
 		</value>

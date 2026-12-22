@@ -4,6 +4,7 @@
 <!-- you cant center markdown images -->
 
 **Discord:** <https://discord.gg/FMPRSKr> **(Validated Account Required)**
+**Website:** <https://hardcore-sk.com>
 
 First, I would like to thank the artists and developers of all the mods used in Hardcore SK.
 
@@ -102,7 +103,7 @@ A big thank you to all those that help donate to those on the project!
 * **Coordinators** - Zakhad, Sidfu, A.Ziemens(Duotian)
 * **Discord moderators** - Ziemens, Xx-Nelson-xX, AndreiAvinov (Kiri), Pacas
 * **Artists** - Vile Heathen, ABAHrAPD
-* **Coders** - AndreiAvinov (Kiri), MasakiTenchi, Lightwave, TheLoneTec
+* **Coders** - AndreiAvinov (Kiri), MasakiTenchi, Lightwave (TheLonerD), TheLoneTec
 * **XML modders** - ArpoMo6, Vile Heathen, Pacas, Xx-Nelson-xX, Elldar, Watcher 011
 
 ### Previous members of SK Team

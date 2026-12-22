@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="DBHSaunaHeaterElec"]</xpath>
+		<value>
+			<costList>
+				<ElectronicComponents>2</ElectronicComponents>
+				<Wire>20</Wire>
+				<Mechanism>4</Mechanism>
+				<ComponentIndustrial>15</ComponentIndustrial>
+			</costList>
+			<rotatable>true</rotatable>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">ModernFixtures</li>
+			</researchPrerequisites>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="DBHSaunaHeaterLog"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<rotatable>true</rotatable>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Temperature_control_B1</li>
+			</researchPrerequisites>
+			<costList>
+				<Mechanism>5</Mechanism>
+				<ComponentIndustrial>5</ComponentIndustrial>
+			</costList>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="DBHSaunaSeating"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Woody</li>
+				<li>Stony</li>
+			</stuffCategories>
+			<costStuffCount>20</costStuffCount>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Temperature_control_B1</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="DBHSwimmingPool"]</xpath>
+		<value>
+			<designationCategory>Hygiene</designationCategory>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">ModernFixtures</li>
+			</researchPrerequisites>
+			<costList>
+				<Mechanism>4</Mechanism>
+				<ComponentIndustrial>15</ComponentIndustrial>
+			</costList>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="HotTub"]</xpath>
+		<value>
+			<designationCategory>Hygiene</designationCategory>
+			<costList>
+				<ElectronicComponents>1</ElectronicComponents>
+				<Mechanism>4</Mechanism>
+				<ComponentIndustrial>15</ComponentIndustrial>
+			</costList>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Precious</li>
+				<li>Stony</li>
+				<li>Plastic</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">ModernFixtures</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="WashingMachine"]</xpath>
+		<value>
+			<costList>
+				<ElectronicComponents>1</ElectronicComponents>
+				<Mechanism>4</Mechanism>
+				<ComponentIndustrial>10</ComponentIndustrial>
+			</costList>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">ElectricPumps</li>
+			</researchPrerequisites>
+			<designationCategory>Hygiene</designationCategory>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>80</costStuffCount>
+		</value>
+	</Operation>
+
+</Patch>

@@ -6,7 +6,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>chevalDeFrise</defName>
     <label>cheval de frise</label>
-    <description>A defensive barrier made of sharpened sticks. It is weak but slow to climb over.</description>
+    <description>A defensive barrier made of sharpened sticks. It is weak but slow to climb over and can hurt those that do.</description>
     <graphicData>
       <texPath>Things/Building/Security/ChevalDeFrise</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -29,10 +29,15 @@
       <WorkToBuild>500</WorkToBuild>
       <Flammability>1</Flammability>
       <Mass>60</Mass>
+      <TrapMeleeDamage>3</TrapMeleeDamage>
+      <TrapSpringChance>0.3</TrapSpringChance>
     </statBases>
     <size>(2,1)</size>
     <building>
       <uninstallWork>800</uninstallWork>
+      <isTrap>true</isTrap>
+      <trapDestroyOnSpring>false</trapDestroyOnSpring>
+      <trapDamageCategory>Sharp</trapDamageCategory>
       <ai_chillDestination>false</ai_chillDestination>
       <isInert>true</isInert>
       <buildingTags>
@@ -68,6 +73,7 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
+    <drawerType>MapMeshAndRealTime</drawerType>
     <altitudeLayer>Building</altitudeLayer>
     <hasInteractionCell>True</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
@@ -91,6 +97,18 @@
         <transmitsPower>true</transmitsPower>
       </li>
       <li Class="CompProperties_Flickable" />
+      <li Class="SK.CompProperties_AnimatedGraphic">
+        <layers>
+          <li>
+            <framePath>Things/Building/IonController/IonGunController_plate</framePath>
+            <frameCount>1</frameCount>
+            <idleFrame>1</idleFrame>
+            <spinSpeed>2</spinSpeed>
+            <drawOffset>(0, 1, 0)</drawOffset>
+            <useParentColor>false</useParentColor>
+          </li>
+        </layers>
+      </li>
     </comps>
     <size>(2,2)</size>
     <passability>Impassable</passability>
@@ -177,8 +195,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>SkywrathController</defName>
-    <label>Skywrath controller</label>
-    <description>A powerful weather controller device. It is able to unleash the sky's wrath on your ennemies.</description>
+    <label>skywrath controller</label>
+    <description>A powerful weather controller device. It is able to unleash the sky's wrath on your enemies.</description>
     <thingClass>SK.Events.Building_SkywrathController</thingClass>
     <graphicData>
       <texPath>Things/Building/MechanoidTerraformer</texPath>
@@ -289,6 +307,22 @@
       <li Class="CompProperties_Flickable" />
       <li Class="SK.Events.CompProperties_Shield" />
       <li Class="CompProperties_Breakdownable" />
+      <li Class="SK.CompProperties_AnimatedGraphic">
+        <layers>
+          <li>
+            <framePath>Things/Building/OrbitalShield/Shield_On</framePath>
+            <frameCount>1</frameCount>
+          </li>
+          <li>
+            <framePath>Things/Building/OrbitalShield/ShieldAnim</framePath>
+            <frameCount>1</frameCount>
+            <idleFrame>1</idleFrame>
+            <shaderType>Cutout</shaderType>
+            <spinSpeed>8</spinSpeed>
+            <useParentColor>false</useParentColor>
+          </li>
+        </layers>
+      </li>
     </comps>
     <researchPrerequisites>
       <li>Fortification_E2</li>

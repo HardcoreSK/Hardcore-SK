@@ -788,16 +788,19 @@
 
   <!-- IonSatelliteBroadcaster -->
 
-  <supervize_sientist_IC>O Ion Satellite Controller não tem um Cientista Zelador (requer Habilidade de Pesquisa 10).</supervize_sientist_IC>
-  <supervize_controller_IC>O controlador do satélite de íons não tem supervisor.</supervize_controller_IC>
-
-  <controller_not_ready_IC>O controlador do satélite de íons não estabeleceu comunicação.</controller_not_ready_IC>
-
-  <CommunicationSetup_IC>Estabelecendo uma conexão:</CommunicationSetup_IC>
-
-  <Connection_IC>Conexão:</Connection_IC>
-  <Connecting_IC>Conectando</Connecting_IC>
-  <Connected_IC>Conectado</Connected_IC>
+  <IonBroadcaster.NotReady>O satélite de íons não está pronto para disparar.</IonBroadcaster.NotReady>
+  <IonBroadcaster.TargetFogged>Não é possível mirar em uma área encoberta.</IonBroadcaster.TargetFogged>
+  <IonBroadcaster.NoSupervisor>Alguém precisa supervisionar o transmissor para mirar o satélite de íons.</IonBroadcaster.NoSupervisor>
+  <IonBroadcaster.SupervisorUnskilled>O supervisor precisa da habilidade {0} no nível {1} ou maior.</IonBroadcaster.SupervisorUnskilled>
+  <IonBroadcaster.Link>Conexão com o satélite: {0}</IonBroadcaster.Link>
+  <IonBroadcaster.LinkProgress>Estabelecendo conexão: {0}</IonBroadcaster.LinkProgress>
+  <IonBroadcaster.Offline>desligado</IonBroadcaster.Offline>
+  <IonBroadcaster.Connecting>conectando</IonBroadcaster.Connecting>
+  <IonBroadcaster.Connected>conectado</IonBroadcaster.Connected>
+  <IonBroadcaster.Channeling>canalizando</IonBroadcaster.Channeling>
+  <IonBroadcaster.Supervisor>Supervisor: {0}</IonBroadcaster.Supervisor>
+  <IonBroadcaster.SupervisorNone>Supervisor: nenhum</IonBroadcaster.SupervisorNone>
+  <IonBroadcaster.SupervisorUnskilledInspect>Supervisor: {0} (precisa de {1} {2})</IonBroadcaster.SupervisorUnskilledInspect>
 
   <!-- NoMoreThanOne -->
 
@@ -820,6 +823,12 @@
   <LightOn>Luz: Ligada</LightOn>
   <LightOff>Luz: Desligado</LightOff>
   <SwitchMode>Modo de operação.</SwitchMode>
+  <SK_TreeLights_Standart>Luzes: em sequência</SK_TreeLights_Standart>
+  <SK_TreeLights_Revert>Luzes: vai e volta</SK_TreeLights_Revert>
+  <SK_TreeLights_Random>Luzes: aleatório</SK_TreeLights_Random>
+  <SK_TreeLights_RandomLong>Luzes: aleatório lento</SK_TreeLights_RandomLong>
+  <SK_TreeLights_RandomCycle>Luzes: padrão variável</SK_TreeLights_RandomCycle>
+  <SK_TreeLights_LongRandomCycle>Luzes: padrão variável lento</SK_TreeLights_LongRandomCycle>
 
   <!-- Tent -->
 
@@ -893,110 +902,68 @@
 
   <!-- Terraformer -->
 
-  <studyreport>### Relatório de pesquisa ###\n\nObjeto de pesquisa: um estranho artefato mecanóide.\n\n- Localização do artefato:</studyreport>
-  <observation>\n- Observações:\n 1. O artefato possui uma parte subterrânea.\n 2. Vários postes foram implantados perto do objeto.\n 3. Parece que o artefato gera artificialmente pequenos tornados e tempestades ao seu redor.\n\n- Conclusões:\n1. Chamaremos este dispositivo de Mechanoid Terraformer.\n2. Seu objetivo é mudar e preparar a superfície do planeta para uma invasão em grande escala.\n\n- Recomendações:\n 1. Aja com *extremo* cuidado em qualquer interação com o artefato!\n 2. Prioridade - desactivação do farol central para evitar intrusões.\n 3. Considere formas alternativas de fornecimento de energia a partir da energia de tempestades e tornados artificiais.\n 4. Mais pesquisas podem nos ajudar a entender como os fenômenos gerados pelo artefato podem ser usados em benefício da colônia.\n</observation>
-  <Studyreportrec>Relatório de pesquisa</Studyreportrec>
-  <Extractionprogress>Progresso da extração</Extractionprogress>
-  <Reroutingprogress>Redirecionar o progresso</Reroutingprogress>
-  <paused>(pausa)</paused>
-  <Studyprogress>Progresso da pesquisa</Studyprogress>
-  <Displaystudyreport>Mostrar relatório de pesquisa</Displaystudyreport>
-  <Pauseweathercontrollerextraction>Pare de ejetar o controlador meteorológico</Pauseweathercontrollerextraction>
-  <Disablebeacon>Desativar farol</Disablebeacon>
-  <Extractweathercontroller>Remova o controlador climático</Extractweathercontroller>
-  <noskill>a habilidade para remover o controlador de vôo do terraformer não está suficientemente desenvolvida (habilidade de pesquisa:</noskill>
-  <request>é necessário).</request>
-  <Reroutepowernetwork>Redirecionar a rede elétrica</Reroutepowernetwork>
-  <Pausepowerrerouting>Pare o redirecionamento da rede elétrica</Pausepowerrerouting>
-  <noskill_net>a habilidade para redirecionar a rede elétrica do terraformador não está suficientemente desenvolvida (habilidade de pesquisa:</noskill_net>
-  <request_net>é necessário).</request_net>
-  <Extractweathercontroller_2>2) Remova o controlador climático</Extractweathercontroller_2>
-  <noskilk_ext>a habilidade para remover o controlador de vôo do terraformer não está suficientemente desenvolvida (habilidade de pesquisa:</noskilk_ext>
-  <request_ext>é necessário).</request_ext>
-  <reroute_power>1) Redirecionar a rede elétrica</reroute_power>
-  <noskill_rer>a habilidade para redirecionar a rede elétrica do terraformador não está suficientemente desenvolvida (habilidade de pesquisa:</noskill_rer>
-  <request_rer>é necessário).</request_rer>
-  <Startstudy>Comece a pesquisar</Startstudy>
-  <Pausestudy>Pare de pesquisar</Pausestudy>
-  <noskill_study>A habilidade para estudar um artefato estranho não está suficientemente desenvolvida (habilidade de pesquisa:</noskill_study>
-  <request_study>é necessário).</request_study>
-  <Scoutstrangeartifact>Explore um artefato estranho</Scoutstrangeartifact>
-  <Securestrangeartifact>Proteja um artefato estranho</Securestrangeartifact>
-  <Cannot_use_incapacitated>Não é possível usar (fora de serviço)</Cannot_use_incapacitated>
+  <Terraformer.Label>terraformador mecanoide</Terraformer.Label>
+  <Terraformer.ArtifactLetter>Artefato estranho</Terraformer.ArtifactLetter>
+  <Terraformer.ArtifactArrived>Você detectou um objeto estranho caindo do céu. Ele é muito maior que uma cápsula de descida e não emite o sinal de socorro padrão da federação comercial.\n\nEnvie alguém para explorá-lo, mas tenha cuidado: isso cheira a tecnologia mecanoide...</Terraformer.ArtifactArrived>
+  <Terraformer.CrushedLetter>Esmagado pelo artefato</Terraformer.CrushedLetter>
+  <Terraformer.Crushed>Esta estrutura estranha esmagou tudo o que estava embaixo dela ao pousar.\n\nForam esmagados:</Terraformer.Crushed>
+  <Terraformer.CrushedPawn>Pobre {PAWN_labelShort}. Nem precisa procurar, já está sete palmos abaixo da terra. Descanse em paz.</Terraformer.CrushedPawn>
+  <Terraformer.DropPodsLetter>Cápsulas de descida</Terraformer.DropPodsLetter>
+  <Terraformer.DropPods>{PAWN_nameDef} acabava de chegar perto da estrutura estranha quando ouviu o barulho alto de cápsulas de descida se aproximando.\n\nÉ melhor levar {PAWN_nameDef} para um lugar seguro, e rápido!</Terraformer.DropPods>
+  <Terraformer.SecuredLetter>Artefato protegido</Terraformer.SecuredLetter>
+  <Terraformer.Secured>Você protegeu a estrutura estranha.\n\nAgora uma coisa é certa: é um dispositivo mecanoide. Como sempre com tecnologia mecanoide, tenha muito cuidado e esteja preparado para tudo...</Terraformer.Secured>
+  <Terraformer.StudyReportLetter>Relatório do estudo</Terraformer.StudyReportLetter>
+  <Terraformer.StudyFinished>{PAWN_nameDef} terminou de estudar o artefato estranho. O relatório é bem alarmante!\n\n### Referências do estudo ###\n\nData: {DATE}\nPesquisador: {PAWN_nameFull}</Terraformer.StudyFinished>
+  <Terraformer.StudyReport>### Relatório do estudo ###\n\nObjeto de estudo: artefato mecanoide estranho\n\n- Localização do artefato: {0}\n\n- Observações:\n  1. O artefato implantou fundações subterrâneas.\n  2. Pilões foram erguidos perto da estrutura principal.\n  3. O artefato parece gerar poderosas tempestades artificiais.\n\n- Conclusões:\n  1. Este dispositivo parece ser um terraformador mecanoide.\n  2. Seu objetivo é remodelar a superfície deste planeta para preparar uma invasão em grande escala.\n\n- Recomendações:\n  1. Proceder com *extrema* cautela ao tentar qualquer coisa com o artefato!\n  2. Desativar o farol deve ser prioridade para evitar uma futura invasão.\n  3. Considerar redirecionar a energia gerada durante as tempestades artificiais.\n  4. Mais pesquisas podem nos permitir aproveitar essas tempestades artificiais.</Terraformer.StudyReport>
+  <Terraformer.InvasionLetter>Invasão mecanoide</Terraformer.InvasionLetter>
+  <Terraformer.Invasion>Cuidado! A invasão mecanoide começou. Este mundo logo se tornará uma nova colmeia mecanoide!</Terraformer.Invasion>
+  <Terraformer.Attacked>Atacar o artefato parece ter sido uma má ideia. Você detectou algum tipo de sinal de socorro enviado por ele.\nSeja o que for, não parece nada bom...</Terraformer.Attacked>
+  <Terraformer.ExtractionDetected>Antes da extração, a IA do terraformador mecanoide de alguma forma detectou suas tentativas de desligá-lo e teve tempo de enviar um sinal de socorro.\n\nPrepare-se para receber a força de defesa do terraformador que está chegando.</Terraformer.ExtractionDetected>
+  <Terraformer.BeaconDisabledLetter>Farol desativado</Terraformer.BeaconDisabledLetter>
+  <Terraformer.BeaconUnskilled>{PAWN_nameDef} tentou desativar o farol do terraformador, mas tecnologia não é o forte de {PAWN_nameDef}... No fim, apertou todos os botões, alertando de quebra todas as naves mecanoides próximas.\n\nPrepare-se para receber muitos visitantes desagradáveis das colmeias mecanoides próximas!</Terraformer.BeaconUnskilled>
+  <Terraformer.BeaconFailed>{PAWN_nameDef} entende um pouco de tecnologia alienígena, mas ainda assim não conseguiu desativar direito o farol do terraformador.\n\nPrepare-se para receber a força de defesa do terraformador que está chegando.</Terraformer.BeaconFailed>
+  <Terraformer.BeaconExpert>{PAWN_nameDef} é {PAWN_gender ? um verdadeiro especialista : uma verdadeira especialista} em tecnologia alienígena; desativar o farol do terraformador foi brincadeira de criança.\n\nVocê não tem mais nada a temer do terraformador.</Terraformer.BeaconExpert>
+  <Terraformer.BeaconDisabled>Embora tecnologia alienígena não seja o forte de {PAWN_nameDef}, o farol do terraformador foi desativado com sucesso!\n\nVocê não tem mais nada a temer do terraformador.</Terraformer.BeaconDisabled>
+  <Terraformer.ReroutedLetter>Energia redirecionada</Terraformer.ReroutedLetter>
+  <Terraformer.Rerouted>Você redirecionou a rede elétrica do terraformador mecanoide.\n\nLembre-se de que precisa de baterias para armazenar os breves picos de energia gerados pelas tempestades.</Terraformer.Rerouted>
+  <Terraformer.ExtractedLetter>Controlador climático extraído</Terraformer.ExtractedLetter>
+  <Terraformer.Extracted>Você extraiu o controlador climático do terraformador mecanoide.\n\nAgora você pode construir seu próprio controlador da Ira do Céu para desencadear a ira do céu sobre seus inimigos.</Terraformer.Extracted>
+  <Terraformer.CannotUseIncapacitated>Não é possível usar: incapacitado</Terraformer.CannotUseIncapacitated>
+  <Terraformer.Scout>Explorar artefato estranho</Terraformer.Scout>
+  <Terraformer.Secure>Proteger artefato estranho</Terraformer.Secure>
+  <Terraformer.Study>Estudar artefato estranho</Terraformer.Study>
+  <Terraformer.PauseStudy>Pausar estudo</Terraformer.PauseStudy>
+  <Terraformer.ChooseReroute>Redirecionar rede elétrica (mantém o terraformador)</Terraformer.ChooseReroute>
+  <Terraformer.ChooseExtract>Extrair controlador climático (destrói o terraformador)</Terraformer.ChooseExtract>
+  <Terraformer.ReroutePower>Redirecionar rede elétrica</Terraformer.ReroutePower>
+  <Terraformer.PauseRerouting>Pausar redirecionamento de energia</Terraformer.PauseRerouting>
+  <Terraformer.ExtractController>Extrair controlador climático</Terraformer.ExtractController>
+  <Terraformer.PauseExtraction>Pausar extração do controlador climático</Terraformer.PauseExtraction>
+  <Terraformer.DisableBeacon>Desativar farol</Terraformer.DisableBeacon>
+  <Terraformer.NotSkilled>{PAWN_nameDef} precisa da habilidade {SKILL} no nível {LEVEL} ou maior para isso.</Terraformer.NotSkilled>
+  <Terraformer.ShowStudyReport>Mostrar relatório do estudo</Terraformer.ShowStudyReport>
+  <Terraformer.ShowStudyReportDesc>Mostra novamente o relatório do estudo do artefato estranho.</Terraformer.ShowStudyReportDesc>
+  <Terraformer.StudyProgress>Progresso do estudo: {0}</Terraformer.StudyProgress>
+  <Terraformer.RerouteProgress>Progresso do redirecionamento: {0}</Terraformer.RerouteProgress>
+  <Terraformer.ExtractionProgress>Progresso da extração: {0}</Terraformer.ExtractionProgress>
+  <Terraformer.ReroutingGerund>redirecionando a rede elétrica de</Terraformer.ReroutingGerund>
+  <Terraformer.ExtractingGerund>extraindo o controlador climático de</Terraformer.ExtractingGerund>
 
-  <!-- Depois de não poder usar entre colchetes a palavra deve ser -->
-
-  <Cannot_use_reserved>Não é possível usar (reservado)</Cannot_use_reserved>
-  <Cannot_use_no_path>Não é possível usar (sem aprovação)</Cannot_use_no_path>
-  <attack>Parece que atacar o artefato foi uma má ideia. Você detectou um sinal de socorro vindo dele.\nSeja o que for, não é um bom presságio...</attack>
-  <Invasion>Invasão</Invasion>
-  <Before_extraction>Antes de extrair o núcleo do terraformador, a IA reconheceu milagrosamente suas tentativas mortais de desligá-lo.\nE teve tempo suficiente para enviar um sinal de socorro. Esteja preparado para encontrar uma equipe de segurança do Terraformer se aproximando.</Before_extraction>
-  <ResearchSkywrathController>Pesquise a "Ira do Céu"</ResearchSkywrathController>
-  <Extraction>Extração</Extraction>
-  <success_extract>Você conseguiu remover com sucesso o controlador climático do terraformador mecanóide.\n\nAgora você pode construir seu próprio terraformador e liberar a “Ira do Céu” na cabeça dos seus inimigos.</success_extract>
-  <Rerouting>Redirecionamento</Rerouting>
-  <success_reroute>Você conseguiu redirecionar com sucesso a rede de energia do terraformador mecanóide.\n\nNão se esqueça de que você precisará de baterias para acumular energia limpa de tempestades e tornados.</success_reroute>
-  <invaders>ATENÇÃO! A invasão Mecanóide começou. Este mundo em breve se transformará em um novo enxame de mecanóides!</invaders>
-  <strange_thing>Você avistou um objeto estranho caindo de órbita. É claramente maior do que uma cápsula de fuga ou contêiner de carga típico, e não há nenhum sinal de socorro padrão da Federação.\nVocê deve enviar alguém para investigar, mas tenha cuidado! Tudo isso cheira a tecnologia mecanóide...</strange_thing>
-  <Artifact>Artefato</Artifact>
-  <some_knowledge>tem algum conhecimento de tecnologia alienígena, mas</some_knowledge>
-  <terr_beacon>ainda não é possível desativar corretamente o farol do terraformer.\n\nEsteja preparado para encontrar uma equipe de segurança do terraformer se aproximando.</terr_beacon>
-  <success_disabling>neutraliza com sucesso o farol do terraformador!\n\nAgora ele não representa nenhuma ameaça.</success_disabling>
-  <alien_about>não é particularmente forte em tecnologias alienígenas,</alien_about>
-  <Evenif>Ainda que</Evenif>
-  <Beacondisabled>O farol foi desativado!</Beacondisabled>
-  <real_crack>é um profissional em tecnologia alienígena. Desativar o farol do terraformador foi apenas mais um jogo para</real_crack>
-  <no_fear>\n\nAgora ele não representa nenhuma ameaça.</no_fear>
-  <try_to_disable>tentando desativar o farol do terraformador, mas o nível de tecnologia não é suficiente</try_to_disable>
-  <bigpassion>verdadeira paixão...</bigpassion>
-  <button_press>basta pressionar todos os botões seguidos, notificando simultaneamente todos os ônibus mecanóides mais próximos.\n\nEsteja preparado para a visita dos mecanóides desagradáveis e vis de todos os enxames próximos!</button_press>
-  <he>ele</he>
-  <his>dele</his>
-  <him>para ele</him>
-  <she>ela</she>
-  <her>dela</her>
-  <it>isto</it>
-  <its>istos</its>
-  <Droppods>Cápsulas</Droppods>
-  <hear>ouve um som alto de cápsulas se aproximando.\n\nVocê deve observar que</hear>
-  <strange_building>assim que ele começa a interagir com um objeto estranho e</strange_building>
-  <to_safety>precisamos nos proteger... e rápido!\n</to_safety>
-  <Artifactsecured>O artefato é neutralizado</Artifactsecured>
-  <secure_artifact>Você neutralizou um edifício estranho.\n\nAgora só uma coisa pode ser dita com certeza: este é um dispositivo mecanóide.\nComo sempre, ao lidar com tecnologia mecanóide, seja extremamente cuidadoso. Você deve estar bem preparado... para qualquer coisa...\n</secure_artifact>
-  <Mechanoidterraformer>Terraformador Mecanóide</Mechanoidterraformer>
-  <Researcher>\nPesquisador:</Researcher>
-  <repstudy>o relatório é bastante alarmante!\n\n### Notas ###\n\nData:</repstudy>
-  <finish_study>conclui pesquisa sobre um artefato estranho.</finish_study>
-  <Hurtinglanding>Colidir</Hurtinglanding>
-  <isalreadysixfeetunderRIP>enterrado 6 pés no chão... não há necessidade de cavar uma cova</isalreadysixfeetunderRIP>
-  <Dontbotherlookingfor>'. Não se preocupe</Dontbotherlookingfor>
-  <Poorrr>- Pobre rapaz</Poorrr>
-  <strange_building_crash>Esta estranha estrutura destruiu tudo no local da queda.</strange_building_crash>
-  <things_fall>Os seguintes objetos foram destruídos:</things_fall>
-  <Mech_drop>Um terraformador mecanóide rompeu o telhado em</Mech_drop>
-  <offline>desligado</offline>
-  <charging>carregando</charging>
-  <ready>preparar</ready>
-  <channeling>canalização</channeling>
-  <Supervizor_none>Supervisor: não</Supervizor_none>
-  <Supervizor>Supervisor:</Supervizor>
-  <Supervizor_sientist>Supervisor: (requer um pesquisador competente, nível mínimo de habilidade de pesquisa 10)</Supervizor_sientist>
-  <Charge_progress>Progresso do carregamento:</Charge_progress>
-  <MT_State>Estado:</MT_State>
-  <Connect_r_s>Grau de conexão/em armazenamento:</Connect_r_s>
-  <Powerneeded>Energia necessária:</Powerneeded>
-  <supervize_sientist>O controlador "Ira do Céu" não tem um Supervisor Científico (requer habilidade de pesquisa 10).</supervize_sientist>
-  <supervize_controller>O controlador da "Ira do Céu" não tem supervisor.</supervize_controller>
-  <controller_not_ready>O controlador "Ira do Céu" não está pronto.</controller_not_ready>
-  <cannot_target>A área nublada não pode ser especificada.</cannot_target>
-  <idlestate>inativo</idlestate>
-  <landingstate>instalação</landingstate>
-  <DeployingPylon>instalação de poste</DeployingPylon>
-  <StartingGenerator>iniciando o gerador</StartingGenerator>
-  <HarnessingPower>uso de energia</HarnessingPower>
-  <StoppingGenerator>parada do gerador</StoppingGenerator>
-  <DeployingLightTurrets>implantação de torre leve</DeployingLightTurrets>
-  <DeployingHeavyTurrets>implantação de torre pesada</DeployingHeavyTurrets>
+  <Skywrath.NotReady>O controlador da Ira do Céu não está pronto.</Skywrath.NotReady>
+  <Skywrath.TargetFogged>Não é possível mirar em uma área encoberta.</Skywrath.TargetFogged>
+  <Skywrath.NoSupervisor>Alguém precisa supervisionar o controlador da Ira do Céu para mirá-lo.</Skywrath.NoSupervisor>
+  <Skywrath.SupervisorUnskilled>O supervisor precisa da habilidade {0} no nível {1} ou maior.</Skywrath.SupervisorUnskilled>
+  <Skywrath.State>Estado: {0}</Skywrath.State>
+  <Skywrath.ChargeProgress>Carga: {0}</Skywrath.ChargeProgress>
+  <Skywrath.Offline>desligado</Skywrath.Offline>
+  <Skywrath.Charging>carregando</Skywrath.Charging>
+  <Skywrath.Ready>pronto</Skywrath.Ready>
+  <Skywrath.Channeling>canalizando</Skywrath.Channeling>
+  <Skywrath.Supervisor>Supervisor: {0}</Skywrath.Supervisor>
+  <Skywrath.SupervisorNone>Supervisor: nenhum</Skywrath.SupervisorNone>
+  <Skywrath.SupervisorUnskilledInspect>Supervisor: {0} (precisa de {1} {2})</Skywrath.SupervisorUnskilledInspect>
+  <Skywrath.ChangeMode>Mudar modo</Skywrath.ChangeMode>
+  <Skywrath.ChangeModeDesc>Alterna entre tempestades de raios e tornados.</Skywrath.ChangeModeDesc>
 
   <!-- Alerts -->
 

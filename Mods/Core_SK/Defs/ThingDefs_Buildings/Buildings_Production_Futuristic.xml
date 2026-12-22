@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-	<ThingDef Class="SK.ThingDef_AnimatedWorktable" ParentName="SK_WorkTable">
+	<ThingDef ParentName="SK_WorkTable">
 		<defName>MatterConverter</defName>
 		<label>inorganic matter converter</label>
-		<thingClass>SK.Building_AnimatedWorktable</thingClass>
+		<thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
 		<description>A converter to turn resources into inorganic matter. Inorganic matter can be used to make other resources. Requires power.</description>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
@@ -61,6 +61,17 @@
 		</recipes>
 		<tickerType>Normal</tickerType>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<onlyWhenInteracting>true</onlyWhenInteracting>
+				<layers>
+					<li>
+						<framePath>Things/Building/Production/MatterConverter/MC_anim</framePath>
+						<frameCount>4</frameCount>
+						<ticksPerFrame>12</ticksPerFrame>
+						<mode>PingPong</mode>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_AffectedByFacilities">
 				<linkableFacilities>
 					<li>ToolCabinet</li>
@@ -95,11 +106,6 @@
 			<li>Super_matter_D1</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>18</constructionSkillPrerequisite>
-        <!--Animation part-->
-		<FramePath>Things/Building/Production/MatterConverter/MC_anim</FramePath>
-		<AnimationType>revert</AnimationType>
-		<FrameCount>4</FrameCount>
-		<multispeed>12</multispeed>
 	</ThingDef>
 
 	<ThingDef ParentName="SK_WorkTable">
@@ -226,6 +232,19 @@
 		<surfaceType>Item</surfaceType>
 		<tickerType>Normal</tickerType>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Production/HadronCollider/HadronCollider_anim</framePath>
+						<frameCount>12</frameCount>
+						<ticksPerFrame>10</ticksPerFrame>
+					</li>
+				</layers>
+			</li>
+			<li Class="SK.CompProperties_PowerOnGraphic">
+				<suffix>_On</suffix>
+				<offWhileAnimating>true</offWhileAnimating>
+			</li>
 			<li Class="SK.CompProperties_IdlePower">
 				<basePowerConsumption>1</basePowerConsumption>
 				<transmitsPower>true</transmitsPower>

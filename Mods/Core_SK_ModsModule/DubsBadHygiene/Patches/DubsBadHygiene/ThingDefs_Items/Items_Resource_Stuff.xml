@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="ResourceBasedMom"]</xpath>
+		<value>
+			<statBases Merge="true">
+				<Bulk>0.1</Bulk>
+			</statBases>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="Biosolids"]</xpath>
+		<value>
+			<statBases Merge="true">
+				<Bulk>0.05</Bulk>
+			</statBases>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="DBH_WaterBottle"]</xpath>
+		<value>
+			<thingCategories Merge="true">
+				<li>Energetics</li>
+			</thingCategories>
+			<ingestible Merge="true">
+				<baseIngestTicks>240</baseIngestTicks>
+			</ingestible>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="FecalSludge"]</xpath>
+		<value>
+			<statBases Merge="true">
+				<Bulk>0.25</Bulk>
+			</statBases>
+		</value>
+	</Operation>
+
+</Patch>
