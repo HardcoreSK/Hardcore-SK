@@ -91,11 +91,26 @@
 	<Operation Class="SK.PatchOperationReplaceExtended">
 		<xpath>Defs/ThingDef[defName="OilPipeline"]</xpath>
 		<value>
-			<description>Plumbing for connecting plumbed things.</description>
 			<stuffCategories>
 				<li>StrongMetallic</li>
 			</stuffCategories>
 			<costStuffCount>15</costStuffCount>
+			<researchPrerequisites>
+				<li>Oil_Industry_C1</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="OilPipelineHidden"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>StrongMetallic</li>
+			</stuffCategories>
+			<costStuffCount>15</costStuffCount>
+			<costList>
+				<ConcreteResource>4</ConcreteResource>
+			</costList>
 			<researchPrerequisites>
 				<li>Oil_Industry_C1</li>
 			</researchPrerequisites>
