@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="DubsDirtyPipeBase"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<statBases Merge="true">
+				<WorkToBuild>250</WorkToBuild>
+				<Flammability>1.0</Flammability>
+			</statBases>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="airPipe"]/costList</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="airPipe"]</xpath>
+		<value>
+			<designationCategory>Hygiene</designationCategory>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Temperature_control_C2</li>
+			</researchPrerequisites>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costStuffCount>2</costStuffCount>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="plumbingValve"]/constructEffect</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="plumbingValve"]</xpath>
+		<value>
+			<costList>
+				<ComponentIndustrial>2</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Hygiene_13</li>
+			</researchPrerequisites>
+			<costStuffCount>15</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="sewagePipeStuff"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costStuffCount>2</costStuffCount>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Hygiene_13</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+</Patch>

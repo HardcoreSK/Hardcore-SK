@@ -155,7 +155,6 @@
     <Operation Class="SK.PatchOperationReplaceExtended">
         <xpath>Defs/ThingDef[defName="SolarGenerator"]</xpath>
         <value>
-            <thingClass>SK.Building_SolarGenerator</thingClass>
             <graphicData>
                 <texPath>Things/Building/Power/SolarCollector/SolarCollector</texPath>
                 <graphicClass>Graphic_Single</graphicClass>
@@ -186,7 +185,16 @@
             <placeWorkers>
                 <li>PlaceWorker_NotUnderRoof</li>
             </placeWorkers>
-            <comps>
+            <comps DeepReplace="true">
+                <li Class="SK.CompProperties_AnimatedGraphic">
+                    <layers>
+                        <li>
+                            <framePath>Things/Building/Power/SolarCollector/SolarCollector_anim</framePath>
+                            <frameCount>12</frameCount>
+                            <mode>Driven</mode>
+                        </li>
+                    </layers>
+                </li>
                 <li Class="SK.CompProperties_IdlePower">
                     <compClass>SK.CompPowerPlantSolar</compClass>
                     <basePowerConsumption>-1</basePowerConsumption>
@@ -230,7 +238,7 @@
                 <Mechanism>3</Mechanism>
             </costList>
             <constructEffect IsNull="true"/>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_IdlePower">
                     <compClass>CompPowerPlantWind</compClass>
                     <basePowerConsumption>-700</basePowerConsumption>
@@ -267,7 +275,6 @@
         <xpath>Defs/ThingDef[defName="WoodFiredGenerator"]</xpath>
         <value>
             <label>steam generator</label>
-            <thingClass>SK.Building_SteamGenerator</thingClass>
             <graphicData>
                 <texPath>Things/Building/Power/SteamGenerator/heatgenerator</texPath>
                 <graphicClass>Graphic_Single</graphicClass>
@@ -292,7 +299,16 @@
                 <Mechanism>2</Mechanism>
             </costList>
             <constructEffect IsNull="true"/>
-            <comps>
+            <comps DeepReplace="true">
+                <li Class="SK.CompProperties_AnimatedGraphic">
+                    <layers>
+                        <li>
+                            <framePath>Things/Building/Power/SteamGenerator/heatgenerator_anim</framePath>
+                            <frameCount>12</frameCount>
+                            <ticksPerFrame>7</ticksPerFrame>
+                        </li>
+                    </layers>
+                </li>
                 <li Class="CompProperties_Flickable"/>
                 <li Class="CompProperties_Breakdownable"/>
                 <li Class="CompProperties_Power">
@@ -307,14 +323,15 @@
                 </li>
                 <li Class="SK.CompProperties_HeatPusherAdvanced">
                     <compClass>SK.CompHeatPusherAdvanced</compClass>
-                    <heatPerSecond>30</heatPerSecond>
+                    <heatPerSecond>60</heatPerSecond>
+                    <maxHeatPerSecond>75</maxHeatPerSecond>
                     <heatPushMaxTemperature>75</heatPushMaxTemperature>
                 </li>
                 <li Class="SK.CompFueled_Properties">
                     <operatingTemp>500</operatingTemp>
                     <drawfirefuel>false</drawfirefuel>
                     <canAutoBurn>true</canAutoBurn>
-                    <smokeDrawOffset>(0,0,0.1)</smokeDrawOffset>
+                    <smokeDrawOffset>(-0.55,0,-0.5)</smokeDrawOffset>
                     <smokesize>1.7</smokesize>
                     <smokespeeddelay>100</smokespeeddelay>
                     <fuelCapacity>40</fuelCapacity>
@@ -395,7 +412,6 @@
         <xpath>Defs/ThingDef[defName="ChemfuelPoweredGenerator"]</xpath>
         <value>
             <label>fuel power plant</label>
-            <thingClass>SK.Building_FueledPowerPlant</thingClass>
             <graphicData>
                 <texPath>Things/Building/Power/FueledPowerPlant/Fuelpowerplant</texPath>
                 <graphicClass>Graphic_Single</graphicClass>
@@ -424,7 +440,18 @@
                 <Mechanism>6</Mechanism>
             </costList>
             <constructEffect IsNull="true"/>
-            <comps>
+            <comps DeepReplace="true">
+                <li Class="SK.CompProperties_AnimatedGraphic">
+                    <layers>
+                        <li>
+                            <framePath>Things/Building/Power/FueledPowerPlant/Fuelpowerplant_motion</framePath>
+                            <frameCount>10</frameCount>
+                            <ticksPerFrame>4</ticksPerFrame>
+                            <mode>PingPong</mode>
+                            <idleFrame>5</idleFrame>
+                        </li>
+                    </layers>
+                </li>
                 <li Class="CompProperties_Flickable"/>
                 <li Class="CompProperties_Breakdownable"/>
                 <li Class="SK.CompProperties_IdlePower">
@@ -439,14 +466,14 @@
                 </li>
                 <li Class="SK.CompProperties_HeatPusherAdvanced">
                     <compClass>SK.CompHeatPusherAdvanced</compClass>
-                    <heatPerSecond>40</heatPerSecond>
+                    <heatPerSecond>80</heatPerSecond>
                     <heatPushMaxTemperature>75</heatPushMaxTemperature>
                 </li>
                 <li Class="SK.CompFueled_Properties">
                     <canAutoBurn>true</canAutoBurn>
                     <operatingTemp>1600</operatingTemp>
                     <drawfirefuel>false</drawfirefuel>
-                    <smokeDrawOffset>(0.2,1.5,0.5)</smokeDrawOffset>
+                    <smokeDrawOffset>(-1.2,0,-0.8)</smokeDrawOffset>
                     <smokesize>1.4</smokesize>
                     <fuelCapacity>80</fuelCapacity>
                     <burnFuelMultiplier>0.6</burnFuelMultiplier>
@@ -480,7 +507,6 @@
     <Operation Class="SK.PatchOperationReplaceExtended">
         <xpath>Defs/ThingDef[defName="GeothermalGenerator"]</xpath>
         <value>
-            <thingClass>SK.Building_GeothermalPlant</thingClass>
             <graphicData>
                 <texPath>Things/Building/Power/GeothermalPlant/GeothermalPlant_off</texPath>
                 <graphicClass>Graphic_Single</graphicClass>
@@ -510,7 +536,16 @@
                 <Mechanism>8</Mechanism>
             </costList>
             <constructEffect IsNull="true"/>
-            <comps>
+            <comps DeepReplace="true">
+                <li Class="SK.CompProperties_AnimatedGraphic">
+                    <layers>
+                        <li>
+                            <framePath>Things/Building/Power/GeothermalPlant/GeothermalPlant_anim</framePath>
+                            <frameCount>4</frameCount>
+                            <ticksPerFrame>6</ticksPerFrame>
+                        </li>
+                    </layers>
+                </li>
                 <li Class="SK.CompProperties_IdlePower">
                     <compClass>CompPowerPlantSteam</compClass>
                     <basePowerConsumption>-5000</basePowerConsumption>
@@ -553,7 +588,7 @@
                 <Mechanism>4</Mechanism>
             </costList>
             <constructEffect IsNull="true"/>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_IdlePower">
                     <compClass>CompPowerPlantWater</compClass>
                     <basePowerConsumption>-1000</basePowerConsumption>

@@ -41,7 +41,7 @@
             </statBases>
             <minifiedDef>MinifiedThing</minifiedDef>
             <tickerType>Normal</tickerType>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_IdlePower">
                     <shortCircuitInRain>true</shortCircuitInRain>
                     <basePowerConsumption>350</basePowerConsumption>
@@ -78,17 +78,11 @@
         </value>
     </Operation>
 
-    <Operation Class="PatchOperationAttributeSet">
-        <xpath>Defs/ThingDef[defName="ElectricSmelter"]</xpath>
-        <attribute>Class</attribute>
-        <value>SK.ThingDef_AnimatedWorktable</value>
-    </Operation>
-
     <Operation Class="SK.PatchOperationReplaceExtended">
         <xpath>Defs/ThingDef[defName="ElectricSmelter"]</xpath>
         <value>
             <label>electric smelting furnace</label>
-            <thingClass>SK.Building_AnimatedWorktable</thingClass>
+            <thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
             <description>A furnace used for smelting more advanced metal ores, slag, and sand into metal alloys and silicon-based alloys. Can make metal cans and produce charcoal from logs. Requires power.</description>
             <drawerType>MapMeshAndRealTime</drawerType>
             <graphicData>
@@ -142,7 +136,7 @@
                 <li>SmeltOrDestroyThing</li>
             </recipes>
             <tickerType>Normal</tickerType>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_IdlePower">
                     <basePowerConsumption>950</basePowerConsumption>
                     <shortCircuitInRain>true</shortCircuitInRain>
@@ -226,7 +220,7 @@
             </statBases>
             <minifiedDef>MinifiedThing</minifiedDef>
             <tickerType>Normal</tickerType>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_IdlePower">
                     <shortCircuitInRain>true</shortCircuitInRain>
                     <basePowerConsumption>700</basePowerConsumption>
@@ -264,16 +258,10 @@
         </value>
     </Operation>
 
-    <Operation Class="PatchOperationAttributeSet">
-        <xpath>Defs/ThingDef[defName="ElectricSmithy"]</xpath>
-        <attribute>Class</attribute>
-        <value>SK.ThingDef_AnimatedWorktable</value>
-    </Operation>
-
     <Operation Class="SK.PatchOperationReplaceExtended">
         <xpath>Defs/ThingDef[defName="ElectricSmithy"]</xpath>
         <value>
-            <thingClass>SK.Building_AnimatedWorktable</thingClass>
+            <thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
             <description>A smithing table equipped for basic weapon and protective apparel production. Requires power.</description>
             <drawerType>MapMeshAndRealTime</drawerType>
             <graphicData>
@@ -316,7 +304,7 @@
                 <heatPerTickWhileWorking>1.1</heatPerTickWhileWorking>
             </building>
             <tickerType>Normal</tickerType>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_IdlePower">
                     <shortCircuitInRain>true</shortCircuitInRain>
                     <basePowerConsumption>400</basePowerConsumption>
@@ -376,7 +364,7 @@
                 <Cleanliness>-15</Cleanliness>
             </statBases>
             <tickerType>Rare</tickerType>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="CompProperties_Forbiddable" />
                 <li Class="CompProperties_Flickable" />
                 <li Class="SK.CompProperties_IdlePower">
@@ -427,7 +415,7 @@
                 <ElectronicComponents>5</ElectronicComponents>
                 <Mechanism>8</Mechanism>
             </costList>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_IdlePower">
                     <basePowerConsumption>900</basePowerConsumption>
                     <shortCircuitInRain>true</shortCircuitInRain>
@@ -453,7 +441,7 @@
         <value>
             <pathCost>50</pathCost>
             <label>crematorium</label>
-            <thingClass>SK.Building_Crematorium</thingClass>
+            <thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
             <description>Cremates corpses, apparel or various resources into ashes. Requires power.</description>
             <drawerType>MapMeshAndRealTime</drawerType>
             <graphicData>
@@ -498,7 +486,18 @@
                 <li>BurnWeapon</li>
             </recipes>
             <tickerType>Normal</tickerType>
-            <comps>
+            <comps DeepReplace="true">
+                <li Class="SK.CompProperties_AnimatedGraphic">
+                    <onlyWhenInteracting>true</onlyWhenInteracting>
+                    <layers>
+                        <li>
+                            <framePath>Things/Building/Production/Crematorium/Crematorium_anim</framePath>
+                            <frameCount>6</frameCount>
+                            <ticksPerFrame>7</ticksPerFrame>
+                            <mode>PingPong</mode>
+                        </li>
+                    </layers>
+                </li>
                 <li Class="CompProperties_Flickable" />
                 <li Class="SK.CompProperties_IdlePower">
                     <basePowerConsumption>650</basePowerConsumption>

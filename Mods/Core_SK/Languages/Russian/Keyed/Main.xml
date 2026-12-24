@@ -595,13 +595,19 @@
   <PassionLabel>(Отлично)</PassionLabel>
 
   <!-- IonSatelliteBroadcaster -->
-  <supervize_sientist_IC>У контроллера ионного спутника нет ученого-смотрителя (требуется навык исследования 10).</supervize_sientist_IC>
-  <supervize_controller_IC>У контроллера ионного спутника нет смотрителя.</supervize_controller_IC>
-  <controller_not_ready_IC>Контроллер ионного спутника не установил связь.</controller_not_ready_IC>
-  <CommunicationSetup_IC>Установка связи: </CommunicationSetup_IC>
-  <Connection_IC>Связь: </Connection_IC>
-  <Connecting_IC>подключение</Connecting_IC>
-  <Connected_IC>установлена</Connected_IC>
+  <IonBroadcaster.NotReady>Ионный спутник не готов к удару.</IonBroadcaster.NotReady>
+  <IonBroadcaster.TargetFogged>Нельзя нацелиться на неразведанную область.</IonBroadcaster.TargetFogged>
+  <IonBroadcaster.NoSupervisor>Чтобы навести ионный спутник, у передатчика нужен смотритель.</IonBroadcaster.NoSupervisor>
+  <IonBroadcaster.SupervisorUnskilled>Смотрителю нужен навык «{0}» не ниже {1}.</IonBroadcaster.SupervisorUnskilled>
+  <IonBroadcaster.Link>Связь со спутником: {0}</IonBroadcaster.Link>
+  <IonBroadcaster.LinkProgress>Установка связи: {0}</IonBroadcaster.LinkProgress>
+  <IonBroadcaster.Offline>отключена</IonBroadcaster.Offline>
+  <IonBroadcaster.Connecting>устанавливается</IonBroadcaster.Connecting>
+  <IonBroadcaster.Connected>установлена</IonBroadcaster.Connected>
+  <IonBroadcaster.Channeling>наведение</IonBroadcaster.Channeling>
+  <IonBroadcaster.Supervisor>Смотритель: {0}</IonBroadcaster.Supervisor>
+  <IonBroadcaster.SupervisorNone>Смотритель: нет</IonBroadcaster.SupervisorNone>
+  <IonBroadcaster.SupervisorUnskilledInspect>Смотритель: {0} (нужен навык «{1}» не ниже {2})</IonBroadcaster.SupervisorUnskilledInspect>
 
   <!-- NoMoreThanOne -->
   <NoMoreThanOne>Нельзя построить большего одного на локацию.</NoMoreThanOne>
@@ -620,6 +626,12 @@
   <LightOn>Свет: Включено</LightOn>
   <LightOff>Свет: Выключено</LightOff>
   <SwitchMode>Режим работы.</SwitchMode>
+  <SK_TreeLights_Standart>Гирлянда: по очереди</SK_TreeLights_Standart>
+  <SK_TreeLights_Revert>Гирлянда: туда и обратно</SK_TreeLights_Revert>
+  <SK_TreeLights_Random>Гирлянда: случайно</SK_TreeLights_Random>
+  <SK_TreeLights_RandomLong>Гирлянда: случайно, медленно</SK_TreeLights_RandomLong>
+  <SK_TreeLights_RandomCycle>Гирлянда: смена режимов</SK_TreeLights_RandomCycle>
+  <SK_TreeLights_LongRandomCycle>Гирлянда: медленная смена режимов</SK_TreeLights_LongRandomCycle>
 
   <!-- Tent -->
   <RepTent>Ремонт палатки</RepTent>
@@ -697,114 +709,70 @@
 
   <SkyFallRefugeePodCrash>Вы обнаружили разбившийся аварийный блок космического корабля.\n\nПохоже это один из наших!</SkyFallRefugeePodCrash>
 
-
   <!-- Terraformer -->
-  <studyreport>### Отчет исследования ###\n\nОбъект исследования: странный артефакт механоидов.\n\n- Дислокация артефакта: </studyreport>
-  <observation>\n- Наблюдения:\n  1. У артефакта имеется подземная часть.\n  2. Несколько пилонов были развернуты около объекта.\n  3. Похоже, артефакт искусственно генерирует вокруг себя небольшие смерчи и грозы.\n\n- Выводы:\n  1. Мы назовем это устройство - терраформер механоидов.\n  2. Его цель - изменить и подготовить поверхность планеты к крупномасштабному вторжению.\n- Реккомендации:\n  1. Действовать с *предельной* осторожностью при любом взаимодействии с артефактом! \n  2. Приоритет - деактивация центрального маяка для предотвращения вторжения. \n  3. Рассмотреть альтернативные пути электроснабжения от энергии искусственных гроз и смерчей.\n  4. Дальнейшие исследования могут помочь нам понять, как можно использовать генерируемые артефактом явления для пользы колонии.\n</observation>
-  <Studyreportrec>Отчет исследования</Studyreportrec>
-  <Extractionprogress>Прогресс извлечения</Extractionprogress>
-  <Reroutingprogress>Прогресс перенаправления</Reroutingprogress>
-  <paused>(пауза)</paused>
-  <Studyprogress>Прогресс исследования</Studyprogress>
-  <Displaystudyreport>Показать отчет исследования</Displaystudyreport>
-  <Pauseweathercontrollerextraction>Остановить извлечения погодного контроллера</Pauseweathercontrollerextraction>
-  <Disablebeacon>Отключить маяк</Disablebeacon>
-  <Extractweathercontroller>Извлечь погодный контроллер</Extractweathercontroller>
-  <noskill> недостаточно развит навык для извлечения погодного контроллера терраформера (навык исседования: </noskill>
-  <request> необходим).</request>
-  <Reroutepowernetwork>Перенаправить энерго-сеть</Reroutepowernetwork>
-  <Pausepowerrerouting>Остановить перенаправление энерго-сети</Pausepowerrerouting>
-  <noskill_net> недостаточно развит навык для перенаправления энерго-сети терраформера (навык исседования: </noskill_net>
-  <request_net> необходим).</request_net>
-  <Extractweathercontroller_2> 2) Извлечь погодный контроллер</Extractweathercontroller_2>
-  <noskilk_ext> недостаточно развит навык для извлечения погодного контроллера терраформера (навык исседования: </noskilk_ext>
-  <request_ext> необходим).</request_ext>
-  <reroute_power>1) Перенаправить энерго-сеть</reroute_power>
-  <noskill_rer> недостаточно развит навык для перенаправления энерго-сети терраформера (навык исседования: </noskill_rer>
-  <request_rer> необходим).</request_rer>
-  <Startstudy>Начать исследование</Startstudy>
-  <Pausestudy>Остановить исследование</Pausestudy>
-  <noskill_study> недостаточно развит навык для изучения странного артефакта (навык исседования: </noskill_study>
-  <request_study> необходим).</request_study>
-  <Scoutstrangeartifact>Разведать странный артефакт</Scoutstrangeartifact>
-  <Securestrangeartifact>Обезопасить странный артефакт</Securestrangeartifact>
-  <Cannot_use_incapacitated>Невозможно использовать (выведено из строя)</Cannot_use_incapacitated>
-  <!-- После кэннот юз в скобочках слово должно быть -->
-  <Cannot_use_reserved>Невозможно использовать (зарезерировано)</Cannot_use_reserved>
-  <Cannot_use_no_path>Невозможно использовать (нет прохода)</Cannot_use_no_path>
-  <attack>Похоже, атаковать артефакт было плохой идеей. Вы засекли исходящий от него сигнал бедствия.\nЧто бы это ни было - ничего хорошего это не предвещает...</attack>
-  <Invasion>Вторжение</Invasion>
-  <Before_extraction>Перед извлечением ядра терраформера, его ИИ каким-то чудом распознал Ваши бренные попытки его отключения.\nИ у него было достаточно времени послать сигнал бедствия. Будьте готовы столкнуться с приближающейся группой охраны терраформера..</Before_extraction>
-  <ResearchSkywrathController>Исследовать "Гнев неба"</ResearchSkywrathController>
-  <Extraction>Извлечение</Extraction>
-  <success_extract>Вам удалось удачно извлечь погодный контроллер из терраформера механоидов.\n\nТеперь Вы можете построить собственный терраформер и обрушить "Гнев неба" на головы своих врагов.</success_extract>
-  <Rerouting>Перенаправление</Rerouting>
-  <success_reroute>Вам удалось удачно перенаправить энерго-сеть терраформера механоидов.\n\nНе забывайте, что Вам потребуются батареи для аккумулирования чистой энергии от гроз и смерчей.</success_reroute>
-  <invaders>ВНИМАНИЕ! Вторжение механоидов началось. Этот мир вскоре превратится в новый рой механоидов!</invaders>
-  <strange_thing>Вы засекли странный объект, падющий с орбиты. Он явно больше обычной спасательной капсулы или грузового контейнера, а стандартный сигнал бедствия Федерации отсутствует.\nВам следует отправить кого-нибудь на разведку, но будьте осторожны! От всего этого просто несет технологиями механоидов...</strange_thing>
-  <Artifact>Артефакт</Artifact>
-  <some_knowledge>имеет некоторые знания о инопланетных технологиях, но</some_knowledge>
-  <terr_beacon> все еще не может правильно отключить маяк терраформера.\n\nБудьте готовы столкнуться с приближающейся группой охраны терраформера.</terr_beacon>
-  <success_disabling>удачно обезвреживает маяк терраформера!\n\nТеперь никакой угрозы он не представляет.</success_disabling>
-  <alien_about> не особо силен в инопланетных технологиях, </alien_about>
-  <Evenif>Даже если</Evenif>
-  <Beacondisabled>Маяк деактивирован!</Beacondisabled>
-  <real_crack> является профи в инопланетных технологиях. Деактиващия маяка терраформера была просто еще одной игрой для</real_crack>
-  <no_fear>\n\nТеперь никакой угрозы он не представляет.</no_fear>
-  <try_to_disable>патается деактивировать маяк терраформера, но уровень технологии не достаточен</try_to_disable>
-  <bigpassion> настоящая страсть... </bigpassion>
-  <button_press>просто нажимает на все кнопки подряд, попутно оповещая все ближайшие шаттлы механоидов.\n\nБудьте готовы к визиту гадких и подлых полчишь механоидов из всех ближайших роев!</button_press>
-  <he>он</he>
-  <his>его</his>
-  <him>ему</him>
-  <she>она</she>
-  <her>её</her>
-  <it>существу</it>
-  <its>существу</its>
-  <Droppods>Капсулы</Droppods>
-  <hear> слышит громкий звук приближающихся капсул.\n\n Вам следует обратить внимание, что </hear>
-  <strange_building> как только начинает взаимодействие со странным объектом и </strange_building>
-  <to_safety> нужно укрыться... и быстро!\n</to_safety>
-  <Artifactsecured>Артефакт обезврежен</Artifactsecured>
-  <secure_artifact>Вы обезвредили странную постройку.\n\nТеперь можно сказать с уверенностью только одно: это устройство механоидов.\nКак и всегда, при контакте с технологиями механоидов, будьте предельно аккуратны. Вам следует хорошенько подготовиться..к чему угодно...\n</secure_artifact>
-  <Mechanoidterraformer>Терраформер механоидов</Mechanoidterraformer>
-  <Researcher>\nИсследователь: </Researcher>
-  <repstudy> отчет довольно тревожный!\n\n### Заметки ###\n\nДата: </repstudy>
-  <finish_study> завершает исследование странного артефакта. </finish_study>
-  <Hurtinglanding>Крушение</Hurtinglanding>
-  <isalreadysixfeetunderRIP>вбит в землю на 6 футов... и могилу копать не надо</isalreadysixfeetunderRIP>
-  <Dontbotherlookingfor>'. Не беспокойтесь о</Dontbotherlookingfor>
-  <Poorrr>- Бедняга </Poorrr>
-  <strange_building_crash>Эта странная конструкция уничтожила все в месте своего крушения.</strange_building_crash>
-  <things_fall>Следующие объекты уничтожены:</things_fall>
-  <Mech_drop>Терраформер механоидов пробил крышу в </Mech_drop>
+  <Terraformer.Label>терраформер механоидов</Terraformer.Label>
+  <Terraformer.ArtifactLetter>Странный артефакт</Terraformer.ArtifactLetter>
+  <Terraformer.ArtifactArrived>Вы засекли странный объект, падающий с неба. Он намного больше спасательной капсулы и не передаёт стандартный сигнал бедствия торговой федерации.\n\nОтправьте кого-нибудь на разведку, но будьте осторожны: от него так и веет технологиями механоидов...</Terraformer.ArtifactArrived>
+  <Terraformer.CrushedLetter>Раздавлено артефактом</Terraformer.CrushedLetter>
+  <Terraformer.Crushed>При падении эта странная постройка раздавила всё, что было под ней.\n\nУничтожено:</Terraformer.Crushed>
+  <Terraformer.CrushedPawn>Бедняга {PAWN_labelShort}. Можете не искать, {PAWN_gender ? он : она} уже на два метра под землёй. Покойся с миром.</Terraformer.CrushedPawn>
+  <Terraformer.DropPodsLetter>Десантные капсулы</Terraformer.DropPodsLetter>
+  <Terraformer.DropPods>{PAWN_nameDef} {PAWN_gender ? подходил : подходила} к странной постройке, когда {PAWN_gender ? услышал : услышала} громкий шум приближающихся десантных капсул.\n\nУводите {PAWN_gender ? его : её} в безопасное место, и побыстрее!</Terraformer.DropPods>
+  <Terraformer.SecuredLetter>Артефакт обезопасен</Terraformer.SecuredLetter>
+  <Terraformer.Secured>Вы обезопасили странную постройку.\n\nТеперь ясно одно: это устройство механоидов. Как всегда с технологиями механоидов, будьте предельно осторожны и готовьтесь к чему угодно...</Terraformer.Secured>
+  <Terraformer.StudyReportLetter>Отчёт об исследовании</Terraformer.StudyReportLetter>
+  <Terraformer.StudyFinished>{PAWN_nameDef} {PAWN_gender ? закончил : закончила} изучение странного артефакта. Отчёт весьма тревожный!\n\n### Сведения об исследовании ###\n\nДата: {DATE}\nИсследователь: {PAWN_nameFull}</Terraformer.StudyFinished>
+  <Terraformer.StudyReport>### Отчёт об исследовании ###\n\nОбъект исследования: странный артефакт механоидов\n\n- Местоположение артефакта: {0}\n\n- Наблюдения:\n  1. Артефакт развернул подземный фундамент.\n  2. Рядом с основной конструкцией возведены пилоны.\n  3. Похоже, артефакт создаёт мощные искусственные грозы.\n\n- Выводы:\n  1. Судя по всему, это устройство — терраформер механоидов.\n  2. Его цель — изменить поверхность планеты, готовя крупномасштабное вторжение.\n\n- Рекомендации:\n  1. Действовать с *предельной* осторожностью при любом взаимодействии с артефактом!\n  2. Отключить его маяк нужно в первую очередь, чтобы предотвратить вторжение.\n  3. Рассмотреть возможность перенаправить энергию, которую дают искусственные грозы.\n  4. Дальнейшие исследования могут позволить использовать эти искусственные грозы.</Terraformer.StudyReport>
+  <Terraformer.InvasionLetter>Вторжение механоидов</Terraformer.InvasionLetter>
+  <Terraformer.Invasion>Внимание! Вторжение механоидов началось. Скоро этот мир станет новым ульем механоидов!</Terraformer.Invasion>
+  <Terraformer.Attacked>Похоже, атаковать артефакт было плохой идеей. Вы засекли исходящий от него сигнал бедствия.\nЧто бы это ни было, ничего хорошего это не предвещает...</Terraformer.Attacked>
+  <Terraformer.ExtractionDetected>Перед извлечением ИИ терраформера механоидов каким-то образом распознал ваши попытки его отключить и успел послать сигнал бедствия.\n\nГотовьтесь встретить приближающийся отряд охраны терраформера.</Terraformer.ExtractionDetected>
+  <Terraformer.BeaconDisabledLetter>Маяк отключён</Terraformer.BeaconDisabledLetter>
+  <Terraformer.BeaconUnskilled>{PAWN_nameDef} {PAWN_gender ? пытался : пыталась} отключить маяк терраформера, но технологии явно не {PAWN_gender ? его : её} конёк... В итоге {PAWN_gender ? он : она} просто {PAWN_gender ? нажал : нажала} все кнопки подряд, заодно оповестив все корабли механоидов поблизости.\n\nГотовьтесь к визиту многочисленных и злобных гостей из ближайших ульев механоидов!</Terraformer.BeaconUnskilled>
+  <Terraformer.BeaconFailed>{PAWN_nameDef} кое-что смыслит в инопланетных технологиях, но всё же не {PAWN_gender ? смог : смогла} как следует отключить маяк терраформера.\n\nГотовьтесь встретить приближающийся отряд охраны терраформера.</Terraformer.BeaconFailed>
+  <Terraformer.BeaconExpert>{PAWN_nameDef} — настоящий знаток инопланетных технологий — отключить маяк терраформера оказалось детской забавой.\n\nТерраформер больше не представляет угрозы.</Terraformer.BeaconExpert>
+  <Terraformer.BeaconDisabled>Хотя {PAWN_nameDef} не лучший знаток инопланетных технологий, {PAWN_gender ? он : она} всё же {PAWN_gender ? сумел : сумела} отключить маяк терраформера!\n\nТерраформер больше не представляет угрозы.</Terraformer.BeaconDisabled>
+  <Terraformer.ReroutedLetter>Энергосеть перенаправлена</Terraformer.ReroutedLetter>
+  <Terraformer.Rerouted>Вы перенаправили энергосеть терраформера механоидов.\n\nНе забудьте про аккумуляторы: они нужны, чтобы запасать короткие всплески энергии во время гроз.</Terraformer.Rerouted>
+  <Terraformer.ExtractedLetter>Погодный контроллер извлечён</Terraformer.ExtractedLetter>
+  <Terraformer.Extracted>Вы извлекли погодный контроллер из терраформера механоидов.\n\nТеперь вы можете построить собственный контроллер «Гнева неба» и обрушить гнев небес на своих врагов.</Terraformer.Extracted>
+  <Terraformer.CannotUseIncapacitated>Невозможно использовать: недееспособность</Terraformer.CannotUseIncapacitated>
+  <Terraformer.Scout>Разведать странный артефакт</Terraformer.Scout>
+  <Terraformer.Secure>Обезопасить странный артефакт</Terraformer.Secure>
+  <Terraformer.Study>Изучить странный артефакт</Terraformer.Study>
+  <Terraformer.PauseStudy>Приостановить изучение</Terraformer.PauseStudy>
+  <Terraformer.ChooseReroute>Перенаправить энергосеть (терраформер останется)</Terraformer.ChooseReroute>
+  <Terraformer.ChooseExtract>Извлечь погодный контроллер (терраформер будет уничтожен)</Terraformer.ChooseExtract>
+  <Terraformer.ReroutePower>Перенаправить энергосеть</Terraformer.ReroutePower>
+  <Terraformer.PauseRerouting>Приостановить перенаправление энергосети</Terraformer.PauseRerouting>
+  <Terraformer.ExtractController>Извлечь погодный контроллер</Terraformer.ExtractController>
+  <Terraformer.PauseExtraction>Приостановить извлечение погодного контроллера</Terraformer.PauseExtraction>
+  <Terraformer.DisableBeacon>Отключить маяк</Terraformer.DisableBeacon>
+  <Terraformer.NotSkilled>{PAWN_nameDef} — нужен навык «{SKILL}» не ниже {LEVEL}.</Terraformer.NotSkilled>
+  <Terraformer.ShowStudyReport>Показать отчёт об исследовании</Terraformer.ShowStudyReport>
+  <Terraformer.ShowStudyReportDesc>Ещё раз показать отчёт об изучении странного артефакта.</Terraformer.ShowStudyReportDesc>
+  <Terraformer.StudyProgress>Прогресс изучения: {0}</Terraformer.StudyProgress>
+  <Terraformer.RerouteProgress>Прогресс перенаправления: {0}</Terraformer.RerouteProgress>
+  <Terraformer.ExtractionProgress>Прогресс извлечения: {0}</Terraformer.ExtractionProgress>
+  <Terraformer.ReroutingGerund>перенаправлять энергосеть</Terraformer.ReroutingGerund>
+  <Terraformer.ExtractingGerund>извлекать погодный контроллер</Terraformer.ExtractingGerund>
 
   <!-- Skywrath controller -->
-  <Skywrath.ChangeModeDesc>Переключить режим «Гнева неба» между грозой и смерчами</Skywrath.ChangeModeDesc>
-  <Skywrath.ChangeModeLbl>Сменить режим</Skywrath.ChangeModeLbl>
-  <offline>выключен</offline>
-  <charging>заряжается</charging>
-  <ready>готов</ready>
-  <channeling>направляет</channeling>
-  <Supervizor_none>Смотритель: нет</Supervizor_none>
-  <Supervizor>Смотритель: </Supervizor>
-  <Supervizor_sientist>Смотритель: (требуется компетентный исследователь, минимальный уровень навыка исследования 10)</Supervizor_sientist>
-  <Charge_progress>Прогресс зарядки: </Charge_progress>
-  <MT_State>Состояние: </MT_State>
-  <Connect_r_s>Подключение степень/на хранении: </Connect_r_s>
-  <Powerneeded>Требуется энергии: </Powerneeded>
-  <supervize_sientist>У контроллера "Гнева небес" нет ученого-смотрителя (требуется навык исследования 10).</supervize_sientist>
-  <supervize_controller>У контроллера "Гнева небес" нет смотрителя.</supervize_controller>
-  <controller_not_ready>Контроллер "Гнева небес" не готов.</controller_not_ready>
-  <cannot_target>Невозможно указать затуманенную область.</cannot_target>
-  <idlestate>бездействующий</idlestate>
-  <landingstate>установка</landingstate>
-  <DeployingPylon>установка пилона</DeployingPylon>
-  <StartingGenerator>запуск генератора</StartingGenerator>
-  <HarnessingPower>использование энергии</HarnessingPower>
-  <StoppingGenerator>остановка генератора</StoppingGenerator>
-  <DeployingLightTurrets>развертывание легкой турели</DeployingLightTurrets>
-  <DeployingHeavyTurrets>развертывание тяжелой турели</DeployingHeavyTurrets>
+  <Skywrath.NotReady>Контроллер «Гнева неба» не готов.</Skywrath.NotReady>
+  <Skywrath.TargetFogged>Нельзя нацелиться на неразведанную область.</Skywrath.TargetFogged>
+  <Skywrath.NoSupervisor>Чтобы навести «Гнев неба», у контроллера нужен смотритель.</Skywrath.NoSupervisor>
+  <Skywrath.SupervisorUnskilled>Смотрителю нужен навык «{0}» не ниже {1}.</Skywrath.SupervisorUnskilled>
+  <Skywrath.State>Состояние: {0}</Skywrath.State>
+  <Skywrath.ChargeProgress>Заряд: {0}</Skywrath.ChargeProgress>
+  <Skywrath.Offline>выключен</Skywrath.Offline>
+  <Skywrath.Charging>заряжается</Skywrath.Charging>
+  <Skywrath.Ready>готов</Skywrath.Ready>
+  <Skywrath.Channeling>наведение</Skywrath.Channeling>
+  <Skywrath.Supervisor>Смотритель: {0}</Skywrath.Supervisor>
+  <Skywrath.SupervisorNone>Смотритель: нет</Skywrath.SupervisorNone>
+  <Skywrath.SupervisorUnskilledInspect>Смотритель: {0} (нужен навык «{1}» не ниже {2})</Skywrath.SupervisorUnskilledInspect>
+  <Skywrath.ChangeMode>Сменить режим</Skywrath.ChangeMode>
+  <Skywrath.ChangeModeDesc>Переключить режим «Гнева неба» между грозой и смерчами.</Skywrath.ChangeModeDesc>
 
   <!-- Alerts -->
 

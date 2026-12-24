@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="ChemfuelHopperBase"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>RuggedMetallic</li>
+			</stuffCategories>
+			<costStuffCount>25</costStuffCount>
+			<costList>
+				<ComponentIndustrial>5</ComponentIndustrial>
+			</costList>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="ChemfuelHopperBase"]/constructEffect</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ChemfuelHopper"]</xpath>
+		<value>
+			<researchPrerequisites>
+				<li>Oil_Industry_C2</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="ChemfuelSiphon"]</xpath>
+		<value>
+			<researchPrerequisites>
+				<li>Oil_Industry_C2</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="RefineryLoadingBay"]</xpath>
+		<value>
+			<thingClass>AdaptiveStorage.ThingClass</thingClass>
+			<drawerType>MapMeshAndRealTime</drawerType>
+			<building>
+				<blueprintClass>Blueprint_Storage</blueprintClass>
+				<maxItemsInCell>4</maxItemsInCell>
+				<fixedStorageSettings>
+					<filter>
+						<thingDefs>
+							<li>Napalm</li>
+							<li>Polymers</li>
+							<li>Paraffins</li>
+							<li>Sulphates</li>
+							<li>SyntheticAmmonia</li>
+							<li>Neutroamine</li>
+							<li>Synthread</li>
+							<li>Hyperweave</li>
+						</thingDefs>
+					</filter>
+				</fixedStorageSettings>
+				<defaultStorageSettings>
+					<filter>
+						<thingDefs>
+							<li>Napalm</li>
+							<li>Polymers</li>
+							<li>Paraffins</li>
+							<li>Sulphates</li>
+							<li>SyntheticAmmonia</li>
+							<li>Neutroamine</li>
+							<li>Synthread</li>
+							<li>Hyperweave</li>
+						</thingDefs>
+					</filter>
+					<priority>Low</priority>
+				</defaultStorageSettings>
+			</building>
+			<researchPrerequisites>
+				<li>Oil_Industry_C3</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[@Name="RefineryBase"]</xpath>
+		<value>
+			<comps DeepReplace="true">
+				<li Class="CompProperties_Flickable" />
+				<li Class="CompProperties_Breakdownable" />
+				<li Class="CompProperties_HeatPusher">
+					<compClass>CompHeatPusherPowered</compClass>
+					<heatPerSecond>6</heatPerSecond>
+				</li>
+				<li Class="CompProperties_Explosive">
+					<explosiveRadius>8</explosiveRadius>
+					<explosiveDamageType>Flame</explosiveDamageType>
+					<destroyThingOnExplosionSize>2</destroyThingOnExplosionSize>
+					<startWickHitPointsPercent>0.333</startWickHitPointsPercent>
+					<preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+					<preExplosionSpawnChance>1</preExplosionSpawnChance>
+					<wickTicks>
+						<min>70</min>
+						<max>150</max>
+					</wickTicks>
+				</li>
+			</comps>
+			<building>
+				<ai_chillDestination>false</ai_chillDestination>
+				<relatedBuildCommands>
+					<li>RefineryLoadingBay</li>
+				</relatedBuildCommands>
+			</building>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="NapalmRefiner"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+			<costStuffCount>150</costStuffCount>
+			<costList>
+				<ComponentIndustrial>12</ComponentIndustrial>
+				<ElectronicComponents>2</ElectronicComponents>
+				<Mechanism>5</Mechanism>
+			</costList>
+			<comps>
+				<li Class="CompProperties_Power">
+					<compClass>CompPowerTrader</compClass>
+					<basePowerConsumption>1000</basePowerConsumption>
+				</li>
+				<li Class="Rimefeller.CompProperties_Refinery">
+					<compClass>Rimefeller.CompRefineryNapalm</compClass>
+					<Product>Napalm</Product>
+					<StackSize>10</StackSize>
+					<BufferSize>80</BufferSize>
+					<ConsumeRate>2.5</ConsumeRate>
+				</li>
+			</comps>
+			<researchPrerequisites>
+				<li>Oil_Industry_C3</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="SynthreadRefiner"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>RuggedMetallic</li>
+			</stuffCategories>
+			<costStuffCount>150</costStuffCount>
+			<costList>
+				<ComponentIndustrial>20</ComponentIndustrial>
+				<Electronics>1</Electronics>
+				<Mechanism>10</Mechanism>
+				<Rubber>30</Rubber>
+			</costList>
+			<comps>
+				<li Class="CompProperties_Power">
+					<compClass>CompPowerTrader</compClass>
+					<basePowerConsumption>1000</basePowerConsumption>
+				</li>
+				<li Class="Rimefeller.CompProperties_Refinery">
+					<compClass>Rimefeller.CompRefineryThreader</compClass>
+					<Product>Synthread</Product>
+					<StackSize>2</StackSize>
+					<BufferSize>100</BufferSize>
+					<ConsumeRate>1.5</ConsumeRate>
+				</li>
+			</comps>
+			<researchPrerequisites>
+				<li>AdvancedFabrication</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="HyperweaveRefiner"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>RuggedMetallic</li>
+			</stuffCategories>
+			<costStuffCount>150</costStuffCount>
+			<costList>
+				<ComponentSpacer>5</ComponentSpacer>
+				<Rubber>30</Rubber>
+				<Electronics>5</Electronics>
+				<AdvMechanism>3</AdvMechanism>
+			</costList>
+			<comps>
+				<li Class="CompProperties_Power">
+					<compClass>CompPowerTrader</compClass>
+					<basePowerConsumption>3000</basePowerConsumption>
+				</li>
+				<li Class="Rimefeller.CompProperties_Refinery">
+					<compClass>Rimefeller.CompRefineryThreader</compClass>
+					<Product>Hyperweave</Product>
+					<StackSize>2</StackSize>
+					<BufferSize>120</BufferSize>
+					<ConsumeRate>1.5</ConsumeRate>
+				</li>
+			</comps>
+			<researchPrerequisites>
+				<li>Apparel_D1</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="NeutroamineRefiner"]</xpath>
+		<value>
+			<stuffCategories>
+				<li>RuggedMetallic</li>
+			</stuffCategories>
+			<costStuffCount>160</costStuffCount>
+			<costList>
+				<SyntheticFibers>25</SyntheticFibers>
+				<Glass>25</Glass>
+				<Electronics>15</Electronics>
+				<ComponentSpacer>5</ComponentSpacer>
+			</costList>
+			<comps>
+				<li Class="CompProperties_Power">
+					<compClass>CompPowerTrader</compClass>
+					<basePowerConsumption>2500</basePowerConsumption>
+				</li>
+				<li Class="Rimefeller.CompProperties_Refinery">
+					<compClass>Rimefeller.CompRefineryNeutro</compClass>
+					<Product>Neutroamine</Product>
+					<StackSize>1</StackSize>
+					<BufferSize>25</BufferSize>
+					<ConsumeRate>0.6</ConsumeRate>
+				</li>
+			</comps>
+			<researchPrerequisites>
+				<li>Oil_Industry_D1</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+</Patch>

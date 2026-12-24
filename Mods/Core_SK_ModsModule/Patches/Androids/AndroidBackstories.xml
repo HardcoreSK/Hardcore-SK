@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Androids</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationRemove">
+                    <xpath>Defs/FactionDef[defName="ChjAndroidEnclave" or defName="ChjPlayerAndroidColony"]/backstoryCategories</xpath>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/FactionDef[defName="ChjPlayerAndroidColony"]</xpath>
+                    <value>
+                        <backstoryFilters>
+                            <li>
+                                <categories>
+                                    <li>Offworld</li>
+                                </categories>
+                            </li>
+                        </backstoryFilters>
+                    </value>
+                </li>
+                <li Class="PatchOperationRemove">
+                    <xpath>Defs/PawnKindDef[defName="ChjAndroidColonist" or defName="AndroidColonistSK"]/backstoryCategories</xpath>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/PawnKindDef[defName="ChjAndroidColonist" or defName="AndroidColonistSK"]</xpath>
+                    <value>
+                        <backstoryFiltersOverride>
+                            <li>
+                                <categories>
+                                    <li>ChjAndroid</li>
+                                </categories>
+                            </li>
+                        </backstoryFiltersOverride>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

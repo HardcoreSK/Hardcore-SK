@@ -158,6 +158,7 @@
             <li Class="SK.CompProperties_HeatPusherAdvanced">
                 <compClass>SK.CompHeatPusherAdvanced</compClass>
                 <heatPerSecond>12</heatPerSecond>
+                <maxHeatPerSecond>35</maxHeatPerSecond>
                 <heatPushMaxTemperature>35</heatPushMaxTemperature>
             </li>
             <li Class="SK.CompFueled_Properties">
@@ -296,6 +297,7 @@
             <li Class="SK.CompProperties_HeatPusherAdvanced">
                 <compClass>SK.CompHeatPusherAdvanced</compClass>
                 <heatPerSecond>14</heatPerSecond>
+                <maxHeatPerSecond>18</maxHeatPerSecond>
                 <heatPushMaxTemperature>18</heatPushMaxTemperature>
             </li>
             <li Class="CompProperties_Glower">
@@ -717,8 +719,18 @@
         <barScale>(1.0, 1.0)</barScale>
         <slotsCount>4</slotsCount>
         <comps>
-            <li Class="SK.CompProperties_WindMill">
-                <windMillFanTexPath>Things/Building/ProductionFood/Windmill/Windmill_Wing</windMillFanTexPath>
+            <li Class="SK.CompProperties_AnimatedGraphic">
+                <layers>
+                    <li>
+                        <framePath>Things/Building/ProductionFood/Windmill/Windmill_Wing</framePath>
+                        <frameCount>1</frameCount>
+                        <alwaysRunning>true</alwaysRunning>
+                        <spinSpeed>-1</spinSpeed>
+                        <maxWindSpeed>3</maxWindSpeed>
+                        <drawSize>(4, 4)</drawSize>
+                        <drawOffset>(0.02, 0.5, 0.58)</drawOffset>
+                    </li>
+                </layers>
             </li>
             <li Class="CompProperties_Flickable"/>
             <li Class="CompProperties_Breakdownable"/>
@@ -791,6 +803,7 @@
             <li Class="SK.CompProperties_HeatPusherAdvanced">
                 <compClass>SK.CompHeatPusherAdvanced</compClass>
                 <heatPerSecond>18</heatPerSecond>
+                <maxHeatPerSecond>24</maxHeatPerSecond>
                 <heatPushMaxTemperature>24</heatPushMaxTemperature>
             </li>
             <li Class="CompProperties_Glower">
@@ -799,7 +812,7 @@
             </li>
             <li Class="SK.CompFueled_Properties">
                 <operatingTemp>400</operatingTemp>
-                <fireDrawOffset>(0,0.1,0)</fireDrawOffset>
+                <fireDrawOffsetNorth>(0,0.1,0)</fireDrawOffsetNorth>
                 <fireDrawScale>0.7</fireDrawScale>
                 <smokeDrawOffset>(0,0,0.1)</smokeDrawOffset>
                 <fuelDrawOffset>(0,0,0.01)</fuelDrawOffset>

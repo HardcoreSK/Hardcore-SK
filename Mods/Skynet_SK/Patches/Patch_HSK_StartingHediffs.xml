@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/PawnKindDef[(race="SkynetInfiltrator" or race="SkynetAgent" or race="SkynetPrototypeTX") and not(@Abstract="True")]</xpath>
+		<value>
+			<startingHediffs>
+				<li>
+					<def>AndroidPassive</def>
+				</li>
+			</startingHediffs>
+		</value>
+	</Operation>
+
+</Patch>

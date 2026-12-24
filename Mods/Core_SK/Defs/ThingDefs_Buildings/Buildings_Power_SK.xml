@@ -302,7 +302,7 @@
 	<ThingDef ParentName="StandardBuilding">
 		<defName>AdvancedSolarGenerator</defName>
 		<label>advanced solar generator</label>
-		<thingClass>SK.Building_AdvSolarGenerator</thingClass>
+		<thingClass>Building</thingClass>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
 			<texPath>Things/Building/Power/Advanced_solarpanel/advSolarPanel_base</texPath>
@@ -340,6 +340,21 @@
 			<li>PlaceWorker_NotUnderRoof</li>
 		</placeWorkers>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/Advanced_solarpanel/advSolarPanel_base_On</framePath>
+						<frameCount>1</frameCount>
+						<state>Day</state>
+					</li>
+					<li>
+						<framePath>Things/Building/Power/Advanced_solarpanel/advSolarPanel_anim</framePath>
+						<frameCount>5</frameCount>
+						<mode>Driven</mode>
+						<drawOffset>(0,1,0)</drawOffset>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Power">
 				<compClass>SK.CompAdvPowerPlantSolar</compClass>
 				<basePowerConsumption>-1</basePowerConsumption>
@@ -452,7 +467,6 @@
 	<ThingDef ParentName="PowerFueled">
 		<defName>CoalPowerPlant</defName>
 		<label>coal power plant</label>
-		<thingClass>SK.Building_CoalPowerPlant</thingClass>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
 			<texPath>Things/Building/Power/CoalPowerPlant/Coalpowerplant</texPath>
@@ -487,6 +501,16 @@
 			<destroySound>BuildingDestroyed_Metal_Medium</destroySound>
 		</building>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/CoalPowerPlant/Coalpowerplant_fire</framePath>
+						<frameCount>7</frameCount>
+						<ticksPerFrame>12</ticksPerFrame>
+						<mode>PingPong</mode>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Flickable" />
 			<li Class="CompProperties_Breakdownable" />
 			<li Class="CompProperties_Power">
@@ -501,14 +525,15 @@
 			</li>
 			<li Class="SK.CompProperties_HeatPusherAdvanced">
 				<compClass>SK.CompHeatPusherAdvanced</compClass>
-				<heatPerSecond>35</heatPerSecond>
+				<heatPerSecond>70</heatPerSecond>
+				<maxHeatPerSecond>75</maxHeatPerSecond>
 				<heatPushMaxTemperature>75</heatPushMaxTemperature>
 			</li>
 			<li Class="SK.CompFueled_Properties">
 				<canAutoBurn>true</canAutoBurn>
 				<operatingTemp>1200</operatingTemp>
 				<drawfirefuel>false</drawfirefuel>
-				<smokeDrawOffset>(0.1,1.2,0.5)</smokeDrawOffset>
+				<smokeDrawOffset>(1,0,-0.5)</smokeDrawOffset>
 				<smokesize>1.9</smokesize>
 				<smoketype>black</smoketype>
 				<fuelCapacity>60</fuelCapacity>
@@ -677,6 +702,19 @@
 			<li>
 				<compClass>SK.HorizontalWindTurbine</compClass>
 			</li>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/HorizontalWindTurbine/HorizontalWindTurbineF1</framePath>
+						<frameCount>1</frameCount>
+						<idleFrame>1</idleFrame>
+						<spinSpeed>2</spinSpeed>
+						<maxWindSpeed>1.5</maxWindSpeed>
+						<drawOffset>(0, 1, 0)</drawOffset>
+						<useParentColor>false</useParentColor>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Breakdownable" />
 			<li Class="CompProperties_Flickable" />
 			<li Class="CompProperties_Stunnable">
@@ -731,6 +769,22 @@
 			<Microchips>6</Microchips>
 		</costList>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/Tesla/TeslaPP_work_anim</framePath>
+						<frameCount>10</frameCount>
+						<ticksPerFrame>6</ticksPerFrame>
+						<state>Working</state>
+					</li>
+					<li>
+						<framePath>Things/Building/Power/Tesla/TeslaPP_char_anim</framePath>
+						<frameCount>6</frameCount>
+						<ticksPerFrame>18</ticksPerFrame>
+						<state>Cooling</state>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerPlant</compClass>
 				<basePowerConsumption>1</basePowerConsumption>
@@ -793,6 +847,15 @@
 			<Microchips>5</Microchips>
 		</costList>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/PlasmaGeothermal/PlasmaGeothermal_anim</framePath>
+						<frameCount>6</frameCount>
+						<ticksPerFrame>3</ticksPerFrame>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Flickable" />
 			<li Class="CompProperties_Breakdownable" />
 			<li Class="CompProperties_Power">
@@ -805,7 +868,7 @@
 				<canAutoBurn>true</canAutoBurn>
 				<operatingTemp>3000</operatingTemp>
 				<drawfirefuel>false</drawfirefuel>
-				<smokeDrawOffset>(0,0,1.5)</smokeDrawOffset>
+				<smokeDrawOffset>(0,0,0)</smokeDrawOffset>
 				<smokesize>2.0</smokesize>
 				<fuelCapacity>100</fuelCapacity>
 				<burnFuelMultiplier>1</burnFuelMultiplier>
@@ -824,6 +887,7 @@
 			<li Class="SK.CompProperties_HeatPusherAdvanced">
 				<compClass>SK.CompHeatPusherAdvanced</compClass>
 				<heatPerSecond>40</heatPerSecond>
+				<maxHeatPerSecond>75</maxHeatPerSecond>
 				<heatPushMaxTemperature>75</heatPushMaxTemperature>
 			</li>
 			<li Class="CompProperties_Explosive">
@@ -891,6 +955,23 @@
 			<Microchips>2</Microchips>
 		</costList>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/PlasmaGen/PlasmaGen_on_charge</framePath>
+						<frameCount>4</frameCount>
+						<ticksPerFrame>4</ticksPerFrame>
+						<mode>PingPong</mode>
+						<state>Charging</state>
+					</li>
+					<li>
+						<framePath>Things/Building/Power/PlasmaGen/PlasmaGen_on_work</framePath>
+						<frameCount>12</frameCount>
+						<ticksPerFrame>16</ticksPerFrame>
+						<state>Working</state>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
 				<basePowerConsumption>1</basePowerConsumption>
@@ -963,6 +1044,20 @@
 			<Microchips>5</Microchips>
 		</costList>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/XenonIonTurbine/XenonIonTurbine_anim</framePath>
+						<frameCount>3</frameCount>
+						<ticksPerFrame>6</ticksPerFrame>
+					</li>
+					<li>
+						<framePath>Things/Building/Power/XenonIonTurbine/XenonIonTurbine_eff</framePath>
+						<frameCount>7</frameCount>
+						<mode>Driven</mode>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerPlant</compClass>
 				<basePowerConsumption>-1</basePowerConsumption>
@@ -1040,6 +1135,15 @@
 			<Microchips>5</Microchips>
 		</costList>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Power/AntimatterReactor/AntimatterReactor_anim</framePath>
+						<frameCount>12</frameCount>
+						<ticksPerFrame>7</ticksPerFrame>
+					</li>
+				</layers>
+			</li>
 			<li Class="CompProperties_Flickable" />
 			<li Class="CompProperties_Breakdownable" />
 			<li Class="CompProperties_Power">

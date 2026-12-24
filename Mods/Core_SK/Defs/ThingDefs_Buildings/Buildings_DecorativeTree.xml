@@ -143,17 +143,55 @@
 		<blockWind>true</blockWind>
 	</ThingDef>
 
-	<ThingDef Class="SK.ThingDef_AnimatedTree" ParentName="SK_DecorativeTree">
+	<ThingDef ParentName="SK_DecorativeTree">
 		<defName>NewYearTree</defName>
 		<thingClass>SK.AnimatedTree</thingClass>
 		<label>New year tree</label>
 		<description>New year tree with a pleasant smell will decorate any interior well.</description>
 		<graphicData>
-			<texPath>Things/Building/Furniture/NewYearTree/partyTree_harvest_off</texPath>			
+			<texPath>Things/Building/Furniture/NewYearTree/partyTree_harvest_off</texPath>
+			<drawSize>(3.24, 3.24)</drawSize>
 		</graphicData>
-		<FramePath>Things/Building/Furniture/NewYearTree/partyTree_harvest_anim</FramePath>
-		<FrameCount>10</FrameCount>		
-		<multispeed>8</multispeed>
+		<uiIconScale>0.5556</uiIconScale>
+		<tickerType>Long</tickerType>
+		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Furniture/NewYearTree/partyTree_harvest_off</framePath>
+						<frameCount>1</frameCount>
+						<state>Off</state>
+					</li>
+					<li>
+						<framePath>Things/Building/Furniture/NewYearTree/partyTree_harvest_anim</framePath>
+						<frameCount>10</frameCount>
+						<ticksPerFrame>8</ticksPerFrame>
+						<state>Standart</state>
+					</li>
+					<li>
+						<framePath>Things/Building/Furniture/NewYearTree/partyTree_harvest_anim</framePath>
+						<frameCount>10</frameCount>
+						<ticksPerFrame>8</ticksPerFrame>
+						<mode>PingPong</mode>
+						<state>Revert</state>
+					</li>
+					<li>
+						<framePath>Things/Building/Furniture/NewYearTree/partyTree_harvest_anim</framePath>
+						<frameCount>10</frameCount>
+						<ticksPerFrame>20</ticksPerFrame>
+						<mode>Random</mode>
+						<state>Random</state>
+					</li>
+					<li>
+						<framePath>Things/Building/Furniture/NewYearTree/partyTree_harvest_anim</framePath>
+						<frameCount>10</frameCount>
+						<ticksPerFrame>50</ticksPerFrame>
+						<mode>Random</mode>
+						<state>RandomLong</state>
+					</li>
+				</layers>
+			</li>
+		</comps>
 		<plant>
 			<visualSizeRange>0.6~1.3</visualSizeRange>
 			<growMinGlow>0.30</growMinGlow>

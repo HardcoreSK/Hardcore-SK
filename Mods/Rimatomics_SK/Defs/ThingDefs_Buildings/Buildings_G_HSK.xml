@@ -20,10 +20,6 @@
 			</damageData>
 		</graphicData>
 		<drawerType>MapMeshAndRealTime</drawerType>
-		<FramePath>Things/Building/Production/GasCentrifuge/GC_anim</FramePath>
-		<AnimationType>standart</AnimationType>
-		<FrameCount>6</FrameCount>
-		<multispeed>5</multispeed>
 		<pathCost>80</pathCost>
 		<statBases>
 			<MaxHitPoints>340</MaxHitPoints>
@@ -44,8 +40,16 @@
 			<Mechanism>15</Mechanism>
 		</costList>
 		<comps>
-			<li Class="CompProperties_Power">
-				<compClass>CompPowerTrader</compClass>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Production/GasCentrifuge/GC_anim</framePath>
+						<frameCount>6</frameCount>
+						<ticksPerFrame>5</ticksPerFrame>
+					</li>
+				</layers>
+			</li>
+			<li Class="SK.CompProperties_IdlePower">
 				<basePowerConsumption>1000</basePowerConsumption>
 				<shortCircuitInRain>true</shortCircuitInRain>
 				<soundAmbientProducingPower>GeothermalPlant_Ambience</soundAmbientProducingPower>

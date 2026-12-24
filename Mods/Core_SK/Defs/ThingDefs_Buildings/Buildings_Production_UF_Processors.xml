@@ -296,10 +296,6 @@
 				<cornerBR>Damage/Corner</cornerBR>
 			</damageData>
 		</graphicData>
-		<FramePath>Things/Building/Production/RockCrusher/RockCrusher_anim</FramePath>
-		<AnimationType>standart</AnimationType>
-		<FrameCount>4</FrameCount>
-		<multispeed>14</multispeed>
 		<stuffCategories>
 			<li>RuggedMetallic</li>
 		</stuffCategories>
@@ -320,6 +316,15 @@
 		<fillPercent>0.7</fillPercent>
 		<designationCategory>Production</designationCategory>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<layers>
+					<li>
+						<framePath>Things/Building/Production/RockCrusher/RockCrusher_anim</framePath>
+						<frameCount>4</frameCount>
+						<ticksPerFrame>14</ticksPerFrame>
+					</li>
+				</layers>
+			</li>
 			<li Class="SK.CompProperties_IdlePower">
 				<shortCircuitInRain>false</shortCircuitInRain>
 				<basePowerConsumption>2500</basePowerConsumption>

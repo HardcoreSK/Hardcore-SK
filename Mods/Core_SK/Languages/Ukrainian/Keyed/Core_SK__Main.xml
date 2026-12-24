@@ -491,13 +491,19 @@
   <RescuedInitial_RejectSK>Надіслати назад</RescuedInitial_RejectSK>
   <WandererInitialSK>{PAWN_nameDef} з фракції {0} тинявся поблизу і помітив, що вам потрібна допомога. {PAWN_pronoun} хотів би приєднатися до вашого поселення.</WandererInitialSK>
   <PassionLabel>(Відмінно)</PassionLabel>
-  <supervize_sientist_IC>У контролера іонного супутника немає вченого-доглядача (потрібна навичка дослідження 10).</supervize_sientist_IC>
-  <supervize_controller_IC>У контролера іонного супутника немає наглядача.</supervize_controller_IC>
-  <controller_not_ready_IC>Контролер іонного супутника не встановив зв'язку.</controller_not_ready_IC>
-  <CommunicationSetup_IC>Встановлення зв'язку: </CommunicationSetup_IC>
-  <Connection_IC>Зв'язок: </Connection_IC>
-  <Connecting_IC>підключення</Connecting_IC>
-  <Connected_IC>встановлена</Connected_IC>
+  <IonBroadcaster.NotReady>Іонний супутник не готовий до удару.</IonBroadcaster.NotReady>
+  <IonBroadcaster.TargetFogged>Неможливо націлитися на нерозвідану область.</IonBroadcaster.TargetFogged>
+  <IonBroadcaster.NoSupervisor>Щоб навести іонний супутник, біля передавача потрібен наглядач.</IonBroadcaster.NoSupervisor>
+  <IonBroadcaster.SupervisorUnskilled>Наглядачеві потрібна навичка «{0}» не нижче {1}.</IonBroadcaster.SupervisorUnskilled>
+  <IonBroadcaster.Link>Зв'язок із супутником: {0}</IonBroadcaster.Link>
+  <IonBroadcaster.LinkProgress>Встановлення зв'язку: {0}</IonBroadcaster.LinkProgress>
+  <IonBroadcaster.Offline>вимкнено</IonBroadcaster.Offline>
+  <IonBroadcaster.Connecting>встановлюється</IonBroadcaster.Connecting>
+  <IonBroadcaster.Connected>встановлено</IonBroadcaster.Connected>
+  <IonBroadcaster.Channeling>наведення</IonBroadcaster.Channeling>
+  <IonBroadcaster.Supervisor>Наглядач: {0}</IonBroadcaster.Supervisor>
+  <IonBroadcaster.SupervisorNone>Наглядач: немає</IonBroadcaster.SupervisorNone>
+  <IonBroadcaster.SupervisorUnskilledInspect>Наглядач: {0} (потрібна навичка «{1}» не нижче {2})</IonBroadcaster.SupervisorUnskilledInspect>
   <NoMoreThanOne>Не можна збудувати більшого одного на локацію.</NoMoreThanOne>
   <Tend_rescue>Надавати збитим першу допомогу </Tend_rescue>
   <Tend_floatMenu>Надати першу допомогу {PAWN_labelShort}</Tend_floatMenu>
@@ -509,6 +515,12 @@
   <LightOn>Світло: Увімкнено</LightOn>
   <LightOff>Світло: Вимкнено</LightOff>
   <SwitchMode>Режим роботи.</SwitchMode>
+  <SK_TreeLights_Standart>Гірлянда: по черзі</SK_TreeLights_Standart>
+  <SK_TreeLights_Revert>Гірлянда: туди й назад</SK_TreeLights_Revert>
+  <SK_TreeLights_Random>Гірлянда: випадково</SK_TreeLights_Random>
+  <SK_TreeLights_RandomLong>Гірлянда: випадково, повільно</SK_TreeLights_RandomLong>
+  <SK_TreeLights_RandomCycle>Гірлянда: зміна режимів</SK_TreeLights_RandomCycle>
+  <SK_TreeLights_LongRandomCycle>Гірлянда: повільна зміна режимів</SK_TreeLights_LongRandomCycle>
   <RepTent>Ремонт намету</RepTent>
   <TentneededRes>необхідно</TentneededRes>
   <DamagedTent>Пошкоджений намет розгортається. Деякі стінки намету будуть відсутні.</DamagedTent>
@@ -561,110 +573,67 @@
   <MoonFallFlashstorm>Недавнє падіння шматків космічного корабля призвело до іонізації атмосфери та магнітних бурей. Це може спричинити масові пожежі.</MoonFallFlashstorm>
   <MoonFallFlashstormTribal>Боги розлючені на нас, але замість того, щоб кидати каміння, вони тепер кидають блискавки! Почався сильний грозовий шторм. Остерігайтеся пожеж.</MoonFallFlashstormTribal>
   <SkyFallRefugeePodCrash>Ви виявили аварійний блок космічного корабля, що розбився.\n\nСхоже це один з наших!</SkyFallRefugeePodCrash>
-  <studyreport>### Звіт дослідження ###\n\nОб'єкт дослідження: дивний артефакт механоїдів.\n\n- Дислокація артефакту: </studyreport>
-  <observation>\n- Спостереження:\n 1. У артефакту є підземна частина.\n 2. Кілька пілонів було розгорнуто біля об'єкта.\n 3. Схоже, артефакт штучно генерує навколо себе невеликі смерчі та грози.\n\n- Висновки:
-1. Ми назвемо цей пристрій - тераформер механоїдів. 2. Його мета - змінити і підготувати поверхню планети до великомасштабного вторгнення.
-\n- Рекомендації:\n 1. Діяти з *граничною* обережністю при будь-якій взаємодії з артефактом! 2. Пріоритет - деактивація центрального маяка для запобігання вторгненню. 3. Розглянути альтернативні шляхи електропостачання від енергії штучних гроз і смерчів. 4. Подальші дослідження можуть допомогти нам зрозуміти, як можна використовувати явища, що генеруються артефактом, для користі колонії.\n</observation>
-  <Studyreportrec>Звіт дослідження</Studyreportrec>
-  <Extractionprogress>Прогрес вилучення</Extractionprogress>
-  <Reroutingprogress>Прогрес перенаправлення</Reroutingprogress>
-  <paused>(Пауза)</paused>
-  <Studyprogress>Прогрес дослідження</Studyprogress>
-  <Displaystudyreport>Показати звіт дослідження</Displaystudyreport>
-  <Pauseweathercontrollerextraction>Зупинити витяг погодного контролера</Pauseweathercontrollerextraction>
-  <Disablebeacon>Вимкнути маяк</Disablebeacon>
-  <Extractweathercontroller>Витягти погодний контролер</Extractweathercontroller>
-  <noskill> недостатньо розвинений навичка для вилучення погодного контролера тераформера (навичка висідання: </noskill>
-  <request> необхідний).</request>
-  <Reroutepowernetwork>Перенаправити енергомережу</Reroutepowernetwork>
-  <Pausepowerrerouting>Зупинити перенаправлення енергомережі</Pausepowerrerouting>
-  <noskill_net> недостатньо розвинений навичка для перенаправлення енергомережі тераформера (навичка висідання: </noskill_net>
-  <request_net> необхідний).</request_net>
-  <Extractweathercontroller_2> 2) Витягти погодний контролер</Extractweathercontroller_2>
-  <noskilk_ext> недостатньо розвинений навичка для вилучення погодного контролера тераформера (навичка висідання: </noskilk_ext>
-  <request_ext> необхідний).</request_ext>
-  <reroute_power>1) Перенаправити енергомережу</reroute_power>
-  <noskill_rer> недостатньо розвинений навичка для перенаправлення енергомережі тераформера (навичка висідання: </noskill_rer>
-  <request_rer> необхідний).</request_rer>
-  <Startstudy>Розпочати дослідження</Startstudy>
-  <Pausestudy>Зупинити дослідження</Pausestudy>
-  <noskill_study> недостатньо розвинений навик для вивчення дивного артефакту (навичка висідання: </noskill_study>
-  <request_study> необхідний).</request_study>
-  <Scoutstrangeartifact>Розвідати дивний артефакт</Scoutstrangeartifact>
-  <Securestrangeartifact>Убезпечити дивний артефакт</Securestrangeartifact>
-  <Cannot_use_incapacitated>Неможливо використовувати (виведено з ладу)</Cannot_use_incapacitated>
-  <Cannot_use_reserved>Неможливо використовувати (зарезеровано)</Cannot_use_reserved>
-  <Cannot_use_no_path>Неможливо використовувати (немає проходу)</Cannot_use_no_path>
-  <attack>Схоже, атакувати артефакт було поганою ідеєю. Ви засікли вихідний від нього сигнал лиха. Що б це не було - нічого хорошого це не віщує...</attack>
-  <Invasion>Вторгнення</Invasion>
-  <Before_extraction>Перед вилученням ядра тераформера, його ІІ якимось дивом розпізнав Ваші тлінні спроби його відключення.\nІ у нього було достатньо часу надіслати сигнал лиха. Будьте готові зіткнутися з групою охорони тераформера, що наближається.</Before_extraction>
-  <ResearchSkywrathController>Дослідити "Гнів неба"</ResearchSkywrathController>
-  <Extraction>Вилучення</Extraction>
-  <success_extract>Вам вдалося вдало витягти погодний контролер з тераформера механоїдів. Тепер Ви можете побудувати власний тераформер і обрушити "Гнів неба" на голови своїх ворогів.</success_extract>
-  <Rerouting>Перенаправлення</Rerouting>
-  <success_reroute>Вам вдалося вдало перенаправити енергомережу тераформера механоїдів.\n\nНе забувайте, що Вам потрібні батареї для акумулювання чистої енергії від гроз та смерчів.</success_reroute>
-  <invaders>УВАГА! Вторгнення механоїдів почалося. Цей світ незабаром перетвориться на новий рій механоїдів!</invaders>
-  <strange_thing>Ви засікли дивний об'єкт, що падає з орбіти. Він явно більший за звичайну рятувальну капсулу або вантажний контейнер, а стандартний сигнал лиха Федерації відсутній.\nВам слід відправити кого-небудь на розвідку, але будьте обережні! Від цього просто несе технологіями механоїдів.</strange_thing>
-  <Artifact>Артефакт</Artifact>
-  <some_knowledge>має деякі знання про інопланетні технології, але</some_knowledge>
-  <terr_beacon> все ще не може правильно відключити маяк тераформера.\n\nБудьте готові зіткнутися з групою охорони тераформера, що наближається.</terr_beacon>
-  <success_disabling>Вдало знешкоджує маяк тераформера! Тепер ніякої загрози він не становить.</success_disabling>
-  <alien_about> не особливо сильний в інопланетних технологіях, </alien_about>
-  <Evenif>Навіть якщо</Evenif>
-  <Beacondisabled>Маяк деактивовано!</Beacondisabled>
-  <real_crack> є профі в інопланетних технологіях. Деактивуючий маяк тераформера був просто ще однією грою для</real_crack>
-  <no_fear>\n\nТепер жодної загрози він не становить.</no_fear>
-  <try_to_disable>намагається деактивувати маяк тераформера, але рівень технології не достатній</try_to_disable>
-  <bigpassion> справжня пристрасть... </bigpassion>
-  <button_press>просто натискає на всі кнопки поспіль, попутно оповіщаючи всі найближчі шатли механоїдів. Будьте готові до візиту гидких і підлих полчиш механоїдів з усіх найближчих роїв!</button_press>
-  <he>він</he>
-  <his>його</his>
-  <him>йому</him>
-  <she>вона</she>
-  <her>її</her>
-  <it>істоті</it>
-  <its>істоті</its>
-  <Droppods>Капсули</Droppods>
-  <hear> чує гучний звук капсул, що наближаються.\n\n Вам слід звернути увагу, що </hear>
-  <strange_building> як тільки починає взаємодію з дивним об'єктом і </strange_building>
-  <to_safety> треба сховатися... і швидко!\n</to_safety>
-  <Artifactsecured>Артефакт знешкоджений</Artifactsecured>
-  <secure_artifact>Ви знешкодили дивну споруду. Тепер можна сказати з упевненістю тільки одне: це пристрій механоїдів.
-Як завжди, при контакті з технологіями механоїдів, будьте гранично обережні. Вам слід добре підготуватися.. до чого завгодно...\n</secure_artifact>
-  <Mechanoidterraformer>Терраформер механоїдів</Mechanoidterraformer>
-  <Researcher>\nДослідник: </Researcher>
-  <repstudy> звіт досить тривожний!\n\n### Нотатки ###\n\nДата: </repstudy>
-  <finish_study> завершує дослідження дивного артефакту. </finish_study>
-  <Hurtinglanding>Крах</Hurtinglanding>
-  <isalreadysixfeetunderRIP>убитий у землю на 6 футів... і могилу копати не треба</isalreadysixfeetunderRIP>
-  <Dontbotherlookingfor>'. Не турбуйтесь про</Dontbotherlookingfor>
-  <Poorrr>- Бідолаха </Poorrr>
-  <strange_building_crash>Ця дивна конструкція знищила все у місці свого краху.</strange_building_crash>
-  <things_fall>Наступні об'єкти знищені:</things_fall>
-  <Mech_drop>Терраформер механоїдів пробив дах у </Mech_drop>
-  <offline>вимкнено</offline>
-  <charging>заряджається</charging>
-  <ready>готовий</ready>
-  <channeling>спрямовує</channeling>
-  <Supervizor_none>Доглядач: ні</Supervizor_none>
-  <Supervizor>Доглядач: </Supervizor>
-  <Supervizor_sientist>Доглядач: (потрібний компетентний дослідник, мінімальний рівень досвіду дослідження 10)</Supervizor_sientist>
-  <Charge_progress>Прогрес зарядки: </Charge_progress>
-  <MT_State>Стан: </MT_State>
-  <Connect_r_s>Підключення ступінь/на зберіганні: </Connect_r_s>
-  <Powerneeded>Потрібна енергія: </Powerneeded>
-  <supervize_sientist>У контролера "Гніву небес" немає вченого-доглядача (потрібна навичка дослідження 10).</supervize_sientist>
-  <supervize_controller>У контролера "Гніву небес" немає наглядача.</supervize_controller>
-  <controller_not_ready>Контролер "Гніву небес" не готовий.</controller_not_ready>
-  <cannot_target>Неможливо вказати затуманену область.</cannot_target>
-  <idlestate>бездіяльний</idlestate>
-  <landingstate>встановлення</landingstate>
-  <DeployingPylon>установка пілона</DeployingPylon>
-  <StartingGenerator>запуск генератора</StartingGenerator>
-  <HarnessingPower>використання енергії</HarnessingPower>
-  <StoppingGenerator>зупинка генератора</StoppingGenerator>
-  <DeployingLightTurrets>розгортання легкої турелі</DeployingLightTurrets>
-  <DeployingHeavyTurrets>розгортання важкої турелі</DeployingHeavyTurrets>
+  <Terraformer.Label>тераформер механоїдів</Terraformer.Label>
+  <Terraformer.ArtifactLetter>Дивний артефакт</Terraformer.ArtifactLetter>
+  <Terraformer.ArtifactArrived>Ви помітили дивний об'єкт, що падає з неба. Він набагато більший за рятувальну капсулу і не передає стандартний сигнал лиха торгової федерації.\n\nВідправте когось на розвідку, але будьте обережні: від нього так і віє технологіями механоїдів...</Terraformer.ArtifactArrived>
+  <Terraformer.CrushedLetter>Розчавлено артефактом</Terraformer.CrushedLetter>
+  <Terraformer.Crushed>Під час падіння ця дивна споруда розчавила все, що було під нею.\n\nЗнищено:</Terraformer.Crushed>
+  <Terraformer.CrushedPawn>Бідолаха {PAWN_labelShort}. Можете не шукати, {PAWN_gender ? він : вона} вже на два метри під землею. Спочивай з миром.</Terraformer.CrushedPawn>
+  <Terraformer.DropPodsLetter>Десантні капсули</Terraformer.DropPodsLetter>
+  <Terraformer.DropPods>{PAWN_nameDef} {PAWN_gender ? підходив : підходила} до дивної споруди, коли {PAWN_gender ? почув : почула} гучний шум десантних капсул, що наближаються.\n\nВідведіть {PAWN_gender ? його : її} у безпечне місце, і швидко!</Terraformer.DropPods>
+  <Terraformer.SecuredLetter>Артефакт убезпечено</Terraformer.SecuredLetter>
+  <Terraformer.Secured>Ви убезпечили дивну споруду.\n\nТепер ясно одне: це пристрій механоїдів. Як завжди з технологіями механоїдів, будьте вкрай обережні та готуйтеся до будь-чого...</Terraformer.Secured>
+  <Terraformer.StudyReportLetter>Звіт про дослідження</Terraformer.StudyReportLetter>
+  <Terraformer.StudyFinished>{PAWN_nameDef} {PAWN_gender ? завершив : завершила} вивчення дивного артефакту. Звіт вельми тривожний!\n\n### Відомості про дослідження ###\n\nДата: {DATE}\nДослідник: {PAWN_nameFull}</Terraformer.StudyFinished>
+  <Terraformer.StudyReport>### Звіт про дослідження ###\n\nОб'єкт дослідження: дивний артефакт механоїдів\n\n- Розташування артефакту: {0}\n\n- Спостереження:\n  1. Артефакт розгорнув підземний фундамент.\n  2. Поруч з основною конструкцією зведено пілони.\n  3. Схоже, артефакт створює потужні штучні грози.\n\n- Висновки:\n  1. Судячи з усього, цей пристрій — тераформер механоїдів.\n  2. Його мета — змінити поверхню планети, готуючи масштабне вторгнення.\n\n- Рекомендації:\n  1. Діяти з *надзвичайною* обережністю за будь-якої взаємодії з артефактом!\n  2. Вимкнути його маяк потрібно насамперед, щоб запобігти вторгненню.\n  3. Розглянути можливість перенаправити енергію, яку дають штучні грози.\n  4. Подальші дослідження можуть дозволити використати ці штучні грози.</Terraformer.StudyReport>
+  <Terraformer.InvasionLetter>Вторгнення механоїдів</Terraformer.InvasionLetter>
+  <Terraformer.Invasion>Увага! Вторгнення механоїдів почалося. Незабаром цей світ стане новим вуликом механоїдів!</Terraformer.Invasion>
+  <Terraformer.Attacked>Схоже, атакувати артефакт було поганою ідеєю. Ви засікли сигнал лиха, що йде від нього.\nЩо б це не було, нічого доброго це не віщує...</Terraformer.Attacked>
+  <Terraformer.ExtractionDetected>Перед вилученням ШІ тераформера механоїдів якимось чином розпізнав ваші спроби його вимкнути й встиг надіслати сигнал лиха.\n\nГотуйтеся зустріти загін охорони тераформера, що наближається.</Terraformer.ExtractionDetected>
+  <Terraformer.BeaconDisabledLetter>Маяк вимкнено</Terraformer.BeaconDisabledLetter>
+  <Terraformer.BeaconUnskilled>{PAWN_nameDef} {PAWN_gender ? намагався : намагалася} вимкнути маяк тераформера, але технології явно не {PAWN_gender ? його : її} коник... Зрештою {PAWN_gender ? він : вона} просто {PAWN_gender ? натиснув : натиснула} всі кнопки підряд, заодно сповістивши всі кораблі механоїдів поблизу.\n\nГотуйтеся до візиту численних і злісних гостей із найближчих вуликів механоїдів!</Terraformer.BeaconUnskilled>
+  <Terraformer.BeaconFailed>{PAWN_nameDef} дещо тямить в інопланетних технологіях, але все ж не {PAWN_gender ? зміг : змогла} як слід вимкнути маяк тераформера.\n\nГотуйтеся зустріти загін охорони тераформера, що наближається.</Terraformer.BeaconFailed>
+  <Terraformer.BeaconExpert>{PAWN_nameDef} — справжній знавець інопланетних технологій — вимкнути маяк тераформера виявилося дитячою забавкою.\n\nТераформер більше не становить загрози.</Terraformer.BeaconExpert>
+  <Terraformer.BeaconDisabled>Хоча {PAWN_nameDef} не найкращий знавець інопланетних технологій, {PAWN_gender ? він : вона} все ж {PAWN_gender ? зумів : зуміла} вимкнути маяк тераформера!\n\nТераформер більше не становить загрози.</Terraformer.BeaconDisabled>
+  <Terraformer.ReroutedLetter>Енергомережу перенаправлено</Terraformer.ReroutedLetter>
+  <Terraformer.Rerouted>Ви перенаправили енергомережу тераформера механоїдів.\n\nНе забудьте про акумулятори: вони потрібні, щоб запасати короткі сплески енергії під час гроз.</Terraformer.Rerouted>
+  <Terraformer.ExtractedLetter>Погодний контролер вилучено</Terraformer.ExtractedLetter>
+  <Terraformer.Extracted>Ви вилучили погодний контролер із тераформера механоїдів.\n\nТепер ви можете збудувати власний контролер «Гніву неба» й обрушити гнів небес на своїх ворогів.</Terraformer.Extracted>
+  <Terraformer.CannotUseIncapacitated>Неможливо використати: недієздатність</Terraformer.CannotUseIncapacitated>
+  <Terraformer.Scout>Розвідати дивний артефакт</Terraformer.Scout>
+  <Terraformer.Secure>Убезпечити дивний артефакт</Terraformer.Secure>
+  <Terraformer.Study>Вивчити дивний артефакт</Terraformer.Study>
+  <Terraformer.PauseStudy>Призупинити вивчення</Terraformer.PauseStudy>
+  <Terraformer.ChooseReroute>Перенаправити енергомережу (тераформер залишиться)</Terraformer.ChooseReroute>
+  <Terraformer.ChooseExtract>Вилучити погодний контролер (тераформер буде знищено)</Terraformer.ChooseExtract>
+  <Terraformer.ReroutePower>Перенаправити енергомережу</Terraformer.ReroutePower>
+  <Terraformer.PauseRerouting>Призупинити перенаправлення енергомережі</Terraformer.PauseRerouting>
+  <Terraformer.ExtractController>Вилучити погодний контролер</Terraformer.ExtractController>
+  <Terraformer.PauseExtraction>Призупинити вилучення погодного контролера</Terraformer.PauseExtraction>
+  <Terraformer.DisableBeacon>Вимкнути маяк</Terraformer.DisableBeacon>
+  <Terraformer.NotSkilled>{PAWN_nameDef} — потрібна навичка «{SKILL}» не нижче {LEVEL}.</Terraformer.NotSkilled>
+  <Terraformer.ShowStudyReport>Показати звіт про дослідження</Terraformer.ShowStudyReport>
+  <Terraformer.ShowStudyReportDesc>Ще раз показати звіт про вивчення дивного артефакту.</Terraformer.ShowStudyReportDesc>
+  <Terraformer.StudyProgress>Прогрес вивчення: {0}</Terraformer.StudyProgress>
+  <Terraformer.RerouteProgress>Прогрес перенаправлення: {0}</Terraformer.RerouteProgress>
+  <Terraformer.ExtractionProgress>Прогрес вилучення: {0}</Terraformer.ExtractionProgress>
+  <Terraformer.ReroutingGerund>перенаправляти енергомережу</Terraformer.ReroutingGerund>
+  <Terraformer.ExtractingGerund>вилучати погодний контролер</Terraformer.ExtractingGerund>
+  <Skywrath.NotReady>Контролер «Гніву неба» не готовий.</Skywrath.NotReady>
+  <Skywrath.TargetFogged>Неможливо націлитися на нерозвідану область.</Skywrath.TargetFogged>
+  <Skywrath.NoSupervisor>Щоб навести «Гнів неба», біля контролера потрібен наглядач.</Skywrath.NoSupervisor>
+  <Skywrath.SupervisorUnskilled>Наглядачеві потрібна навичка «{0}» не нижче {1}.</Skywrath.SupervisorUnskilled>
+  <Skywrath.State>Стан: {0}</Skywrath.State>
+  <Skywrath.ChargeProgress>Заряд: {0}</Skywrath.ChargeProgress>
+  <Skywrath.Offline>вимкнено</Skywrath.Offline>
+  <Skywrath.Charging>заряджається</Skywrath.Charging>
+  <Skywrath.Ready>готовий</Skywrath.Ready>
+  <Skywrath.Channeling>наведення</Skywrath.Channeling>
+  <Skywrath.Supervisor>Наглядач: {0}</Skywrath.Supervisor>
+  <Skywrath.SupervisorNone>Наглядач: немає</Skywrath.SupervisorNone>
+  <Skywrath.SupervisorUnskilledInspect>Наглядач: {0} (потрібна навичка «{1}» не нижче {2})</Skywrath.SupervisorUnskilledInspect>
+  <Skywrath.ChangeMode>Змінити режим</Skywrath.ChangeMode>
+  <Skywrath.ChangeModeDesc>Перемкнути режим «Гніву неба» між грозою і смерчами.</Skywrath.ChangeModeDesc>
   <NeedGenBioHopper>Потрібна завантажувальна вирва для біогенератора.</NeedGenBioHopper>
   <NeedGenBioHopperDesc>Біля вашого біогенератора немає хопера.\n\nДля роботи, біогенератор споживає біопаливо з хопера.\n\nПобудуйте хопер впритул до біогенератора.</NeedGenBioHopperDesc>
   <NeedFuelFeeder>Потрібен паливний хопер.</NeedFuelFeeder>
