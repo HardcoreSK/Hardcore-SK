@@ -160,6 +160,14 @@
                     <researchPrerequisite>Craft_B1</researchPrerequisite>
                 </value>
             </li>
+            <li Class="PatchOperationReplace">
+                <xpath>Defs/ThingDef[defName="DBHPoolTile"]/researchPrerequisites</xpath>
+                <value>
+					<researchPrerequisites>
+						<li MayRequire="dbhlitemode">ModernFixtures</li>
+					</researchPrerequisites>
+                </value>
+            </li>
         </operations>
     </match>
     </Operation>
