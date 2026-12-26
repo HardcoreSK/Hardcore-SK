@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Biome incidents -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/diseases/li[diseaseInc="Disease_Fever"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/BiomeDef/diseases/li[diseaseInc="Disease_Fever"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/diseases/li[diseaseInc="Disease_KindredDickVirus"
+      or diseaseInc="Disease_NewReschianFever"
+      or diseaseInc="Disease_VoightBernsteinDisease"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/BiomeDef/diseases/li[diseaseInc="Disease_KindredDickVirus"
+        or diseaseInc="Disease_NewReschianFever"
+        or diseaseInc="Disease_VoightBernsteinDisease"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="Chawbaecks"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="Chawbaecks"]</xpath>
+    </match>
+  </Operation>
+  <!-- Other removed ambient diseases -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="EpsteinBarrVirus"
+      or hediff="Psoriasis"
+      or hediff="PeripheralPathwayObstructionStage1"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="EpsteinBarrVirus"
+        or hediff="Psoriasis"
+        or hediff="PeripheralPathwayObstructionStage1"]</xpath>
+    </match>
+  </Operation>
+  <!-- Remaining surgery and storage references -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes/li[.="ExciseVoightBernsteinTumor"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes/li[.="ExciseVoightBernsteinTumor"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="BarShelf"]/building/fixedStorageSettings/filter/thingDefs/li[.="HealrootTincture"
+      or .="MushroomTincture"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="BarShelf"]/building/fixedStorageSettings/filter/thingDefs/li[.="HealrootTincture"
+        or .="MushroomTincture"]</xpath>
+    </match>
+  </Operation>
+</Patch>

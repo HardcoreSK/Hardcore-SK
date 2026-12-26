@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Keep the HSK nanobots available directly from Bionics when CONN is absent. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E6"]</xpath>
+    <value>
+      <label>prosthetic crafting IX</label>
+      <researchViewX>22</researchViewX>
+      <researchViewY>65</researchViewY>
+      <prerequisites Inherit="False">
+        <li>Bionics</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <!-- Remove the three research projects whose fabrication unlocks are provided by CONN. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E2" or defName="Prosthesis_making_E3" or defName="Prosthesis_making_E5"]</xpath>
+  </Operation>
+</Patch>

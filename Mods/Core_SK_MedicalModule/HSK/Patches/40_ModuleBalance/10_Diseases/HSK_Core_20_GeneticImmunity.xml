@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="PerfectImmunity"]/makeImmuneTo</xpath>
+    <value>
+      <li>Tuberculosis</li>
+      <li>EncapsulatedTuberculosis</li>
+      <li>HansenKampffDisease</li>
+      <li>HepatitisK</li>
+      <li>Sepsis</li>
+      <li>BrainWorm</li>
+      <li>HeartWorm</li>
+      <li>LungWorms</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="DiseaseFree"]/hediffGiversCannotGive</xpath>
+    <value>
+      <li>HearingLoss</li>
+      <li>Osteoporosis</li>
+      <li>MultipleSclerosis</li>
+      <li>Parkinsons</li>
+      <li>CerebralArteryStenosis</li>
+      <li>Stroke</li>
+      <li>StomachUlcer</li>
+      <li>BenignGrowth</li>
+      <li>BloodCancer</li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/GeneDef[defName="TotalHealing"]</xpath>
+    <value>
+      <hediffGiversCannotGive Merge="true">
+        <li>OrganScarring</li>
+      </hediffGiversCannotGive>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Cholera" and ../HediffDef[defName="Dysentery"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/GeneDef[defName="PerfectImmunity"]/makeImmuneTo</xpath>
+      <value>
+        <li>Cholera</li>
+        <li>Dysentery</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeBandagekitcrude" or defName="MakeBandagekitcrudeBulk"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="Bandagekitcrude"]</xpath>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Bandagekit"]/statBases</xpath>
+    <value>
+      <MedicalPotency>0.40</MedicalPotency>
+      <MedicalQualityMax>0.50</MedicalQualityMax>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Bandagekit"]/graphicData</xpath>
+    <value>
+      <texPath>Things/Item/Resource/Medicine/MSBandage</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Herbmedicine"]/statBases</xpath>
+    <value>
+      <MedicalPotency>0.70</MedicalPotency>
+      <MedicalQualityMax>0.80</MedicalQualityMax>
+    </value>
+  </Operation>
+</Patch>

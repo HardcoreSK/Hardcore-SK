@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Pharmaceuticals and first aid. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_A1"]</xpath>
+    <value>
+      <label>medicines I</label>
+      <description>Unlocks bandages and an antibiotic made from mushrooms, healroot or aloe.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_A2"]</xpath>
+    <value>
+      <label>medicines II</label>
+      <description>Unlocks sanitary kits and a primitive antidote.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_B1"]</xpath>
+    <value>
+      <label>medicines III</label>
+      <description>Unlocks field medicine, apothecary kits and skin care. Prepare apothecary kits and skin care at an open hearth.</description>
+      <prerequisites Merge="true">
+        <li>Pemmican</li>
+        <li>Craft_0</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_B2"]</xpath>
+    <value>
+      <label>medicines IV</label>
+      <description>Make basic medicine kits at a kitchen table using healroot, aloe or a mixture of herbs.</description>
+      <prerequisites Merge="true">
+        <li>Food_B1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Drugs_C2"]</xpath>
+    <value>
+      <label>medicines VII</label>
+      <researchViewX>14</researchViewX>
+      <researchViewY>62</researchViewY>
+      <description>Produce penoxycyline and refine neutroamine from petals. Research glycerol and phenol for the hybrid and plant-free lab recipes.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="PenoxycylineProduction"]</xpath>
+    <value>
+      <label>medicines VIII</label>
+      <researchViewX>15</researchViewX>
+      <description>Produce spectracillin, antitoxin, antiparasitic drugs and myelostat. Myelostat also requires glycerol and phenol research.</description>
+      <researchViewY>62</researchViewY>
+    </value>
+  </Operation>
+  <!-- Surgical equipment and hospital care. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Clinical_B1"]</xpath>
+    <value>
+      <label>clinic I</label>
+      <description>Unlocks a wash pan, basic surgical instruments, a surgery lamp and a primitive medical mat.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="HospitalBed"]</xpath>
+    <value>
+      <label>clinic III</label>
+      <researchViewX>13</researchViewX>
+      <description>Unlocks hospital beds for medical treatment and recovery.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="VitalsMonitor"]</xpath>
+    <value>
+      <label>clinic IV</label>
+      <researchViewX>14</researchViewX>
+      <description>Unlocks vitals monitors, industrial surgery lamps and electric infusion pumps.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Clinical_D1"]</xpath>
+    <value>
+      <label>clinic VI</label>
+      <description>Unlocks advanced hospital beds, advanced surgical tools and the spacer medical mat.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Clinical_D2"]</xpath>
+    <value>
+      <label>clinic VII</label>
+      <description>Unlocks plasma surgery lighting.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Clinical_E1"]</xpath>
+    <value>
+      <label>clinic VIII</label>
+      <description>Unlocks advanced vitals monitors, plasma cutters and the ultratech medical mat. This tier is also required for the universal vaccine.</description>
+    </value>
+  </Operation>
+  <!-- Tissue repair and treatment. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Heal_B1"]</xpath>
+    <value>
+      <label>surgery I</label>
+      <description>Unlocks operations to remove scars left by minor burns, bites and scratches.</description>
+      <researchViewY>68</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Heal_C1"]</xpath>
+    <value>
+      <label>surgery II</label>
+      <description>Unlocks scar repair after severe cuts, stab wounds and gunshots.</description>
+      <researchViewY>68</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Heal_C2"]</xpath>
+    <value>
+      <label>surgery III</label>
+      <researchViewX>16</researchViewX>
+      <prerequisites Merge="true">
+        <li>VitalsMonitor</li>
+      </prerequisites>
+      <description>Unlocks surgery to remove carcinomas and benign tumors.</description>
+      <researchViewY>68</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Heal_C3"]</xpath>
+    <value>
+      <label>surgery IV</label>
+      <researchViewX>19</researchViewX>
+      <techLevel>Spacer</techLevel>
+      <prerequisites Inherit="False">
+        <li>Heal_C2</li>
+        <li>Medicine_D1</li>
+        <li>Prosthesis_making_D4</li>
+      </prerequisites>
+      <description>Repair brain scars and reconstruct damaged ears, noses, fingers and toes. Also unlocks treatment for blood rot and paralytic abasia.</description>
+      <researchViewY>68</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Heal_disease_C1"]</xpath>
+    <value>
+      <label>medical surgery</label>
+      <description>Unlocks surgery to remove gut worms.</description>
+      <researchViewY>67</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Heal_disease_D1"]</xpath>
+    <value>
+      <label>chronic care</label>
+      <description>Unlocks procedures to treat chronic conditions such as hearing loss, cataracts, dementia, asthma and artery blockage.</description>
+      <researchViewX>20</researchViewX>
+      <prerequisites Inherit="False">
+        <li>Heal_disease_C1</li>
+        <li>Medicine_D1</li>
+        <li>Prosthesis_making_D4</li>
+      </prerequisites>
+      <researchViewY>67</researchViewY>
+    </value>
+  </Operation>
+  <!-- Installation and manufacture of prostheses. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthetics"]</xpath>
+    <value>
+      <label>implantation I</label>
+      <description>Fit wooden prostheses, hooks, dentures and glass eyes.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_C1"]</xpath>
+    <value>
+      <label>implantation II</label>
+      <description>Unlocks surgery to fit artificial life-support devices such as blood pumps, respirators and filters.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_C2"]</xpath>
+    <value>
+      <label>implantation III</label>
+      <description>Fit manufactured arm and leg prostheses, as well as artificial noses and pelvises.</description>
+      <researchViewX>9</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_C3"]</xpath>
+    <value>
+      <label>implantation IV</label>
+      <researchViewX>15</researchViewX>
+      <description>Unlocks transplants of natural organs, limbs and sensory organs.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_D1"]</xpath>
+    <value>
+      <label>implantation V</label>
+      <description>Unlocks surgery to fit artificial bones and medical ribs.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_D2"]</xpath>
+    <value>
+      <label>implantation VI</label>
+      <description>Unlocks the installation of synthetic organs and implants such as pain inhibitors and muscle stimulators.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_D3"]</xpath>
+    <value>
+      <label>implantation VII</label>
+      <description>Unlocks surgery to fit bionic limbs, eyes and other sensory replacements.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_D4"]</xpath>
+    <value>
+      <label>implantation VIII</label>
+      <description>Unlocks the installation of brain stimulators, AI chips and specialized implants.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_E1"]</xpath>
+    <value>
+      <label>implantation IX</label>
+      <description>Unlocks the fitting of protective exoskeletons and auxiliary AI modules.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_install_E2"]</xpath>
+    <value>
+      <label>implantation X</label>
+      <description>Unlocks surgery to fit cybernetic organs, cybernetic limbs and exoskeleton suits.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_B1"]</xpath>
+    <value>
+      <label>prosthetic crafting I</label>
+      <description>Unlocks the primitive prosthetics bench and the production of hooks, dentures, glass eyes and simple limb prostheses.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_C1"]</xpath>
+    <value>
+      <label>prosthetic crafting II</label>
+      <description>Unlocks the production of life-support systems and artificial pelvises.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_C2"]</xpath>
+    <value>
+      <label>prosthetic crafting III</label>
+      <description>Unlocks the prosthetics workbench and the production of cochlear implants and basic artificial hearts.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_D1"]</xpath>
+    <value>
+      <label>clinic V</label>
+      <description>Unlocks construction of organ vats for growing replacement organs.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_D2"]</xpath>
+    <value>
+      <label>grow organs</label>
+      <description>Unlocks the cultivation of natural replacement organs in organ vats.</description>
+      <researchViewY>67</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_D3"]</xpath>
+    <value>
+      <label>prosthetic crafting IV</label>
+      <description>Unlocks the synthetic organ assembler and the manufacture of artificial bones and medical ribs.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_D4"]</xpath>
+    <value>
+      <label>prosthetic crafting V</label>
+      <description>Unlocks the production of synthetic organs and implants such as pain inhibitors and muscle stimulators.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Bionics"]</xpath>
+    <value>
+      <label>prosthetic crafting VI</label>
+      <description>Unlocks the bionics workbench and production of bionic limbs and sensory implants.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E1"]</xpath>
+    <value>
+      <label>prosthetic crafting VII</label>
+      <description>Unlocks the cybernetics workbench and the manufacture of protective exoskeletons.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E4"]</xpath>
+    <value>
+      <label>prosthetic crafting VIII</label>
+      <description>Unlocks the manufacture of auxiliary AI modules for specialist work and combat.</description>
+      <researchViewX>21</researchViewX>
+      <researchViewY>66</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E6"]</xpath>
+    <value>
+      <description>Unlocks the manufacture of nanobots that optimize organic functions or instincts.</description>
+    </value>
+  </Operation>
+  <!-- Processing of recreational substances. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Drugs_A1"]</xpath>
+    <value>
+      <label>drug production I</label>
+      <description>Unlocks the preparation of smokeleaf joints.</description>
+      <researchViewY>60</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="PsychoidBrewing"]</xpath>
+    <value>
+      <label>drug production II</label>
+      <description>Unlocks the preparation of berserk herb from psychoid.</description>
+      <researchViewY>60</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Drugs_B1"]</xpath>
+    <value>
+      <label>drug production III</label>
+      <description>Unlocks the production of cigarettes and cigars, including chocolate cigars.</description>
+      <researchViewY>60</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Drugs_C3"]</xpath>
+    <value>
+      <label>drug production IV</label>
+      <description>Unlocks the production of flake from psychoid leaves.</description>
+      <researchViewY>60</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="PsychiteRefining"]</xpath>
+    <value>
+      <label>drug production V</label>
+      <researchViewY>60</researchViewY>
+      <description>Refine psychoid leaves into yayo.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="SynchronisityRefining"]</xpath>
+    <value>
+      <label>synchronite refining</label>
+      <researchViewY>59</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="ToxFiltration"]</xpath>
+    <value>
+      <label>filtering organs</label>
+      <researchViewY>67</researchViewY>
+    </value>
+  </Operation>
+</Patch>

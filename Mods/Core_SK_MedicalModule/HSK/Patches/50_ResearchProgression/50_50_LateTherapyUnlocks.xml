@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- The mechanite laboratory opens after psychopharmacology. Only administration is surgery. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSCerebrax"]</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" Inherit="False" />
+      <researchPrerequisites Inherit="False">
+        <li>MSMetasis</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[@Name="BaseMSNTMechSerum"]</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" Inherit="False" />
+      <researchPrerequisites Inherit="False">
+        <li>MSMetasis</li>
+        <li>Components_D3</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="Inject_MSCerebrax"]</xpath>
+    <value>
+      <researchPrerequisite>Prosthesis_install_D4</researchPrerequisite>
+    </value>
+  </Operation>
+</Patch>

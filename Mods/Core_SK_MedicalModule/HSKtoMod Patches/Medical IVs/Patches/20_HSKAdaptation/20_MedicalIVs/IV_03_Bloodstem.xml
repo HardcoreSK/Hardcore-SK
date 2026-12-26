@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Add wild bloodstem only to biomes that already support wild healroot. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &gt; 0.03]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &gt; 0.03]</xpath>
+      <value>
+        <IV_BloodStemPlant>0.04</IV_BloodStemPlant>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &lt;= 0.03]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &lt;= 0.03]</xpath>
+      <value>
+        <IV_BloodStemPlant>0.02</IV_BloodStemPlant>
+      </value>
+    </match>
+  </Operation>
+  <!-- Superseded by IV_NutritionSupport; no item or code grants it any more. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="IV_BloodStemPlant"]/plant</xpath>
+    <value>
+      <purpose>Health</purpose>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ProduceHemogen"]</xpath>
+    <value>
+      <workSkill>Medicine</workSkill>
+    </value>
+  </Operation>
+</Patch>

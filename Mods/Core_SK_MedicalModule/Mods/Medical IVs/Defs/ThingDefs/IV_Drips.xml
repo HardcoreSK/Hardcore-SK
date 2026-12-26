@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+
+  <DesignatorDropdownGroupDef>
+    <defName>IVDrip_Classic</defName>
+  </DesignatorDropdownGroupDef>
+  
+  <ThingDef Abstract="True" Name="IV_Base" ParentName="BuildingBase">
+	<tickerType>Normal</tickerType>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shadowData>
+        <offset>(0,0,-0.3)</offset>
+        <volume>(0.3, 0.3, 0.4)</volume>
+      </shadowData>
+      <damageData>
+        <rectN>(0.078125,0.46875,0.859375,0.53125)</rectN>
+        <rectS>(0.078125,0.46875,0.859375,0.53125)</rectS>
+        <rectE>(0.125,0.46875,0.625,0.296875)</rectE>
+        <rectW>(0.25,0.46875,0.625,0.296875)</rectW>
+        <cornerTR>Damage/Corner</cornerTR>
+      </damageData>
+    </graphicData>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+	<rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+	<thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>Misc</designationCategory>
+	<designatorDropdown>IVDrip_Classic</designatorDropdown>
+    <minifiedDef>MinifiedThing</minifiedDef>
+	<building>
+		<ai_chillDestination>false</ai_chillDestination>
+	</building>
+    <comps>
+	  <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Facility">
+	    <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+        <statOffsets>
+          <MedicalTendQualityOffset>0.05</MedicalTendQualityOffset>
+		  <SurgerySuccessChanceFactor>0.10</SurgerySuccessChanceFactor>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+      </li>
+    </comps>
+    <designationHotKey>Misc5</designationHotKey>
+	<placeWorkers>
+		<li>PlaceWorker_ShowFacilitiesConnections</li>
+	</placeWorkers>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+  </ThingDef>
+	
+
+  <ThingDef ParentName="IV_Base">
+    <defName>IV_Blood</defName>
+    <label>iV Drip (Blood)</label>
+	<thingClass>IV.Traditional.IV_Blood</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/IV_Blood</texPath>
+    </graphicData>
+    <researchPrerequisites><li>IV_Research_Normal</li></researchPrerequisites>
+    <description>Cuts the rate at which a pawn bleeds out by 75%, which can buy valuable time whilst preparing for treatment.. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+    <costList>
+      <Steel>150</Steel>
+	  <Silver>5</Silver>
+	  <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+	  <li Class="CompProperties_Refuelable">
+        <fuelCapacity>15.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li MayRequire="Ludeon.Rimworld.Biotech">HemogenPack</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>25</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+		<drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+	   </li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="IV_Base">
+    <defName>IV_Nutrition</defName>
+    <label>iV Drip (Nutrition)</label>
+	<thingClass>IV.Traditional.IV_Nutrition</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/IV_Food</texPath>
+    </graphicData>
+    <researchPrerequisites><li>IV_Research_Normal</li></researchPrerequisites>
+    <description>Provides nutrition to an immobile patient. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+    <costList>
+      <Steel>100</Steel>
+	  <Silver>5</Silver>
+	  <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+	<building>
+      <fixedStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>FoodRaw</li>
+          </categories>
+          <specialFiltersToDisallow>
+            <li>AllowPlantFood</li>
+          </specialFiltersToDisallow>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>FoodRaw</li>
+          </categories>
+          <disallowedThingDefs>
+            <li>Meat_Human</li>
+            <li>Meat_Megaspider</li>
+          </disallowedThingDefs>
+        </filter>
+      </defaultStorageSettings>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <comps>
+	  <li Class="CompProperties_Refuelable">
+        <fuelCapacity>150.0</fuelCapacity>
+        <fuelFilter>
+          <categories>
+            <li>FoodRaw</li>
+          </categories>
+		  <disallowedThingDefs>
+            <li>Meat_Human</li>
+            <li>Meat_Megaspider</li>
+          </disallowedThingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>25</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+		<drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+	   </li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="IV_Base">
+    <defName>IV_Painkiller</defName>
+    <label>iV Drip (Painkiller)</label>
+	<thingClass>IV.Traditional.IV_Painkiller</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/IV_Painkiller</texPath>
+    </graphicData>
+    <researchPrerequisites><li>IV_Research_Normal</li></researchPrerequisites>
+    <description>Reduces the amount of pain a colonist experiences by 95%. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+    <costList>
+      <Steel>150</Steel>
+	  <Silver>5</Silver>
+	  <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+	  <li Class="CompProperties_Refuelable">
+        <fuelCapacity>15.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Painkillers</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>25</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+		<drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+	   </li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="IV_Base">
+    <defName>IV_Antibiotics</defName>
+    <label>iV Drip (Antibiotic)</label>
+	<thingClass>IV.Traditional.IV_Antibiotic</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/IV_Antibiotics</texPath>
+    </graphicData>
+    <researchPrerequisites><li>IV_Research_Normal</li></researchPrerequisites>
+    <description>Improves a colonist's blood filtration stat, thereby reducing the time it takes to develop immunity against an illness. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+    <costList>
+      <Steel>150</Steel>
+	  <Silver>5</Silver>
+	  <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+	  <li Class="CompProperties_Refuelable">
+        <fuelCapacity>15.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Antibiotics</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>25</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+		<drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+	   </li>
+    </comps>
+  </ThingDef>
+  
+  <ThingDef ParentName="IV_Base">
+    <defName>IV_Anesthetic</defName>
+    <label>iV Drip (Anesthetic)</label>
+	<thingClass>IV.Traditional.IV_Anesthetic</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/IV_Anesthetic</texPath>
+    </graphicData>
+    <researchPrerequisites><li>IV_Research_Normal</li></researchPrerequisites>
+    <description>Keeps a pawn in a permanent medically-induced coma. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+    <costList>
+      <Steel>200</Steel>
+	  <Silver>5</Silver>
+	  <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+	  <li Class="CompProperties_Refuelable">
+        <fuelCapacity>15.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Neutroamine</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>25</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+		<drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+	   </li>
+    </comps>
+  </ThingDef>
+  
+</Defs>

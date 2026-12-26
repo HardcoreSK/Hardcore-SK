@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Research gates crafting only. Finished mats can be installed and moved freely. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatEarly"]/researchPrerequisite</xpath>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatEarly"]</xpath>
+    <value>
+      <description>Makes one medical mat for field hospitals and caravan rest. Crafting requires “clinic I”.</description>
+      <researchPrerequisites Inherit="False">
+        <li>Clinical_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMat"]/researchPrerequisite</xpath>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMat"]</xpath>
+    <value>
+      <description>Makes one medical mat for field hospitals and caravan rest. Crafting requires “clinic II”.</description>
+      <researchPrerequisites Inherit="False">
+        <li>Clinical_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatSpacer"]/researchPrerequisite</xpath>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatSpacer"]</xpath>
+    <value>
+      <description>Makes one medical mat for field hospitals and caravan rest. Crafting requires “clinic VI” and “Components I”.</description>
+      <researchPrerequisites Inherit="False">
+        <li>Clinical_D1</li>
+        <li>Components_D1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatUltra"]/researchPrerequisite</xpath>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatUltra"]</xpath>
+    <value>
+      <description>Makes one medical mat for field hospitals and caravan rest. Crafting requires “clinic VIII” and “medicines X”.</description>
+      <researchPrerequisites Inherit="False">
+        <li>Clinical_E1</li>
+        <li>MSMetasis</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMat"]/ingredients/li/filter/thingDefs/li[.="Neutroamine"] |
+           Defs/RecipeDef[defName="MakeMsMedicalMat"]/fixedIngredientFilter/thingDefs/li[.="Neutroamine"]</xpath>
+    <value>
+      <li>MSEthanol</li>
+    </value>
+  </Operation>
+</Patch>

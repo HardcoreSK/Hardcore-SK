@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="PilotAssistant"]</xpath>
+    <value>
+      <description>A neural interface links the pilot’s brain to the ship and improves control. Craft at a bionics workbench after researching advanced gravtech. Installation and removal require implantation VIII.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="PilotAssistant"]/recipeMaker</xpath>
+    <value>
+      <recipeUsers Inherit="False">
+        <li>TableBionics</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="InstallPilotAssistant" or defName="RemovePilotAssistant"]</xpath>
+    <value>
+      <researchPrerequisite>Prosthesis_install_D4</researchPrerequisite>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="MSDrugPillBase">
+    <defName>Myelostat</defName>
+    <label>myelostat</label>
+    <description>One dose halts the progression of multiple sclerosis for 12 days. It does not reverse existing damage or prevent complications at the current stage.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MultipleSclerosis</HediffDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Item/MSUnhook</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>55</MarketValue>
+      <Mass>0.03</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <stackLimit>25</stackLimit>
+    <ingestible>
+      <outcomeDoers Inherit="False">
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>MyelostatEffect</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1598</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

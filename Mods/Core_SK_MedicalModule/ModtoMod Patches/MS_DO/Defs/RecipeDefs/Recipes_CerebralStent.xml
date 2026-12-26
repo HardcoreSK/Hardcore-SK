@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>MSCerebralStentDO</defName>
+    <label>install cerebral Stent</label>
+    <description>Install a cerebral stent to remove an arterial blockage.</description>
+    <workerClass>Recipe_RemoveHediff</workerClass>
+    <jobString>Installing Stent.</jobString>
+    <workAmount>2500</workAmount>
+    <removesHediff>CerebralArteryStenosis</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has successfully installed a stent to remove {1}'s cerebral arterial blockage.</successfullyRemovedHediffMessage>
+    <deathOnFailedSurgeryChance>0.25</deathOnFailedSurgeryChance>
+    <skillRequirements>
+      <Medicine>11</Medicine>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MSStent</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+      <thingDefs>
+        <li>MSStent</li>
+      </thingDefs>
+      <disallowedThingDefs>
+        <li>MedicineHerbal</li>
+      </disallowedThingDefs>
+    </fixedIngredientFilter>
+    <researchPrerequisite>Clinical_C1</researchPrerequisite>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>

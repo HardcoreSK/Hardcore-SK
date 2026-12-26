@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="SK.Diseases.Overhauled.HediffCompProperties_DistressCourse" />
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <hediffClass>HediffWithComps</hediffClass>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <initialSeverity>0.001</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <minSeverity>0.001</minSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Psychiatric</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <stages Inherit="False">
+        <li>
+          <label>uneasiness</label>
+          <lifeThreatening>false</lifeThreatening>
+        </li>
+        <li>
+          <minSeverity>0.2</minSeverity>
+          <label>persistent anxiety</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.01</offset>
+            </li>
+          </capMods>
+          <lifeThreatening>false</lifeThreatening>
+        </li>
+        <li>
+          <minSeverity>0.4</minSeverity>
+          <label>low mood</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.025</offset>
+            </li>
+          </capMods>
+          <lifeThreatening>false</lifeThreatening>
+        </li>
+        <li>
+          <minSeverity>0.6</minSeverity>
+          <label>exhaustion</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.05</offset>
+            </li>
+          </capMods>
+          <lifeThreatening>false</lifeThreatening>
+        </li>
+        <li>
+          <minSeverity>0.8</minSeverity>
+          <label>severe distress</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.08</offset>
+            </li>
+          </capMods>
+          <lifeThreatening>false</lifeThreatening>
+        </li>
+        <li>
+          <minSeverity>1</minSeverity>
+          <label>crisis risk</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.1</offset>
+            </li>
+          </capMods>
+          <lifeThreatening>true</lifeThreatening>
+        </li>
+      </stages>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <tendable>false</tendable>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="SK.Diseases.Overhauled.HediffCompProperties_DistressCourse" />
+      </comps>
+      <initialSeverity>0.001</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <minSeverity>0.001</minSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Psychiatric</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>crisis warning</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.1</offset>
+            </li>
+          </capMods>
+          <restFallFactor>1.15</restFallFactor>
+        </li>
+        <li>
+          <minSeverity>0.4</minSeverity>
+          <label>worsening crisis</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.1</offset>
+            </li>
+          </capMods>
+          <restFallFactor>1.15</restFallFactor>
+        </li>
+        <li>
+          <minSeverity>0.8</minSeverity>
+          <label>urgent intervention needed</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.1</offset>
+            </li>
+          </capMods>
+          <restFallFactor>1.15</restFallFactor>
+        </li>
+      </stages>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <tendable>false</tendable>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="SK.Diseases.Overhauled.HediffCompProperties_DistressCourse" />
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <initialSeverity>0.001</initialSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <maxSeverity>1</maxSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <minSeverity>0.001</minSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Psychiatric</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>acute crisis</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.15</offset>
+            </li>
+          </capMods>
+          <lifeThreatening>true</lifeThreatening>
+          <restFallFactor>1.25</restFallFactor>
+        </li>
+      </stages>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <tendable>false</tendable>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <label>persistent distress</label>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <label>psychiatric crisis warning</label>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <label>acute psychiatric crisis</label>
+    </value>
+  </Operation>
+</Patch>

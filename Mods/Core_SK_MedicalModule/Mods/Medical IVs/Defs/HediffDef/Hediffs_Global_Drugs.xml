@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+	
+	<HediffDef ParentName="DiseaseBase">
+		<defName>IV_Drug_Antibiotics_Hediff</defName>
+		<defaultLabelColor>(1, 0.2, 0.5)</defaultLabelColor>
+		<label>antibiotics</label>
+		<description>Antibiotic</description>
+		<isBad>false</isBad>
+		<comps>
+		  <li Class="HediffCompProperties_Disappears">
+			<disappearsAfterTicks>10000~10000</disappearsAfterTicks>
+		  </li>
+		</comps>
+		<stages>
+		  <li>
+			<capMods>
+			  <li>
+				<capacity>BloodFiltration</capacity>
+				<offset>0.25</offset>
+			  </li>
+			</capMods>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef ParentName="DiseaseBase">
+		<defName>IV_Drug_Painkiller_Hediff</defName>
+		<defaultLabelColor>(1, 0.2, 0.5)</defaultLabelColor>
+		<label>painkillers</label>
+		<description>Painkiller</description>
+		<isBad>false</isBad>
+		<comps>
+		  <li Class="HediffCompProperties_Disappears">
+			<disappearsAfterTicks>10000~10000</disappearsAfterTicks>
+		  </li>
+		</comps>
+		<stages>
+		  <li>
+			<painFactor>0.3</painFactor>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+</Defs>

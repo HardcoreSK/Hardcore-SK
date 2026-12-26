@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BiosculpterPod"]/comps/li[@Class="CompProperties_BiosculpterPod_HealingCycle" and key="medic"]/conditionsToPossiblyCure</xpath>
+    <value>
+      <li>CommonCold</li>
+      <li>StrepThroat</li>
+      <li>Earache</li>
+      <li>Measles</li>
+      <li>Coronavirus</li>
+      <li>Ebola</li>
+      <li>Pneumonia</li>
+      <li>Tuberculosis</li>
+      <li>EncapsulatedTuberculosis</li>
+      <li>Sepsis</li>
+      <li>HepatitisK</li>
+      <li>HansenKampffDisease</li>
+      <li>BrainWorm</li>
+      <li>HeartWorm</li>
+      <li>LungWorms</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BiosculpterPod"]/comps/li[@Class="CompProperties_BiosculpterPod_HealingCycle" and key="bioregeneration"]/conditionsToPossiblyCure</xpath>
+    <value>
+      <li>MultipleSclerosis</li>
+      <li>Parkinsons</li>
+      <li>Osteoporosis</li>
+      <li>CerebralArteryStenosis</li>
+      <li>Cirrhosis</li>
+      <li>BenignGrowth</li>
+      <li>StomachUlcer</li>
+      <li>OrganScarring</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Cholera" and ../HediffDef[defName="Dysentery"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="BiosculpterPod"]/comps/li[@Class="CompProperties_BiosculpterPod_HealingCycle" and key="medic"]/conditionsToPossiblyCure</xpath>
+      <value>
+        <li>Cholera</li>
+        <li>Dysentery</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

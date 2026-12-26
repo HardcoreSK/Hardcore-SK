@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Display research names for the CONN implant fabrication projects. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E2"]</xpath>
+    <value>
+      <label>prosthetic crafting IX</label>
+      <description>Unlocks advanced protective and neural implants, including subdermal armor and reinforced exoskeletons.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E3"]</xpath>
+    <value>
+      <label>prosthetic crafting XI</label>
+      <description>Unlocks combat implants such as powered arms, external blades and sensory enhancements.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E5"]</xpath>
+    <value>
+      <label>prosthetic crafting X</label>
+      <prerequisites Inherit="False">
+        <li>Prosthesis_making_E4</li>
+      </prerequisites>
+      <researchViewY>66</researchViewY>
+      <description>Unlocks the manufacture of cybernetic organs and limbs such as powered lungs and floating feet.</description>
+      <researchViewX>22</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E6"]</xpath>
+    <value>
+      <label>prosthetic crafting XII</label>
+      <researchViewX>23</researchViewX>
+      <researchViewY>66</researchViewY>
+    </value>
+  </Operation>
+</Patch>

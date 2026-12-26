@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+  <!-- ====== Compatability Patch ==================== -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>VGP Vegetable Garden</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <success>Always</success>
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/RecipeDef[defName="MakeMSMultiVitamins"]/ingredients/li[2]/filter/categories</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeMSMultiVitamins"]/ingredients/li[2]/filter/categories</xpath>
+            <value>
+              <li>FruitFoodRaw</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeMSMultiVitamins"]/ingredients/li[2]/filter</xpath>
+            <value>
+              <categories>
+                <li>FruitFoodRaw</li>
+              </categories>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/RecipeDef[defName="MakeMSMultiVitamins"]/fixedIngredientFilter/categories</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeMSMultiVitamins"]/fixedIngredientFilter/categories</xpath>
+            <value>
+              <li>FruitFoodRaw</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeMSMultiVitamins"]/fixedIngredientFilter</xpath>
+            <value>
+              <categories>
+                <li>FruitFoodRaw</li>
+              </categories>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/RecipeDef[defName="MakeAntitoxin"]/ingredients/li[2]/filter/thingDefs</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeAntitoxin"]/ingredients/li[2]/filter/thingDefs</xpath>
+            <value>
+              <li>Rawmushroom</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeAntitoxin"]/ingredients/li[2]/filter</xpath>
+            <value>
+              <thingDefs>
+                <li>Rawmushroom</li>
+              </thingDefs>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/RecipeDef[defName="MakeAntitoxin"]/fixedIngredientFilter/thingDefs</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeAntitoxin"]/fixedIngredientFilter/thingDefs</xpath>
+            <value>
+              <li>Rawmushroom</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeAntitoxin"]/fixedIngredientFilter</xpath>
+            <value>
+              <thingDefs>
+                <li>Rawmushroom</li>
+              </thingDefs>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/RecipeDef[defName="MakeBulkAntitoxin"]/ingredients/li[2]/filter/thingDefs</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeBulkAntitoxin"]/ingredients/li[2]/filter/thingDefs</xpath>
+            <value>
+              <li>Rawmushroom</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeBulkAntitoxin"]/ingredients/li[2]/filter</xpath>
+            <value>
+              <thingDefs>
+                <li>Rawmushroom</li>
+              </thingDefs>
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/RecipeDef[defName="MakeBulkAntitoxin"]/fixedIngredientFilter/thingDefs</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeBulkAntitoxin"]/fixedIngredientFilter/thingDefs</xpath>
+            <value>
+              <li>Rawmushroom</li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/RecipeDef[defName="MakeBulkAntitoxin"]/fixedIngredientFilter</xpath>
+            <value>
+              <thingDefs>
+                <li>Rawmushroom</li>
+              </thingDefs>
+            </value>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+  <!-- Example patch for other mods to apply MSVitamins Food poisoning mechanics -->
+  <!--
+	
+	<Operation Class="PatchOperationFindMod">
+		<mods>Medical Supplements</mods>
+			<match Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[@Name="VG_MealBase"]/comps/li[@Class='CompProperties_FoodPoisonable']</xpath>
+	  				<value>
+		  				<li Class="MSVitamins.MSCompProperties_FoodPoisonable" />
+	  				</value>
+			</match>
+	</Operation>
+	
+	-->
+</Patch>

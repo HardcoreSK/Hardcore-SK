@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<loadFolders>
+  <v1.7>
+    <!-- В 1.7.5041 DLL загружаются сверху вниз, XML-патчи по папкам снизу вверх.
+         Для совпадающих путей текстур приоритет у последней активной папки. -->
+
+    <!-- Оригинальные DLL, дефы и ресурсы IV и MS. Их XML-патчи подключены в фазе 10. -->
+    <li>Mods/Medical IVs</li>
+    <li>Mods/Medical Supplements</li>
+
+    <!-- Чистим в конце (фаза 90). -->
+    <li>ModtoMod Patches/ContentCleanup</li>
+
+    <!-- Опциональные и не очень патчи (фаза 50). -->
+    <li IfModActive="ferny.PopupFramework">ModtoMod Patches/Popup Framework</li>
+    <li IfModActive="notfood.SeedsPlease">ModtoMod Patches/SeedsPlease_MS</li>
+    <li IfModActive="notfood.SeedsPlease">ModtoMod Patches/SeedsPlease_IVs</li>
+    <li IfModNotActive="doug.conn">ModtoMod Patches/NoCONN</li>
+    <li IfModActive="doug.conn">ModtoMod Patches/CONN</li>
+    <li IfModActive="ludeon.rimworld.ideology">ModtoMod Patches/Ideology</li>
+    <li IfModActive="ludeon.rimworld.anomaly">ModtoMod Patches/Anomaly</li>
+    <li IfModActive="ludeon.rimworld.odyssey">ModtoMod Patches/Odyssey</li>
+    <li IfModActiveAll="ludeon.rimworld.odyssey,ludeon.rimworld.royalty">ModtoMod Patches/Odyssey_Royalty</li>
+    <li IfModActive="ludeon.rimworld.royalty">ModtoMod Patches/Royalty</li>
+
+    <!-- Контент модуля и патчи всего и вся (фазы 40, 50 и 95). -->
+    <li>HSK</li>
+
+    <!-- Интеграции модов между собой (фаза 30) -->
+    <!-- CD = Communicable Diseases -->
+    <li>ModtoMod Patches/Rimatomics</li>
+    <li>ModtoMod Patches/MS_DO</li>
+    <li>ModtoMod Patches/CD_DO</li>
+
+    <!-- HSK патчи модов внутри + ретекстуры (фаза 20) -->
+    <!-- Medical IVs и Diseases Overhauled требуют Medical Supplements вперед! -->
+    <li>HSKtoMod Patches/Medical Supplements</li>
+    <li>HSKtoMod Patches/Medical IVs</li>
+    <li>HSKtoMod Patches/Diseases Overhauled</li>
+    <!-- CD Runtime guard -->
+    <li>HSKtoMod Patches/CD_Runtime</li>
+
+    <!-- Моды внутри (фаза 10) -->
+    <li>Mods/Medical Supplements/XML</li>
+    <li>Mods/Medical IVs/XML</li>
+    <li>Mods/Diseases Overhauled</li>
+  </v1.7>
+</loadFolders>

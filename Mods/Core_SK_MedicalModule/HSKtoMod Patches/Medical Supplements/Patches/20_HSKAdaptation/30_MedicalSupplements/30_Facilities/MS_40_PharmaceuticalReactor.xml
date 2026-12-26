@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MSDrugMixer"]</xpath>
+    <value>
+      <ThingDef ParentName="UniversalFermenterBase" Class="UniversalFermenterSK.ThingDef_UF">
+        <defName>MSDrugMixer</defName>
+        <label>pharmaceutical reactor</label>
+        <description>An automatic pharmaceutical reactor. Colonists load ingredients and collect finished batches. Requires power and a suitable room temperature. No external hoppers are used.</description>
+        <graphicData>
+          <texPath>Things/Building/Misc/MSDrugMixer/MSDrugMixer</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(5,3)</drawSize>
+          <shaderType>CutoutComplex</shaderType>
+          <damageData>
+            <cornerTL>Damage/Corner</cornerTL>
+            <cornerTR>Damage/Corner</cornerTR>
+          </damageData>
+        </graphicData>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>Building</altitudeLayer>
+        <passability>PassThroughOnly</passability>
+        <blockWind>false</blockWind>
+        <fillPercent>0.75</fillPercent>
+        <pathCost>85</pathCost>
+        <statBases>
+          <WorkToBuild>2000</WorkToBuild>
+          <MaxHitPoints>350</MaxHitPoints>
+          <Flammability>0.5</Flammability>
+        </statBases>
+        <comps>
+          <li Class="CompProperties_Power">
+            <compClass>CompPowerTrader</compClass>
+            <basePowerConsumption>800</basePowerConsumption>
+          </li>
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Breakdownable"/>
+        </comps>
+        <size>(4,2)</size>
+        <costList>
+          <ComponentIndustrial>10</ComponentIndustrial>
+          <ElectronicComponents>3</ElectronicComponents>
+          <Mechanism>3</Mechanism>
+        </costList>
+        <socialPropernessMatters>false</socialPropernessMatters>
+        <interactionCellOffset>(1,0,-1)</interactionCellOffset>
+        <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+        <designationCategory>Misc</designationCategory>
+        <designationHotKey>Misc6</designationHotKey>
+        <canOverlapZones>false</canOverlapZones>
+        <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+        <researchPrerequisites>
+          <li>MSDrugMixer</li>
+        </researchPrerequisites>
+        <stuffCategories>
+          <li>StrongMetallic</li>
+        </stuffCategories>
+        <costStuffCount>100</costStuffCount>
+        <hasInteractionCell>true</hasInteractionCell>
+        <slotsCount>2</slotsCount>
+        <fillDelay>300</fillDelay>
+        <takeDelay>200</takeDelay>
+        <showProductIcon>true</showProductIcon>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSDrugMixInput"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSDrugMixInput"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSDrugMixOutput"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSDrugMixOutput"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs//li[text()="MSDrugMixInput" or text()="MSDrugMixOutput"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs//li[text()="MSDrugMixInput" or text()="MSDrugMixOutput"]</xpath>
+    </match>
+  </Operation>
+</Patch>

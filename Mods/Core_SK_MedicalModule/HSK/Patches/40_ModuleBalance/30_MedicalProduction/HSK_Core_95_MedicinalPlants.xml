@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="aloe" or defName="MedicineHerbal"]</xpath>
+    <value>
+      <thingCategories Inherit="False">
+        <li>PlantMatter</li>
+        <li>MedicinalPlants</li>
+      </thingCategories>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeHerbMedicine" or defName="MakeHerbmedicine" or defName="makemedicine" or defName="MakeAntidoteSimple" or defName="MakeTinctureHealroot" or defName="BrewMedicalDrink"]/ingredients/li/filter/thingDefs[li="MedicineHerbal" or li="aloe"]</xpath>
+    <value>
+      <categories>
+        <li>MedicinalPlants</li>
+      </categories>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeHerbMedicine" or defName="MakeHerbmedicine" or defName="makemedicine" or defName="MakeAntidoteSimple" or defName="MakeTinctureHealroot" or defName="BrewMedicalDrink"]/fixedIngredientFilter/thingDefs/li[.="MedicineHerbal" or .="aloe"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeHerbMedicine" or defName="MakeHerbmedicine" or defName="makemedicine" or defName="MakeAntidoteSimple" or defName="MakeTinctureHealroot" or defName="BrewMedicalDrink"]/fixedIngredientFilter</xpath>
+    <value>
+      <categories>
+        <li>MedicinalPlants</li>
+      </categories>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbMedicine" or defName="MakeHerbmedicine" or defName="makemedicine"]</xpath>
+    <value>
+      <allowMixingIngredients>true</allowMixingIngredients>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbmedicine"]</xpath>
+    <value>
+      <label>make basic medicine kit (medicinal plants)</label>
+      <description>Combine bandages with healroot or aloe.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbMedicine" or defName="makemedicine"]</xpath>
+    <value>
+      <description>Use healroot, aloe or a mix of both as the plant ingredient.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeHerbmedicineMix"]/fixedIngredientFilter/thingDefs</xpath>
+    <value>
+      <li>aloe</li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbmedicineMix"]</xpath>
+    <value>
+      <description>Combine bandages, wild rose and St. John's wort with mint or aloe.</description>
+    </value>
+  </Operation>
+</Patch>

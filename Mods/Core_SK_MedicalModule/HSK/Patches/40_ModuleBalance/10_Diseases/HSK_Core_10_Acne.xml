@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers/li[@Class="CommunicableDiseases.HediffGiver_CommunicateDiseaseDirect"][1]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers/li[@Class="CommunicableDiseases.HediffGiver_CommunicateDiseaseDirect"][1]</xpath>
+      <order>Prepend</order>
+      <value>
+        <li Class="SK.Diseases.HediffGiver_Acne">
+          <hediff>Acne</hediff>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers</xpath>
+      <value>
+        <li Class="SK.Diseases.HediffGiver_Acne">
+          <hediff>Acne</hediff>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

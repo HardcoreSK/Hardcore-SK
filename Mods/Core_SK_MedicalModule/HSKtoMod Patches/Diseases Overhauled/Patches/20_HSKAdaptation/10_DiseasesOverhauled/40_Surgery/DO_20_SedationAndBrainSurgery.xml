@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="DO_BrainRestructuring"]/stages/li/hediffGivers</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="DO_BrainRestructuring"]/stages/li/hediffGivers</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="PutInInducedComa2Days"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="PutInInducedComa2Days"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="PutInInducedComa5Days"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="PutInInducedComa5Days"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="PutInInducedComa15Days"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="PutInInducedComa15Days"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="PutInInducedComa30Days"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="PutInInducedComa30Days"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="PutInInducedComaForever"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="PutInInducedComaForever"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="PerformBrainSurgery"]</xpath>
+    <value>
+      <RecipeDef ParentName="BrainSurgery">
+        <defName>PerformBrainSurgery</defName>
+        <ingredients>
+          <li>
+            <filter>
+              <thingDefs>
+                <li>MedicineUltratech</li>
+              </thingDefs>
+            </filter>
+            <count>3</count>
+          </li>
+        </ingredients>
+        <fixedIngredientFilter>
+          <thingDefs>
+            <li>MedicineUltratech</li>
+          </thingDefs>
+        </fixedIngredientFilter>
+        <appliedOnFixedBodyParts>
+          <li>Brain</li>
+        </appliedOnFixedBodyParts>
+        <addsHediff>DO_BrainRestructuring</addsHediff>
+        <workerClass>SK.Diseases.Overhauled.Recipe_RepairBrainInjury</workerClass>
+        <label>repair permanent brain injury</label>
+        <description>Repair one permanent brain injury with three doses of advanced medicine. The patient needs time to recover. Failure can be fatal.</description>
+        <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.35</deathOnFailedSurgeryChance>
+      </RecipeDef>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="DO_BrainRestructuring"]</xpath>
+    <value>
+      <description>Recovering from repair of a permanent brain injury. Another brain repair is unavailable until recovery ends.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="DO_BrainRestructuring"]</xpath>
+    <value>
+      <label>brain surgery recovery</label>
+      <scenarioCanAdd>false</scenarioCanAdd>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="DO_BrainRestructuring"]/descriptionHyperlinks</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="DO_BrainRestructuring"]/descriptionHyperlinks</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef/recipes/li[text()="PutInInducedComa2Days" or text()="PutInInducedComa5Days" or text()="PutInInducedComa15Days" or text()="PutInInducedComa30Days" or text()="PutInInducedComaForever"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef/recipes/li[text()="PutInInducedComa2Days" or text()="PutInInducedComa5Days" or text()="PutInInducedComa15Days" or text()="PutInInducedComa30Days" or text()="PutInInducedComaForever"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes[not(li="ControlledSedation")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes</xpath>
+      <value>
+        <li>ControlledSedation</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

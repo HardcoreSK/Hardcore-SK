@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef>
+    <defName>Acne</defName>
+    <label>acne</label>
+    <description>A temporary skin condition occurring in biological teenagers aged 13 to 19. Reduces perceived beauty without affecting work, immunity or survival. Fades naturally, faster after age 20. Routine medical tending is unnecessary.\n\nApply skin care to speed recovery. One course lasts fifteen days.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <comps>
+      <li Class="SK.Diseases.HediffCompProperties_AcneCourse"/>
+    </comps>
+    <stages>
+      <li>
+        <label>mild</label>
+        <statOffsets>
+          <PawnBeauty>-0.2</PawnBeauty>
+        </statOffsets>
+      </li>
+      <li>
+        <label>moderate</label>
+        <minSeverity>0.4</minSeverity>
+        <statOffsets>
+          <PawnBeauty>-0.5</PawnBeauty>
+        </statOffsets>
+      </li>
+      <li>
+        <label>severe</label>
+        <minSeverity>0.7</minSeverity>
+        <statOffsets>
+          <PawnBeauty>-0.8</PawnBeauty>
+        </statOffsets>
+      </li>
+    </stages>
+    <descriptionHyperlinks>
+      <ThingDef>SkinCare</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+</Defs>

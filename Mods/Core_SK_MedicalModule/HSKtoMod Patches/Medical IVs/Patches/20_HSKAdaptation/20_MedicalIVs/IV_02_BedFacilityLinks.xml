@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Basic beds pass their facilities to descendants. VitalsMonitor also identifies independent medical beds. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef/comps/li[@Class="CompProperties_AffectedByFacilities" and (../../@Name="BasicBedBase" or linkableFacilities/li="VitalsMonitor" or ../../defName="AdvHospitalBed")]</xpath>
+    <value>
+      <linkableFacilities Merge="true">
+        <li>IV_Blood</li>
+        <li>IV_Nutrition</li>
+        <li>IV_Painkiller</li>
+        <li>IV_Antibiotics</li>
+        <li>IV_Anesthetic</li>
+        <li>IV_Blood_Electric</li>
+        <li>IV_Nutrition_Electric</li>
+        <li>IV_Painkiller_Electric</li>
+        <li>IV_Antibiotics_Electric</li>
+        <li>IV_Anesthetic_Electric</li>
+        <li>IV_Multi_Electric</li>
+      </linkableFacilities>
+    </value>
+  </Operation>
+</Patch>

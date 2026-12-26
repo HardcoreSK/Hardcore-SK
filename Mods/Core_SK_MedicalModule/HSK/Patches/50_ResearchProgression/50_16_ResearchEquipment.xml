@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- HSK parents supply the bench, its alternatives and linked facilities. -->
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ResearchProjectDef[defName="Drugs_B1"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>MedievalBase</value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ResearchProjectDef[defName="Clinical_C1"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>IndustrialBase</value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ResearchProjectDef[defName="DrugProduction" or defName="HospitalBed"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>SK.HitechBaseDummy</value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ResearchProjectDef[defName="Drugs_C2" or defName="Heal_C2"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>HitechBase</value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_D1" or defName="Prosthesis_making_D1" or defName="Heal_C3"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>HitechMultiBase</value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="DrugProduction" or defName="HospitalBed" or defName="Drugs_C2" or defName="Heal_C2"]</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Bionics" or defName="Bioregeneration"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+</Patch>

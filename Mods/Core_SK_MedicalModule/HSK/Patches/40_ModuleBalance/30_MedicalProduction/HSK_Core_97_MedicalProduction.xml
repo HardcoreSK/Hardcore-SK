@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Dressings, kits, standard medicines and synthetic hemogen. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBandageKit" or
+                       defName="MakeBandageKitBulk" or defName="MakeHerbmedicine" or defName="MakeHerbmedicineMix" or
+                       defName="MakeHerbMedicine" or defName="makemedicine" or defName="makeadvmedicine" or defName="Make_HemogenPack"]</xpath>
+    <value>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+    </value>
+  </Operation>
+  <!-- Tea, antidotes and early antibiotics. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbalTea" or defName="MakeAntidoteSimple" or defName="MakeAntidoteSafe" or
+                       defName="MakeTincture" or defName="MakeTinctureBulk" or defName="MakeTinctureHealroot" or
+                       defName="BrewMedicalDrink"]</xpath>
+    <value>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalPreparationSpeed</workSpeedStat>
+    </value>
+  </Operation>
+  <!-- Treatments and protective preparations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon" or defName="MakeBulkRimoxicillin" or defName="MakeRimtarol" or
+                       defName="MakeBulkRimtarol" or defName="MakeMSVinacol" or defName="MakeBulkMSVinacol" or
+                       defName="MakeAntitoxin" or defName="MakeBulkAntitoxin" or defName="MakeMSMultiVitamins" or
+                       defName="MakeBulkInhalers" or defName="MakeBulkFireThroat" or defName="MakeMSRimBurnEaze" or
+                       defName="MakeBulkMSRimBurnEaze" or defName="MakeRimedicrem" or defName="MakeBulkRimedicrem"]</xpath>
+    <value>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+    </value>
+  </Operation>
+  <!-- Pain relief, sedation and psychiatry. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="VG_BulkIbuprofen" or defName="MakeMSRimCodamol" or defName="MakeBulkMSRimCodamol" or
+                       defName="MakeMSMorphine" or defName="MakeMSRimSnooze" or defName="MakeBulkMSRimSnooze" or
+                       defName="MakeMSSmellSalts" or defName="MakeBulkRimzac" or defName="MakeMSClarity" or
+                       defName="MakeBulkMSClarity"]</xpath>
+    <value>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+    </value>
+  </Operation>
+  <!-- Injectables and mech serums. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSImmunisation" or defName="MakeMSCerebrax" or defName="MakeMSHealerMechSerum" or
+                       defName="MakeMSPerpetuity" or defName="MakeMSRessurectorMechSerum"]</xpath>
+    <value>
+      <unfinishedThingDef>UnfinishedMedicine</unfinishedThingDef>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+    </value>
+  </Operation>
+  <!-- Bandages and hemogen with existing general work speeds. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSASBandage" or defName="MakeMSNanoBandage" or defName="ProduceHemogen"]</xpath>
+    <value>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+    </value>
+  </Operation>
+  <!-- Neurotrainer recipes inherit the skill and speed from their common template. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[@Name="BaseMSNTMechSerum"]</xpath>
+    <value>
+      <unfinishedThingDef>UnfinishedMedicine</unfinishedThingDef>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+    </value>
+  </Operation>
+  <!-- Single and bulk recipes inherit these fields from recipeMaker. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Penoxycyline" or defName="VG_Ibuprofen" or defName="Methadone" or defName="PotassiumIodide" or
+                       defName="Tranquiazepin" or defName="MSInhaler" or
+                       defName="MSRimzac"][recipeMaker]</xpath>
+    <value>
+      <recipeMaker Merge="true">
+        <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+        <workSkill>Medicine</workSkill>
+        <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+      </recipeMaker>
+    </value>
+  </Operation>
+  <!-- Pharmaceutical ingredients prepared by doctors at the drug lab. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeNaturalNeutroamine" or defName="MakeNeutroFromGlycerol"]</xpath>
+    <value>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+      <skillRequirements Inherit="False">
+        <Medicine>6</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBulkNeutroFromGlycerol" or defName="MakeVincaAlkaloid" or defName="MakeLithiumSalts"]</xpath>
+    <value>
+      <requiredGiverWorkType>Doctor</requiredGiverWorkType>
+      <workSkill>Medicine</workSkill>
+      <workSpeedStat>MedicalSynthesisSpeed</workSpeedStat>
+      <skillRequirements Inherit="False">
+        <Medicine>7</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <!-- Preserve work on long orders (1500+ work) and recipes with four or more ingredients. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbmedicineMix" or defName="makemedicine" or defName="makeadvmedicine" or
+                       defName="MakeTinctureBulk" or defName="MakeMSASBandage" or defName="MakeMSNanoBandage"]</xpath>
+    <value>
+      <unfinishedThingDef>UnfinishedMedicine</unfinishedThingDef>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBulkRimoxicillin" or defName="MakeRimtarol" or defName="MakeBulkRimtarol" or
+                       defName="MakeBulkMSVinacol" or defName="MakeBulkAntitoxin" or defName="MakeBulkInhalers" or
+                       defName="MakeBulkFireThroat" or defName="MakeBulkMSRimBurnEaze" or defName="MakeBulkRimedicrem"]</xpath>
+    <value>
+      <unfinishedThingDef>UnfinishedMedicine</unfinishedThingDef>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBulkMSRimCodamol" or defName="MakeBulkMSRimSnooze" or
+                       defName="MakeBulkRimzac" or defName="MakeBulkMSClarity" or
+                       defName="MakeBulkNeutroFromGlycerol" or defName="MakeLithiumSalts"]</xpath>
+    <value>
+      <unfinishedThingDef>UnfinishedMedicine</unfinishedThingDef>
+    </value>
+  </Operation>
+  <!-- Generated single and bulk orders share one recipeMaker. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSInhaler" or defName="Penoxycyline" or defName="Methadone" or
+                      defName="PotassiumIodide" or defName="Tranquiazepin"]/recipeMaker</xpath>
+    <value>
+      <unfinishedThingDef>UnfinishedMedicine</unfinishedThingDef>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ProduceHemogen"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>6</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="PotassiumIodide"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>6</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Penoxycyline"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>7</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="VG_Ibuprofen" or defName="Methadone" or defName="Tranquiazepin"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>8</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <!-- Existing Medicine thresholds rise by at most two levels when a second skill is removed. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBandageKit" or defName="MakeBandageKitBulk"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>3</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbalTea" or defName="MakeActivatedCarbon" or defName="MakeHerbmedicine" or defName="MakeHerbmedicineMix" or
+                       defName="MakeMSASBandage"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>5</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSNanoBandage"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>10</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+</Patch>

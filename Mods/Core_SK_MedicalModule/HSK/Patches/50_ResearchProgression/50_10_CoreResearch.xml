@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Restore the industrial bench type so ResearchTree SK can check the inherited lab terminal. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Fabrication"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <!-- A3: Make industrial medicine and the medical workbench available at the industrial chemistry stage. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="MedicineProduction"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+      <prerequisites Inherit="False">
+        <li>Medicine_B2</li>
+        <li>Chemistry_C2</li>
+        <li>Electricity</li>
+      </prerequisites>
+      <label>medicines V</label>
+      <description>Build the medical workbench and make industrial medicine.</description>
+      <researchViewX>12</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="meditable"]</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>MedicineProduction</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <!-- Keep the existing drug-production project and its unlocks as the bridge to A4 and A5. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="DrugProduction"]</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Oil_Industry_C5</li>
+        <li>MedicineProduction</li>
+      </prerequisites>
+      <label>medicines VI</label>
+      <researchViewX>13</researchViewX>
+      <description>Unlocks herbal tea, a refined antidote and hydrochloric acid production.</description>
+      <researchViewY>62</researchViewY>
+    </value>
+  </Operation>
+  <!-- A6: Connect advanced medicines to the preceding pharmaceuticals and Spacer prosthetics. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_D1"]</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>PenoxycylineProduction</li>
+        <li>Prosthesis_making_D1</li>
+      </prerequisites>
+      <label>medicines IX</label>
+      <researchViewX>18</researchViewX>
+      <description>Produce advanced medicines and automate plant-free neutroamine synthesis in the pharmaceutical reactor.</description>
+    </value>
+  </Operation>
+  <!-- H2: The industrial clinic follows medical equipment I, electricity and the industrial bed tier. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Clinical_C1"]</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Clinical_B1</li>
+        <li>Beds_C1</li>
+        <li>Electricity</li>
+      </prerequisites>
+      <label>clinic II</label>
+      <researchViewX>8</researchViewX>
+      <description>Unlocks the standard medical mat, regular infusion pump, transfusions and arterial stent surgery.</description>
+    </value>
+  </Operation>
+  <!-- T3: Late tissue repair follows the high-tech operating room. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Heal_D1"]</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Heal_C3</li>
+        <li>Clinical_D1</li>
+      </prerequisites>
+      <label>surgery V</label>
+      <researchViewX>20</researchViewX>
+      <description>Unlocks the dermal regenerator and access to regenerative treatments, including Perpetuity once its other requirements are met.</description>
+      <researchViewY>68</researchViewY>
+    </value>
+  </Operation>
+  <!-- Keep fertility procedures at the industrial clinical stage. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="FertilityProcedures"]</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Heal_C1</li>
+        <li>Clinical_C1</li>
+      </prerequisites>
+      <researchViewX>11</researchViewX>
+      <researchViewY>67</researchViewY>
+      <tab>Medicine_SK</tab>
+    </value>
+  </Operation>
+  <!-- The hospital tier precedes reliable antibiotic production. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="PenoxycylineProduction"]/prerequisites</xpath>
+    <value>
+      <li>HospitalBed</li>
+    </value>
+  </Operation>
+</Patch>

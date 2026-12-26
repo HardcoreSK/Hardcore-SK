@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]</xpath>
+        <value>
+          <description>Malnutrition is a condition that results from eating a diet in which one or more nutrients are either not enough or are too much such that the diet causes health problems.</description>
+        </value>
+      </li>
+      <!-- Stage 1: Trivial -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="trivial"]</xpath>
+        <match Class="PatchOperationSequence">
+          <operations>
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="trivial"]</xpath>
+              <value>
+                <hungerRateFactorOffset>1.1</hungerRateFactorOffset>
+              </value>
+            </li>
+            <!-- Stage 1: Trivial - capMods -->
+            <li Class="PatchOperationConditional">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="trivial"]/capMods</xpath>
+              <!-- Set the capMods element if it does not exist. -->
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="trivial"]</xpath>
+                <value>
+                  <capMods>
+                    <li>
+                      <capacity>Consciousness</capacity>
+                      <offset>-0.05</offset>
+                    </li>
+                  </capMods>
+                </value>
+              </nomatch>
+              <match Class="PatchOperationSequence">
+                <operations>
+                  <!-- Add or replace a Consciousness capMod adjustment. -->
+                  <li Class="PatchOperationConditional">
+                    <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="trivial"]/capMods/li[capacity="Consciousness"]</xpath>
+                    <match Class="PatchOperationReplace">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="trivial"]/capMods/li[capacity="Consciousness"]</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.05</offset>
+                        </li>
+                      </value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="trivial"]/capMods</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.05</offset>
+                        </li>
+                      </value>
+                    </nomatch>
+                  </li>
+                </operations>
+              </match>
+            </li>
+          </operations>
+        </match>
+      </li>
+      <!-- end: Stage 1: Trivial -->
+      <!-- Stage 2: Minor -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]</xpath>
+        <match Class="PatchOperationSequence">
+          <operations>
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]</xpath>
+              <value>
+                <socialFightChanceFactor>2</socialFightChanceFactor>
+              </value>
+            </li>
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]</xpath>
+              <value>
+                <hungerRateFactorOffset>1.2</hungerRateFactorOffset>
+              </value>
+            </li>
+            <!-- Stage 2: Minor - capMods -->
+            <li Class="PatchOperationConditional">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]/capMods</xpath>
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]</xpath>
+                <value>
+                  <capMods>
+                    <li>
+                      <capacity>Consciousness</capacity>
+                      <offset>-0.10</offset>
+                    </li>
+                  </capMods>
+                </value>
+              </nomatch>
+              <match Class="PatchOperationSequence">
+                <operations>
+                  <li Class="PatchOperationConditional">
+                    <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]/capMods/li[capacity="Consciousness"]</xpath>
+                    <match Class="PatchOperationReplace">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]/capMods/li[capacity="Consciousness"]</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.10</offset>
+                        </li>
+                      </value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="minor"]/capMods</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.10</offset>
+                        </li>
+                      </value>
+                    </nomatch>
+                  </li>
+                </operations>
+              </match>
+            </li>
+          </operations>
+        </match>
+      </li>
+      <!-- end: Stage 2: minor -->
+      <!-- Stage 3: Moderate -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]</xpath>
+        <match Class="PatchOperationSequence">
+          <operations>
+            <!-- Set the minSeverity for this stage to be slightly lower than vanilla. -->
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]</xpath>
+              <value>
+                <minSeverity>0.35</minSeverity>
+              </value>
+            </li>
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]</xpath>
+              <value>
+                <socialFightChanceFactor>2.5</socialFightChanceFactor>
+              </value>
+            </li>
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]</xpath>
+              <value>
+                <hungerRateFactorOffset>1.3</hungerRateFactorOffset>
+              </value>
+            </li>
+            <!-- Stage 3: Moderate - capMods -->
+            <li Class="PatchOperationConditional">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]/capMods</xpath>
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]</xpath>
+                <value>
+                  <capMods>
+                    <li>
+                      <capacity>Consciousness</capacity>
+                      <offset>-0.20</offset>
+                    </li>
+                  </capMods>
+                </value>
+              </nomatch>
+              <match Class="PatchOperationSequence">
+                <operations>
+                  <li Class="PatchOperationConditional">
+                    <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]/capMods/li[capacity="Consciousness"]</xpath>
+                    <match Class="PatchOperationReplace">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]/capMods/li[capacity="Consciousness"]</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.20</offset>
+                        </li>
+                      </value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]/capMods</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.20</offset>
+                        </li>
+                      </value>
+                    </nomatch>
+                  </li>
+                </operations>
+              </match>
+            </li>
+          </operations>
+        </match>
+      </li>
+      <!-- end: Stage 3: Moderate -->
+      <!-- Stage 4: Serious -->
+      <!-- Using vanilla as a reference, this is a completely new stage being
+             added, not an existing one being modified. First we check whether
+             this new stage exists. If not, check if the previous one does exist
+             (so we can insert it in order). If it does, insert the new stage
+             after it. If it doesn't, some other mod has been seriously mucking
+             around already with this Hediff. Just don't do anything for this
+             stage.
+  
+             If this new stage does already exist, then, again, some other mod
+             has been seriously mucking around. Some more specific compatibility
+             feature should be utilized.
+        -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="serious"]</xpath>
+        <nomatch Class="PatchOperationConditional">
+          <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]</xpath>
+          <match Class="PatchOperationInsert">
+            <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="moderate"]</xpath>
+            <order>Append</order>
+            <value>
+              <li>
+                <minSeverity>0.5</minSeverity>
+                <label>serious</label>
+                <socialFightChanceFactor>3</socialFightChanceFactor>
+                <hungerRateFactorOffset>1.4</hungerRateFactorOffset>
+                <capMods>
+                  <li>
+                    <capacity>Consciousness</capacity>
+                    <offset>-0.30</offset>
+                  </li>
+                </capMods>
+              </li>
+            </value>
+          </match>
+        </nomatch>
+      </li>
+      <!-- end: Stage 4: Serious -->
+      <!-- Stage 5: Severe -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]</xpath>
+        <match Class="PatchOperationSequence">
+          <operations>
+            <!-- Increase the minSeverity for this stage slightly, to make room
+                   for the serious stage. -->
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]</xpath>
+              <value>
+                <minSeverity>0.65</minSeverity>
+              </value>
+            </li>
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]</xpath>
+              <value>
+                <socialFightChanceFactor>3.5</socialFightChanceFactor>
+              </value>
+            </li>
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]</xpath>
+              <value>
+                <hungerRateFactorOffset>1.5</hungerRateFactorOffset>
+              </value>
+            </li>
+            <!-- Stage 5: Severe - capMods -->
+            <li Class="PatchOperationConditional">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]/capMods</xpath>
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]</xpath>
+                <value>
+                  <capMods>
+                    <li>
+                      <capacity>Consciousness</capacity>
+                      <offset>-0.40</offset>
+                    </li>
+                  </capMods>
+                </value>
+              </nomatch>
+              <match Class="PatchOperationSequence">
+                <operations>
+                  <li Class="PatchOperationConditional">
+                    <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]/capMods/li[capacity="Consciousness"]</xpath>
+                    <match Class="PatchOperationReplace">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]/capMods/li[capacity="Consciousness"]</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.40</offset>
+                        </li>
+                      </value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="severe"]/capMods</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <offset>-0.40</offset>
+                        </li>
+                      </value>
+                    </nomatch>
+                  </li>
+                </operations>
+              </match>
+            </li>
+          </operations>
+        </match>
+      </li>
+      <!-- end: Stage 5: severe -->
+      <!-- Stage 6: Extreme -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]</xpath>
+        <match Class="PatchOperationSequence">
+          <operations>
+            <!-- Uses default minSeverity:
+                <minSeverity>0.8</minSeverity>
+              -->
+            <li Class="SK.PatchOperationReplaceExtended">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]</xpath>
+              <value>
+                <hungerRateFactorOffset>1.6</hungerRateFactorOffset>
+              </value>
+            </li>
+            <!-- Stage 6: Extreme - capMods -->
+            <li Class="PatchOperationConditional">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/capMods</xpath>
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]</xpath>
+                <value>
+                  <capMods>
+                    <li>
+                      <capacity>Consciousness</capacity>
+                      <setMax>0.1</setMax>
+                    </li>
+                  </capMods>
+                </value>
+              </nomatch>
+              <match Class="PatchOperationSequence">
+                <operations>
+                  <li Class="PatchOperationConditional">
+                    <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/capMods/li[capacity="Consciousness"]</xpath>
+                    <match Class="PatchOperationReplace">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/capMods/li[capacity="Consciousness"]</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <setMax>0.1</setMax>
+                        </li>
+                      </value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/capMods</xpath>
+                      <value>
+                        <li>
+                          <capacity>Consciousness</capacity>
+                          <setMax>0.1</setMax>
+                        </li>
+                      </value>
+                    </nomatch>
+                  </li>
+                </operations>
+              </match>
+            </li>
+            <!-- Stage 6: Extreme - hediffGivers -->
+            <li Class="PatchOperationConditional">
+              <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/hediffGivers</xpath>
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]</xpath>
+                <value>
+                  <hediffGivers>
+                    <li Class="HediffGiver_Random">
+                      <hediff>ComaForever</hediff>
+                      <mtbDays>90.0</mtbDays>
+                      <partsToAffect>
+                        <li>Brain</li>
+                      </partsToAffect>
+                    </li>
+                    <li Class="HediffGiver_Random">
+                      <hediff>ComaTimed</hediff>
+                      <mtbDays>45.0</mtbDays>
+                      <partsToAffect>
+                        <li>Brain</li>
+                      </partsToAffect>
+                    </li>
+                  </hediffGivers>
+                </value>
+              </nomatch>
+              <match Class="PatchOperationSequence">
+                <operations>
+                  <li Class="PatchOperationConditional">
+                    <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/hediffGivers/li[hediff="ComaForever"]</xpath>
+                    <match Class="PatchOperationReplace">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/hediffGivers/li[hediff="ComaForever"]</xpath>
+                      <value>
+                        <li Class="HediffGiver_Random">
+                          <hediff>ComaForever</hediff>
+                          <mtbDays>90.0</mtbDays>
+                          <partsToAffect>
+                            <li>Brain</li>
+                          </partsToAffect>
+                        </li>
+                      </value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/hediffGivers/li[hediff="ComaForever"]</xpath>
+                      <value>
+                        <li Class="HediffGiver_Random">
+                          <hediff>ComaForever</hediff>
+                          <mtbDays>90.0</mtbDays>
+                          <partsToAffect>
+                            <li>Brain</li>
+                          </partsToAffect>
+                        </li>
+                      </value>
+                    </nomatch>
+                  </li>
+                  <li Class="PatchOperationConditional">
+                    <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/hediffGivers/li[hediff="ComaTimed"]</xpath>
+                    <match Class="PatchOperationReplace">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/hediffGivers/li[hediff="ComaTimed"]</xpath>
+                      <value>
+                        <li Class="HediffGiver_Random">
+                          <hediff>ComaTimed</hediff>
+                          <mtbDays>45.0</mtbDays>
+                          <partsToAffect>
+                            <li>Brain</li>
+                          </partsToAffect>
+                        </li>
+                      </value>
+                    </match>
+                    <nomatch Class="PatchOperationAdd">
+                      <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="extreme"]/hediffGivers/li[hediff="ComaTimed"]</xpath>
+                      <value>
+                        <li Class="HediffGiver_Random">
+                          <hediff>ComaTimed</hediff>
+                          <mtbDays>45.0</mtbDays>
+                          <partsToAffect>
+                            <li>Brain</li>
+                          </partsToAffect>
+                        </li>
+                      </value>
+                    </nomatch>
+                  </li>
+                </operations>
+              </match>
+            </li>
+            <!-- end: hediffGivers -->
+          </operations>
+        </match>
+      </li>
+      <!-- end: Stage 6: extreme -->
+      <!-- Stage 7: Fatal -->
+      <!-- As with the new "serious" stage, this stage is new, compared to
+             vanilla. It is also the new final stage. Thus, we add it to the list
+             of stages if it does not already exist. If it does, do not do
+             anything to it.
+        -->
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/HediffDef[defName="Malnutrition"]/stages/li[label="fatal"]</xpath>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/HediffDef[defName="Malnutrition"]/stages</xpath>
+          <value>
+            <li>
+              <minSeverity>0.95</minSeverity>
+              <label>fatal</label>
+              <lifeThreatening>true</lifeThreatening>
+              <hungerRateFactorOffset>1.7</hungerRateFactorOffset>
+              <capMods>
+                <li>
+                  <capacity>Consciousness</capacity>
+                  <setMax>0.01</setMax>
+                </li>
+              </capMods>
+              <hediffGivers>
+                <li Class="HediffGiver_Random">
+                  <hediff>ComaForever</hediff>
+                  <mtbDays>30.0</mtbDays>
+                  <partsToAffect>
+                    <li>Brain</li>
+                  </partsToAffect>
+                </li>
+                <li Class="HediffGiver_Random">
+                  <hediff>ComaTimed</hediff>
+                  <mtbDays>15.0</mtbDays>
+                  <partsToAffect>
+                    <li>Brain</li>
+                  </partsToAffect>
+                </li>
+              </hediffGivers>
+            </li>
+          </value>
+        </nomatch>
+      </li>
+      <!-- end: Stage 7: fatal -->
+    </operations>
+  </Operation>
+  
+</Patch>

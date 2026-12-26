@@ -1,0 +1,451 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ChemicalDef[defName="Tranquiazepin"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ChemicalDamageSevere</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Appendicitis"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Sepsis</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Appendicitis"]/comps/li[@Class="HediffCompProperties_Immunizable"]</xpath>
+    <value>
+      <severityPerDayNotImmune>0.9</severityPerDayNotImmune>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="LungWorms"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+    <value>
+      <baseTendDurationHours>48</baseTendDurationHours>
+      <disappearsAtTotalTendQuality>4</disappearsAtTotalTendQuality>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="StomachUlcer"]/stages/li[1]/hediffGivers/li[hediff="Carcinoma"]</xpath>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ComaTimed"]/comps/li[@Class="HediffCompProperties_Immunizable"]/severityPerDayNotImmuneRandomFactor</xpath>
+    <value>
+      <min>72.4</min>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Migraine"]</xpath>
+    <value>
+      <minSeverity>0</minSeverity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Migraine"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120000~240000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BrainWorm" or defName="HeartWorm"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+    <value>
+      <baseTendDurationHours>48</baseTendDurationHours>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BrainWorm" or defName="HeartWorm" or defName="LungWorms"]/stages/li/hediffGivers/li[hediff="SecondaryDamage" or hediff="OrganScarring"]</xpath>
+    <value>
+      <mtbDays>90</mtbDays>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BrainWorm"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>OrganScarring</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Stroke</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HansenKampffDisease"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Necrosis</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HeartWorm"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>OrganScarring</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HepatitisK"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Cirrhosis</HediffDef>
+        <HediffDef>Carcinoma</HediffDef>
+        <HediffDef>Inflammation</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="InducedComa15Days"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>SuicidePreparation</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="InducedComa2Days"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>SuicidePreparation</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="InducedComa30Days"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>SuicidePreparation</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="InducedComa5Days"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>SuicidePreparation</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="InducedComaForever"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>SuicidePreparation</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Inflammation"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ComaForever</HediffDef>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>OrganScarring</HediffDef>
+        <HediffDef>Sepsis</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="LungWorms"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>OrganScarring</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MultipleSclerosis"]/comps/li[@Class="HediffCompProperties_Immunizable"]</xpath>
+    <value>
+      <severityPerDayNotImmuneRandomFactor>
+        <min>0.5</min>
+        <max>1.5</max>
+      </severityPerDayNotImmuneRandomFactor>
+      <severityFactorsFromHediffs>
+        <li>
+          <hediffDef>MyelostatEffect</hediffDef>
+          <factor>0</factor>
+        </li>
+      </severityFactorsFromHediffs>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MultipleSclerosis"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Dementia</HediffDef>
+        <HediffDef>Unease</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Necrosis"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Sepsis</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="PTSD"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Unease</HediffDef>
+        <HediffDef>Stupor</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Parkinsons"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Dementia</HediffDef>
+        <HediffDef>Stupor</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Sepsis"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>Necrosis</HediffDef>
+        <HediffDef>OrganScarring</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="StomachUlcer"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Carcinoma</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Stroke"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>PTSD</HediffDef>
+        <HediffDef>OrganScarring</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+        <HediffDef>ComaTimed</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>OrganScarring</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>SuicideAttempt</HediffDef>
+        <HediffDef>SuicideStomach</HediffDef>
+        <HediffDef>SuicideBrain</HediffDef>
+        <HediffDef>SuicideHeart</HediffDef>
+        <HediffDef>SuicideLung</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Toothache"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Sepsis</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="TranquiazepinTolerance"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>ChemicalDamageSevere</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="TritoxylonHigh"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>Stupor</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>EncapsulatedTuberculosis</HediffDef>
+        <HediffDef>OrganScarring</HediffDef>
+        <HediffDef>Necrosis</HediffDef>
+        <HediffDef>BadBack</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <descriptionHyperlinks>
+        <HediffDef>SuicidePreparation</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Malnutrition"]</xpath>
+    <value>
+      <label>malnutrition</label>
+      <descriptionHyperlinks>
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+      <lethalSeverity>1</lethalSeverity>
+      <scenarioCanAdd>true</scenarioCanAdd>
+      <stages>
+        <li>
+          <label>trivial</label>
+          <socialFightChanceFactor>1.5</socialFightChanceFactor>
+          <hungerRateFactorOffset>0.6</hungerRateFactorOffset>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.05</offset>
+            </li>
+          </capMods>
+        </li>
+        <li>
+          <minSeverity>0.2</minSeverity>
+          <label>minor</label>
+          <socialFightChanceFactor>2</socialFightChanceFactor>
+          <hungerRateFactorOffset>0.9</hungerRateFactorOffset>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.10</offset>
+            </li>
+          </capMods>
+        </li>
+        <li>
+          <minSeverity>0.35</minSeverity>
+          <label>moderate</label>
+          <socialFightChanceFactor>2.5</socialFightChanceFactor>
+          <hungerRateFactorOffset>1.1</hungerRateFactorOffset>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.20</offset>
+            </li>
+          </capMods>
+        </li>
+        <li>
+          <minSeverity>0.5</minSeverity>
+          <label>serious</label>
+          <socialFightChanceFactor>3</socialFightChanceFactor>
+          <hungerRateFactorOffset>1.4</hungerRateFactorOffset>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.30</offset>
+            </li>
+          </capMods>
+        </li>
+        <li>
+          <minSeverity>0.65</minSeverity>
+          <label>severe</label>
+          <socialFightChanceFactor>3.5</socialFightChanceFactor>
+          <hungerRateFactorOffset>1.5</hungerRateFactorOffset>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.40</offset>
+            </li>
+          </capMods>
+        </li>
+        <li>
+          <minSeverity>0.8</minSeverity>
+          <label>extreme</label>
+          <lifeThreatening>true</lifeThreatening>
+          <hungerRateFactorOffset>1.6</hungerRateFactorOffset>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.1</setMax>
+            </li>
+          </capMods>
+          <hediffGivers>
+            <li Class="HediffGiver_Random">
+              <hediff>ComaForever</hediff>
+              <mtbDays>90.0</mtbDays>
+              <partsToAffect>
+                <li>Brain</li>
+              </partsToAffect>
+            </li>
+            <li Class="HediffGiver_Random">
+              <hediff>ComaTimed</hediff>
+              <mtbDays>45.0</mtbDays>
+              <partsToAffect>
+                <li>Brain</li>
+              </partsToAffect>
+            </li>
+          </hediffGivers>
+        </li>
+        <li>
+          <minSeverity>0.95</minSeverity>
+          <label>fatal</label>
+          <lifeThreatening>true</lifeThreatening>
+          <hungerRateFactorOffset>1.7</hungerRateFactorOffset>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.01</setMax>
+            </li>
+          </capMods>
+          <hediffGivers>
+            <li Class="HediffGiver_Random">
+              <hediff>ComaForever</hediff>
+              <mtbDays>30.0</mtbDays>
+              <partsToAffect>
+                <li>Brain</li>
+              </partsToAffect>
+            </li>
+            <li Class="HediffGiver_Random">
+              <hediff>ComaTimed</hediff>
+              <mtbDays>15.0</mtbDays>
+              <partsToAffect>
+                <li>Brain</li>
+              </partsToAffect>
+            </li>
+          </hediffGivers>
+        </li>
+      </stages>
+    </value>
+  </Operation>
+</Patch>

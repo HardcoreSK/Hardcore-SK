@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef>
+    <defName>Pneumothorax</defName>
+    <label>pneumothorax</label>
+    <description>Air around an injured lung prevents it from expanding. It can follow a serious wound to a natural lung.\n\nTending slows deterioration. Available operation "drain pneumothorax".</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <initialSeverity>0.15</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <tendable>true</tendable>
+    <makesSickThought>true</makesSickThought>
+    <cureAllAtOnceIfCuredByItem>false</cureAllAtOnceIfCuredByItem>
+    <comps>
+      <li Class="SK.Diseases.HediffCompProperties_PneumothoraxProgress"/>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>24</baseTendDurationHours>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>partial collapse</label>
+        <painOffset>0.05</painOffset>
+        <partEfficiencyOffset>-0.15</partEfficiencyOffset>
+      </li>
+      <li>
+        <label>worsening collapse</label>
+        <minSeverity>0.45</minSeverity>
+        <painOffset>0.1</painOffset>
+        <partEfficiencyOffset>-0.35</partEfficiencyOffset>
+      </li>
+      <li>
+        <label>critical</label>
+        <minSeverity>0.75</minSeverity>
+        <painOffset>0.2</painOffset>
+        <partEfficiencyOffset>-0.65</partEfficiencyOffset>
+        <lifeThreatening>true</lifeThreatening>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Symptom</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </modExtensions>
+    <descriptionHyperlinks>
+      <RecipeDef>DrainPneumothorax</RecipeDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+  <HediffDef>
+    <defName>LungDrainageRecovery</defName>
+    <label>lung drainage recovery</label>
+    <description>The lung is recovering after drainage. Breathing is temporarily reduced. Resolves in two days; the original wound still needs normal treatment.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <makesSickThought>false</makesSickThought>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.5</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <partEfficiencyOffset>-0.15</partEfficiencyOffset>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

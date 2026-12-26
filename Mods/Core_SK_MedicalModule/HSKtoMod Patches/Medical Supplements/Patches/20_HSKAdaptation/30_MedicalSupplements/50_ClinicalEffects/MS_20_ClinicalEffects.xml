@@ -1,0 +1,654 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSAntinitesHigh"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.333</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>antimechanite course</label>
+          <painOffset>0.25</painOffset>
+          <hungerRateFactor>1.2</hungerRateFactor>
+          <restFallFactor>1.2</restFallFactor>
+        </li>
+      </stages>
+      <label>antimechanite course</label>
+      <description>Targets harmful mechanites only. Fibrous and sensory mechanites need five treatment days, lymphatic mechanites eight. One dose lasts three days. Causes pain and increases food and rest needs.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSAntinitesHigh"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>Antimechanite</role>
+        <strength>1</strength>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSMultiVitamins_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.3333333333333333</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>recovery support</label>
+          <naturalHealingFactor>1.05</naturalHealingFactor>
+        </li>
+      </stages>
+      <label>recovery support</label>
+      <description>Three days of a small natural-healing benefit while recovering from injuries, malnutrition or blood loss. No infection prevention or benefit for healthy pawns.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSMultiVitamins_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <recoveringOnly>true</recoveringOnly>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSRimoxicillin_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.5</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>antibacterial course</label>
+        </li>
+      </stages>
+      <label>spectracillin</label>
+      <description>Treats active bacterial disease for two days per dose. Tuberculosis requires 18 treatment days, Hansen-Kampff disease 14. Does not treat viruses or parasites. Infusion and tablets do not stack.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSRimoxicillin_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>Antibacterial</role>
+        <strength>1</strength>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSScrubnitesHigh"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ScrubnitesCourse"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <minSeverity>1</minSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>addiction treatment course</label>
+          <painOffset>0.15</painOffset>
+          <restFallFactor>1.2</restFallFactor>
+          <hungerRateFactor>1.2</hungerRateFactor>
+        </li>
+      </stages>
+      <label>scrubnites course</label>
+      <description>One dose treats the addictions present at the start, all in parallel, including luciferium. Duration: three days for the first addiction plus two per additional addiction. New addictions are excluded; repeated dosing does not speed up or extend the course. Maintain ordinary addiction needs until completion. Does not cure diseases, tolerances or genetic dependencies.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSAntitox_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.5</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>toxic buildup treatment</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.05</offset>
+            </li>
+          </capMods>
+          <hungerRateFactor>1.15</hungerRateFactor>
+        </li>
+      </stages>
+      <label>toxic buildup treatment</label>
+      <description>Gradually reduces existing toxic buildup for two days per dose. Does not protect against new exposure, treat venom, or repair damaged organs.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSAntitox_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>Detox</role>
+        <strength>1</strength>
+        <indications>
+          <li>ToxicBuildup</li>
+        </indications>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSInhaler_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-1.0</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>asthma relief</label>
+          <capMods>
+            <li>
+              <capacity>Breathing</capacity>
+              <offset>0.1</offset>
+            </li>
+          </capMods>
+        </li>
+      </stages>
+      <label>asthma relief</label>
+      <description>Improves breathing for one day only while asthma is present. Does not cure asthma or replace absent lungs.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSInhaler_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <indications>
+          <li>Asthma</li>
+        </indications>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSFireThroat_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.5</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>respiratory symptom relief</label>
+          <capMods>
+            <li>
+              <capacity>Breathing</capacity>
+              <offset>0.08</offset>
+            </li>
+          </capMods>
+        </li>
+      </stages>
+      <label>respiratory symptom relief</label>
+      <description>Two days of breathing relief during flu or common cold. Does not prevent infection or cure its cause.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSFireThroat_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <indications>
+          <li>Flu</li>
+          <li>Animal_Flu</li>
+          <li>CommonCold</li>
+        </indications>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSSmellSaltsHigh"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-4.0</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>short sedative relief</label>
+        </li>
+      </stages>
+      <label>short sedative relief</label>
+      <description>Once reduces the remaining effects of a sleeping tablet or Tranquiazepin. Does not wake a pawn from blood loss, brain damage, controlled sedation or an active anaesthetic infusion.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSSmellSaltsHigh"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSRimzac_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.25</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>psychiatric treatment</label>
+          <restFallFactor>1.1</restFallFactor>
+        </li>
+      </stages>
+      <label>timorex</label>
+      <description>One dose lasts four days. Gradually reverses distress, about twelve days per stage. Crisis states require a sustained twelve-day course; PTSD needs twenty treatment days. No immunity or instant cure.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSRimzac_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>PsychiatricRecovery</role>
+        <strength>1</strength>
+        <indications>
+          <li>Unease</li>
+          <li>SuicidePreparation</li>
+          <li>SuicideAttempt</li>
+          <li>PTSD</li>
+        </indications>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSClarity_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-1.0</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>crisis support</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.08</offset>
+            </li>
+          </capMods>
+          <statOffsets>
+            <MentalBreakThreshold>-0.1</MentalBreakThreshold>
+          </statOffsets>
+          <restFallFactor>1.15</restFallFactor>
+        </li>
+      </stages>
+      <label>crisis support</label>
+      <description>One day of temporary support for severe distress, PTSD, stupor or a crisis. Suspends worsening while present but does not replace timorex recovery. Causes drowsiness; no learning or research bonus.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSClarity_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>PsychiatricSupport</role>
+        <strength>1</strength>
+        <severePsychOnly>true</severePsychOnly>
+        <calming>true</calming>
+        <calmingPriority>1</calmingPriority>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSRimCodamol_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <managedPain>true</managedPain>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSRimCodamol_High"]</xpath>
+    <value>
+      <stages Inherit="False">
+        <li>
+          <painFactor>0.4</painFactor>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.9</setMax>
+            </li>
+          </capMods>
+        </li>
+      </stages>
+      <label>codamol</label>
+      <description>Opioid analgesia stronger than ibuprofen, with drowsiness, tolerance and addiction risks. Only the strongest analgesic acts.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSMorphine_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <managedPain>true</managedPain>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSMorphine_High"]</xpath>
+    <value>
+      <stages Inherit="False">
+        <li>
+          <painFactor>0.1</painFactor>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.7</setMax>
+            </li>
+            <li>
+              <capacity>Moving</capacity>
+              <postFactor>0.85</postFactor>
+            </li>
+          </capMods>
+        </li>
+      </stages>
+      <label>morphine</label>
+      <description>Strong analgesia with pronounced drowsiness and reduced movement. Opioid tolerance and addiction remain. Does not cure migraine or its cause.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSOpiumPipe_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <managedPain>true</managedPain>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSOpiumPipe_High"]</xpath>
+    <value>
+      <stages Inherit="False">
+        <li>
+          <painFactor>0.25</painFactor>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.75</setMax>
+            </li>
+          </capMods>
+          <restFallFactor>1.2</restFallFactor>
+        </li>
+      </stages>
+      <label>opium</label>
+      <description>Traditional recreational opioid with sedation, tolerance and addiction risk. Not routine hospital therapy and not a migraine cure.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSRimBurnEazeHigh"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.5</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>burn treatment</label>
+        </li>
+      </stages>
+      <label>panthenol</label>
+      <description>For two days, modestly helps nonpermanent burn injuries heal. Does not regenerate other wounds, scars, lost parts or organs.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSRimBurnEazeHigh"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>Burns</role>
+        <strength>1</strength>
+        <indications>
+          <li>Burn</li>
+        </indications>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSRimedicrem_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-1.0</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>wound treatment preparation</label>
+        </li>
+      </stages>
+      <label>antiseptic cream</label>
+      <description>While active for one day, wounds tended by a doctor receive one day of reduced infection risk. Only those wounds are protected; new wounds and existing infections are unaffected. Cleanliness and tending quality still matter.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSRimedicrem_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSRimtarolHigh"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.3333333333333333</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>antiparasitic course</label>
+          <painFactor>0.9</painFactor>
+          <restFallFactor>1.1</restFallFactor>
+        </li>
+      </stages>
+      <label>helminthol</label>
+      <description>A universal four-treatment-day course against all five worm conditions. One dose lasts three days. Mild pain relief applies only during muscle parasites. Interruptions slowly lose progress; multiple doses do not multiply strength.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSRimtarolHigh"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>Antiparasitic</role>
+        <strength>1</strength>
+        <managedPain>true</managedPain>
+        <painIndications>
+          <li>MuscleParasites</li>
+        </painIndications>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSVinacol_High"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>-0.25</severityPerDay>
+        </li>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalEffect"/>
+      </comps>
+      <initialSeverity>1</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <scenarioCanAdd>false</scenarioCanAdd>
+      <stages Inherit="False">
+        <li>
+          <label>antitumour course</label>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.05</offset>
+            </li>
+          </capMods>
+          <restFallFactor>1.2</restFallFactor>
+          <hungerRateFactor>1.2</hungerRateFactor>
+        </li>
+      </stages>
+      <label>antitumour course</label>
+      <description>One dose lasts four days. Benign growth needs six treatment days, carcinoma ten, blood cancer fourteen. Does not prevent new tumours. Treatment has fatigue and nutritional costs; surgery remains an alternative.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="MSVinacol_High"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>Antitumour</role>
+        <strength>1</strength>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/ingestible/outcomeDoers/li[hediffDef="MSRimoxicillin_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimtarol"]/ingestible/outcomeDoers/li[hediffDef="MSRimtarolHigh"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMultiVitamins"]/ingestible/outcomeDoers/li[hediffDef="MSMultiVitamins_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSFireThroat"]/ingestible/outcomeDoers/li[hediffDef="MSFireThroat_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimedicrem"]/ingestible/outcomeDoers/li[hediffDef="MSRimedicrem_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimBurnEaze"]/ingestible/outcomeDoers/li[hediffDef="MSRimBurnEazeHigh"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSAntitox"]/ingestible/outcomeDoers/li[hediffDef="MSAntitox_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSVinacol"]/ingestible/outcomeDoers/li[hediffDef="MSVinacol_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSAntinites"]/ingestible/outcomeDoers/li[hediffDef="MSAntinitesHigh"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimzac"]/ingestible/outcomeDoers/li[hediffDef="MSRimzac_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSClarity"]/ingestible/outcomeDoers/li[hediffDef="MSClarity_High"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSSmellSalts"]/ingestible/outcomeDoers/li[hediffDef="MSSmellSaltsHigh"]</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"]/ingestible/outcomeDoers/li</xpath>
+    <value>
+      <severity>1</severity>
+    </value>
+  </Operation>
+</Patch>

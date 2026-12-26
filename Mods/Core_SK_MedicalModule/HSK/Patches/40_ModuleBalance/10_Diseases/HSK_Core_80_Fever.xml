@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/IncidentDef[defName="Disease_Fever"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/IncidentDef[defName="Disease_Fever"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Fever"]</xpath>
+    <value>
+      <scenarioCanAdd>false</scenarioCanAdd>
+    </value>
+  </Operation>
+</Patch>

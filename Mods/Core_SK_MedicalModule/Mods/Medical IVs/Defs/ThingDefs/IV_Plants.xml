@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+
+	<ThingDef ParentName="PlantBase">
+		<defName>IV_BloodStemPlant</defName>
+		<label>bloodstem Plant</label>
+		<description>An exotic red leaf with coagulating properties.</description>
+		<statBases>
+			<MaxHitPoints>85</MaxHitPoints>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Plants/IV_BloodstemPlantMature</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<selectable>true</selectable>
+		<pathCost>10</pathCost>
+		<ingestible>
+			<foodType>Plant</foodType>
+			<preferability>NeverForNutrition</preferability>
+		</ingestible>
+		<plant>
+			<fertilitySensitivity>1.0</fertilitySensitivity>
+			<dieIfLeafless>true</dieIfLeafless>
+			<maxMeshCount>4</maxMeshCount>
+			<harvestTag>Standard</harvestTag>
+			<harvestedThingDef>Bloodstem</harvestedThingDef>
+			<harvestYield>4</harvestYield>
+			<sowTags>
+				<li>Ground</li>
+				<li>Hydroponic</li>
+			</sowTags>
+			<topWindExposure>0.1</topWindExposure>
+			<immatureGraphicPath>Things/Plants/IV_BloodstemPlantImmature</immatureGraphicPath>
+			<growDays>3</growDays>
+			<visualSizeRange>0.3~0.8</visualSizeRange>
+		</plant>
+	</ThingDef>
+	
+</Defs>

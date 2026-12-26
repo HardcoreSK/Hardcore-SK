@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="GeneProcessor" or defName="Archogenetics"]</xpath>
+    <value>
+      <researchViewY>69</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Bioregeneration" or defName="PEMC_GMOPlants"]</xpath>
+    <value>
+      <researchViewY>70</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="Biosculpting"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ResearchProjectDef[defName="Biosculpting"]</xpath>
+      <value>
+        <researchViewX>9</researchViewX>
+        <researchViewY>69</researchViewY>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="NeuralSupercharger"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ResearchProjectDef[defName="NeuralSupercharger"]</xpath>
+      <value>
+        <researchViewX>9</researchViewX>
+        <researchViewY>70</researchViewY>
+      </value>
+    </match>
+  </Operation>
+  <!-- Stimulants follow refined psychite. Biotech projects remain to the right of their parents. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="WakeUpProduction"]</xpath>
+    <value>
+      <researchViewX>15</researchViewX>
+      <label>drug production VI</label>
+      <prerequisites Inherit="False">
+        <li>Drugs_C2</li>
+        <li>PsychiteRefining</li>
+      </prerequisites>
+      <description>Produce wake-up, a stimulant that keeps colonists awake.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="GoJuiceProduction"]</xpath>
+    <value>
+      <researchViewX>16</researchViewX>
+      <label>drug production VII</label>
+      <researchViewY>60</researchViewY>
+      <prerequisites Inherit="False">
+        <li>WakeUpProduction</li>
+      </prerequisites>
+      <description>Produce go-juice, a combat stimulant that increases speed and dulls pain.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Xenogermination"]</xpath>
+    <value>
+      <researchViewX>15</researchViewX>
+      <researchViewY>69</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ResearchProjectDef[defName="Deathrest"]</xpath>
+    <value>
+      <researchViewX>16</researchViewX>
+      <researchViewY>70</researchViewY>
+    </value>
+  </Operation>
+</Patch>

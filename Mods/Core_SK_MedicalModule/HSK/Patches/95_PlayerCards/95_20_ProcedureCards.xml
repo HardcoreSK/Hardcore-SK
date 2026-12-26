@@ -1,0 +1,335 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Player-facing descriptions and native info-card links. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="Appendicectomy"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="Appendicectomy"][not(descriptionHyperlinks/HediffDef="Appendicitis") and /Defs/HediffDef[defName="Appendicitis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="Appendicectomy"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Appendicitis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="BloodTransfusion"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="BloodTransfusion"][not(descriptionHyperlinks/HediffDef="BloodLoss") and /Defs/HediffDef[defName="BloodLoss"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="BloodTransfusion"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BloodLoss</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureAbasia"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="CureAbasia"]/descriptionHyperlinks</xpath>
+      <value/>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureAbasia"][not(descriptionHyperlinks/HediffDef="Abasia") and /Defs/HediffDef[defName="Abasia"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureAbasia"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Abasia</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureBloodRot"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="CureBloodRot"]/descriptionHyperlinks</xpath>
+      <value/>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureBloodRot"][not(descriptionHyperlinks/HediffDef="BloodRot") and /Defs/HediffDef[defName="BloodRot"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureBloodRot"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BloodRot</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicAlzheimers"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicAlzheimers"][not(descriptionHyperlinks/HediffDef="Alzheimers") and /Defs/HediffDef[defName="Alzheimers"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicAlzheimers"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Alzheimers</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicAsthma"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicAsthma"][not(descriptionHyperlinks/HediffDef="Asthma") and /Defs/HediffDef[defName="Asthma"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicAsthma"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Asthma</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicBadBack"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicBadBack"][not(descriptionHyperlinks/HediffDef="BadBack") and /Defs/HediffDef[defName="BadBack"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicBadBack"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BadBack</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicCataract"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicCataract"][not(descriptionHyperlinks/HediffDef="Cataract") and /Defs/HediffDef[defName="Cataract"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicCataract"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Cataract</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicDementia"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicDementia"][not(descriptionHyperlinks/HediffDef="Dementia") and /Defs/HediffDef[defName="Dementia"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicDementia"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Dementia</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicFrail"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicFrail"][not(descriptionHyperlinks/HediffDef="Frail") and /Defs/HediffDef[defName="Frail"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicFrail"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Frail</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicHearingLoss"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicHearingLoss"][not(descriptionHyperlinks/HediffDef="HearingLoss") and /Defs/HediffDef[defName="HearingLoss"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicHearingLoss"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>HearingLoss</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicHeartArteryBlockage"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureChronicHeartArteryBlockage"][not(descriptionHyperlinks/HediffDef="HeartArteryBlockage") and /Defs/HediffDef[defName="HeartArteryBlockage"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureChronicHeartArteryBlockage"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>HeartArteryBlockage</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureGutWorms"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureGutWorms"][not(descriptionHyperlinks/HediffDef="GutWorms") and /Defs/HediffDef[defName="GutWorms"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureGutWorms"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>GutWorms</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureMuscleParasites"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureMuscleParasites"][not(descriptionHyperlinks/HediffDef="MuscleParasites") and /Defs/HediffDef[defName="MuscleParasites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureMuscleParasites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>MuscleParasites</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CurePoisonArrow"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CurePoisonArrow"][not(descriptionHyperlinks/HediffDef="VenomousArrow") and /Defs/HediffDef[defName="VenomousArrow"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CurePoisonArrow"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomousArrow</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CurePoisonBite"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CurePoisonBite"][not(descriptionHyperlinks/HediffDef="VenomousBite") and /Defs/HediffDef[defName="VenomousBite"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CurePoisonBite"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomousBite</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CurePoisonScratch"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CurePoisonScratch"][not(descriptionHyperlinks/HediffDef="VenomousScratch") and /Defs/HediffDef[defName="VenomousScratch"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CurePoisonScratch"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomousScratch</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureScaria"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CureScaria"][not(descriptionHyperlinks/HediffDef="Scaria") and /Defs/HediffDef[defName="Scaria"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CureScaria"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Scaria</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="EnterBasicAntidote"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="EnterBasicAntidote"][not(descriptionHyperlinks/HediffDef="VenomBuildup") and /Defs/HediffDef[defName="VenomBuildup"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="EnterBasicAntidote"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomBuildup</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExciseCarcinoma"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="ExciseCarcinoma"][not(descriptionHyperlinks/HediffDef="Carcinoma") and /Defs/HediffDef[defName="Carcinoma"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="ExciseCarcinoma"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Carcinoma</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExciseNecrosis"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="ExciseNecrosis"][not(descriptionHyperlinks/HediffDef="Necrosis") and /Defs/HediffDef[defName="Necrosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="ExciseNecrosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Necrosis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExtractTooth"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="ExtractTooth"][not(descriptionHyperlinks/HediffDef="Toothache") and /Defs/HediffDef[defName="Toothache"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="ExtractTooth"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Toothache</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MSArterialStent"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MSArterialStent"][not(descriptionHyperlinks/HediffDef="HeartArteryBlockage") and /Defs/HediffDef[defName="HeartArteryBlockage"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MSArterialStent"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>HeartArteryBlockage</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MSBadBackDiscs"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MSBadBackDiscs"][not(descriptionHyperlinks/HediffDef="BadBack") and /Defs/HediffDef[defName="BadBack"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MSBadBackDiscs"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BadBack</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MSCerebralStentDO"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MSCerebralStentDO"][not(descriptionHyperlinks/HediffDef="CerebralArteryStenosis") and /Defs/HediffDef[defName="CerebralArteryStenosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MSCerebralStentDO"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>CerebralArteryStenosis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+</Patch>

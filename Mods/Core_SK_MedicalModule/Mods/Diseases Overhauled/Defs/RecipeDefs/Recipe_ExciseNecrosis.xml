@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Use the vanilla success calculation, replacing only the list of outcomes. -->
+  <SurgeryOutcomeEffectDef ParentName="SurgeryOutcomeBase">
+    <defName>HSK_NecrosisMinorOutcome</defName>
+    <outcomes Inherit="False">
+      <li Class="SurgeryOutcomeSuccess"/>
+      <li Class="SK.Medical.Surgery.LocalNecrosisFailure">
+        <failure>true</failure>
+        <chance>0.2</chance>
+        <totalDamage>0</totalDamage>
+        <losePart>true</losePart>
+        <letterLabel>Surgery failed on {PATIENT_labelShort}</letterLabel>
+        <letterText>{SURGEON_labelShort} could not save the affected body part while operating on {PATIENT_labelShort}.</letterText>
+      </li>
+      <li Class="SK.Medical.Surgery.LocalNecrosisFailure">
+        <failure>true</failure>
+        <chance>1</chance>
+        <totalDamage>0</totalDamage>
+        <letterLabel>Surgery failed on {PATIENT_labelShort}</letterLabel>
+        <letterText>{SURGEON_labelShort} failed to remove the necrosis from {PATIENT_labelShort}. Only the affected part was at risk.</letterText>
+      </li>
+    </outcomes>
+  </SurgeryOutcomeEffectDef>
+  <!-- Reference odds at surgeon 0.89, bed 0.77, medicine 0.45 (curve factor 0.835). -->
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>ExciseNecrosisMinor</defName>
+    <label>excise necrosis (minor)</label>
+    <description>Removes necrotic tissue from a small part. Failure affects only that part and may cost it.</description>
+    <workerClass>SK.Medical.Surgery.Recipe_ExciseNecrosis</workerClass>
+    <jobString>Excising necrosis.</jobString>
+    <workAmount>800</workAmount>
+    <recipeUsers><li>Human</li></recipeUsers>
+    <removesHediff>Necrosis</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has successfully excised {1}'s necrosis.</successfullyRemovedHediffMessage>
+    <surgerySuccessChanceFactor>1.5728065</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    <surgeryOutcomeEffect>HSK_NecrosisMinorOutcome</surgeryOutcomeEffect>
+    <skillRequirements><Medicine>4</Medicine></skillRequirements>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <disallowedThingDefs><li>MedicineHerbal</li></disallowedThingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks><HediffDef>Necrosis</HediffDef></descriptionHyperlinks>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>ExciseNecrosisLimb</defName>
+    <label>excise necrosis (intermediate)</label>
+    <description>Removes necrotic tissue from a limb, the jaw or an associated bone.</description>
+    <workerClass>SK.Medical.Surgery.Recipe_ExciseNecrosis</workerClass>
+    <jobString>Excising necrosis.</jobString>
+    <workAmount>2000</workAmount>
+    <recipeUsers><li>Human</li></recipeUsers>
+    <removesHediff>Necrosis</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has successfully excised {1}'s necrosis.</successfullyRemovedHediffMessage>
+    <surgerySuccessChanceFactor>1.2058183</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0.01</deathOnFailedSurgeryChance>
+    <skillRequirements><Medicine>7</Medicine></skillRequirements>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <disallowedThingDefs><li>MedicineHerbal</li></disallowedThingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks><HediffDef>Necrosis</HediffDef></descriptionHyperlinks>
+  </RecipeDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>ExciseNecrosis</defName>
+    <label>excise necrosis (deep)</label>
+    <description>Removes necrotic tissue from an organ or other complex site.</description>
+    <workerClass>SK.Medical.Surgery.Recipe_ExciseNecrosis</workerClass>
+    <jobString>Excising necrosis.</jobString>
+    <workAmount>4500</workAmount>
+    <recipeUsers><li>Human</li></recipeUsers>
+    <removesHediff>Necrosis</removesHediff>
+    <successfullyRemovedHediffMessage>{0} has successfully excised {1}'s necrosis.</successfullyRemovedHediffMessage>
+    <surgerySuccessChanceFactor>0.6990251</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0.15</deathOnFailedSurgeryChance>
+    <skillRequirements><Medicine>10</Medicine></skillRequirements>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>6</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <disallowedThingDefs><li>MedicineHerbal</li></disallowedThingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks><HediffDef>Necrosis</HediffDef></descriptionHyperlinks>
+  </RecipeDef>
+</Defs>

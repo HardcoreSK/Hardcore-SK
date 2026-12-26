@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- The common cold keeps its storyteller incident: contagion needs a first case to spread from.
+       Core SK and DO both list it in the same biomes; a repeated entry breaks the biome's disease table. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/diseases/li[diseaseInc="Disease_CommonCold"][preceding-sibling::li[diseaseInc="Disease_CommonCold"]]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/BiomeDef/diseases/li[diseaseInc="Disease_CommonCold"][preceding-sibling::li[diseaseInc="Disease_CommonCold"]]</xpath>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes/li[text()="ExciseNecrosis"][1]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes/li[text()="ExciseNecrosis"][1]</xpath>
+      <order>Prepend</order>
+      <value>
+        <li>DrainPneumothorax</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes</xpath>
+      <value>
+        <li>DrainPneumothorax</li>
+      </value>
+    </nomatch>
+  </Operation>
+  <!-- Upgrade existing HSK Earache; never add a second otitis diagnosis. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Earache"]</xpath>
+    <value>
+      <label>otitis</label>
+      <initialSeverity>0.2</initialSeverity>
+      <maxSeverity>1</maxSeverity>
+      <stages>
+        <li>
+          <label>mild</label>
+          <painOffset>0.05</painOffset>
+          <capMods>
+            <li>
+              <capacity>Hearing</capacity>
+              <offset>-0.1</offset>
+            </li>
+          </capMods>
+        </li>
+        <li>
+          <label>moderate</label>
+          <minSeverity>0.4</minSeverity>
+          <painOffset>0.1</painOffset>
+          <capMods>
+            <li>
+              <capacity>Hearing</capacity>
+              <offset>-0.25</offset>
+            </li>
+          </capMods>
+        </li>
+        <li>
+          <label>severe</label>
+          <minSeverity>0.7</minSeverity>
+          <painOffset>0.2</painOffset>
+          <capMods>
+            <li>
+              <capacity>Hearing</capacity>
+              <offset>-0.4</offset>
+            </li>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.1</offset>
+            </li>
+          </capMods>
+        </li>
+      </stages>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Earache"]/comps/li[@Class="SK.Diseases.Overhauled.HediffCompProperties_OrganicOrganRequirement"][1]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/HediffDef[defName="Earache"]/comps/li[@Class="SK.Diseases.Overhauled.HediffCompProperties_OrganicOrganRequirement"][1]</xpath>
+      <order>Prepend</order>
+      <value>
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>0.1</severityPerDay>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Earache"]/comps</xpath>
+      <value>
+        <li Class="HediffCompProperties_SeverityPerDay">
+          <severityPerDay>0.1</severityPerDay>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+  <!-- Core SK lists the same pneumonia giver twice on both severe coronavirus stages, doubling the chance. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Coronavirus"]/stages/li/hediffGivers/li[hediff="Pneumonia"][preceding-sibling::li[hediff="Pneumonia"]]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="Coronavirus"]/stages/li/hediffGivers/li[hediff="Pneumonia"][preceding-sibling::li[hediff="Pneumonia"]]</xpath>
+    </match>
+  </Operation>
+</Patch>

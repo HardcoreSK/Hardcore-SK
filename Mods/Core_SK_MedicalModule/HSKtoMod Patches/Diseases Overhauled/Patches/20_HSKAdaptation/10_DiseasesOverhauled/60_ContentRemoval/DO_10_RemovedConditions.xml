@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Removed viral diseases -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="EpsteinBarrVirus" or defName="KindredDickVirus" or defName="NewReschianFever"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="EpsteinBarrVirus" or defName="KindredDickVirus" or defName="NewReschianFever"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/IncidentDef[defName="Disease_KindredDickVirus" or defName="Disease_NewReschianFever"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/IncidentDef[defName="Disease_KindredDickVirus" or defName="Disease_NewReschianFever"]</xpath>
+    </match>
+  </Operation>
+  <!-- Removed latent stages of retained infections -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="EncapsulatedMalaria" or defName="EncapsulatedMuscleParasites" or defName="EncapsulatedPlague"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="EncapsulatedMalaria" or defName="EncapsulatedMuscleParasites" or defName="EncapsulatedPlague"]</xpath>
+    </match>
+  </Operation>
+  <!-- Removed neurological conditions -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BardelSyndrome"
+      or defName="CampbellsDisease"
+      or defName="CentralPathwayImpairments"
+      or defName="Chawbaecks"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="BardelSyndrome"
+        or defName="CampbellsDisease"
+        or defName="CentralPathwayImpairments"
+        or defName="Chawbaecks"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="BardelSyndrome" or defName="CampbellsDisease"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThoughtDef[defName="BardelSyndrome" or defName="CampbellsDisease"]</xpath>
+    </match>
+  </Operation>
+  <!-- Trauma savant progression -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="TraumaSavant1"
+      or defName="TraumaSavant2"
+      or defName="TraumaSavant3"
+      or defName="TraumaSavant4"
+      or defName="TraumaSavant5"
+      or defName="TraumaSavant6"
+      or defName="TraumaSavant7"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="TraumaSavant1"
+        or defName="TraumaSavant2"
+        or defName="TraumaSavant3"
+        or defName="TraumaSavant4"
+        or defName="TraumaSavant5"
+        or defName="TraumaSavant6"
+        or defName="TraumaSavant7"]</xpath>
+    </match>
+  </Operation>
+  <!-- Peripheral pathway obstruction and its stages -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="PeripheralPathwayObstruction"
+      or defName="PeripheralPathwayObstructionStage1"
+      or defName="PeripheralPathwayObstructionStage2"
+      or defName="PeripheralPathwayObstructionStageLL3"
+      or defName="PeripheralPathwayObstructionStageLS3"
+      or defName="PeripheralPathwayObstructionStageLS4"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="PeripheralPathwayObstruction"
+        or defName="PeripheralPathwayObstructionStage1"
+        or defName="PeripheralPathwayObstructionStage2"
+        or defName="PeripheralPathwayObstructionStageLL3"
+        or defName="PeripheralPathwayObstructionStageLS3"
+        or defName="PeripheralPathwayObstructionStageLS4"]</xpath>
+    </match>
+  </Operation>
+  <!-- Psoriasis -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Psoriasis" or defName="PsoriasisInterna"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="Psoriasis" or defName="PsoriasisInterna"]</xpath>
+    </match>
+  </Operation>
+  <!-- Voight-Bernstein syndrome and tumour surgery -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VoightBernsteinDisease" or defName="VoightBernsteinDiseaseTumors"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="VoightBernsteinDisease" or defName="VoightBernsteinDiseaseTumors"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/IncidentDef[defName="Disease_VoightBernsteinDisease"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/IncidentDef[defName="Disease_VoightBernsteinDisease"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="ExciseVoightBernsteinTumor"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="ExciseVoightBernsteinTumor"]</xpath>
+    </match>
+  </Operation>
+  <!-- Mortracain -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Mortracain"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="Mortracain"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ChemicalDef[defName="Mortracain"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ChemicalDef[defName="Mortracain"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/NeedDef[defName="Chemical_Mortracain"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/NeedDef[defName="Chemical_Mortracain"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MortracainAddiction" or defName="MortracainHigh" or defName="MortracainTolerance"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="MortracainAddiction" or defName="MortracainHigh" or defName="MortracainTolerance"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="MortracainHigh" or defName="MortracainWithdrawal"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThoughtDef[defName="MortracainHigh" or defName="MortracainWithdrawal"]</xpath>
+    </match>
+  </Operation>
+  <!-- Methylanphenamid -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Methylanphenamid"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="Methylanphenamid"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MethylanphenamidHigh"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="MethylanphenamidHigh"]</xpath>
+    </match>
+  </Operation>
+  <!-- Vegetable broth -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="VegetableBroth"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="VegetableBroth"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VegetableBrothHigh"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="VegetableBrothHigh"]</xpath>
+    </match>
+  </Operation>
+  <!-- Retained stupor symptom -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Stupor"]</xpath>
+    <value>
+      <scenarioCanAdd>false</scenarioCanAdd>
+    </value>
+  </Operation>
+</Patch>

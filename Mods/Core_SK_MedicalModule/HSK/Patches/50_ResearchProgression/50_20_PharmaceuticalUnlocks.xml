@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Keep ordinary bandages available at the first-aid tier and at early work spots. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBandageKit" or defName="MakeBandageKitBulk"]</xpath>
+    <value>
+      <recipeUsers Merge="true">
+        <li>CraftingSpot</li>
+        <li>LeatherworkerTable</li>
+      </recipeUsers>
+      <researchPrerequisite>Medicine_A1</researchPrerequisite>
+    </value>
+  </Operation>
+  <!-- Both mixes can be prepared at the medieval kitchen table. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeHerbmedicine" or defName="MakeHerbmedicineMix"]</xpath>
+    <value>
+      <recipeUsers Merge="true">
+        <li>TableKitchen</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <!-- Activated carbon opens with basic industrial chemistry. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon"]</xpath>
+    <value>
+      <researchPrerequisite>BiofuelRefining</researchPrerequisite>
+    </value>
+  </Operation>
+  <!-- A3: Industrial pharmacy opens both medicinal plants and poppy seed extraction. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Plant_MSOpiumPoppy" or defName="Plant_MSPerrywinkle"]/plant</xpath>
+    <value>
+      <sowResearchPrerequisites Inherit="False">
+        <li>MedicineProduction</li>
+      </sowResearchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExtractMSPoppySeeds"]</xpath>
+    <value>
+      <researchPrerequisite>MedicineProduction</researchPrerequisite>
+    </value>
+  </Operation>
+  <!-- A3: Distinguish medicines that also consume reagents from pharmaceutical chemistry. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBulkInhalers" or defName="MakeBulkFireThroat"]</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" Inherit="False" />
+      <researchPrerequisites Inherit="False">
+        <li>MedicineProduction</li>
+        <li>MSGlycerol</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSMultiVitamins"]</xpath>
+    <value>
+      <researchPrerequisite>MedicineProduction</researchPrerequisite>
+    </value>
+  </Operation>
+  <!-- A5: Antibiotics and specialty medicines. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBulkRimoxicillin" or defName="MakeRimedicrem" or defName="MakeBulkRimedicrem" or defName="MakeAntitoxin" or defName="MakeBulkAntitoxin"]</xpath>
+    <value>
+      <researchPrerequisite>PenoxycylineProduction</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeRimtarol" or defName="MakeBulkRimtarol" or defName="MakeMSRimBurnEaze" or defName="MakeBulkMSRimBurnEaze"]</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" Inherit="False" />
+      <researchPrerequisites Inherit="False">
+        <li>PenoxycylineProduction</li>
+        <li>MSGlycerol</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <!-- M2: The recreational pipe belongs to the substance branch. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSOpiumPipe"]</xpath>
+    <value>
+      <researchPrerequisite>Drugs_B1</researchPrerequisite>
+    </value>
+  </Operation>
+  <!-- M3: Lithium salts and sleeping medication share the psychopharmacology project. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeLithiumSalts" or defName="MakeMSRimSnooze" or defName="MakeBulkMSRimSnooze"]</xpath>
+    <value>
+      <researchPrerequisite>MSClarity</researchPrerequisite>
+    </value>
+  </Operation>
+</Patch>

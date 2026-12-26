@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Birthday modifiers are based on each disease's original chance at age 100 for Human (80-year life expectancy). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="HepatitisK"]/ageFractionChanceCurve/points</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="HepatitisK"]/ageFractionChanceCurve</xpath>
+      <value>
+        <points>
+          <li>(0.0, 0.0018)</li>
+          <li>(0.8, 0.001125)</li>
+          <li>(1.2, 0.00045)</li>
+        </points>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="HansenKampffDisease"]/ageFractionChanceCurve/points</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="HansenKampffDisease"]/ageFractionChanceCurve</xpath>
+      <value>
+        <points>
+          <li>(0.0, 0.0018)</li>
+          <li>(0.8, 0.001125)</li>
+          <li>(1.2, 0.00045)</li>
+        </points>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="MultipleSclerosis"]/ageFractionChanceCurve/points</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="MultipleSclerosis"]/ageFractionChanceCurve</xpath>
+      <value>
+        <points>
+          <li>(0.1, 0.0012)</li>
+          <li>(0.8, 0.0006)</li>
+          <li>(1.2, 0.0003)</li>
+        </points>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="StomachUlcer"]/ageFractionChanceCurve/points</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="StomachUlcer"]/ageFractionChanceCurve</xpath>
+      <value>
+        <points>
+          <li>(0.0, 0.00045)</li>
+          <li>(0.1, 0.00135)</li>
+          <li>(0.3, 0.00225)</li>
+          <li>(0.6, 0.00135)</li>
+          <li>(1.0, 0.00045)</li>
+        </points>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="BloodCancer"]/ageFractionChanceCurve/points</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="BloodCancer"]/ageFractionChanceCurve</xpath>
+      <value>
+        <points>
+          <li>(0.1, 0.0008325)</li>
+          <li>(0.2, 0.0004275)</li>
+          <li>(0.3, 0.0000225)</li>
+          <li>(0.4, 0.000225)</li>
+          <li>(0.5, 0.0004275)</li>
+          <li>(0.6, 0.00063)</li>
+          <li>(0.7, 0.0008325)</li>
+          <li>(0.8, 0.001035)</li>
+          <li>(0.9, 0.0012375)</li>
+        </points>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="Cirrhosis"]/ageFractionChanceCurve/points</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="Cirrhosis"]/ageFractionChanceCurve</xpath>
+      <value>
+        <points>
+          <li>(0.3, 0.0000225)</li>
+          <li>(0.4, 0.000225)</li>
+          <li>(0.5, 0.0004275)</li>
+          <li>(0.6, 0.00063)</li>
+          <li>(0.7, 0.0008325)</li>
+          <li>(0.8, 0.001035)</li>
+          <li>(0.9, 0.0012375)</li>
+        </points>
+      </value>
+    </match>
+  </Operation>
+  <!-- Additional birthday curves: +25% across all ages. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Carcinoma" or hediff="BenignGrowth")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.0, 0.0005)</li>
+        <li>(0.1, 0.001)</li>
+        <li>(0.3, 0.0015)</li>
+        <li>(0.6, 0.0025)</li>
+        <li>(1.0, 0.0035)</li>
+        <li>(1.5, 0.0045)</li>
+      </points>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="BadBack")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.1, 0.00003125)</li>
+        <li>(0.2, 0.00009375)</li>
+        <li>(0.3, 0.0001875)</li>
+        <li>(0.4, 0.0003125)</li>
+        <li>(0.5, 0.00046875)</li>
+        <li>(0.6, 0.00065625)</li>
+        <li>(0.7, 0.000875)</li>
+        <li>(0.8, 0.001125)</li>
+        <li>(0.9, 0.00140625)</li>
+        <li>(1.0, 0.00171875)</li>
+      </points>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Cataract" or hediff="HearingLoss")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.300, 0)</li>
+        <li>(0.425, 0.000625)</li>
+        <li>(0.550, 0.001875)</li>
+        <li>(0.675, 0.00375)</li>
+        <li>(0.800, 0.00625)</li>
+        <li>(0.925, 0.009375)</li>
+      </points>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Dementia")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.00, 0.000048828125)</li>
+        <li>(0.25, 0.00009765625)</li>
+        <li>(0.50, 0.0001953125)</li>
+        <li>(0.75, 0.000390625)</li>
+        <li>(1.00, 0.00078125)</li>
+        <li>(1.25, 0.0015625)</li>
+        <li>(1.50, 0.003125)</li>
+      </points>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="HeartArteryBlockage")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.10, 0.000125)</li>
+        <li>(0.25, 0.0004375)</li>
+        <li>(0.40, 0.00075)</li>
+        <li>(0.55, 0.0010625)</li>
+        <li>(0.70, 0.001375)</li>
+        <li>(0.85, 0.0016875)</li>
+      </points>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="CerebralArteryStenosis")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.10, 0.000125)</li>
+        <li>(0.25, 0.000375)</li>
+        <li>(0.40, 0.000625)</li>
+        <li>(0.55, 0.000875)</li>
+        <li>(0.70, 0.001125)</li>
+        <li>(0.85, 0.001375)</li>
+      </points>
+    </value>
+  </Operation>
+  <!-- Additional birthday curves: +50% across all ages. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Alzheimers" or hediff="Parkinsons")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.05, 0.00018)</li>
+        <li>(0.20, 0.00036)</li>
+        <li>(0.35, 0.00054)</li>
+        <li>(0.50, 0.00081)</li>
+        <li>(0.65, 0.00108)</li>
+        <li>(0.80, 0.00144)</li>
+      </points>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Osteoporosis")]/ageFractionChanceCurve</xpath>
+    <value>
+      <points>
+        <li>(0.1, 0)</li>
+        <li>(0.2, 0.000075)</li>
+        <li>(0.3, 0.0001875)</li>
+        <li>(0.4, 0.0003)</li>
+        <li>(0.5, 0.0004125)</li>
+        <li>(0.6, 0.000525)</li>
+        <li>(0.7, 0.0006375)</li>
+        <li>(0.8, 0.00075)</li>
+        <li>(0.9, 0.0008625)</li>
+      </points>
+    </value>
+  </Operation>
+  <!-- Additional birthday curves: +100% across all ages. -->
+  <!-- Keep generated cases at the initial severity. Birthdays still use the existing curves. -->
+  <!-- Vascular disease. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="HeartArteryBlockage" or hediff="CerebralArteryStenosis")]</xpath>
+    <value>
+      <averageSeverityPerDayBeforeGeneration>0</averageSeverityPerDayBeforeGeneration>
+    </value>
+  </Operation>
+  <!-- Tumors. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Carcinoma" or hediff="BenignGrowth")]</xpath>
+    <value>
+      <averageSeverityPerDayBeforeGeneration>0</averageSeverityPerDayBeforeGeneration>
+    </value>
+  </Operation>
+  <!-- Neurodegenerative disease. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Alzheimers" or hediff="Parkinsons")]</xpath>
+    <value>
+      <averageSeverityPerDayBeforeGeneration>0</averageSeverityPerDayBeforeGeneration>
+    </value>
+  </Operation>
+  <!-- Fast-progressing conditions roll during play. The intervals approximate their old annual chances. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Appendicitis")]</xpath>
+    <value>
+      <ageFractionMtbDaysCurve>
+        <points>
+          <li>(0, 66637)</li>
+          <li>(0.4, 79970)</li>
+          <li>(0.8, 99970)</li>
+          <li>(1, 133303)</li>
+          <li>(1.1, 159970)</li>
+          <li>(1.2, 199970)</li>
+        </points>
+      </ageFractionMtbDaysCurve>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Inflammation")]</xpath>
+    <value>
+      <ageFractionMtbDaysCurve>
+        <points>
+          <li>(0, 33303)</li>
+          <li>(0.4, 40996)</li>
+          <li>(0.8, 53303)</li>
+          <li>(0.9, 62715)</li>
+          <li>(1, 76160)</li>
+          <li>(1.1, 96940)</li>
+          <li>(1.15, 112251)</li>
+          <li>(1.2, 133303)</li>
+        </points>
+      </ageFractionMtbDaysCurve>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Toothache")]</xpath>
+    <value>
+      <ageFractionMtbDaysCurve>
+        <points>
+          <li>(0, 66637)</li>
+          <li>(0.8, 88859)</li>
+          <li>(1, 106637)</li>
+          <li>(1.2, 133303)</li>
+        </points>
+      </ageFractionMtbDaysCurve>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Asthma")]</xpath>
+    <value>
+      <ageFractionMtbDaysCurve>
+        <points>
+          <li>(0.1, 54515)</li>
+          <li>(0.3, 66637)</li>
+          <li>(0.5, 85684)</li>
+          <li>(0.6, 99970)</li>
+          <li>(0.7, 119970)</li>
+          <li>(0.8, 149970)</li>
+          <li>(0.9, 199970)</li>
+        </points>
+      </ageFractionMtbDaysCurve>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Migraine")]</xpath>
+    <value>
+      <ageFractionMtbDaysCurve>
+        <points>
+          <li>(0.1, 42827)</li>
+          <li>(0.3, 54515)</li>
+          <li>(0.4, 63128)</li>
+          <li>(0.5, 74970)</li>
+          <li>(0.6, 92278)</li>
+          <li>(0.7, 119970)</li>
+          <li>(0.75, 141146)</li>
+          <li>(0.8, 171399)</li>
+          <li>(0.85, 218152)</li>
+          <li>(0.875, 252602)</li>
+          <li>(0.9, 299970)</li>
+        </points>
+      </ageFractionMtbDaysCurve>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Necrosis")]</xpath>
+    <value>
+      <ageFractionMtbDaysCurve>
+        <points>
+          <li>(0.1, 1599970)</li>
+          <li>(0.1125, 1279970)</li>
+          <li>(0.125, 1066637)</li>
+          <li>(0.15, 799970)</li>
+          <li>(0.175, 639970)</li>
+          <li>(0.2, 533303)</li>
+          <li>(0.225, 426637)</li>
+          <li>(0.25, 355526)</li>
+          <li>(0.3, 266637)</li>
+          <li>(0.35, 199970)</li>
+          <li>(0.4, 159970)</li>
+          <li>(0.45, 127970)</li>
+          <li>(0.5, 106637)</li>
+          <li>(0.55, 88859)</li>
+          <li>(0.6, 76160)</li>
+          <li>(0.7, 57113)</li>
+          <li>(0.8, 44414)</li>
+          <li>(0.9, 35526)</li>
+        </points>
+      </ageFractionMtbDaysCurve>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Appendicitis" or hediff="Inflammation" or hediff="Toothache" or hediff="Asthma" or hediff="Migraine" or hediff="Necrosis")]/ageFractionChanceCurve | Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Necrosis")]/averageSeverityPerDayBeforeGeneration</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="Appendicitis" or hediff="Inflammation" or hediff="Toothache" or hediff="Asthma" or hediff="Migraine" or hediff="Necrosis")]</xpath>
+    <attribute>Class</attribute>
+    <value>HediffGiver_RandomAgeCurved</value>
+  </Operation>
+  <!-- Correct the isolated jumps in mean time between age-related vascular events. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="HeartAttack"]/ageFractionMtbDaysCurve/points/li[starts-with(normalize-space(.), "(0.7,")]</xpath>
+    <value>
+      <li>(0.7, 6400)</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[hediff="Stroke"]/ageFractionMtbDaysCurve/points/li[starts-with(normalize-space(.), "(0.8,")]</xpath>
+    <value>
+      <li>(0.8, 6400)</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and
+      (hediff="BloodCancer" or hediff="MultipleSclerosis" or hediff="Cirrhosis" or hediff="CerebralArteryStenosis"
+      or hediff="Parkinsons" or hediff="HepatitisK" or hediff="HansenKampffDisease")]</xpath>
+    <value>
+      <allowOnLodgers>false</allowOnLodgers>
+      <allowOnQuestRewardPawns>false</allowOnQuestRewardPawns>
+      <allowOnQuestReservedPawns>false</allowOnQuestReservedPawns>
+      <allowOnBeggars>false</allowOnBeggars>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ResearchProjectDef[defName="Clinical_B1" or
+                      defName="Clinical_C1"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalDiseaseTreatment</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Herbmedicine" or
+                      defName="MedicineIndustrial" or
+                      defName="SanitaryKit" or
+                      defName="ApothecaryKit"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalDiseaseTreatment</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_A2" or
+                      defName="MedicineProduction" or
+                      defName="Drugs_C2" or
+                      defName="Medicine_D1"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalImmuneMemory</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="IV_Blood" or
+                      defName="IV_Multi_Electric"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalInfusionDevices</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+</Patch>

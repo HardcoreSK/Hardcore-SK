@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/WorkTypeDef[defName="Doctor"]</xpath>
+    <value>
+      <labelShort>medic</labelShort>
+      <pawnLabel>Medic</pawnLabel>
+      <gerundLabel>making medical supplies</gerundLabel>
+      <verb>prepare medical supplies</verb>
+      <description>Make medicines, vaccines, and other medical supplies. With Anomaly enabled, also extract bioferrite from entities.</description>
+    </value>
+  </Operation>
+  <!-- Match Doctor's minimum age on the shared humanlike base and race-specific lists. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/*/race/lifeStageWorkSettings[Doctor=10 and not(Surgeon)]</xpath>
+    <value>
+      <Surgeon>10</Surgeon>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/*/race/lifeStageWorkSettings[Doctor and not(Orderly)]</xpath>
+    <value>
+      <Orderly>7</Orderly>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/WorkGiverDef[defName="DoctorFeedHumanlikes" or defName="DoctorFeedAnimals" or defName="VisitSickPawn" or
+                            defName="FeedHemogen" or defName="DBHAdministerFluids" or defName="washPatient" or
+                            defName="DocCleanBedpan" or defName="ChJAndroidDoctorChargePatients"]</xpath>
+    <value>
+      <workType>Orderly</workType>
+    </value>
+  </Operation>
+  <!-- The emergency self-tend giver inherits from DoctorTendToSelf. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/WorkGiverDef[defName="DoctorTendEmergency" or defName="DoctorTendToHumanlikes" or defName="DoctorTendToSelf" or
+                            defName="DoctorTendToAnimals" or defName="DoctorTendToEntities"]</xpath>
+    <value>
+      <workType>Surgeon</workType>
+    </value>
+  </Operation>
+  <!-- Operations, patient transport and rescue. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsMedicalHumanOperation" or defName="DoBillsMedicalAnimalOperation" or
+                            defName="TakeToBedToOperate" or defName="DoctorRescue"]</xpath>
+    <value>
+      <workType>Surgeon</workType>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/InspirationDef[defName="Inspired_Surgery"]/requiredNonDisabledWorkTypes/li[text()="Doctor"]</xpath>
+    <value>
+      <li>Surgeon</li>
+        <li>Orderly</li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RitualBehaviorDef[defName="ChildBirth"]/roles/li[id="doctor"]</xpath>
+    <value>
+      <requiredWorkType>Surgeon</requiredWorkType>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Mech_Paramedic"]/race</xpath>
+    <value>
+      <mechEnabledWorkTypes Merge="true">
+        <li>Surgeon</li>
+        <li>Orderly</li>
+      </mechEnabledWorkTypes>
+    </value>
+  </Operation>
+</Patch>

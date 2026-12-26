@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsMedical"]</xpath>
+    <value>
+      <label>make medicines</label>
+      <verb>make medicines at</verb>
+      <gerund>making medicines at</gerund>
+      <priorityInType>11</priorityInType>
+      <fixedBillGiverDefs Inherit="False">
+        <li>Brewery</li>
+        <li>ButcherSpot</li>
+        <li>Campfire</li>
+        <li>CraftingSpot</li>
+        <li>DrugLab</li>
+        <li>ElectricBrewery</li>
+        <li>ElectricStove</li>
+        <li>ElectricTailoringBench</li>
+        <li>FueledStove</li>
+        <li>HandTailoringBench</li>
+        <li>Kiln</li>
+        <li>LeatherworkerTable</li>
+        <li>meditable</li>
+        <li>MSStimLab</li>
+        <li>OpenHearth</li>
+        <li>soylenttable</li>
+        <li>TableButcher</li>
+        <li>TableKitchen</li>
+        <li>TablePrimitiveProsthetic</li>
+      </fixedBillGiverDefs>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Cooking on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="BrewCoffeeSingle" or defName="BrewTea" or defName="ButcherCorpseFlesh" or defName="CookPaint" or
+                       defName="CookPaintDye" or defName="EmptyCrate_Applejack" or defName="EmptyCrate_Arak" or defName="EmptyCrate_Brandy" or
+                       defName="EmptyCrate_cider" or defName="EmptyCrate_Cognac" or defName="EmptyCrate_Gin" or defName="EmptyCrate_Kahlua" or
+                       defName="EmptyCrate_Moonshine" or defName="EmptyCrate_rum" or defName="EmptyCrate_saki" or defName="EmptyCrate_strawberrywine" or
+                       defName="EmptyCrate_tequila" or defName="EmptyCrate_vodka" or defName="EmptyCrate_Whiskey" or defName="EmptyCrate_Wine" or
+                       defName="ExtractMSPoppySeeds" or defName="GrindingCoffeeBeans" or defName="HalfCoconut" or defName="make_dirt" or
+                       defName="Make_Kibble" or defName="Make_SoylentGreen" or defName="Make_Wort" or defName="Makeberrymash" or
+                       defName="MakeBulkFineMealGlycerol" or defName="Makecidermash" or defName="MakeCompost" or defName="MakeFineMealGlycerol" or
+                       defName="MakeFishingBait" or defName="Makegrainmash" or defName="Makerummash" or defName="Makesakemash" or
+                       defName="MakeSilage" or defName="Makesoymilk" or defName="MakeSurfactant" or defName="MakeSurfactant_CoconutSubstitute" or
+                       defName="MakeTallow" or defName="Maketequilamash" or defName="Makevodkamash" or defName="Makewinemash" or
+                       defName="Makeyeast" or defName="MinceLimbs" or defName="MinceOrgans" or defName="RoastingCoffeeBeans"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Crafting on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CreateArtificialNose" or defName="CreateArtificialPelvis" or defName="CreateClothTail" or defName="CreateCochlearImplant" or
+                       defName="CreateEyePatch" or defName="CreateSimpleProstheticArm" or defName="CreateSimpleProstheticFoot" or defName="CreateSimpleProstheticHand" or
+                       defName="CreateSimpleProstheticHeart" or defName="CreateSimpleProstheticLeg" or defName="DestroyApparel" or defName="DestroyWeapon" or
+                       defName="ExtractMetalFromSlag" or defName="ExtractMSOpiumLatex" or defName="Make_Patchleather" or defName="MakeAlnicoAlloy" or
+                       defName="MakeAluminiumBars_Electric" or defName="MakeBambooPlanks_Electric" or defName="MakeBambooPlanks_Hand" or defName="MakeBlocksSandstone" or
+                       defName="MakeBronze_Electric" or defName="MakeBulkGlycerol" or defName="MakeBulkMSSulphuricAcid" or
+                       defName="MakeBulkPhenol" or defName="MakeCeramics" or defName="MakeCharcoal_Electric" or defName="MakeCharcoal_Hand" or
+                       defName="MakeClayBricks" or defName="MakeCopperBars_Electric" or defName="MakeCupronickelAlloy" or defName="MakeDepletedUraniumAlloy" or
+                       defName="MakeFerronickelAlloy" or defName="MakeFerrosiliconAlloy" or defName="MakeFerrotitaniumAlloy" or defName="MakeGlycerol" or
+                       defName="MakeGoldBars_Electric" or defName="MakeIronOre_Electric_HMC" or defName="MakeIronWoodPlanks_Electric_HMC" or defName="MakeIronWoodPlanks_Hand_HMC" or
+                       defName="MakeKindling_Electric" or defName="MakeKindling_Hand" or defName="MakeLeadBars_Electric" or defName="MakeLinen" or
+                       defName="MakeMetalCan" or defName="MakeMSHydrochloricAcid" or
+                       defName="MakeMSOpiumPipe" or defName="MakeMSSulphuricAcid" or
+                       defName="MakeNitinolAlloy" or defName="MakePhenol" or defName="MakePobediteAlloy" or defName="MakeRedWoodPlanks_Electric" or
+                       defName="MakeRedWoodPlanks_Hand" or defName="MakeSilicon_Electric" or defName="MakeSilicon_Set" or defName="MakeSilverBars_Electric" or
+                       defName="MakeSteelBars_Electric" or defName="MakeStelliteAlloy" or defName="MakeSurfactant_Polymers" or defName="MakeTinBars_Electric" or
+                       defName="MakeWoodPlanks_Electric" or defName="MakeWoodPlanks_Hand" or defName="ProcessCobalt" or
+                       defName="ProcessForChromium" or defName="ProcessNickelOre" or defName="ProcessTitanium" or defName="ProcessTungsten" or
+                       defName="ScrapProsthesis" or defName="SmashCorpseMechanoid" or defName="SmeltApparel" or defName="SmeltBlades" or
+                       defName="SmeltOrDestroyThing" or defName="VulcanizeRubber"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Crafting</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Apparel_GlowstoneWard" or defName="Apparel_RagDress" or defName="Apparel_RagTunic" or defName="Apparel_TribalA" or
+                       defName="Apparel_WarMask" or defName="Apparel_WarVeil" or defName="Berserk_herb" or defName="Boots_Clawed" or
+                       defName="Boots_Snow" or defName="Bottoms_Loincloth" or defName="CE_Apparel_TribalBackpack" or defName="Denture" or
+                       defName="Flake" or defName="GlassEye" or defName="GoJuice" or defName="Hat_ArcticWolfHood" or
+                       defName="Hat_ChimmeringCrown" or defName="Hat_FeathersHeaddress" or defName="Hat_FurHood" or defName="Hat_Straw" or
+                       defName="HookHand" or defName="PEMC_Apparel_StrawHat" or defName="Psycho" or defName="SmokeleafJoint" or
+                       defName="Synchronisity" or defName="TobaccoCigar" or defName="TobaccoCigarChocolate" or defName="TobaccoCigarette" or
+                       defName="WakeUp" or defName="Yayo"][not(recipeMaker/@IsNull="True" or recipeMaker/@IsNull="true") and not(normalize-space(recipeMaker/requiredGiverWorkType))]</xpath>
+    <value>
+      <recipeMaker Merge="true">
+        <requiredGiverWorkType>Crafting</requiredGiverWorkType>
+      </recipeMaker>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Hauling on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="BurnThings" or defName="CremateCorpse" or defName="Make_AshFromFecalSludge"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Hauling</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Smithing on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="BuildBalista_Crate" or defName="BuildCatapult_Crate" or defName="Make_ComponentMedieval" or defName="Make_ComponentMedievalBronze" or
+                       defName="Make_PrimitiveHammer" or defName="Make_PrimitiveHandaxe" or defName="Make_PrimitivePickaxe" or defName="Make_PrimitiveSickle" or
+                       defName="MakeAmmo_Arrow_Explosive" or defName="MakeAmmo_Arrow_Flame" or defName="MakeAmmo_Arrow_Steel" or defName="MakeAmmo_Arrow_Stone" or
+                       defName="MakeAmmo_Arrow_Venom" or defName="MakeAmmo_BalistaBolt" or defName="MakeAmmo_BalistaBolt_Explosive" or defName="MakeAmmo_Bolt_Explosive" or
+                       defName="MakeAmmo_Bolt_Metallic" or defName="MakeAmmo_Bolt_Venom" or defName="MakeAmmo_Dart" or defName="MakeAmmo_ExplosiveBall" or
+                       defName="MakeAmmo_NerveSpikerBolt" or defName="MakeAmmo_Pilum" or defName="MakeAmmo_SlingBall_Metallic" or defName="MakeAmmo_SlingBall_Stone" or
+                       defName="MakeAmmo_StoneBall" or defName="MakeBulkMSInjectorUnit" or defName="MakeMolotov" or defName="MakeMSInjectorUnit" or
+                       defName="MakeMsMedicalMatEarly" or defName="MakeStickBomb" or defName="SmeltWeapon"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Smithing</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Apparel_CeremonialCultistMask" or defName="Apparel_CultistMask" or defName="Apparel_HazardHelmet" or defName="Apparel_HazardVest" or
+                       defName="Apparel_KidHelmet" or defName="blowgun" or defName="Bow_Great" or defName="Bow_Short" or defName="DeployableTent" or
+                       defName="DeployableTentMedium" or defName="GhoulBarbs" or defName="GhoulPlating" or defName="Harp" or
+                       defName="lifesupport" or defName="MeleeWeapon_BreachAxe" or defName="MeleeWeapon_Club" or defName="MeleeWeapon_Ikwa" or
+                       defName="MeleeWeapon_Knife" or defName="MeleeWeapon_Mace" or defName="MeleeWeapon_Schiv" or defName="MeleeWeapon_Spear" or
+                       defName="NerveSpiker" or defName="PEMC_Tool_Medbag" or defName="Shield_Kite" or defName="Shield_Tribal" or
+                       defName="Sling" or defName="Tool_Broom"][not(recipeMaker/@IsNull="True" or recipeMaker/@IsNull="true") and not(normalize-space(recipeMaker/requiredGiverWorkType))]</xpath>
+    <value>
+      <recipeMaker Merge="true">
+        <requiredGiverWorkType>Smithing</requiredGiverWorkType>
+      </recipeMaker>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Tailoring on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMat" or defName="MakeMsMedicalMatSpacer" or defName="MakeMsMedicalMatUltra"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Tailoring</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Apparel_CowboyHat" or defName="CE_Apparel_Backpack" or defName="Apparel_AdvancedHelmet" or defName="Apparel_Ammobelt" or defName="Apparel_AuthorityCap" or defName="Apparel_Aviators" or
+                       defName="Apparel_Bandolier" or defName="Apparel_BasicShirt" or defName="Apparel_BattleMask" or defName="Apparel_Beret" or
+                       defName="Apparel_Blindfold" or defName="Apparel_BodyStrap" or defName="Apparel_Broadwrap" or defName="Apparel_BrocadeVest" or
+                       defName="Apparel_Burka" or defName="Apparel_Cape" or defName="Apparel_ChefJacket" or defName="Apparel_ClothMask" or
+                       defName="Apparel_Collar" or defName="Apparel_CollarShirt" or defName="Apparel_CookApron" or defName="Apparel_Corset" or
+                       defName="Apparel_DesertRobe" or defName="Apparel_DoctorBrocade" or defName="Apparel_Duster" or defName="Apparel_Earmuff" or
+                       defName="Apparel_FlakJacket" or defName="Apparel_FlakPants" or defName="Apparel_FlakVest" or defName="Apparel_Flophat" or
+                       defName="Apparel_FurCoat" or defName="Apparel_Gambeson" or defName="Apparel_GasMask" or defName="Apparel_HatHood" or
+                       defName="Apparel_HatLadies" or defName="Apparel_HatTop" or defName="Apparel_Headwrap" or defName="Apparel_Jacket" or
+                       defName="Apparel_KidPants" or defName="Apparel_KidParka" or defName="Apparel_KidRomper" or defName="Apparel_KidShirt" or
+                       defName="Apparel_KidTribal" or defName="Apparel_LabCoat" or defName="Apparel_LongCloak" or defName="Apparel_MarineBodysuit" or
+                       defName="Apparel_MedicalApron" or defName="Apparel_MedicUniform" or defName="Apparel_MedievalTunic" or defName="Apparel_MiningVest" or
+                       defName="Apparel_MundaneShirt" or defName="Apparel_Pants" or defName="Apparel_Parka" or defName="Apparel_Poncho" or
+                       defName="Apparel_QuiltedJacket" or defName="Apparel_Respirator" or defName="Apparel_Robe" or defName="Apparel_RobeRoyal" or
+                       defName="Apparel_Sash" or defName="Apparel_Shadecone" or defName="Apparel_ShirtRuffle" or defName="Apparel_SimpleDress" or
+                       defName="Apparel_SimpleHelmet" or defName="Apparel_SkiMask" or defName="Apparel_Slicecap" or defName="Apparel_SmithApron" or
+                       defName="Apparel_Sunshades" or defName="Apparel_Tailcap" or defName="Apparel_TunicFine" or defName="Apparel_TunicPoor" or
+                       defName="Apparel_UrbanShirt" or defName="Apparel_VestRoyal" or defName="Apparel_VicScullery" or defName="Apparel_VisageMask" or
+                       defName="Apparel_WandererPlate" or defName="Armor_ColonialMarine" or defName="Armor_PaddedVest" or defName="Boots_Combat" or
+                       defName="Boots_Shoes" or defName="Bottoms_Holstered" or defName="Bottoms_Jeans" or defName="Bottoms_LeatherPants" or
+                       defName="Bottoms_Suspenders" or defName="Bottoms_SuspendersModern" or defName="Bottoms_SuspendersStriped" or defName="Bottoms_WorkTrousers" or
+                       defName="CE_Apparel_AdvancedNightVision" or defName="CE_Apparel_KidBackpack" or defName="CE_Apparel_SimpleNightVision" or defName="CE_Apparel_TacVest" or
+                       defName="ChJAndroidThermalBandages" or defName="DeployableTentBig" or defName="Gloves_Chef" or defName="Gloves_Combat" or
+                       defName="Gloves_Reinforced" or defName="Gloves_Tactical" or defName="Gloves_Worker" or defName="Hat_Bandana" or
+                       defName="Hat_BeanieCat" or defName="Hat_Beret" or defName="Hat_Bonnet" or defName="Hat_Chef" or
+                       defName="Hat_ChefImproved" or defName="Hat_Fur" or defName="Hat_GasMask" or defName="Hat_Kufiya" or
+                       defName="Hat_MedicBandana" or defName="Hat_NorbalCowl" or defName="Hat_NorbalKing" or defName="Hat_PlagueDoctor" or
+                       defName="Hat_Surgeon" or defName="Hat_Tricorn" or defName="Helmet_Tactical" or defName="Helmet_Welding" or
+                       defName="RBPApparel_CreativeBeret" or defName="RBPApparel_Smock"][not(recipeMaker/@IsNull="True" or recipeMaker/@IsNull="true") and not(normalize-space(recipeMaker/requiredGiverWorkType))]</xpath>
+    <value>
+      <recipeMaker Merge="true">
+        <requiredGiverWorkType>Tailoring</requiredGiverWorkType>
+      </recipeMaker>
+    </value>
+  </Operation>
+</Patch>

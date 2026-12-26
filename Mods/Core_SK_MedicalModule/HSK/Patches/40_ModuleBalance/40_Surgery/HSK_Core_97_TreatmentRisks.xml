@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="InjectMedicine"]</xpath>
+    <value>
+      <surgeryOutcomeEffect IsNull="True" Inherit="False"/>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="RepairBurn" or defName="RepairScratch" or defName="RepairBite" or
+           defName="RepairFrostbite" or defName="RepairShredded"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>MedicalLocalFailure</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="RepairCut" or defName="RepairSurgicalCut" or defName="RepairStab" or
+           defName="RepairGunshot" or defName="RepairChemicalBurn" or defName="RepairCrush" or
+           defName="RepairCrack" or defName="RepairBruise"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>1.15</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="RepairBrainBurn" or defName="RepairBrainCut" or defName="RepairBrainSurgicalCut" or
+           defName="RepairBrainScratch" or defName="RepairBrainBite" or defName="RepairBrainStab" or
+           defName="RepairBrainGunshot" or defName="RepairBrainFrostbite" or defName="RepairBrainChemicalBurn" or
+           defName="RepairBrainShredded" or defName="RepairBrainCrush" or defName="RepairBrainCrack" or
+           defName="RepairBrainBruise"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicHeartArteryBlockage"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.05</deathOnFailedSurgeryChance>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExciseCarcinoma"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>11</Medicine>
+      </skillRequirements>
+      <surgerySuccessChanceFactor>0.85</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.15</deathOnFailedSurgeryChance>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExciseCarcinoma"]/ingredients/li</xpath>
+    <value>
+      <count>5</count>
+    </value>
+  </Operation>
+</Patch>

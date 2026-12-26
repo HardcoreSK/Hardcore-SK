@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Manual bloodstem processing opens with transfusions. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ProduceHemogen"]</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" Inherit="False" />
+      <researchPrerequisites Inherit="False">
+        <li>Clinical_C1</li>
+      </researchPrerequisites>
+      <recipeUsers Merge="true">
+        <li>TableKitchen</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <!-- H2: Stent and spinal disc surgery. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MSArterialStent" or defName="MSBadBackDiscs"]</xpath>
+    <value>
+      <researchPrerequisite>Clinical_C1</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSStent" or defName="MakeMSBackDisc"]</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" Inherit="False" />
+      <researchPrerequisites Inherit="False">
+        <li>Clinical_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <!-- H4: Advanced surgical tools remain on the electric fabrication bench. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSAdvSurgeryTools"]</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" Inherit="False" />
+      <researchPrerequisites Inherit="False">
+        <li>Clinical_D1</li>
+        <li>Components_D1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <!-- The brain repair template and tumor recipes originally have single research requirements. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[@Name="SurgeryBrainRepairScar"]</xpath>
+    <value>
+      <researchPrerequisite>Heal_C3</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExciseCarcinoma" or defName="ExciseBenignGrowth"]</xpath>
+    <value>
+      <researchPrerequisite>Heal_C2</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CureChronicHearingLoss"]</xpath>
+    <value>
+      <researchPrerequisite>Heal_disease_D1</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ImplantXenogerm"]</xpath>
+    <value>
+      <researchPrerequisite>HospitalBed</researchPrerequisite>
+      <skillRequirements>
+        <Medicine>8</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+</Patch>

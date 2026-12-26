@@ -1,0 +1,1648 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Player-facing descriptions and native info-card links. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Abasia"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="Abasia"]</xpath>
+      <value>
+        <description>A condition that makes a person unable to walk by interfering with the motor cortex. After enough time, patients recover naturally as the brain rewires itself, but the process is slow. There is also a chance of a lucky early recovery. This illness can be completely cured with a special procedure, but the procedure requires large amounts of glitterworld medicine.\n\nAvailable operation "anti-abasia mechanite infusion".</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Abasia"][not(descriptionHyperlinks/RecipeDef="CureAbasia") and /Defs/RecipeDef[defName="CureAbasia"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Abasia"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureAbasia</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="AlcoholAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to alcohol. Long-term presence of alcohol has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n\nWithout regular doses of alcohol, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="AlcoholAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="AlcoholAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Alzheimers"]</xpath>
+    <value>
+      <description>A brain disease usually associated with aging. Alzheimer's disease causes progressive degradation in the ability to think and remember. Patients are known to forget close relatives and sometimes wander around in confusion.\n\nAvailable operation "Cure alzheimers".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Alzheimers"][not(descriptionHyperlinks/RecipeDef="CureChronicAlzheimers") and /Defs/RecipeDef[defName="CureChronicAlzheimers"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Alzheimers"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicAlzheimers</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="AmbrosiaAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to ambrosia. Long-term presence of ambrosia has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n\nWithout regular doses of ambrosia, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="AmbrosiaAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="AmbrosiaAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Animal_Flu"]</xpath>
+    <value>
+      <label>animal flu</label>
+      <description>An infectious disease caused by the influenza virus. This strain is adapted for infecting non-human species.\n\nTend the patient regularly and give them time to rest and build immunity. Firethroat temporarily eases breathing.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Animal_Flu"][not(descriptionHyperlinks/ThingDef="MSFireThroat") and /Defs/ThingDef[defName="MSFireThroat"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Animal_Flu"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSFireThroat</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Animal_Plague"]</xpath>
+    <value>
+      <description>An infectious disease caused by bacteria. This strain is adapted to infecting non-human species.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Animal_Plague"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Animal_Plague"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Animal_Plague"][not(descriptionHyperlinks/ThingDef="Penoxycyline") and /Defs/ThingDef[defName="Penoxycyline"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Animal_Plague"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>Penoxycyline</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Appendicitis"]</xpath>
+    <value>
+      <description>Appendicitis is inflammation of the appendix.\n\nAvailable operation "remove appendix".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Appendicitis"][not(descriptionHyperlinks/RecipeDef="Appendicectomy") and /Defs/RecipeDef[defName="Appendicectomy"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Appendicitis"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>Appendicectomy</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Asthma"]</xpath>
+    <value>
+      <description>A long-term inflammatory disease of the airways in the lungs. It requires regular tending to prevent symptoms.\n\nRegular tending controls symptoms. An antihistamine inhaler eases breathing for one day. Available operation "Cure asthma".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Asthma"][not(descriptionHyperlinks/ThingDef="MSInhaler") and /Defs/ThingDef[defName="MSInhaler"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Asthma"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSInhaler</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Asthma"][not(descriptionHyperlinks/RecipeDef="CureChronicAsthma") and /Defs/RecipeDef[defName="CureChronicAsthma"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Asthma"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicAsthma</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BadBack"]</xpath>
+    <value>
+      <description>Degradation in the spinal column and surrounding musculature. This makes it hard to move and bend smoothly.\n\nAvailable operations "add artificial back discs" or "Cure bad back".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BadBack"][not(descriptionHyperlinks/ThingDef="MSBackDisc") and /Defs/ThingDef[defName="MSBackDisc"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BadBack"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSBackDisc</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BadBack"][not(descriptionHyperlinks/RecipeDef="MSBadBackDiscs") and /Defs/RecipeDef[defName="MSBadBackDiscs"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BadBack"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>MSBadBackDiscs</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BadBack"][not(descriptionHyperlinks/RecipeDef="CureChronicBadBack") and /Defs/RecipeDef[defName="CureChronicBadBack"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BadBack"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicBadBack</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BenignGrowth"]</xpath>
+    <value>
+      <description>A benign tumor is a mass of cells (tumor) that lacks the ability to either invade neighboring tissue or metastasize (spread throughout the body).\n\nUse Vinacol for 6 days of active treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BenignGrowth"][not(descriptionHyperlinks/ThingDef="MSVinacol") and /Defs/ThingDef[defName="MSVinacol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BenignGrowth"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSVinacol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BloodCancer"]</xpath>
+    <value>
+      <description>Blood cancers affect blood cells and bone marrow. These cancers change the way blood cells behave and how well they work.\n\nUse Vinacol for 14 days of active treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BloodCancer"][not(descriptionHyperlinks/ThingDef="MSVinacol") and /Defs/ThingDef[defName="MSVinacol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BloodCancer"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSVinacol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BloodLoss"]</xpath>
+    <value>
+      <description>A reduction in the normal blood volume. Minor blood loss has relatively mild effects, but when blood loss becomes severe, oxygen transport becomes badly impaired and the victim loses the ability to move. Extreme blood loss leads to death.\n\nBlood loss naturally recovers over time as the body slowly regenerates its blood supply.\n\nStop the bleeding and use hemogen for a blood transfusion if needed. Available operation "blood transfusion".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BloodLoss"][not(descriptionHyperlinks/ThingDef="MSMultiVitamins") and /Defs/ThingDef[defName="MSMultiVitamins"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BloodLoss"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSMultiVitamins</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BloodLoss"][not(descriptionHyperlinks/ThingDef="HemogenPack") and /Defs/ThingDef[defName="HemogenPack"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BloodLoss"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>HemogenPack</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BloodLoss"][not(descriptionHyperlinks/RecipeDef="BloodTransfusion") and /Defs/RecipeDef[defName="BloodTransfusion"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BloodLoss"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>BloodTransfusion</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BloodRot"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="BloodRot"]</xpath>
+      <value>
+        <description>A slow-growing bacterial disease. The bacteria have little effect on the victim during their growing phase, but upon reaching saturation levels will induce a toxin storm that leads to immediate death.\n\nThe body's immune system will clear blood rot eventually, so the standard treatment is to use normal medicine to suppress it until that happens. Glitterworld doctors can use a massive mechanite dose to clear the infection immediately, but it is expensive.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion. Available operation "cure blood rot".</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BloodRot"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BloodRot"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BloodRot"][not(descriptionHyperlinks/RecipeDef="CureBloodRot") and /Defs/RecipeDef[defName="CureBloodRot"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BloodRot"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureBloodRot</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="BrainWorm"]</xpath>
+    <value>
+      <description>Brain worms can scar the brain. Tend every 48 hours until total tend quality reaches 500%, or maintain helminthol treatment for four days.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="BrainWorm"][not(descriptionHyperlinks/ThingDef="MSRimtarol") and /Defs/ThingDef[defName="MSRimtarol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="BrainWorm"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimtarol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Burn"]</xpath>
+    <value>
+      <description>A burn.\n\nApply panthenol to help a temporary burn heal.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Burn"][not(descriptionHyperlinks/ThingDef="MSRimBurnEaze") and /Defs/ThingDef[defName="MSRimBurnEaze"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Burn"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimBurnEaze</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="CaffeineAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to caffeine. Long-term presence of caffeine has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\nWithout regular doses of caffeine, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="CaffeineAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="CaffeineAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Carcinoma"]</xpath>
+    <value>
+      <description>A lump of cancerous tissue. Without treatment, the carcinoma will grow over time, causing worsening symptoms and eventually killing the patient.\n\nA skilled doctor can excise the carcinoma. An unskilled doctor may be able to simply amputate the body part which contains the carcinoma.\n\nUse Vinacol for 10 days of active treatment. Available operation "excise carcinoma".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Carcinoma"][not(descriptionHyperlinks/ThingDef="MSVinacol") and /Defs/ThingDef[defName="MSVinacol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Carcinoma"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSVinacol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Carcinoma"][not(descriptionHyperlinks/RecipeDef="ExciseCarcinoma") and /Defs/RecipeDef[defName="ExciseCarcinoma"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Carcinoma"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>ExciseCarcinoma</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Cataract"]</xpath>
+    <value>
+      <description>Milky-looking opacity in the eye. Cataracts impair vision.\n\nAvailable operation "Cure cataract".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Cataract"][not(descriptionHyperlinks/RecipeDef="CureChronicCataract") and /Defs/RecipeDef[defName="CureChronicCataract"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Cataract"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicCataract</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"]</xpath>
+    <value>
+      <description>When an artery inside the skull becomes blocked by plaque or disease, it is called cerebral artery stenosis. Arteries anywhere in the body can become blocked.\n\nAvailable operation "install cerebral Stent".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"][not(descriptionHyperlinks/ThingDef="MSStent") and /Defs/ThingDef[defName="MSStent"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSStent</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"][not(descriptionHyperlinks/RecipeDef="MSCerebralStentDO") and /Defs/RecipeDef[defName="MSCerebralStentDO"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>MSCerebralStentDO</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ChemicalDamageModerate"]</xpath>
+    <value>
+      <description>Chemical damage at the cellular level.\n\nA healer mech serum can reverse the damage if it selects this condition.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="ChemicalDamageModerate"][not(descriptionHyperlinks/ThingDef="MechSerumHealer") and /Defs/ThingDef[defName="MechSerumHealer"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="ChemicalDamageModerate"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MechSerumHealer</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ChemicalDamageSevere"]</xpath>
+    <value>
+      <description>Chemical damage at the cellular level.\n\nA healer mech serum can reverse the damage if it selects this condition.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="ChemicalDamageSevere"][not(descriptionHyperlinks/ThingDef="MechSerumHealer") and /Defs/ThingDef[defName="MechSerumHealer"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="ChemicalDamageSevere"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MechSerumHealer</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Cholera"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="Cholera"]</xpath>
+      <value>
+        <description>Cholera is an infectious disease that causes severe watery diarrhea, which can lead to dehydration and even death if untreated.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Cholera"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Cholera"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="CommonCold"]</xpath>
+    <value>
+      <description>A common cold makes your life more boring\n\nTend the patient regularly and give them time to rest and build immunity. Firethroat temporarily eases breathing.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="CommonCold"][not(descriptionHyperlinks/ThingDef="MSFireThroat") and /Defs/ThingDef[defName="MSFireThroat"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="CommonCold"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSFireThroat</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Coronavirus"]</xpath>
+    <value>
+      <description>An infectious virus that causes respiratory symptoms, patients require isolation and constant care.\n\nTend the patient regularly and give them time to rest and build immunity.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Dementia"]</xpath>
+    <value>
+      <description>Neural degradation which causes deficits in the ability to think and remember. Dementia has various causes including aging, specific illnesses, and toxins.\n\nAvailable operation "Cure dementia".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Dementia"][not(descriptionHyperlinks/RecipeDef="CureChronicDementia") and /Defs/RecipeDef[defName="CureChronicDementia"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Dementia"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicDementia</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Dysentery"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="Dysentery"]</xpath>
+      <value>
+        <description>Dysentery is a type of gastroenteritis that results in diarrhea with blood.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Dysentery"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Dysentery"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Earache"]</xpath>
+    <value>
+      <description>Ear inflammation with gradually worsening pain and hearing loss. Ordinary treatment resolves it; no separate drops or consumables are required.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Earache"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Earache"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Ebola"]</xpath>
+    <value>
+      <description>Your chances of survival are drastically reduced with ebola\n\nTend the patient regularly and give them time to rest and build immunity.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="EncapsulatedTuberculosis"]</xpath>
+    <value>
+      <description>A latent infection that can flare up as active tuberculosis.\n\nClear the latent infection with 18 days of active treatment using spectracillin tablets or an antibiotic infusion.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="EncapsulatedTuberculosis"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="EncapsulatedTuberculosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="FibrousMechanites"]</xpath>
+    <value>
+      <description>Semi-coherent mechanites which develop fibrous links in muscle tissue. They enhance the victim's strength, but also cause intense pain. These are probably a mutated strain of strength-enhancing mechanites.\n\nUse Antinites injections for 5 days of active treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="FibrousMechanites"][not(descriptionHyperlinks/ThingDef="MSAntinites") and /Defs/ThingDef[defName="MSAntinites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="FibrousMechanites"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSAntinites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Flu"]</xpath>
+    <value>
+      <description>Influenza, commonly known as "the flu", is an infectious disease caused by an influenza virus.\n\nTend the patient regularly and give them time to rest and build immunity. Firethroat temporarily eases breathing.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Flu"][not(descriptionHyperlinks/ThingDef="MSFireThroat") and /Defs/ThingDef[defName="MSFireThroat"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Flu"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSFireThroat</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="FoodPoisoning"]</xpath>
+    <value>
+      <description>Contaminated food can cause vomiting, pain and weakness. Remove the source and give the patient one activated charcoal tablet to speed up recovery.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="FoodPoisoning"][not(descriptionHyperlinks/ThingDef="ActivatedCarbon") and /Defs/ThingDef[defName="ActivatedCarbon"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="FoodPoisoning"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>ActivatedCarbon</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Frail"]</xpath>
+    <value>
+      <description>Generalized loss of muscle and bone density.\n\nAn actual reduction in biological age, from Perpetuity or biosculpting, also reverses frailty. Available operation "Cure frail".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Frail"][not(descriptionHyperlinks/ThingDef="MSPerpetuity") and /Defs/ThingDef[defName="MSPerpetuity"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Frail"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSPerpetuity</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Frail"][not(descriptionHyperlinks/RecipeDef="CureChronicFrail") and /Defs/RecipeDef[defName="CureChronicFrail"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Frail"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicFrail</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="GoJuiceAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to go-juice. Long-term presence of go-juice has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n\nWithout regular doses of go-juice, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="GoJuiceAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="GoJuiceAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="GutWorms"]</xpath>
+    <value>
+      <description>Parasitic worms in the gut. They cause vomiting. They also consuming the victim's food, which increases hunger.\n\nKeep helminthol active for four days to complete treatment. Available operation "cure gut worms".\n\nRegular tending alone can also clear the parasites. Tend every 48 hours until total tend quality reaches 400%.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="GutWorms"][not(descriptionHyperlinks/ThingDef="MSRimtarol") and /Defs/ThingDef[defName="MSRimtarol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="GutWorms"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimtarol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="GutWorms"][not(descriptionHyperlinks/RecipeDef="CureGutWorms") and /Defs/RecipeDef[defName="CureGutWorms"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="GutWorms"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureGutWorms</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HansenKampffDisease"]</xpath>
+    <value>
+      <description>Leprosy, also known as Hansen's disease (HD), is a long-term infection by the bacteria Mycobacterium leprae or Mycobacterium lepromatosis.\n\nThe full course requires 14 days of active treatment with spectracillin tablets or an antibiotic infusion alongside regular care.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HansenKampffDisease"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="HansenKampffDisease"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HearingLoss"]</xpath>
+    <value>
+      <description>Inability to hear quiet sounds due to degradation of hair cells in the cochlea.\n\nAvailable operation "Cure hearing loss".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HearingLoss"][not(descriptionHyperlinks/RecipeDef="CureChronicHearingLoss") and /Defs/RecipeDef[defName="CureChronicHearingLoss"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="HearingLoss"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicHearingLoss</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HeartArteryBlockage"]</xpath>
+    <value>
+      <description>A blockage in one of the critical arteries in the heart. Heart artery blockages randomly induce heart attacks.\n\nAvailable operations "install arterial Stent" or "Cure artery blockage".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HeartArteryBlockage"][not(descriptionHyperlinks/ThingDef="MSStent") and /Defs/ThingDef[defName="MSStent"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="HeartArteryBlockage"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSStent</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HeartArteryBlockage"][not(descriptionHyperlinks/RecipeDef="MSArterialStent") and /Defs/RecipeDef[defName="MSArterialStent"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="HeartArteryBlockage"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>MSArterialStent</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HeartArteryBlockage"][not(descriptionHyperlinks/RecipeDef="CureChronicHeartArteryBlockage") and /Defs/RecipeDef[defName="CureChronicHeartArteryBlockage"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="HeartArteryBlockage"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureChronicHeartArteryBlockage</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HeartWorm"]</xpath>
+    <value>
+      <description>Dirofilaria immitis, also known as heartworm or dog heartworm, is a parasitic roundworm that is a type of filarial worm, a small thread-like worm, that causes dirofilariasis. It is spread from host to host through the bites of mosquitoes. The definitive host is the dog, but it can also infect cats, wolves, coyotes, jackals, foxes, and other animals, such as ferrets, bears, seals, sea lions and, under rare circumstances, humans.\n\nKeep helminthol active for four days to complete treatment.\n\nRegular tending alone can also clear the parasites. Tend every 48 hours until total tend quality reaches 500%.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HeartWorm"][not(descriptionHyperlinks/ThingDef="MSRimtarol") and /Defs/ThingDef[defName="MSRimtarol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="HeartWorm"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimtarol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HepatitisK"]</xpath>
+    <value>
+      <description>Chronic hepatitis causes pain and fatigue. Periods of high viral activity can lead to cirrhosis, cancer or inflammation.\n\nRegular tending keeps the disease in check and reduces the risk of complications. The patient does not develop natural immunity during the illness.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Inflammation"]</xpath>
+    <value>
+      <description>Inflammation is part of the complex biological response of body tissues to harmful stimuli, such as pathogens, damaged cells, or irritants, and is a protective response involving immune cells, blood vessels, and molecular mediators. The function of inflammation is to eliminate the initial cause of cell injury, clear out necrotic cells and tissues damaged from the original insult and the inflammatory process, and initiate tissue repair.\n\nTend promptly and watch for sepsis as the patient recovers.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="LuciferiumAddiction"]</xpath>
+    <value>
+      <description>Luciferium mechanites in the body. Luciferium mechanites decohere over time; only regular doses of fresh luciferium can prevent this process.\n\nWithout luciferium, the mechanite decoherence will reach a critical state, causing the victim to go insane and die.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="LuciferiumAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="LuciferiumAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="LungRot"]</xpath>
+    <value>
+      <description>A bacterial disease that targets an individual's lungs. Minor cases are little more than an irritation, but if left unchecked the bacterial growth results in an increasing amount of fluid buildup in the victim's lungs, eventually resulting in death.\n\nIf treated properly, the body's immune system will eventually clear lung rot.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="LungRot"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="LungRot"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="LungWorms"]</xpath>
+    <value>
+      <description>Can cause secondary damage to the lung.\n\nKeep helminthol active for four days to complete treatment.\n\nRegular tending alone can also clear the parasites. Tend every 48 hours until total tend quality reaches 400%.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="LungWorms"][not(descriptionHyperlinks/ThingDef="MSRimtarol") and /Defs/ThingDef[defName="MSRimtarol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="LungWorms"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimtarol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="LymphaticMechanites"]</xpath>
+    <value>
+      <description>Semi-coherent mechanites which develop fibrous links in the lymphatic system.\n\nUse Antinites injections for 8 days of active treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="LymphaticMechanites"][not(descriptionHyperlinks/ThingDef="MSAntinites") and /Defs/ThingDef[defName="MSAntinites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="LymphaticMechanites"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSAntinites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSMental_Addiction"]</xpath>
+    <value>
+      <description>mental dependancy addiction effect\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MSMental_Addiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="MSMental_Addiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSOpium_Addiction"]</xpath>
+    <value>
+      <description>opium dependancy effect\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MSOpium_Addiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="MSOpium_Addiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MSRimSnooze_High"]</xpath>
+    <value>
+      <description>RimSnooze effect\n\nSmelling salts can reduce lingering drowsiness.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MSRimSnooze_High"][not(descriptionHyperlinks/ThingDef="MSSmellSalts") and /Defs/ThingDef[defName="MSSmellSalts"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="MSRimSnooze_High"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSSmellSalts</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Malaria"]</xpath>
+    <value>
+      <description>An infectious disease caused by a mosquito-borne parasite.\n\nTend the patient regularly and give them time to rest and build immunity.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Malaria"][not(descriptionHyperlinks/ThingDef="Penoxycyline") and /Defs/ThingDef[defName="Penoxycyline"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Malaria"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>Penoxycyline</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Malnutrition"]</xpath>
+    <value>
+      <description>Malnutrition is a condition that results from eating a diet in which one or more nutrients are either not enough or are too much such that the diet causes health problems.\n\nProvide food, using a nutrition pump if needed. Multivitamins can support recovery.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Malnutrition"][not(descriptionHyperlinks/ThingDef="MSMultiVitamins") and /Defs/ThingDef[defName="MSMultiVitamins"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Malnutrition"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSMultiVitamins</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Measles"]</xpath>
+    <value>
+      <description>The most contagious disease is already here\n\nTend the patient regularly and give them time to rest and build immunity.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MethadoneAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to methadone. Long-term presence of methadone has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\nWithout regular doses of methadone, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MethadoneAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="MethadoneAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Migraine"]</xpath>
+    <value>
+      <description>A migraine lasts 2–4 days. Tending can end it sooner by reducing severity to zero. Rest and pain relief help with symptoms.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Migraine"][not(descriptionHyperlinks/ThingDef="VG_Ibuprofen") and /Defs/ThingDef[defName="VG_Ibuprofen"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Migraine"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>VG_Ibuprofen</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MultipleSclerosis"]</xpath>
+    <value>
+      <description>Multiple sclerosis damages the protective sheaths of nerves in the brain and spinal cord.\n\nOne dose of myelostat halts progression for 12 days. A healer mech serum can cure the disease if it selects it for treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MultipleSclerosis"][not(descriptionHyperlinks/ThingDef="MechSerumHealer") and /Defs/ThingDef[defName="MechSerumHealer"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="MultipleSclerosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>Myelostat</ThingDef>
+        <ThingDef>MechSerumHealer</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="MuscleParasites"]</xpath>
+    <value>
+      <description>Parasitic creatures in the muscles. These cause weakness and a lack of coordination.\n\nKeep helminthol active for four days to complete treatment. Available operation "Cure muscle parasites".\n\nRegular tending alone can also clear the parasites. Tend every 48 hours until total tend quality reaches 500%.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MuscleParasites"][not(descriptionHyperlinks/ThingDef="MSRimtarol") and /Defs/ThingDef[defName="MSRimtarol"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="MuscleParasites"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimtarol</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MuscleParasites"][not(descriptionHyperlinks/RecipeDef="CureMuscleParasites") and /Defs/RecipeDef[defName="CureMuscleParasites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="MuscleParasites"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureMuscleParasites</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Necrosis"]</xpath>
+    <value>
+      <description>Necrosis is a form of cell injury which results in the premature death of cells in living tissue by autolysis.\n\nThe affected body part determines the difficulty of excision.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Necrosis"][not(descriptionHyperlinks/RecipeDef="ExciseNecrosis") and /Defs/RecipeDef[defName="ExciseNecrosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Necrosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>ExciseNecrosisMinor</RecipeDef>
+        <RecipeDef>ExciseNecrosisLimb</RecipeDef>
+        <RecipeDef>ExciseNecrosis</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="NicotineAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to nicotine. Long-term presence of nicotine has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\nWithout regular doses of nicotine, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="NicotineAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="NicotineAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="PTSD"]</xpath>
+    <value>
+      <description>Treatment with timorex takes up to twenty days. Natural recovery can occur sooner. Clarity can provide temporary support.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="PTSD"][not(descriptionHyperlinks/ThingDef="MSRimzac") and /Defs/ThingDef[defName="MSRimzac"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="PTSD"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimzac</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="PTSD"][not(descriptionHyperlinks/ThingDef="MSClarity") and /Defs/ThingDef[defName="MSClarity"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="PTSD"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSClarity</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Parkinsons"]</xpath>
+    <value>
+      <description>Parkinson's disease (PD), or simply Parkinson's, is a long-term degenerative disorder of the central nervous system that mainly affects the motor system.\n\nA healer mech serum can remove the condition if it is the problem selected for treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Parkinsons"][not(descriptionHyperlinks/ThingDef="MechSerumHealer") and /Defs/ThingDef[defName="MechSerumHealer"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Parkinsons"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MechSerumHealer</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Plague"]</xpath>
+    <value>
+      <description>Plague can quickly cause severe pain, weakness and loss of consciousness. In severe cases it can cause scarring or coma. Missed care can be fatal.\n\nPut the patient on bed rest and tend them regularly with the best medicine you have. The immune system can clear the plague with timely care. If available, give spectracillin as tablets or an antibiotic infusion to reduce severity and lower the risk of complications.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Plague"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Plague"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Plague"][not(descriptionHyperlinks/ThingDef="Penoxycyline") and /Defs/ThingDef[defName="Penoxycyline"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Plague"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>Penoxycyline</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Pneumonia"]</xpath>
+    <value>
+      <description>Your lungs are inflamed. It may end badly.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Pneumonia"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Pneumonia"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="PsychiteAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to psychite. Long-term presence of psychite has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n\nWithout regular doses of psychite from drugs like flake or yayo, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="PsychiteAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="PsychiteAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ResurrectionPsychosis"]</xpath>
+    <value>
+      <description>Chaotic thought patterns caused by the decoherence of resurrection mechanites. Resurrection psychosis progresses and eventually causes total psychosis and death.\n\nResurrected people require mechanites to rebuild their bodily functions at the cellular level. Mechanites always have a chance to lose coherence, and if they do, they wreak havoc in the central nervous system. The older the corpse, the more mechanite action is required to resurrect it, and the greater the chance of eventual decoherence.\n\nA healer mech serum can remove this complication if it selects it for treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="ResurrectionPsychosis"][not(descriptionHyperlinks/ThingDef="MechSerumHealer") and /Defs/ThingDef[defName="MechSerumHealer"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="ResurrectionPsychosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MechSerumHealer</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Scaria"]</xpath>
+    <value>
+      <description>An infectious disease which can drive humans and animals into a berserk rage. Scaria can be cured through a special medical operation, but the creature must first be downed in order to make it possible to operate. The disease poisons the flesh, so creatures killed with scaria often appear rotten after death and cannot be butchered for meat or leather. After scaria rage has begun, the creature will last several days before dying from exhaustion. Scaria-infected animals can't be tamed.\n\nAvailable operation "cure scaria".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Scaria"][not(descriptionHyperlinks/RecipeDef="CureScaria") and /Defs/RecipeDef[defName="CureScaria"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Scaria"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CureScaria</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ScariaInfection"]</xpath>
+    <value>
+      <description>An infection caused by scaria bacterium. If not treated, the infection will eventually drive the host into a berserk rage.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ScariaInfection"]</xpath>
+    <value>
+      <descriptionHyperlinks Inherit="False">
+        <HediffDef>ComaTimed</HediffDef>
+        <HediffDef>OrganScarring</HediffDef>
+        <HediffDef>Sepsis</HediffDef>
+        <HediffDef>ComaForever</HediffDef>
+      </descriptionHyperlinks>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ScariaInfection"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="ScariaInfection"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="ScariaInfection"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SensoryMechanites"]</xpath>
+    <value>
+      <description>Semi-coherent mechanites which reside in the nervous system. They enhance the victim's senses, but also cause intense pain. These are probably a mutated strain of sense-enhancing mechanites.\n\nUse Antinites injections for 5 days of active treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SensoryMechanites"][not(descriptionHyperlinks/ThingDef="MSAntinites") and /Defs/ThingDef[defName="MSAntinites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SensoryMechanites"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSAntinites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Sepsis"]</xpath>
+    <value>
+      <description>Sepsis is a life-threatening condition that arises when the body's response to infection causes injury to its tissues and organs.\n\nTend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Sepsis"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Sepsis"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SleepingSickness"]</xpath>
+    <value>
+      <description>African trypanosomiasis, also known as African sleeping sickness or simply sleeping sickness, is an insect-borne parasitic disease of humans and other animals.\n\nTend the patient regularly and give them time to rest and build immunity.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SleepingSickness"][not(descriptionHyperlinks/ThingDef="Penoxycyline") and /Defs/ThingDef[defName="Penoxycyline"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SleepingSickness"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>Penoxycyline</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SmokeleafAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to smokeleaf. Long-term use of smokeleaf has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n\nWithout regular doses of smokeleaf, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SmokeleafAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SmokeleafAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="StomachUlcer"]</xpath>
+    <value>
+      <description>Stomach ulcers, which are also known as gastric ulcers, are painful sores in the stomach lining. Stomach ulcers are a type of peptic ulcer disease.\n\nTend regularly to keep the condition under control.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="StrepThroat"]</xpath>
+    <value>
+      <description>Strep throat makes speaking difficult. Accumulate 300% total tend quality or give spectracillin for about two days by tablet or infusion.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="StrepThroat"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="StrepThroat"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Stupor"]</xpath>
+    <value>
+      <description>Stupor is the lack of critical mental function and a level of consciousness wherein an affected person is almost entirely unresponsive and only responds to intense stimuli such as pain.\n\nSupport the patient until the episode subsides. If PTSD is also present, treat it with timorex.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Stupor"][not(descriptionHyperlinks/ThingDef="MSClarity") and /Defs/ThingDef[defName="MSClarity"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Stupor"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSClarity</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Stupor"][not(descriptionHyperlinks/ThingDef="MSRimzac") and /Defs/ThingDef[defName="MSRimzac"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Stupor"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimzac</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"]</xpath>
+    <value>
+      <description>Untreated mobile patients may injure themselves at three-day intervals. Incapacitation or sedation suspends that risk, without curing the crisis. timorex requires twelve days of sustained treatment; Clarity holds deterioration.\n\nContinue timorex through the crisis and use controlled sedation if needed to keep the patient safe.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"][not(descriptionHyperlinks/ThingDef="MSRimzac") and /Defs/ThingDef[defName="MSRimzac"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SuicideAttempt"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimzac</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"][not(descriptionHyperlinks/ThingDef="MSClarity") and /Defs/ThingDef[defName="MSClarity"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SuicideAttempt"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSClarity</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SuicideAttempt"][not(descriptionHyperlinks/RecipeDef="ControlledSedation") and /Defs/RecipeDef[defName="ControlledSedation"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SuicideAttempt"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>ControlledSedation</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"]</xpath>
+    <value>
+      <description>A visible warning state lasting up to twelve untreated days before acute crisis. timorex recovery requires sustained treatment; Clarity suspends worsening. No hidden instant-death effect.\n\nStart a sustained timorex course and keep the patient safe. Clarity provides temporary support.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"][not(descriptionHyperlinks/ThingDef="MSRimzac") and /Defs/ThingDef[defName="MSRimzac"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SuicidePreparation"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimzac</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SuicidePreparation"][not(descriptionHyperlinks/ThingDef="MSClarity") and /Defs/ThingDef[defName="MSClarity"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SuicidePreparation"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSClarity</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="SynchronisityAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to synchronisity. Long-term presence of synchronisity has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n      \nWithout regular doses of synchronisity, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="SynchronisityAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="SynchronisityAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Toothache"]</xpath>
+    <value>
+      <description>Toothache, also known as dental pain, is pain in the teeth or their supporting structures, caused by dental diseases or pain referred to the teeth by non-dental diseases.\n\nRegular tending reduces the severity of toothache. Available operation "extract sore tooth".</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Toothache"][not(descriptionHyperlinks/RecipeDef="ExtractTooth") and /Defs/RecipeDef[defName="ExtractTooth"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Toothache"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>ExtractTooth</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="ToxicBuildup"]</xpath>
+    <value>
+      <description>Poison in the bloodstream. This can come from various sources, including environmental toxins, venomous bites, or poisoned weapons.\n\nAt high doses, toxic buildup is lethal. Even at low doses, it can generate cancers.\n\nCreatures who die with toxic buildup cannot be eaten.\n\nRemove the source of toxic exposure and give Antitox to lower accumulated toxins.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="ToxicBuildup"][not(descriptionHyperlinks/ThingDef="MSAntitox") and /Defs/ThingDef[defName="MSAntitox"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="ToxicBuildup"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSAntitox</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="ToxicBuildup"][not(descriptionHyperlinks/ThingDef="Detoxamin") and /Defs/ThingDef[defName="Detoxamin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="ToxicBuildup"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>Detoxamin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="TranquiazepinAddiction"]</xpath>
+    <value>
+      <description>A course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="TranquiazepinAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="TranquiazepinAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="TranquiazepinHigh"]</xpath>
+    <value>
+      <description>Short emergency calming with drowsiness. The reduction in mental-break threshold is limited; calming medicines do not add their threshold reductions. Does not cure the underlying disorder.\n\nSmelling salts can reduce lingering drowsiness.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="TranquiazepinHigh"][not(descriptionHyperlinks/ThingDef="MSSmellSalts") and /Defs/ThingDef[defName="MSSmellSalts"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="TranquiazepinHigh"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSSmellSalts</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"]</xpath>
+    <value>
+      <description>A long-lasting lung infection that makes breathing harder as it worsens.\n\nRegular tending helps the patient while natural immunity develops. spectracillin tablets or antibiotic infusion slow the disease and clear it after 18 days of active treatment.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Tuberculosis"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Unease"]</xpath>
+    <value>
+      <description>Without treatment progresses through visible stages to crisis risk in 120 days. timorex reverses development slowly; Clarity can temporarily hold severe states. Warnings precede the crisis.\n\nBegin timorex early and maintain the effect for about twelve days per stage. Clarity is temporary support at advanced stages.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Unease"][not(descriptionHyperlinks/ThingDef="MSRimzac") and /Defs/ThingDef[defName="MSRimzac"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Unease"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimzac</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Unease"][not(descriptionHyperlinks/ThingDef="MSClarity") and /Defs/ThingDef[defName="MSClarity"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="Unease"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSClarity</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomBuildup"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="VenomBuildup"]</xpath>
+      <value>
+        <description>Venom building up.\n\nBuildup will continue until all venomous wounds are tended. The buildup rate from tended wounds is reduced by the treatment quality and falls further as time passes; it will eventually stop entirely, provided the victim survives that long.\n\nEnd the exposure and use a primitive antidote or antidote through the operations menu. Available operation "Remove poison".</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomBuildup"][not(descriptionHyperlinks/ThingDef="AntidoteSimple") and /Defs/ThingDef[defName="AntidoteSimple"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomBuildup"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>AntidoteSimple</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomBuildup"][not(descriptionHyperlinks/ThingDef="AntidoteSafe") and /Defs/ThingDef[defName="AntidoteSafe"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomBuildup"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>AntidoteSafe</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomBuildup"][not(descriptionHyperlinks/RecipeDef="EnterBasicAntidote") and /Defs/RecipeDef[defName="EnterBasicAntidote"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomBuildup"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>EnterBasicAntidote</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousArrow"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="VenomousArrow"]</xpath>
+      <value>
+        <description>Available operation "Cure poison arrow hit".</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousArrow"][not(descriptionHyperlinks/ThingDef="AntidoteSimple") and /Defs/ThingDef[defName="AntidoteSimple"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomousArrow"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>AntidoteSimple</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousArrow"][not(descriptionHyperlinks/ThingDef="AntidoteSafe") and /Defs/ThingDef[defName="AntidoteSafe"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomousArrow"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>AntidoteSafe</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousArrow"][not(descriptionHyperlinks/RecipeDef="CurePoisonArrow") and /Defs/RecipeDef[defName="CurePoisonArrow"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomousArrow"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CurePoisonArrow</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousBite"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="VenomousBite"]</xpath>
+      <value>
+        <description>Available operation "Cure poison bite".</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousBite"][not(descriptionHyperlinks/ThingDef="AntidoteSafe") and /Defs/ThingDef[defName="AntidoteSafe"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomousBite"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>AntidoteSafe</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousBite"][not(descriptionHyperlinks/RecipeDef="CurePoisonBite") and /Defs/RecipeDef[defName="CurePoisonBite"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomousBite"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CurePoisonBite</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousScratch"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/HediffDef[defName="VenomousScratch"]</xpath>
+      <value>
+        <description>Available operation "Cure poison scratch".</description>
+        <descriptionHyperlinks Merge="true"/>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousScratch"][not(descriptionHyperlinks/ThingDef="AntidoteSafe") and /Defs/ThingDef[defName="AntidoteSafe"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomousScratch"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>AntidoteSafe</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="VenomousScratch"][not(descriptionHyperlinks/RecipeDef="CurePoisonScratch") and /Defs/RecipeDef[defName="CurePoisonScratch"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="VenomousScratch"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CurePoisonScratch</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="WakeUpAddiction"]</xpath>
+    <value>
+      <description>A chemical addiction to wake-up. Long-term presence of wake-up has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n\nWithout regular doses of wake-up, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.\n\nA course of Scrubnites clears this chemical addiction. Its duration depends on the number of addictions at the start.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="WakeUpAddiction"][not(descriptionHyperlinks/ThingDef="MSScrubnites") and /Defs/ThingDef[defName="MSScrubnites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="WakeUpAddiction"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSScrubnites</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="WoundInfection"]</xpath>
+    <value>
+      <description>Tend the patient regularly and use spectracillin to treat the infection through tablets or an antibiotic infusion. The early antibiotic offers weaker support.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="WoundInfection"][not(descriptionHyperlinks/ThingDef="MSRimoxicillin") and /Defs/ThingDef[defName="MSRimoxicillin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="WoundInfection"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimoxicillin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="WoundInfection"][not(descriptionHyperlinks/ThingDef="MedicalDrink") and /Defs/ThingDef[defName="MedicalDrink"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="WoundInfection"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MedicalDrink</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="WoundInfection"][not(descriptionHyperlinks/ThingDef="MSRimedicrem") and /Defs/ThingDef[defName="MSRimedicrem"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="WoundInfection"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimedicrem</ThingDef>
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+
+  <ResearchProjectDef>
+    <defName>IV_Research_Normal</defName>
+    <label>medical Drips</label>
+    <description>Intraveneous therapy is a medical technique that has been used for thousands of years across the galaxy. It works by delivering fluids directly into the patient's bloodstream, and can be used for various purposes, including medication administration, fluid replacement, electrolyte rebalancing, nutritional support, and blood transfusion.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>MedicalIV</tab>
+    <researchViewX>1.25</researchViewX>
+	<researchViewY>0.75</researchViewY>
+    <prerequisites>
+      <li>VitalsMonitor</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>BloodStemMK2</defName>
+    <label>bloodstem Infusion</label>
+    <description>Using mechanites, enzymes and some good ol' bloodstem, you can synthesize hemogen and siphon it into bags as a near-limitless source of fuel for intraveneous therapy - or to provide a vegan alternative for your hungry sanguophage.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>MedicalIV</tab>
+    <researchViewX>2.5</researchViewX>
+    <researchViewY>2</researchViewY>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+  
+  <!-- ======== Electrical Drips below this point ========== -->
+  
+  <ResearchProjectDef>
+    <defName>IV_Electrical_Research</defName>
+    <label>powered Medical Drips</label>
+    <description>Using the hyper-conductivity of plasteel and the radioactivity of uranium, decaying neutrons can be positively charged and captured in liquid molecules. When injected into the body, the Pawn receives the benefits of the liquid without any being absorbed and lost. The result? A closed-loop pump that never runs out of fuel whilst maintaining all the benefits of traditional intraveneous therapy!</description>
+    <baseCost>6000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>MedicalIV</tab>
+    <researchViewX>2.5</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+	  <li>IV_Research_Normal</li>
+      <li>VitalsMonitor</li>
+	  <li>Fabrication</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+  
+  <ResearchProjectDef>
+    <defName>IV_Glitterworld_Research_Electric</defName>
+    <label>glitterworld IV</label>
+    <description>By enriching the blood with painkillers and antibiotics before it gets injected into the bloodstream, you can combine the functionality of all three drips. With both the closed-loop pump technology and this new enrichment process, the Glitterworld drip's complexity is unlike that seen anywhere but on distant Glitterworlds. Draws a lot of electricity.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Ultra</techLevel>
+    <tab>MedicalIV</tab>
+    <researchViewX>5</researchViewX>
+	<researchViewY>2.25</researchViewY>
+    <prerequisites>
+	  <li>IV_Electrical_Research</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+</Defs>

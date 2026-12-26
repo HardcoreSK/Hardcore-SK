@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Remove the stimulant and its exclusive precursor after all MS adaptations. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSAndrogen" or defName="MSBattleStim"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSAndrogen" or defName="MSBattleStim"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HedMSAndrogen" or defName="MSBattleStim_High" or defName="MSBattleStim_Low"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="HedMSAndrogen" or defName="MSBattleStim_High" or defName="MSBattleStim_Low"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="MSBattleStimLow_Thought" or defName="MSBattleStim_Thought" or defName="ThoughtMSAndrogen"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThoughtDef[defName="MSBattleStimLow_Thought" or defName="MSBattleStim_Thought" or defName="ThoughtMSAndrogen"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeBulkMSAndrogen" or defName="MakeMSAndrogen" or defName="MakeMSBattleStim"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="MakeBulkMSAndrogen" or defName="MakeMSAndrogen" or defName="MakeMSBattleStim"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="MSBattleStims"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ResearchProjectDef[defName="MSBattleStims"]</xpath>
+    </match>
+  </Operation>
+</Patch>

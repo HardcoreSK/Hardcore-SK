@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Patch the common vanilla parent before inheritance. Keep per-recipe overrides. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[@Name="SurgeryFlesh"]/workSkillLearnFactor[text()="16"]</xpath>
+    <value>
+      <workSkillLearnFactor>4</workSkillLearnFactor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SurgeryOutcomeEffectDef[defName="SurgeryOutcomeBase"]/outcomes/li[@Class="SurgeryOutcome_Failure" and chance="0.45"]/totalDamage</xpath>
+    <value>
+      <totalDamage>50</totalDamage>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SurgeryOutcomeEffectDef[defName="SurgeryOutcomeBase"]/outcomes/li[@Class="SurgeryOutcome_Failure" and chance="0.05"]/totalDamage</xpath>
+    <value>
+      <totalDamage>30</totalDamage>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SurgeryOutcomeEffectDef[defName="SurgeryOutcomeBase"]/outcomes/li[@Class="SurgeryOutcome_Failure" and chance="1"]/totalDamage</xpath>
+    <value>
+      <totalDamage>15</totalDamage>
+    </value>
+  </Operation>
+  <!-- Surgery I only. Heavy scars and organ scarring also inherit SurgeryRepairScar. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[@ParentName="SurgeryRepairScar" and
+           (defName="RepairBurn" or defName="RepairScratch" or defName="RepairBite" or
+            defName="RepairFrostbite" or defName="RepairShredded")]</xpath>
+    <value>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Herbmedicine</li>
+              <li>MedicineIndustrial</li>
+              <li>MedicineUltratech</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+      </ingredients>
+      <fixedIngredientFilter Inherit="False">
+        <thingDefs>
+          <li>Herbmedicine</li>
+          <li>MedicineIndustrial</li>
+          <li>MedicineUltratech</li>
+        </thingDefs>
+      </fixedIngredientFilter>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="EnterBasicAntidote" or defName="CureScaria" or defName="CureBloodRot" or defName="CureAbasia"]</xpath>
+    <value>
+      <anesthetize>false</anesthetize>
+      <surgeryOutcomeEffect IsNull="True" Inherit="False"/>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CurePoisonBite" or defName="CurePoisonScratch" or defName="CurePoisonArrow"]</xpath>
+    <value>
+      <anesthetize>false</anesthetize>
+      <surgerySuccessChanceFactor>2</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>MedicalProcedureFailure</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <!-- Venomous bites and scratches require one antidote and at least a sanitary kit. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="CurePoisonBite" or defName="CurePoisonScratch"]/ingredients/li/filter/thingDefs[li="AntidoteSafe"]</xpath>
+    <value>
+      <li>AntidoteSimple</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="CurePoisonBite" or defName="CurePoisonScratch"]/ingredients/li/filter/thingDefs[li="MedicineIndustrial"]</xpath>
+    <value>
+      <li>SanitaryKit</li>
+      <li>ApothecaryKit</li>
+      <li>HerbMedicine</li>
+      <li>Herbmedicine</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="CurePoisonBite" or defName="CurePoisonScratch"]/fixedIngredientFilter/thingDefs</xpath>
+    <value>
+      <li>AntidoteSimple</li>
+      <li>SanitaryKit</li>
+      <li>ApothecaryKit</li>
+      <li>HerbMedicine</li>
+      <li>Herbmedicine</li>
+    </value>
+  </Operation>
+</Patch>

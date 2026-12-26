@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Bandagekit" or
+                      defName="MSASBandage" or
+                      defName="MSNanoBandage"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalBandageUse</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ResearchProjectDef[defName="Medicine_A1"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalBandageUse</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- Ten in-game minutes after a human disease incident. -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/IncidentDef[defName="Disease_Flu" or
+                      defName="Disease_Plague" or
+                      defName="Disease_Malaria" or
+                      defName="Disease_SleepingSickness" or
+                      defName="Disease_strepthroat" or
+                      defName="Disease_earache" or
+                      defName="Disease_Ebola" or
+                      defName="Disease_Measles" or
+                      defName="Disease_Pneumonia" or
+                      defName="Disease_Coronavirus" or
+                      defName="Disease_Tuberculosis" or
+                      defName="Disease_GutWorms" or
+                      defName="Disease_MuscleParasites" or
+                      defName="Disease_BrainWorm" or
+                      defName="Disease_HeartWorm" or
+                      defName="Disease_LungWorms"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalBandageUse</popupDef>
+        <tickDelay>417</tickDelay>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,492 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="DetoxaminHigh"]</xpath>
+    <value>
+      <stages Inherit="False">
+        <li>
+          <statOffsets>
+            <ToxicResistance>0.15</ToxicResistance>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>0.25</minSeverity>
+          <statOffsets>
+            <ToxicResistance>0.25</ToxicResistance>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>0.5</minSeverity>
+          <statOffsets>
+            <ToxicResistance>0.35</ToxicResistance>
+          </statOffsets>
+        </li>
+        <li>
+          <minSeverity>0.75</minSeverity>
+          <statOffsets>
+            <ToxicResistance>0.5</ToxicResistance>
+          </statOffsets>
+        </li>
+      </stages>
+      <label>toxic exposure protection</label>
+      <description>Limited resistance to new toxic exposure. Does not remove existing toxic buildup or repair damaged tissue.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="TranquiazepinHigh"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <calming>true</calming>
+        <calmingPriority>2</calmingPriority>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="TranquiazepinHigh"]</xpath>
+    <value>
+      <stages Inherit="False">
+        <li>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.85</setMax>
+            </li>
+          </capMods>
+          <statOffsets>
+            <MentalBreakThreshold>-0.1</MentalBreakThreshold>
+          </statOffsets>
+          <restFallFactor>1.2</restFallFactor>
+        </li>
+        <li>
+          <minSeverity>0.333</minSeverity>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.8</setMax>
+            </li>
+          </capMods>
+          <statOffsets>
+            <MentalBreakThreshold>-0.125</MentalBreakThreshold>
+          </statOffsets>
+          <restFallFactor>1.3</restFallFactor>
+        </li>
+        <li>
+          <minSeverity>0.666</minSeverity>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <setMax>0.75</setMax>
+            </li>
+          </capMods>
+          <statOffsets>
+            <MentalBreakThreshold>-0.15</MentalBreakThreshold>
+          </statOffsets>
+          <restFallFactor>1.4</restFallFactor>
+        </li>
+      </stages>
+      <label>tranquiazepin</label>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="TritoxylonHigh"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <immuneInfectionOnly>true</immuneInfectionOnly>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="TritoxylonHigh"]</xpath>
+    <value>
+      <stages Inherit="False">
+        <li>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.05</offset>
+            </li>
+          </capMods>
+          <statOffsets>
+            <ImmunityGainSpeed>0.1</ImmunityGainSpeed>
+          </statOffsets>
+          <restFallFactor>1.5</restFallFactor>
+          <hungerRateFactor>1.25</hungerRateFactor>
+        </li>
+        <li>
+          <minSeverity>0.333</minSeverity>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.07500000000000001</offset>
+            </li>
+          </capMods>
+          <statOffsets>
+            <ImmunityGainSpeed>0.125</ImmunityGainSpeed>
+          </statOffsets>
+          <restFallFactor>1.75</restFallFactor>
+          <hungerRateFactor>1.5</hungerRateFactor>
+        </li>
+        <li>
+          <minSeverity>0.666</minSeverity>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>-0.1</offset>
+            </li>
+          </capMods>
+          <statOffsets>
+            <ImmunityGainSpeed>0.15</ImmunityGainSpeed>
+          </statOffsets>
+          <restFallFactor>2.0</restFallFactor>
+          <hungerRateFactor>1.75</hungerRateFactor>
+        </li>
+      </stages>
+      <label>tritoxylon support</label>
+      <description>Modest immune-response support only during an active bacterial, viral or protozoan infection. Increases food and rest needs. No prevention, no tumour or chronic-disease cure.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="Stupor"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Symptom</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="BenignGrowth"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="BenignGrowth"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Tumour</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>6</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="BloodCancer"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="BloodCancer"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>240</baseTendDurationHours>
+        <severityPerDayTended>-0.03</severityPerDayTended>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="BloodCancer"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="BloodCancer"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Tumour</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>14</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="LymphaticMechanites"]</xpath>
+    <value>
+      <comps>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="LymphaticMechanites"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Mechanite</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>8</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="BrainWorm"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="BrainWorm"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Parasite</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>4</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="HeartWorm"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="HeartWorm"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Parasite</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>4</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="LungWorms"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="LungWorms"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Parasite</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>4</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="HansenKampffDisease"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="HansenKampffDisease"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Bacterial</kind>
+        <reductionPerDay>0.015</reductionPerDay>
+        <courseDays>14</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="HepatitisK"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="HepatitisK"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>120</baseTendDurationHours>
+        <tendAllAtOnce>true</tendAllAtOnce>
+        <severityPerDayTended>-0.25</severityPerDayTended>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="HepatitisK"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Viral</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="Migraine"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Migraine"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>72</baseTendDurationHours>
+        <tendAllAtOnce>true</tendAllAtOnce>
+        <severityPerDayTended>-2</severityPerDayTended>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Migraine"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Symptom</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="MultipleSclerosis"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Degenerative</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Parkinsons"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Degenerative</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="PTSD"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="PTSD"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Psychiatric</kind>
+        <reductionPerDay>0.01</reductionPerDay>
+        <courseDays>20</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="Sepsis"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Sepsis"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>36</baseTendDurationHours>
+        <severityPerDayTended>-0.425</severityPerDayTended>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Sepsis"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="Sepsis"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Bacterial</kind>
+        <reductionPerDay>0.04</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="StomachUlcer"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="StomachUlcer"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>96</baseTendDurationHours>
+        <tendAllAtOnce>true</tendAllAtOnce>
+        <severityPerDayTended>-0.35</severityPerDayTended>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="StomachUlcer"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Degenerative</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>0</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="Toothache"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Toothache"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>36</baseTendDurationHours>
+        <severityPerDayTended>-0.45</severityPerDayTended>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"]/comps/li[@Class="HediffCompProperties_TendDuration"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>120</baseTendDurationHours>
+        <severityPerDayTended>-0.08</severityPerDayTended>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"]/comps</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"]/modExtensions</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Bacterial</kind>
+        <reductionPerDay>0.012</reductionPerDay>
+        <courseDays>18</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="EncapsulatedTuberculosis"]</xpath>
+    <value>
+      <comps>
+        <li Class="SK.Medical.Therapy.HediffCompProperties_ClinicalCondition"/>
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="EncapsulatedTuberculosis"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalDiagnosis">
+        <kind>Bacterial</kind>
+        <reductionPerDay>0</reductionPerDay>
+        <courseDays>18</courseDays>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="ControlledSedation"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <managedPain>true</managedPain>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="SecondaryDamage"]</xpath>
+  </Operation>
+</Patch>

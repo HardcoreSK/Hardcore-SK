@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef>
+    <defName>ControlledSedation</defName>
+    <label>controlled sedation</label>
+    <description>Medically controlled sedation. Requires feeding and nursing; the paid course can be stopped early.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <setMax>0.1</setMax>
+          </li>
+        </capMods>
+        <painFactor>0.05</painFactor>
+      </li>
+    </stages>
+    <comps>
+      <li Class="SK.Diseases.Overhauled.HediffCompProperties_ControlledSedation"/>
+    </comps>
+  </HediffDef>
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>ControlledSedation</defName>
+    <label>controlled sedation</label>
+    <description>Prescribe 1, 3 or 7 days of sedation in the operation bill. Consumes one medicine plus one neutroamine per prescribed day. Can be stopped early without refund.</description>
+    <workerClass>SK.Diseases.Overhauled.Recipe_ControlledSedation</workerClass>
+    <addsHediff>ControlledSedation</addsHediff>
+    <targetsBodyPart>false</targetsBodyPart>
+    <anesthetize>false</anesthetize>
+    <workAmount>600</workAmount>
+    <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Neutroamine</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+      <thingDefs>
+        <li>Neutroamine</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <skillRequirements>
+      <Medicine>6</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+    <researchPrerequisite IsNull="True" Inherit="False"/>
+    <researchPrerequisites Inherit="False">
+      <li>MSOpium</li>
+      <li>Clinical_C1</li>
+    </researchPrerequisites>
+    <surgeryOutcomeEffect IsNull="True" Inherit="False"/>
+  </RecipeDef>
+</Defs>

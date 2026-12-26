@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="IV_Blood_Hediff"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>100</disappearsAfterTicks>
+          <showRemainingTime>false</showRemainingTime>
+        </li>
+      </comps>
+      <hediffClass>HediffWithComps</hediffClass>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="IV_Painkiller_Hediff"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>100</disappearsAfterTicks>
+          <showRemainingTime>false</showRemainingTime>
+        </li>
+      </comps>
+      <hediffClass>HediffWithComps</hediffClass>
+      <stages Inherit="False">
+        <li>
+          <painFactor>0.15</painFactor>
+          <statFactors>
+            <BladderRateMultiplier>0</BladderRateMultiplier>
+          </statFactors>
+        </li>
+      </stages>
+      <label>analgesic infusion</label>
+      <description>Stationary pain relief while supplied and linked to the occupied bed. Only the strongest active analgesic contributes; other medicines retain side effects.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="IV_Painkiller_Hediff"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>None</role>
+        <strength>1</strength>
+        <managedPain>true</managedPain>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="IV_Antibiotics_Hediff"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>100</disappearsAfterTicks>
+          <showRemainingTime>false</showRemainingTime>
+        </li>
+      </comps>
+      <hediffClass>HediffWithComps</hediffClass>
+      <stages Inherit="False">
+        <li>
+          <label>spectracillin</label>
+          <statFactors>
+            <BladderRateMultiplier>0</BladderRateMultiplier>
+          </statFactors>
+        </li>
+      </stages>
+      <label>antibacterial infusion</label>
+      <description>Uses spectracillin against the same active bacterial diagnoses as tablets. No additional effect from combining both. Stops supplying the course when an equally strong oral course is active.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="IV_Antibiotics_Hediff"]</xpath>
+    <value>
+      <li Class="SK.Medical.Therapy.ClinicalEffect">
+        <role>Antibacterial</role>
+        <strength>1</strength>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="IV_Anesthetic_Hediff"]</xpath>
+    <value>
+      <comps Inherit="False">
+        <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>100</disappearsAfterTicks>
+          <showRemainingTime>false</showRemainingTime>
+        </li>
+      </comps>
+      <hediffClass>HediffWithComps</hediffClass>
+    </value>
+  </Operation>
+</Patch>
