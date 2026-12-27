@@ -15,29 +15,6 @@
 
 	<Operation Class="CombatExtended.PatchOperationSettingsConditional">
 		<settingName>genericAmmo</settingName>
-
-		<match Class="PatchOperationAdd">
-			<xpath>Defs/CreepJoinerFormKindDef[defName="LeatheryStranger"]</xpath>
-			<value>
-				<inventoryOptions>
-					<subOptionsChooseOne>
-						<li>
-							<thingDef>Ammo_Rifle_FMJ</thingDef>
-							<countRange>20~40</countRange>
-						</li>
-						<li>
-							<thingDef>Ammo_Rifle_AP</thingDef>
-							<countRange>20~40</countRange>
-						</li>
-						<li>
-							<thingDef>Ammo_Rifle_HP</thingDef>
-							<countRange>20~40</countRange>
-						</li>
-					</subOptionsChooseOne>
-				</inventoryOptions>
-			</value>
-		</match>
-
 		<nomatch Class="PatchOperationAdd">
 			<xpath>Defs/CreepJoinerFormKindDef[defName="LeatheryStranger"]</xpath>
 			<value>
@@ -54,11 +31,32 @@
 						<li>
 							<thingDef>Ammo_303British_HP</thingDef>
 							<countRange>20~40</countRange>
-						</li>
+						</li>										
 					</subOptionsChooseOne>
 				</inventoryOptions>
 			</value>
 		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/CreepJoinerFormKindDef[defName="LeatheryStranger"]</xpath>
+			<value>
+				<inventoryOptions>
+					<subOptionsChooseOne>
+						<li>
+							<thingDef>Ammo_Rifle_FMJ</thingDef>
+							<countRange>20~40</countRange>
+						</li>
+						<li>
+							<thingDef>Ammo_Rifle_AP</thingDef>
+							<countRange>20~40</countRange>
+						</li>
+						<li>
+							<thingDef>Ammo_Rifle_HP</thingDef>
+							<countRange>20~40</countRange>
+						</li>										
+					</subOptionsChooseOne>
+				</inventoryOptions>
+			</value>
+		</match>
 	</Operation>
 
 	<Operation Class="PatchOperationAdd">
@@ -73,29 +71,6 @@
 
 	<Operation Class="CombatExtended.PatchOperationSettingsConditional">
 		<settingName>genericAmmo</settingName>
-
-		<match Class="PatchOperationAdd">
-			<xpath>Defs/CreepJoinerFormKindDef[defName="DealMaker"]</xpath>
-			<value>
-				<inventoryOptions>
-					<subOptionsChooseOne>
-						<li>
-							<thingDef>Ammo_PistolMagnum_FMJ</thingDef>
-							<countRange>12~24</countRange>
-						</li>
-						<li>
-							<thingDef>Ammo_PistolMagnum_AP</thingDef>
-							<countRange>12~24</countRange>
-						</li>
-						<li>
-							<thingDef>Ammo_PistolMagnum_HP</thingDef>
-							<countRange>12~24</countRange>
-						</li>
-					</subOptionsChooseOne>
-				</inventoryOptions>
-			</value>
-		</match>
-
 		<nomatch Class="PatchOperationAdd">
 			<xpath>Defs/CreepJoinerFormKindDef[defName="DealMaker"]</xpath>
 			<value>
@@ -112,11 +87,32 @@
 						<li>
 							<thingDef>Ammo_44Magnum_HP</thingDef>
 							<countRange>12~24</countRange>
-						</li>
+						</li>										
 					</subOptionsChooseOne>
 				</inventoryOptions>
 			</value>
 		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/CreepJoinerFormKindDef[defName="DealMaker"]</xpath>
+			<value>
+				<inventoryOptions>
+					<subOptionsChooseOne>
+						<li>
+							<thingDef>Ammo_PistolMagnum_FMJ</thingDef>
+							<countRange>12~24</countRange>
+						</li>
+						<li>
+							<thingDef>Ammo_PistolMagnum_AP</thingDef>
+							<countRange>12~24</countRange>
+						</li>
+						<li>
+							<thingDef>Ammo_PistolMagnum_HP</thingDef>
+							<countRange>12~24</countRange>
+						</li>										
+					</subOptionsChooseOne>
+				</inventoryOptions>
+			</value>
+		</match>
 	</Operation>
 
 	<Operation Class="PatchOperationAdd">
@@ -138,25 +134,6 @@
 
 	<Operation Class="CombatExtended.PatchOperationSettingsConditional">
 		<settingName>genericAmmo</settingName>
-
-		<match Class="PatchOperationAdd">
-			<xpath>Defs/CreepJoinerFormKindDef[defName="LoneGenius"]</xpath>
-			<value>
-				<inventoryOptions>
-					<subOptionsChooseOne>
-						<li>
-							<thingDef>Ammo_RifleCharged</thingDef>
-							<countRange>60~120</countRange>
-						</li>
-						<li>
-							<thingDef>Ammo_RifleCharged_AP</thingDef>
-							<countRange>60~120</countRange>
-						</li>
-					</subOptionsChooseOne>
-				</inventoryOptions>
-			</value>
-		</match>
-
 		<nomatch Class="PatchOperationAdd">
 			<xpath>Defs/CreepJoinerFormKindDef[defName="LoneGenius"]</xpath>
 			<value>
@@ -169,11 +146,28 @@
 						<li>
 							<thingDef>Ammo_6x24mmCharged_AP</thingDef>
 							<countRange>60~120</countRange>
-						</li>
+						</li>					
 					</subOptionsChooseOne>
 				</inventoryOptions>
 			</value>
 		</nomatch>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/CreepJoinerFormKindDef[defName="LoneGenius"]</xpath>
+			<value>
+				<inventoryOptions>
+					<subOptionsChooseOne>
+						<li>
+							<thingDef>Ammo_RifleCharged</thingDef>
+							<countRange>60~120</countRange>
+						</li>
+						<li>
+							<thingDef>Ammo_RifleCharged_AP</thingDef>
+							<countRange>60~120</countRange>
+						</li>					
+					</subOptionsChooseOne>
+				</inventoryOptions>
+			</value>
+		</match>
 	</Operation>
 
 </Patch>
