@@ -19,11 +19,18 @@
       </value>
     </match>
   </Operation>
-  <!-- Superseded by IV_NutritionSupport; no item or code grants it any more. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="IV_BloodStemPlant"]/graphicData</xpath>
+    <value>
+      <graphicClass>Graphic_Random</graphicClass>
+      <texPath>Things/Plants/IV_BloodstemPlant/IV_BloodstemPlantMature</texPath>
+    </value>
+  </Operation>
   <Operation Class="SK.PatchOperationReplaceExtended">
     <xpath>Defs/ThingDef[defName="IV_BloodStemPlant"]/plant</xpath>
     <value>
       <purpose>Health</purpose>
+      <immatureGraphicPath>Things/Plants/IV_BloodstemPlant/IV_BloodstemPlantImmature</immatureGraphicPath>
     </value>
   </Operation>
   <Operation Class="SK.PatchOperationReplaceExtended">

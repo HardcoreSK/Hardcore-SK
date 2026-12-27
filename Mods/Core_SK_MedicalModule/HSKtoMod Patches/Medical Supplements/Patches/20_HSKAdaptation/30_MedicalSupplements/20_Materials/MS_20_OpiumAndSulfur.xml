@@ -9,13 +9,19 @@
   <Operation Class="SK.PatchOperationReplaceExtended">
     <xpath>Defs/ThingDef[defName="Plant_MSOpiumPoppy"]/graphicData</xpath>
     <value>
-      <texPath>Things/Plant/MSOpiumPoppy/MSOpiumPoppy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Plant/MSOpiumPoppy/MSOpiumPoppy_Mature</texPath>
     </value>
   </Operation>
   <Operation Class="SK.PatchOperationReplaceExtended">
     <xpath>Defs/ThingDef[defName="Plant_MSOpiumPoppy"]/plant</xpath>
     <value>
       <immatureGraphicPath>Things/Plant/MSOpiumPoppy/MSOpiumPoppy_Immature</immatureGraphicPath>
+      <maxMeshCount>9</maxMeshCount>
+      <visualSizeRange Inherit="false">
+        <min>0.4</min>
+        <max>0.65</max>
+      </visualSizeRange>
     </value>
   </Operation>
   <Operation Class="PatchOperationConditional">
