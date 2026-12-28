@@ -28,6 +28,14 @@
         <li>TableKitchen</li>
         <li>TablePrimitiveProsthetic</li>
       </fixedBillGiverDefs>
+      <modExtensions>
+        <li Class="SK.TaggedRecipesOnly">
+          <defaultBenches>
+            <li>meditable</li>
+            <li>MSStimLab</li>
+          </defaultBenches>
+        </li>
+      </modExtensions>
     </value>
   </Operation>
   <!-- Ordinary orders requiring Cooking on these shared stations. -->
@@ -53,14 +61,14 @@
     <xpath>Defs/RecipeDef[defName="CreateArtificialNose" or defName="CreateArtificialPelvis" or defName="CreateClothTail" or defName="CreateCochlearImplant" or
                        defName="CreateEyePatch" or defName="CreateSimpleProstheticArm" or defName="CreateSimpleProstheticFoot" or defName="CreateSimpleProstheticHand" or
                        defName="CreateSimpleProstheticHeart" or defName="CreateSimpleProstheticLeg" or defName="DestroyApparel" or defName="DestroyWeapon" or
-                       defName="ExtractMetalFromSlag" or defName="ExtractMSOpiumLatex" or defName="Make_Patchleather" or defName="MakeAlnicoAlloy" or
+                       defName="ExtractMetalFromSlag" or defName="ExtractMSOpiumLatex" or defName="MakeAlnicoAlloy" or
                        defName="MakeAluminiumBars_Electric" or defName="MakeBambooPlanks_Electric" or defName="MakeBambooPlanks_Hand" or defName="MakeBlocksSandstone" or
                        defName="MakeBronze_Electric" or defName="MakeBulkGlycerol" or defName="MakeBulkMSSulphuricAcid" or
                        defName="MakeBulkPhenol" or defName="MakeCeramics" or defName="MakeCharcoal_Electric" or defName="MakeCharcoal_Hand" or
                        defName="MakeClayBricks" or defName="MakeCopperBars_Electric" or defName="MakeCupronickelAlloy" or defName="MakeDepletedUraniumAlloy" or
                        defName="MakeFerronickelAlloy" or defName="MakeFerrosiliconAlloy" or defName="MakeFerrotitaniumAlloy" or defName="MakeGlycerol" or
                        defName="MakeGoldBars_Electric" or defName="MakeIronOre_Electric_HMC" or defName="MakeIronWoodPlanks_Electric_HMC" or defName="MakeIronWoodPlanks_Hand_HMC" or
-                       defName="MakeKindling_Electric" or defName="MakeKindling_Hand" or defName="MakeLeadBars_Electric" or defName="MakeLinen" or
+                       defName="MakeKindling_Electric" or defName="MakeKindling_Hand" or defName="MakeLeadBars_Electric" or
                        defName="MakeMetalCan" or defName="MakeMSHydrochloricAcid" or
                        defName="MakeMSOpiumPipe" or defName="MakeMSSulphuricAcid" or
                        defName="MakeNitinolAlloy" or defName="MakePhenol" or defName="MakePobediteAlloy" or defName="MakeRedWoodPlanks_Electric" or
@@ -68,19 +76,15 @@
                        defName="MakeSteelBars_Electric" or defName="MakeStelliteAlloy" or defName="MakeSurfactant_Polymers" or defName="MakeTinBars_Electric" or
                        defName="MakeWoodPlanks_Electric" or defName="MakeWoodPlanks_Hand" or defName="ProcessCobalt" or
                        defName="ProcessForChromium" or defName="ProcessNickelOre" or defName="ProcessTitanium" or defName="ProcessTungsten" or
-                       defName="ScrapProsthesis" or defName="SmashCorpseMechanoid" or defName="SmeltApparel" or defName="SmeltBlades" or
+                       defName="SmashCorpseMechanoid" or defName="SmeltApparel" or defName="SmeltBlades" or
                        defName="SmeltOrDestroyThing" or defName="VulcanizeRubber"][not(normalize-space(requiredGiverWorkType))]</xpath>
     <value>
       <requiredGiverWorkType>Crafting</requiredGiverWorkType>
     </value>
   </Operation>
   <Operation Class="SK.PatchOperationReplaceExtended">
-    <xpath>Defs/ThingDef[defName="Apparel_GlowstoneWard" or defName="Apparel_RagDress" or defName="Apparel_RagTunic" or defName="Apparel_TribalA" or
-                       defName="Apparel_WarMask" or defName="Apparel_WarVeil" or defName="Berserk_herb" or defName="Boots_Clawed" or
-                       defName="Boots_Snow" or defName="Bottoms_Loincloth" or defName="CE_Apparel_TribalBackpack" or defName="Denture" or
-                       defName="Flake" or defName="GlassEye" or defName="GoJuice" or defName="Hat_ArcticWolfHood" or
-                       defName="Hat_ChimmeringCrown" or defName="Hat_FeathersHeaddress" or defName="Hat_FurHood" or defName="Hat_Straw" or
-                       defName="HookHand" or defName="PEMC_Apparel_StrawHat" or defName="Psycho" or defName="SmokeleafJoint" or
+    <xpath>Defs/ThingDef[defName="Berserk_herb" or defName="Denture" or defName="Flake" or defName="GlassEye" or
+                       defName="GoJuice" or defName="HookHand" or defName="PEMC_Apparel_StrawHat" or defName="Psycho" or defName="SmokeleafJoint" or
                        defName="Synchronisity" or defName="TobaccoCigar" or defName="TobaccoCigarChocolate" or defName="TobaccoCigarette" or
                        defName="WakeUp" or defName="Yayo"][not(recipeMaker/@IsNull="True" or recipeMaker/@IsNull="true") and not(normalize-space(recipeMaker/requiredGiverWorkType))]</xpath>
     <value>
