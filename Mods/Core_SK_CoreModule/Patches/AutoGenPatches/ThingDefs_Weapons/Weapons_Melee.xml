@@ -213,7 +213,7 @@
 			</equippedStatOffsets>
 			<equippedAngleOffset>-45</equippedAngleOffset>
 			<techLevel>Industrial</techLevel>
-			<weaponTags Merge="True">
+			<weaponTags>
 				<li>MidworldMelee</li>
 				<li>CE_Sidearm_Melee</li>
 				<li>CE_OneHandedWeapon</li>
@@ -243,7 +243,7 @@
 					<linkedBodyPartsGroup>Point</linkedBodyPartsGroup>
 				</li>
 			</tools>
-			<weaponClasses Merge="True">
+			<weaponClasses>
 				<li>MeleePiercer</li>
 			</weaponClasses>
 			<thingCategories>
@@ -262,6 +262,12 @@
 		<xpath>Defs/ThingDef[defName="MeleeWeapon_Knife"]/recipeMaker/recipeUsers</xpath>
 		<value>
 			<li>FueledSmithy</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="MeleeWeapon_Knife"]/recipeMaker</xpath>
+		<value>
+			<researchPrerequisite>Metals_C1</researchPrerequisite>
 		</value>
 	</Operation>
 	<Operation Class="SK.PatchOperationReplaceExtended">
@@ -480,9 +486,9 @@
 			<stuffCategories>
 				<li>Woody</li>
 			</stuffCategories>
-			<costStuffCount>60</costStuffCount>
+			<costStuffCount>40</costStuffCount>
 			<statBases>
-				<WorkToMake>5500</WorkToMake>
+				<WorkToMake>2000</WorkToMake>
 				<DeteriorationRate>1</DeteriorationRate>
 				<Bulk>6</Bulk>
 				<Mass>2.5</Mass>
