@@ -62,6 +62,21 @@
 	</Operation>
 	
 	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/StatDef[defName="BedRestEffectiveness"]/parts/li[@Class = "StatPart_Quality"]</xpath>
+		<value>
+			<li Class="StatPart_Quality">
+				<factorAwful>0.92</factorAwful>
+				<factorPoor>0.96</factorPoor>
+				<factorNormal>1</factorNormal>
+				<factorGood>1.04</factorGood>
+				<factorExcellent>1.08</factorExcellent>
+				<factorMasterwork>1.12</factorMasterwork>
+				<factorLegendary>1.2</factorLegendary>
+			</li>
+		</value>
+	</Operation>
+	
+	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/StatDef[defName="MeatAmount"]/postProcessCurve/points</xpath>
 		<value>
 			  <points>
