@@ -13,8 +13,6 @@ This addon extend CombatExtended Loadouts
 * In the file Defs\Config.xml you can enable/disable one of the features
 * In the file Defs\PawnColumns_CE.xml you can change the number of columns by sample
 
-This mod compatible with BetterPawnControl
-
 
 
 ## Russian
@@ -25,5 +23,3 @@ This mod compatible with BetterPawnControl
 **Настройки:**
 * В файле Defs\Config.xml можно включить/отключить одну из возможностей
 * В файле Defs\PawnColumns_CE.xml можно изменить количество колонок по образцу
-
-Мод совместим с BetterPawnControl
