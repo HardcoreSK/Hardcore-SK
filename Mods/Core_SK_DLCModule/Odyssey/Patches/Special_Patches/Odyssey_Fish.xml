@@ -10,10 +10,18 @@
 		</value>
 	</Operation>
 	
-	<Operation Class="SK.PatchOperationReplaceExtended">
-		<xpath>Defs/WorkGiverDef[defName="WorkGiver_FishAtFishingPier"]</xpath>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/WorkGiverDef[defName="Fish"]/workType</xpath>
 		<value>
-			<workType>Fishing</workType>
+			<workType>Handling</workType>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/WorkTypeDef[defName="Fishing"]</xpath>
+		<value>
+			<visible>false</visible>
+			<alwaysStartActive>true</alwaysStartActive>
 		</value>
 	</Operation>
 	
