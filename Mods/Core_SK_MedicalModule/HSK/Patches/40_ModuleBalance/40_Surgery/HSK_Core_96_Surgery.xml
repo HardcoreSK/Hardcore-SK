@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Patch>
-  <!-- Patch the common vanilla parent before inheritance. Keep per-recipe overrides. -->
+  <!-- Set surgery XP before inheritance. Preserve lower per-recipe overrides. -->
   <Operation Class="PatchOperationReplace">
-    <xpath>Defs/RecipeDef[@Name="SurgeryFlesh"]/workSkillLearnFactor[text()="16"]</xpath>
+    <xpath>Defs/RecipeDef[workSpeedStat="MedicalOperationSpeed"]/workSkillLearnFactor[. &gt;= 4]</xpath>
     <value>
-      <workSkillLearnFactor>4</workSkillLearnFactor>
+      <workSkillLearnFactor>8</workSkillLearnFactor>
     </value>
   </Operation>
   <Operation Class="PatchOperationReplace">
