@@ -1543,6 +1543,12 @@
             <texPath>Things/Plant/reskinPlants/GrassYellow/GrassYellow</texPath>
         </value>
     </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="Plant_Haygrass"]/plant/immatureGraphicPath</xpath>
+        <value>
+            <immatureGraphicPath>Things/Plant/reskinPlants/Grass/Grass</immatureGraphicPath>
+        </value>
+    </Operation>
 
 
     <Operation Class="PatchOperationReplace">
@@ -2088,20 +2094,11 @@
                 </mods>
                 <success>Normal</success>
             </li>
-            <li Class="PatchOperationSequence">
-                <success>Always</success>
-                <operations>
-                    <li Class="PatchOperationTest">
-                        <xpath>Defs/ThingDef[defName="Plant_TreeAnima"]/plant/immatureGraphicPath</xpath>
-                        <success>Invert</success>
-                    </li>
-                    <li Class="PatchOperationAdd">
-                        <xpath>Defs/ThingDef[defName="Plant_TreeAnima"]/plant</xpath>
-                        <value>
-                            <immatureGraphicPath>Things/Plant/reskinPlants/AnimaTree/AnimaTree_Immature</immatureGraphicPath>
-                        </value>
-                    </li>
-                </operations>
+            <li Class="PatchOperationReplace">
+                <xpath>Defs/ThingDef[defName="Plant_TreeAnima"]/plant/immatureGraphicPath</xpath>
+                <value>
+                    <immatureGraphicPath>Things/Plant/reskinPlants/AnimaTree/AnimaTree_Immature</immatureGraphicPath>
+                </value>
             </li>
         </operations>
     </Operation>
