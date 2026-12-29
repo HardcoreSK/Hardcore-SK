@@ -10,6 +10,9 @@
 		<plantDensity>0.4</plantDensity>
 		<settlementSelectionWeight>0.7</settlementSelectionWeight>
 		<movementDifficulty>1</movementDifficulty>
+		<lakeBeachTerrain>Marsh</lakeBeachTerrain>
+		<riverbankTerrain>Riverbank</riverbankTerrain>
+		<riverbankSizeRange>4~6</riverbankSizeRange>
 		<texture>World/Biomes/Ironwood</texture>
 		<forageability>0.7</forageability>
 		<foragedFood>RawBerries</foragedFood>
@@ -17,6 +20,25 @@
 		<soundsAmbient>
 			<li>Ambient_NightInsects_Standard</li>
 		</soundsAmbient>
+		<maxFishPopulation>460</maxFishPopulation>
+		<fishTypes MayRequire="Ludeon.RimWorld.Odyssey">
+		  <freshwater_Common>
+			<Fish_Salmon MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Salmon>
+		  </freshwater_Common>
+		  <freshwater_Uncommon>
+			<Fish_Frostfish MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Frostfish>
+			<Fish_Bass MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Bass>
+		  </freshwater_Uncommon>
+		  <saltwater_Common>
+			<Fish_Salmon MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Salmon>
+			<Fish_Cod MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Cod>
+		  </saltwater_Common>
+		  <saltwater_Uncommon>
+			<Fish_Dogfish MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Dogfish>
+			<Fish_Bluefish MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Bluefish>
+		  </saltwater_Uncommon>
+		  <rareCatchesSetMaker MayRequire="Ludeon.RimWorld.Odyssey">RareFishingCatches_Cold</rareCatchesSetMaker>
+		</fishTypes>
 		<diseaseMtbDays>55</diseaseMtbDays>
 		<diseases>
 			<li>
@@ -86,6 +108,10 @@
 			<li>
 				<diseaseInc>Disease_Coronavirus</diseaseInc>
 				<commonality>25</commonality>
+			</li>
+			<li>
+				<diseaseInc>Disease_OrganDecay</diseaseInc>
+				<commonality>8</commonality>
 			</li>
 		</diseases>
 		<terrainsByFertility>
@@ -269,6 +295,24 @@
 			<GuineaPig>0.015</GuineaPig>
 			<Mammoth>0.05</Mammoth>
 		</wildAnimals>
+		<pollutionWildAnimals MayRequire="Ludeon.RimWorld.Biotech">
+		  <Toxalope MayRequire="Ludeon.RimWorld.Biotech">0.4</Toxalope>
+		  <WasteRat MayRequire="Ludeon.RimWorld.Biotech">0.1</WasteRat>
+		  <Rat>1</Rat>
+		  <Raccoon>0.5</Raccoon>
+		  <Boomrat>0.4</Boomrat>
+		  <Boomalope>0.1</Boomalope>
+		  <Warg>0.05</Warg>
+		  <Jackalope MayRequire="arpomo6.hmc.project">0.03</Jackalope>
+		  <SnowJackalope MayRequire="arpomo6.hmc.project">0.03</SnowJackalope>
+		</pollutionWildAnimals>
+		<coastalWildAnimals>
+		  <SeaLion MayRequire="Ludeon.RimWorld.Odyssey">0.1</SeaLion>
+		  <Seal MayRequire="Ludeon.RimWorld.Odyssey">0.1</Seal>
+		  <StoneCrab MayRequire="Ludeon.RimWorld.Odyssey">0.1</StoneCrab>
+		  <Otter MayRequire="Ludeon.RimWorld.Odyssey">0.1</Otter>
+		  <LandShark MayRequire="arpomo6.hmc.project">0.01</LandShark>
+		</coastalWildAnimals>
 		<allowedPackAnimals>
 			<li>Muffalo</li>
 			<li>Megabadger</li>
@@ -287,6 +331,9 @@
 		<plantDensity>0.85</plantDensity>
 		<settlementSelectionWeight>0.8</settlementSelectionWeight>
 		<movementDifficulty>1.15</movementDifficulty>
+		<lakeBeachTerrain>Sand</lakeBeachTerrain>
+		<riverbankTerrain>Riverbank</riverbankTerrain>
+		<riverbankSizeRange>5~7</riverbankSizeRange>
 		<texture>World/Biomes/Savanna</texture>
 		<forageability>1</forageability>
 		<foragedFood>RawBerries</foragedFood>
@@ -294,6 +341,27 @@
 		<soundsAmbient>
 			<li>Ambient_NightInsects_Standard</li>
 		</soundsAmbient>
+		<maxFishPopulation>490</maxFishPopulation>
+		<fishTypes MayRequire="Ludeon.RimWorld.Odyssey">
+		  <freshwater_Common>
+			<Fish_Tilapia MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Tilapia>
+			<Fish_Salmon MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Salmon>
+			<Fish_Bass MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Bass>
+		  </freshwater_Common>
+		  <freshwater_Uncommon>
+			<Fish_Catfish MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Catfish>
+			<Fish_Piranha MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Piranha>
+		  </freshwater_Uncommon>
+		  <saltwater_Common>
+			<Fish_Salmon MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Salmon>
+			<Fish_Bluefish MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Bluefish>
+		  </saltwater_Common>
+		  <saltwater_Uncommon>
+			<Fish_Marlin MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Marlin>
+			<Fish_Tuna MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Tuna>
+		  </saltwater_Uncommon>
+		  <rareCatchesSetMaker MayRequire="Ludeon.RimWorld.Odyssey">RareFishingCatches_Temperate</rareCatchesSetMaker>
+		</fishTypes>
 		<diseaseMtbDays>70</diseaseMtbDays>
 		<diseases>
 			<li>
@@ -359,6 +427,10 @@
 			<li>
 				<diseaseInc>Disease_Coronavirus</diseaseInc>
 				<commonality>30</commonality>
+			</li>
+			<li>
+				<diseaseInc>Disease_OrganDecay</diseaseInc>
+				<commonality>10</commonality>
 			</li>
 		</diseases>
 		<terrainsByFertility>
@@ -461,6 +533,21 @@
 			<Tiger>0.07</Tiger>
 			<SmilodonPop>0.03</SmilodonPop>
 		</wildAnimals>
+		<pollutionWildAnimals MayRequire="Ludeon.RimWorld.Biotech">
+		  <Toxalope MayRequire="Ludeon.RimWorld.Biotech">0.4</Toxalope>
+		  <Rat>1</Rat>
+		  <Raccoon>0.5</Raccoon>
+		  <Boomrat>0.4</Boomrat>
+		  <Boomalope>0.1</Boomalope>
+		  <Warg>0.05</Warg>
+		</pollutionWildAnimals>
+		<coastalWildAnimals>
+		  <Seal MayRequire="Ludeon.RimWorld.Odyssey">0.1</Seal>
+		  <HermitCrab MayRequire="Ludeon.RimWorld.Odyssey">0.1</HermitCrab>
+		  <StoneCrab MayRequire="Ludeon.RimWorld.Odyssey">0.1</StoneCrab>
+		  <SeaTurtle MayRequire="Ludeon.RimWorld.Odyssey">0.1</SeaTurtle>
+		  <LandShark MayRequire="arpomo6.hmc.project">0.01</LandShark>
+		</coastalWildAnimals>
 		<allowedPackAnimals>
 			<li>Muffalo</li>
 			<li>Elephant</li>
@@ -478,6 +565,9 @@
 		<plantDensity>0.8</plantDensity>
 		<settlementSelectionWeight>0.8</settlementSelectionWeight>
 		<movementDifficulty>1.5</movementDifficulty>
+		<lakeBeachTerrain>Mud</lakeBeachTerrain>
+		<riverbankTerrain>Riverbank</riverbankTerrain>
+		<riverbankSizeRange>6~8</riverbankSizeRange>
 		<texture>World/Biomes/BambooGrove</texture>
 		<forageability>1</forageability>
 		<foragedFood>RawBerries</foragedFood>
@@ -485,6 +575,25 @@
 		<soundsAmbient>
 			<li>Ambient_NightInsects_Standard</li>
 		</soundsAmbient>
+		<maxFishPopulation>530</maxFishPopulation>
+		<fishTypes MayRequire="Ludeon.RimWorld.Odyssey">
+		  <freshwater_Common>
+			<Fish_Salmon MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Salmon>
+			<Fish_Bass MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Bass>
+		  </freshwater_Common>
+		  <freshwater_Uncommon>
+			<Fish_Catfish MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Catfish>
+		  </freshwater_Uncommon>
+		  <saltwater_Common>
+			<Fish_Salmon MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Salmon>
+			<Fish_Bluefish MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Bluefish>
+		  </saltwater_Common>
+		  <saltwater_Uncommon>
+			<Fish_Marlin MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Marlin>
+			<Fish_Flounder MayRequire="Ludeon.RimWorld.Odyssey">1</Fish_Flounder>
+		  </saltwater_Uncommon>
+		  <rareCatchesSetMaker MayRequire="Ludeon.RimWorld.Odyssey">RareFishingCatches_Temperate</rareCatchesSetMaker>
+		</fishTypes>
 		<diseaseMtbDays>50</diseaseMtbDays>
 		<diseases>
 			<li>
@@ -554,6 +663,10 @@
 			<li>
 				<diseaseInc>Disease_Coronavirus</diseaseInc>
 				<commonality>35</commonality>
+			</li>
+			<li>
+				<diseaseInc>Disease_OrganDecay</diseaseInc>
+				<commonality>10</commonality>
 			</li>
 		</diseases>
 		<terrainsByFertility>
@@ -721,6 +834,23 @@
 			<Goose>1</Goose>
 			<LandShark MayRequire="arpomo6.hmc.project">0.05</LandShark>
 		</wildAnimals>
+		<pollutionWildAnimals MayRequire="Ludeon.RimWorld.Biotech">
+		  <Toxalope MayRequire="Ludeon.RimWorld.Biotech">0.4</Toxalope>
+		  <WasteRat MayRequire="Ludeon.RimWorld.Biotech">0.1</WasteRat>
+		  <Rat>1</Rat>
+		  <Raccoon>0.5</Raccoon>
+		  <Boomrat>0.4</Boomrat>
+		  <Boomalope>0.1</Boomalope>
+		  <Warg>0.05</Warg>
+		  <LandShark MayRequire="arpomo6.hmc.project">0.03</LandShark>
+		</pollutionWildAnimals>
+		<coastalWildAnimals>
+		  <SeaLion MayRequire="Ludeon.RimWorld.Odyssey">0.1</SeaLion>
+		  <Seal MayRequire="Ludeon.RimWorld.Odyssey">0.1</Seal>
+		  <StoneCrab MayRequire="Ludeon.RimWorld.Odyssey">0.1</StoneCrab>
+		  <Otter MayRequire="Ludeon.RimWorld.Odyssey">0.1</Otter>
+		  <LandShark MayRequire="arpomo6.hmc.project">0.01</LandShark>
+		</coastalWildAnimals>
 		<allowedPackAnimals>
 			<li>Muffalo</li>
 			<li>Buffalo</li>
