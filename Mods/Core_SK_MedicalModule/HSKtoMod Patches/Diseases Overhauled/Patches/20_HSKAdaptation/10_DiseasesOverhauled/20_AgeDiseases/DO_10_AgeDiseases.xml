@@ -163,6 +163,16 @@
     </value>
   </Operation>
   <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"]</xpath>
+    <value>
+      <modExtensions Merge="true">
+        <li Class="SK.Diseases.Overhauled.AgeDiseaseSchedule">
+          <earliestDay>90</earliestDay>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
     <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers/li[@Class="HediffGiver_Birthday" and (hediff="CerebralArteryStenosis")]/ageFractionChanceCurve</xpath>
     <value>
       <points>

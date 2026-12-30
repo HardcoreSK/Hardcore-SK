@@ -264,7 +264,7 @@ At 100%. Actual selection depends on biome and storyteller. Contact transmission
 | 120 | Tuberculosis |
 | 150 | Ebola, organ decay |
 
-Shared age-related disease rolls for humanlike pawns start at age 21. Acne, injuries, infections and secondary complications are exempt.
+Shared age-related disease rolls for humanlike pawns start at age 21. Acne, injuries, infections and secondary complications are exempt. Cerebral artery stenosis can only occur on a birthday roll after 90 full days of play.
 
 <a id="settings"></a>
 ## 9. Settings → HSK Medicine
