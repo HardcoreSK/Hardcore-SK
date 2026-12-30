@@ -163,11 +163,61 @@
     </value>
   </Operation>
   <Operation Class="SK.PatchOperationReplaceExtended">
-    <xpath>Defs/HediffDef[defName="CerebralArteryStenosis"]</xpath>
+    <xpath>Defs/HediffDef[defName="Asthma" or defName="StomachUlcer"]</xpath>
     <value>
       <modExtensions Merge="true">
         <li Class="SK.Diseases.Overhauled.AgeDiseaseSchedule">
-          <earliestDay>90</earliestDay>
+          <earliestDay>25</earliestDay>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Inflammation" or defName="Appendicitis"]</xpath>
+    <value>
+      <modExtensions Merge="true">
+        <li Class="SK.Diseases.Overhauled.AgeDiseaseSchedule">
+          <earliestDay>40</earliestDay>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Necrosis" or defName="HepatitisK" or defName="BenignGrowth"]</xpath>
+    <value>
+      <modExtensions Merge="true">
+        <li Class="SK.Diseases.Overhauled.AgeDiseaseSchedule">
+          <earliestDay>50</earliestDay>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HansenKampffDisease"]</xpath>
+    <value>
+      <modExtensions Merge="true">
+        <li Class="SK.Diseases.Overhauled.AgeDiseaseSchedule">
+          <earliestDay>65</earliestDay>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HeartArteryBlockage" or defName="CerebralArteryStenosis" or defName="HeartAttack" or defName="Stroke" or defName="MultipleSclerosis"]</xpath>
+    <value>
+      <modExtensions Merge="true">
+        <li Class="SK.Diseases.Overhauled.AgeDiseaseSchedule">
+          <earliestDay>80</earliestDay>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Carcinoma" or defName="BloodCancer"]</xpath>
+    <value>
+      <modExtensions Merge="true">
+        <li Class="SK.Diseases.Overhauled.AgeDiseaseSchedule">
+          <earliestDay>105</earliestDay>
         </li>
       </modExtensions>
     </value>
