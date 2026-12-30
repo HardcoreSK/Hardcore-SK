@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- The early bench remains useful until the standard workbench opens. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CreateArtificialPelvis" or defName="CreateArtificialNose" or defName="CreateSimpleProstheticHand" or defName="CreateSimpleProstheticArm" or defName="CreateSimpleProstheticFoot" or defName="CreateSimpleProstheticLeg"]</xpath>
+    <value>
+      <recipeUsers Merge="true">
+        <li>TablePrimitiveProsthetic</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CreateEyePatch" or defName="CreateClothTail"]</xpath>
+    <value>
+      <recipeUsers Merge="true">
+        <li>TablePrimitiveProsthetic</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="GlassEye"]/recipeMaker</xpath>
+    <value>
+      <recipeUsers Merge="true">
+        <li>TablePrimitiveProsthetic</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <!-- Life support can be assembled before the standard prosthetics bench opens. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="lifesupport"]/recipeMaker</xpath>
+    <value>
+      <recipeUsers Merge="true">
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+</Patch>

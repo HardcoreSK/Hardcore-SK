@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Antibiotics"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="Antibiotics"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Painkillers"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="Painkillers"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="IV_Drug_Antibiotics_Hediff"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="IV_Drug_Antibiotics_Hediff"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="IV_Drug_Painkiller_Hediff"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="IV_Drug_Painkiller_Hediff"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[@Name="IV_Base"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>FacilitiesBase</value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[@Name="IV_Base"]/comps/li[@Class="CompProperties_Facility"]</xpath>
+    <value>
+      <maxSimultaneous>2</maxSimultaneous>
+      <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[@Name="IV_E_Base"]/comps/li[@Class="CompProperties_Facility"]</xpath>
+    <value>
+      <maxSimultaneous>2</maxSimultaneous>
+    </value>
+  </Operation>
+</Patch>

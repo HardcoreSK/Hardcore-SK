@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSASBandage"]</xpath>
+    <value>
+      <effectWorking>Cook</effectWorking>
+      <fixedIngredientFilter Inherit="False">
+        <thingDefs>
+          <li>Cloth</li>
+          <li>MSEthanol</li>
+          <li>MSHydrogenPeroxide</li>
+          <li>Silver</li>
+        </thingDefs>
+      </fixedIngredientFilter>
+      <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Cloth</li>
+            </thingDefs>
+          </filter>
+          <count>10</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>MSEthanol</li>
+            </thingDefs>
+          </filter>
+          <count>3</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>MSHydrogenPeroxide</li>
+            </thingDefs>
+          </filter>
+          <count>3</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Silver</li>
+            </thingDefs>
+          </filter>
+          <count>0.1</count>
+        </li>
+      </ingredients>
+      <jobString>Preparing pharmaceuticals.</jobString>
+      <products Inherit="False">
+        <MSASBandage>5</MSASBandage>
+      </products>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <workAmount>2000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <label>make antiseptic bandages x5</label>
+      <description>Produce 5 unit(s). Ingredients include all required formulation and packaging. No single-dose variant is provided because this formula uses indivisible reagents.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeMSNanoBandage"]</xpath>
+    <value>
+      <effectWorking>Cook</effectWorking>
+      <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Hyperweave</li>
+            </thingDefs>
+          </filter>
+          <count>8</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>MSMetasis_Vial</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+      </ingredients>
+      <jobString>Preparing pharmaceuticals.</jobString>
+      <products Inherit="False">
+        <MSNanoBandage>5</MSNanoBandage>
+      </products>
+      <recipeUsers Inherit="False">
+        <li>MSStimLab</li>
+      </recipeUsers>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <workAmount>3000</workAmount>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <label>make Nanotech bandages x5</label>
+      <description>Produce 5 unit(s). Ingredients include all required formulation and packaging. No single-dose variant is provided because this formula uses indivisible reagents.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSNanoBandage"]</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+</Patch>

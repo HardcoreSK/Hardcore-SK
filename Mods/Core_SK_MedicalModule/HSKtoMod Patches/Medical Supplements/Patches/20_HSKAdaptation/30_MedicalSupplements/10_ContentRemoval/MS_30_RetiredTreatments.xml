@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Duplicate painkillers -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MSAspirin_High" or defName="MSRimcetamol_High"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="MSAspirin_High" or defName="MSRimcetamol_High"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeBulkAspirin" or defName="MakeRimcetamol" or defName="MakeBulkRimcetamol"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="MakeBulkAspirin" or defName="MakeRimcetamol" or defName="MakeBulkRimcetamol"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSAspirin" or defName="MSRimcetamol"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSAspirin" or defName="MSRimcetamol"]</xpath>
+    </match>
+  </Operation>
+  <!-- Wipes and contact lenses -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="HedMSContacts" or defName="HedMSWipes"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="HedMSContacts" or defName="HedMSWipes"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeMSContacts" or defName="MakeMSWipes" or defName="MakeBulkMSWipes"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="MakeMSContacts" or defName="MakeMSWipes" or defName="MakeBulkMSWipes"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSContacts" or defName="MSWipes"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSContacts" or defName="MSWipes"]</xpath>
+    </match>
+  </Operation>
+  <!-- Replaced cataract operation and Metasis treatment -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MSCataractRemoval" or defName="MakeBulkMetasis"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="MSCataractRemoval" or defName="MakeBulkMetasis"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MSMetasisHigh"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="MSMetasisHigh"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="MSMetasisTHigh"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThoughtDef[defName="MSMetasisTHigh"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSMetasis"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSMetasis"]</xpath>
+    </match>
+  </Operation>
+  <!-- Unhook -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSUnhook"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSUnhook"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="MSUnhook_High"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="MSUnhook_High"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeMSUnhook" or defName="MakeBulkMSUnhook"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="MakeMSUnhook" or defName="MakeBulkMSUnhook"]</xpath>
+    </match>
+  </Operation>
+  <!-- Transcendence vial and base -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSTranscendence_Vial" or @Name="MSTranscendenceBase"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSTranscendence_Vial" or @Name="MSTranscendenceBase"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeMSTranscendenceVial" or defName="MakeBulkMSTranscendenceVial"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="MakeMSTranscendenceVial" or defName="MakeBulkMSTranscendenceVial"]</xpath>
+    </match>
+  </Operation>
+  <!-- Transcendence finished doses -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSTranscendence_Analytical"
+      or defName="MSTranscendence_Inventive"
+      or defName="MSTranscendence_Practical"
+      or defName="MSTranscendence_Receptive"
+      or defName="MSTranscendence_Tactical"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSTranscendence_Analytical"
+        or defName="MSTranscendence_Inventive"
+        or defName="MSTranscendence_Practical"
+        or defName="MSTranscendence_Receptive"
+        or defName="MSTranscendence_Tactical"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeMSTranscendence_Analytical"
+      or defName="MakeMSTranscendence_Inventive"
+      or defName="MakeMSTranscendence_Practical"
+      or defName="MakeMSTranscendence_Receptive"
+      or defName="MakeMSTranscendence_Tactical"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[defName="MakeMSTranscendence_Analytical"
+        or defName="MakeMSTranscendence_Inventive"
+        or defName="MakeMSTranscendence_Practical"
+        or defName="MakeMSTranscendence_Receptive"
+        or defName="MakeMSTranscendence_Tactical"]</xpath>
+    </match>
+  </Operation>
+  <!-- Combat stim belt -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSBattleStimBelt"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSBattleStimBelt"]</xpath>
+    </match>
+  </Operation>
+  <!-- Other removed drug effects -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/HediffDef[defName="MSCondom_High" or defName="MSRimProPlus_High"]</xpath>
+  </Operation>
+</Patch>

@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Eyes, jaw and ribs -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_InstallIndependentEye" or defName="CONN_InstallZoom" or defName="CONN_InstallCyclopsVisor" or
+           defName="CONN_InstallAurum" or defName="CONN_InstallBlackPearl" or defName="CONN_InstallCompressionJaw"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>1.05</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <!-- Neural interfaces and spine -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_InstallEnergyLink" or defName="CONN_InstallBerserkerChip" or defName="CONN_RemoveBerserkerChip" or
+           defName="CONN_InstallMindtwist" or defName="CONN_RemoveMindTwist" or defName="CONN_InstallMuseChip" or
+           defName="CONN_RemoveMuseChip" or defName="CONN_InstallNeuroEnhancer" or defName="CONN_RemoveNeuroEnchancer" or
+           defName="CONN_InstallCombatAI"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_RemoveCombatAI"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <!-- Limbs and soft tissue -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_InstallOuterBlade" or defName="CONN_InstallPowerArms" or defName="CONN_InstallEnergyFist" or
+           defName="CONN_InstallElasticAchilles" or defName="CONN_InstallHoverFeet" or defName="CONN_InstallMusclewire" or
+           defName="CONN_RemoveMuscleWire"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <!-- Internal organs -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_InstallShadowrunner" or defName="CONN_InstallEnergeticLung" or defName="CONN_InstallEnergeticKidney" or
+           defName="CONN_InstallAutonomicViruskiller" or defName="CONN_InstallCompressionStomach"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>0.9</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.05</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <!-- Structural reinforcement -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_InstallExoskeletonArmor" or defName="CONN_RemoveExoskeletonArmor" or defName="CONN_InstallDermalplating" or
+           defName="CONN_RemoveDermaplating"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>0.95</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.03</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <!-- Heart -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_InstallLionheart" or defName="CONN_InstallEnergyCore"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.15</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <!-- Peripheral parts -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="CONN_InstallLaserDetection" or defName="CONN_RemoveLaserDetection" or defName="CONN_InstallSensoricEarside" or
+           defName="CONN_InstallGreenthumb" or defName="CONN_InstallFlashLight" or defName="CONN_RemoveFlashlight"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>1.25</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+</Patch>

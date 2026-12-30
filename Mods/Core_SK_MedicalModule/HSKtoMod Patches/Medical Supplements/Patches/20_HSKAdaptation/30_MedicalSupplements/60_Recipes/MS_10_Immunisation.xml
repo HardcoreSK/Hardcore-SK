@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeMSImmunisation"]</xpath>
+    <value>
+      <RecipeDef>
+        <defName>MakeMSImmunisation</defName>
+        <label>make Immunisation Injection</label>
+        <description>Produce 1 unit(s). Ingredients include all required formulation and packaging. Single and batch variants use the same ingredients per dose where both are available.</description>
+        <jobString>Preparing pharmaceuticals.</jobString>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_CookMeal</soundWorking>
+        <allowMixingIngredients>true</allowMixingIngredients>
+        <products>
+          <MSImmunisation>1</MSImmunisation>
+        </products>
+        <researchPrerequisite>MSImmunisation</researchPrerequisite>
+        <workAmount>8000</workAmount>
+        <ingredients Inherit="False">
+          <li>
+            <filter>
+              <thingDefs>
+                <li>MSInjector_Unit</li>
+              </thingDefs>
+            </filter>
+            <count>1</count>
+          </li>
+          <li>
+            <filter>
+              <thingDefs>
+                <li>MSMetasis_Vial</li>
+              </thingDefs>
+            </filter>
+            <count>2</count>
+          </li>
+          <li>
+            <filter>
+              <thingDefs>
+                <li>Microchips</li>
+              </thingDefs>
+            </filter>
+            <count>1</count>
+          </li>
+          <li>
+            <filter>
+              <thingDefs>
+                <li>Synthread</li>
+              </thingDefs>
+            </filter>
+            <count>20</count>
+          </li>
+          <li>
+            <filter>
+              <thingDefs>
+                <li>Neutroamine</li>
+              </thingDefs>
+            </filter>
+            <count>10</count>
+          </li>
+        </ingredients>
+        <fixedIngredientFilter Inherit="False">
+          <thingDefs>
+            <li>MSInjector_Unit</li>
+            <li>MSMetasis_Vial</li>
+            <li>Microchips</li>
+            <li>Synthread</li>
+            <li>Neutroamine</li>
+          </thingDefs>
+        </fixedIngredientFilter>
+        <skillRequirements>
+          <Medicine>15</Medicine>
+        </skillRequirements>
+        <recipeUsers Inherit="False">
+          <li>MSStimLab</li>
+        </recipeUsers>
+        <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+      </RecipeDef>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSImmunisation"]</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+</Patch>

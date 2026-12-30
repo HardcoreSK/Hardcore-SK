@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSGlycerol"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechBase">
+        <defName>MSGlycerol</defName>
+        <label>glycerol and phenol</label>
+        <description>Produce glycerol, phenol and smelling salts. Glycerol can supplement the plant-based neutroamine recipe.</description>
+        <baseCost>1200</baseCost>
+        <techLevel>Industrial</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>13</researchViewX>
+        <researchViewY>61</researchViewY>
+        <prerequisites>
+          <li>MedicineProduction</li>
+          <li>BiofuelRefining</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSOpium"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechBase">
+        <defName>MSOpium</defName>
+        <label>medical opioids</label>
+        <description>Extract opium latex and make codamol, morphine and Tranquiazepin. Controlled sedation also requires clinic II.</description>
+        <baseCost>1100</baseCost>
+        <techLevel>Industrial</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>14</researchViewX>
+        <researchViewY>59</researchViewY>
+        <prerequisites>
+          <li>MedicineProduction</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSClarity"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechBase">
+        <defName>MSClarity</defName>
+        <label>psychopharmacology</label>
+        <description>Refine lithium salts and make RimSnooze, timorex and Clarity.</description>
+        <baseCost>2200</baseCost>
+        <techLevel>Industrial</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>15</researchViewX>
+        <researchViewY>61</researchViewY>
+        <prerequisites>
+          <li>MSGlycerol</li>
+          <li>Drugs_C2</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSVinca"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechBase">
+        <defName>MSVinca</defName>
+        <label>antitumor therapy</label>
+        <description>Extract periwinkle alkaloids and make Vinacol. The reactor recipe also requires pharmaceutical automation.</description>
+        <baseCost>2000</baseCost>
+        <techLevel>Industrial</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>16</researchViewX>
+        <researchViewY>58</researchViewY>
+        <prerequisites>
+          <li>PenoxycylineProduction</li>
+          <li>MSGlycerol</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSDrugMixer"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechBase">
+        <defName>MSDrugMixer</defName>
+        <label>drug reactor</label>
+        <description>Build a pharmaceutical reactor. Automating neutroamine synthesis requires medicines IX. Manual synthesis is available earlier at the drug lab.</description>
+        <baseCost>1600</baseCost>
+        <techLevel>Industrial</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>15</researchViewX>
+        <researchViewY>58</researchViewY>
+        <prerequisites>
+          <li>MSGlycerol</li>
+          <li>MicroelectronicsBasics</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSMetasis"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechMultiBase">
+        <defName>MSMetasis</defName>
+        <label>medicines X</label>
+        <description>Build the mechanite laboratory and make mechanite base, antinites and nanotech bandages. The laboratory also produces Cerebrax. Neurotrainers require Components III.</description>
+        <baseCost>3200</baseCost>
+        <techLevel>Spacer</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>19</researchViewX>
+        <researchViewY>62</researchViewY>
+        <prerequisites>
+          <li>Medicine_D1</li>
+          <li>MSClarity</li>
+          <li>Clinical_D1</li>
+          <li>Components_D1</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSImmunisation"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechMultiBase">
+        <defName>MSImmunisation</defName>
+        <label>immune engineering</label>
+        <description>Make and administer an injection that permanently improves immune response. The universal archite vaccine also requires clinic VIII.</description>
+        <baseCost>5000</baseCost>
+        <techLevel>Spacer</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>20</researchViewX>
+        <researchViewY>61</researchViewY>
+        <prerequisites>
+          <li>Vaccination</li>
+          <li>MSMetasis</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSHealerMechSerum"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechLabStationBase">
+        <defName>MSHealerMechSerum</defName>
+        <label>healer serum</label>
+        <description>Make healer mech serum. Its production requires biochips and ultratech medicine.</description>
+        <baseCost>5000</baseCost>
+        <techLevel>Spacer</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>20</researchViewX>
+        <researchViewY>60</researchViewY>
+        <prerequisites>
+          <li>MSMetasis</li>
+          <li>Heal_C3</li>
+          <li>Components_D3</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="MSRessurectMechSerum"]</xpath>
+    <value>
+      <ResearchProjectDef ParentName="HitechLabStationBase">
+        <defName>MSRessurectMechSerum</defName>
+        <label>resurrection</label>
+        <description>Make resurrector mech serum with an archite capsule in the mechanite laboratory.</description>
+        <baseCost>7000</baseCost>
+        <techLevel>Archotech</techLevel>
+        <tab>Medicine_SK</tab>
+        <researchViewX>25</researchViewX>
+        <researchViewY>67</researchViewY>
+        <prerequisites>
+          <li>MSHealerMechSerum</li>
+          <li>Clinical_E1</li>
+        </prerequisites>
+      </ResearchProjectDef>
+    </value>
+  </Operation>
+</Patch>

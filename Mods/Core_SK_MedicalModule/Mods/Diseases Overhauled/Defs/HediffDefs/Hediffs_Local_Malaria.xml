@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef ParentName="DiseaseBase">
+    <defName>EncapsulatedMalaria</defName>
+    <label>encapsulated pathogen (malaria)</label>
+    <description>Carries the pathogen, which can cause the disease to break out at any time.</description>
+    <descriptionHyperlinks>
+      <HediffDef>Malaria</HediffDef>
+    </descriptionHyperlinks>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <stages>
+      <li>
+        <partEfficiencyOffset>-0.1</partEfficiencyOffset>
+        <hediffGivers>
+          <li Class="HediffGiver_Random">
+            <hediff>Malaria</hediff>
+            <mtbDays>120</mtbDays>
+          </li>
+        </hediffGivers>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

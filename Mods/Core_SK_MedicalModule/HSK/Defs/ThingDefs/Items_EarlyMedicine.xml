@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SanitaryKit</defName>
+    <label>sanitary kit</label>
+    <description>Prepared dressings for tending and surgery. Animal-derived materials and fuel provide a production path without medicinal plants or seeds. No ingestion, infection immunity or bonus beyond medicine potency and quality cap. Crafting requires medicines II.</description>
+    <thingClass>Medicine</thingClass>
+    <techLevel>Neolithic</techLevel>
+    <rotatable>false</rotatable>
+    <stackLimit>25</stackLimit>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <graphicData>
+      <texPath>Things/Medical/SanitaryKit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>14</MarketValue>
+      <Mass>0.3</Mass>
+      <Bulk>0.3</Bulk>
+      <MedicalPotency>0.5</MedicalPotency>
+      <MedicalQualityMax>0.6</MedicalQualityMax>
+      <DeteriorationRate>8</DeteriorationRate>
+      <Flammability>0.8</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Medicine</li>
+    </thingCategories>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>25</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>ApothecaryKit</defName>
+    <label>apothecary kit</label>
+    <description>Prepared dressings for tending and surgery. Animal-derived materials and fuel provide a production path without medicinal plants or seeds. No ingestion, infection immunity or bonus beyond medicine potency and quality cap. Crafting requires medicines III.</description>
+    <thingClass>Medicine</thingClass>
+    <techLevel>Medieval</techLevel>
+    <rotatable>false</rotatable>
+    <stackLimit>25</stackLimit>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <graphicData>
+      <texPath>Things/Medical/ApothecaryKit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>20</MarketValue>
+      <Mass>0.4</Mass>
+      <Bulk>0.4</Bulk>
+      <MedicalPotency>0.60</MedicalPotency>
+      <MedicalQualityMax>0.70</MedicalQualityMax>
+      <DeteriorationRate>8</DeteriorationRate>
+      <Flammability>0.8</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Medicine</li>
+    </thingCategories>
+    <tickerType>Rare</tickerType>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>25</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase">
+    <defName>SkinCare</defName>
+    <thingCategories Inherit="False">
+      <li>MedicalDrugs</li>
+    </thingCategories>
+    <label>skin care</label>
+    <description>One fifteen-day care course for existing adolescent acne. Increases natural acne remission to at least 0.03 per day. No independent beauty bonus, no prevention and no treatment of other diseases.\n\nApply during existing acne and renew the fifteen-day course if the condition persists.</description>
+    <techLevel>Medieval</techLevel>
+    <stackLimit>25</stackLimit>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Item/MSRimedicrem</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>.1</Mass>
+      <DeteriorationRate>5</DeteriorationRate>
+    </statBases>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <ingestCommandString>Apply {0}</ingestCommandString>
+      <ingestReportString>Applying {0}.</ingestReportString>
+      <outcomeDoers Inherit="False">
+        <li Class="SK.Diseases.IngestionOutcomeDoer_SkinCare"/>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1080</listOrder>
+        <overdoseSeverityOffset>0~0</overdoseSeverityOffset>
+      </li>
+    </comps>
+    <descriptionHyperlinks>
+      <HediffDef>Acne</HediffDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSOpiumLatex"]</xpath>
+    <value>
+      <uiIconPath>Things/Item/MSOpiumLatex/MSOpiumLatex_c</uiIconPath>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Plant_MSOpiumPoppy"]/graphicData</xpath>
+    <value>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Plant/MSOpiumPoppy/MSOpiumPoppy_Mature</texPath>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Plant_MSOpiumPoppy"]/plant</xpath>
+    <value>
+      <immatureGraphicPath>Things/Plant/MSOpiumPoppy/MSOpiumPoppy_Immature</immatureGraphicPath>
+      <maxMeshCount>9</maxMeshCount>
+      <visualSizeRange Inherit="false">
+        <min>0.4</min>
+        <max>0.65</max>
+      </visualSizeRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild or Plant_Psychoid]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild or Plant_Psychoid]</xpath>
+      <value>
+        <Plant_MSOpiumPoppy>0.05</Plant_MSOpiumPoppy>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="SulfurCrystal"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="SulfurCrystal"]</xpath>
+      <value>
+        <randomlyDropResources>
+          <li>
+            <ResourceDefName>MSSulphur</ResourceDefName>
+            <DropProbability>1</DropProbability>
+            <CountPerDrop>5</CountPerDrop>
+          </li>
+        </randomlyDropResources>
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,1181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Player-facing descriptions and native info-card links. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="ActivatedCarbon"]</xpath>
+    <value>
+      <label>activated charcoal</label>
+      <description>Give one tablet for food poisoning. For 12 hours, the patient recovers three times as fast. Another dose refreshes the duration without increasing the effect.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"]</xpath>
+    <value>
+      <description>A safe antidote for removing poison from the body and treating poisoned wounds. Has no side effects. I promise.\n\nUse it in the medical operations for venom poisoning or wounds caused by poisoned arrows, bites or scratches.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/HediffDef="VenomBuildup") and /Defs/HediffDef[defName="VenomBuildup"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomBuildup</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/HediffDef="VenomousArrow") and /Defs/HediffDef[defName="VenomousArrow"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomousArrow</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/HediffDef="VenomousBite") and /Defs/HediffDef[defName="VenomousBite"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomousBite</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/HediffDef="VenomousScratch") and /Defs/HediffDef[defName="VenomousScratch"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomousScratch</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/RecipeDef="EnterBasicAntidote") and /Defs/RecipeDef[defName="EnterBasicAntidote"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>EnterBasicAntidote</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/RecipeDef="CurePoisonArrow") and /Defs/RecipeDef[defName="CurePoisonArrow"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CurePoisonArrow</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/RecipeDef="CurePoisonBite") and /Defs/RecipeDef[defName="CurePoisonBite"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CurePoisonBite</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSafe"][not(descriptionHyperlinks/RecipeDef="CurePoisonScratch") and /Defs/RecipeDef[defName="CurePoisonScratch"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSafe"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CurePoisonScratch</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="AntidoteSimple"]</xpath>
+    <value>
+      <description>This simple antidote can cause side effects. It treats venom buildup, poisoned arrow wounds, venomous bites and scratches. Bites and scratches also require a sanitary kit or better.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSimple"][not(descriptionHyperlinks/HediffDef="VenomBuildup") and /Defs/HediffDef[defName="VenomBuildup"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSimple"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomBuildup</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSimple"][not(descriptionHyperlinks/HediffDef="VenomousArrow") and /Defs/HediffDef[defName="VenomousArrow"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSimple"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>VenomousArrow</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSimple"][not(descriptionHyperlinks/RecipeDef="EnterBasicAntidote") and /Defs/RecipeDef[defName="EnterBasicAntidote"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSimple"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>EnterBasicAntidote</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AntidoteSimple"][not(descriptionHyperlinks/RecipeDef="CurePoisonArrow") and /Defs/RecipeDef[defName="CurePoisonArrow"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AntidoteSimple"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>CurePoisonArrow</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AntidoteSimple"]/descriptionHyperlinks</xpath>
+    <value>
+      <HediffDef>VenomousBite</HediffDef>
+      <HediffDef>VenomousScratch</HediffDef>
+      <RecipeDef>CurePoisonBite</RecipeDef>
+      <RecipeDef>CurePoisonScratch</RecipeDef>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Detoxamin"]</xpath>
+    <value>
+      <description>Temporarily increases resistance to new toxic exposure. Existing toxic buildup requires treatment such as Antitox.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Detoxamin"][not(descriptionHyperlinks/HediffDef="ToxicBuildup") and /Defs/HediffDef[defName="ToxicBuildup"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Detoxamin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>ToxicBuildup</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Detoxamin"][not(descriptionHyperlinks/ThingDef="MSAntitox") and /Defs/ThingDef[defName="MSAntitox"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Detoxamin"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSAntitox</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="HemogenPack"]</xpath>
+    <value>
+      <description>A package of refined hemogen in a specialized container that prevents spoilage. Hemogenic humans can consume it to restore their internal hemogen stores. It can be administered via an operation to reverse blood loss.\n\nFor blood loss, order a blood transfusion from the operations menu.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="HemogenPack"][not(descriptionHyperlinks/HediffDef="BloodLoss") and /Defs/HediffDef[defName="BloodLoss"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="HemogenPack"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BloodLoss</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="HemogenPack"][not(descriptionHyperlinks/RecipeDef="BloodTransfusion") and /Defs/RecipeDef[defName="BloodTransfusion"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="HemogenPack"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>BloodTransfusion</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSAntinites"]</xpath>
+    <value>
+      <description>One injection lasts three days. The full course takes five days for fibrous or sensory mechanites and eight for lymphatic mechanites. Treatment causes pain and increases the need for food and rest.\n\nTreats the following conditions:\n- fibrous mechanites\n- sensory mechanites\n- lymphatic mechanites</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSAntinites"][not(descriptionHyperlinks/HediffDef="FibrousMechanites") and /Defs/HediffDef[defName="FibrousMechanites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSAntinites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>FibrousMechanites</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSAntinites"][not(descriptionHyperlinks/HediffDef="SensoryMechanites") and /Defs/HediffDef[defName="SensoryMechanites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSAntinites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SensoryMechanites</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSAntinites"][not(descriptionHyperlinks/HediffDef="LymphaticMechanites") and /Defs/HediffDef[defName="LymphaticMechanites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSAntinites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>LymphaticMechanites</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSAntitox"]</xpath>
+    <value>
+      <description>Gradually reduces accumulated toxins for two days after each dose.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSAntitox"][not(descriptionHyperlinks/HediffDef="ToxicBuildup") and /Defs/HediffDef[defName="ToxicBuildup"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSAntitox"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>ToxicBuildup</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSBackDisc"]</xpath>
+    <value>
+      <description>An artificial intervertebral disc used in the existing back operation.\n\nUse in the operation to install an artificial intervertebral disc.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSBackDisc"][not(descriptionHyperlinks/HediffDef="BadBack") and /Defs/HediffDef[defName="BadBack"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSBackDisc"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BadBack</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSBackDisc"][not(descriptionHyperlinks/RecipeDef="MSBadBackDiscs") and /Defs/RecipeDef[defName="MSBadBackDiscs"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSBackDisc"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>MSBadBackDiscs</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSClarity"]</xpath>
+    <value>
+      <description>Provides one day of temporary support in a severe condition. It can slow or pause deterioration and causes drowsiness.\n\nRelieves symptoms of the following conditions:\n- persistent distress\n- psychiatric crisis warning\n- acute psychiatric crisis\n- posttraumatic stress disorder\n- stupor</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSClarity"][not(descriptionHyperlinks/HediffDef="Unease") and /Defs/HediffDef[defName="Unease"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSClarity"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Unease</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSClarity"][not(descriptionHyperlinks/HediffDef="SuicidePreparation") and /Defs/HediffDef[defName="SuicidePreparation"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSClarity"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SuicidePreparation</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSClarity"][not(descriptionHyperlinks/HediffDef="SuicideAttempt") and /Defs/HediffDef[defName="SuicideAttempt"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSClarity"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SuicideAttempt</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSClarity"][not(descriptionHyperlinks/HediffDef="PTSD") and /Defs/HediffDef[defName="PTSD"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSClarity"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>PTSD</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSClarity"][not(descriptionHyperlinks/HediffDef="Stupor") and /Defs/HediffDef[defName="Stupor"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSClarity"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Stupor</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSFireThroat"]</xpath>
+    <value>
+      <description>Eases breathing for two days during respiratory symptoms.\n\nRelieves symptoms of the following conditions:\n- flu in humans and animals\n- common cold</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSFireThroat"][not(descriptionHyperlinks/HediffDef="Flu") and /Defs/HediffDef[defName="Flu"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSFireThroat"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Flu</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSFireThroat"][not(descriptionHyperlinks/HediffDef="Animal_Flu") and /Defs/HediffDef[defName="Animal_Flu"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSFireThroat"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Animal_Flu</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSFireThroat"][not(descriptionHyperlinks/HediffDef="CommonCold") and /Defs/HediffDef[defName="CommonCold"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSFireThroat"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>CommonCold</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSInhaler"]</xpath>
+    <value>
+      <description>Eases breathing for one day during asthma. Asthma itself persists.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSInhaler"][not(descriptionHyperlinks/HediffDef="Asthma") and /Defs/HediffDef[defName="Asthma"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSInhaler"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Asthma</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMorphine"]</xpath>
+    <value>
+      <description>Strong analgesia with pronounced drowsiness and reduced movement. Opioid tolerance and addiction remain. Does not cure migraine or its cause.\n\nUse for pain from injuries or illness.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMultiVitamins"]</xpath>
+    <value>
+      <description>A three-day course supports natural recovery from healing injuries and in the following conditions.\n\nSupports recovery from the following conditions:\n- malnutrition\n- blood loss</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSMultiVitamins"][not(descriptionHyperlinks/HediffDef="Malnutrition") and /Defs/HediffDef[defName="Malnutrition"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSMultiVitamins"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Malnutrition</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSMultiVitamins"][not(descriptionHyperlinks/HediffDef="BloodLoss") and /Defs/HediffDef[defName="BloodLoss"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSMultiVitamins"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BloodLoss</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSPerpetuity"]</xpath>
+    <value>
+      <description>An extremely advanced age-correction treatment that shifts biological age toward 27. Requires ultra clinical technology. Actual rejuvenation also removes frailty; other diseases are not treated separately.\n\nWhen the dose actually reduces biological age, it also clears frailty.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSPerpetuity"][not(descriptionHyperlinks/HediffDef="Frail") and /Defs/HediffDef[defName="Frail"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSPerpetuity"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Frail</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimBurnEaze"]/descriptionHyperlinks</xpath>
+    <value/>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimBurnEaze"][not(descriptionHyperlinks/HediffDef="Burn") and /Defs/HediffDef[defName="Burn"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimBurnEaze"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Burn</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimCodamol"]</xpath>
+    <value>
+      <description>Opioid analgesia stronger than ibuprofen, with drowsiness, tolerance and addiction risks. Only the strongest analgesic acts.\n\nUse for pain from injuries or illness.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimSnooze"]</xpath>
+    <value>
+      <description>RimSnooze is a mild to medium sedative that has a calming effect, it is designed to help with sleep disorders. Effects last about half a day.\n\nUse as a short-acting sleep aid. Smelling salts can reduce lingering drowsiness.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimSnooze"][not(descriptionHyperlinks/ThingDef="MSSmellSalts") and /Defs/ThingDef[defName="MSSmellSalts"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimSnooze"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSSmellSalts</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimedicrem"]</xpath>
+    <value>
+      <description>While active for one day, wounds tended by a doctor receive one day of reduced infection risk. Only those wounds are protected; new wounds and existing infections are unaffected. Cleanliness and tending quality still matter.\n\nApply before a doctor tends the wound to reduce the risk of wound infection.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimedicrem"][not(descriptionHyperlinks/HediffDef="WoundInfection") and /Defs/HediffDef[defName="WoundInfection"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimedicrem"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>WoundInfection</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"]</xpath>
+    <value>
+      <description>An antibiotic for active bacterial infections. One dose lasts two days. The full course takes 18 days for tuberculosis and 14 for Hansen–Kampff disease. Tablets and infusions share the same treatment effect.\n\nFor plague, give a dose early and renew it while the patient is still ill. It lowers severity and the risk of complications while the patient develops immunity.\n\nTreats the following conditions:\n- wound infection\n- plague in humans and animals\n- sepsis\n- pneumonia\n- strep throat\n- otitis\n- dysentery\n- cholera\n- lung rot\n- blood rot (Royalty)\n- scaria infection\n- active and latent tuberculosis\n- hansen-Kampff disease</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="WoundInfection") and /Defs/HediffDef[defName="WoundInfection"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>WoundInfection</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Plague") and /Defs/HediffDef[defName="Plague"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Plague</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Animal_Plague") and /Defs/HediffDef[defName="Animal_Plague"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Animal_Plague</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Sepsis") and /Defs/HediffDef[defName="Sepsis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Sepsis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Pneumonia") and /Defs/HediffDef[defName="Pneumonia"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Pneumonia</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="StrepThroat") and /Defs/HediffDef[defName="StrepThroat"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>StrepThroat</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Earache") and /Defs/HediffDef[defName="Earache"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Earache</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Dysentery") and /Defs/HediffDef[defName="Dysentery"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Dysentery</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Cholera") and /Defs/HediffDef[defName="Cholera"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Cholera</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="LungRot") and /Defs/HediffDef[defName="LungRot"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>LungRot</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="BloodRot") and /Defs/HediffDef[defName="BloodRot"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BloodRot</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="ScariaInfection") and /Defs/HediffDef[defName="ScariaInfection"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>ScariaInfection</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="Tuberculosis") and /Defs/HediffDef[defName="Tuberculosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Tuberculosis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="EncapsulatedTuberculosis") and /Defs/HediffDef[defName="EncapsulatedTuberculosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>EncapsulatedTuberculosis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"][not(descriptionHyperlinks/HediffDef="HansenKampffDisease") and /Defs/HediffDef[defName="HansenKampffDisease"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimoxicillin"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>HansenKampffDisease</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimtarol"]</xpath>
+    <value>
+      <description>An antiparasitic medicine. One dose lasts three days. A full course takes four days of active treatment. Progress gradually falls during interruptions. The drug also slightly relieves pain from muscle parasites.\n\nTreats the following conditions:\n- gut worms\n- muscle parasites\n- brain worm\n- heart worm\n- lung worms</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimtarol"][not(descriptionHyperlinks/HediffDef="GutWorms") and /Defs/HediffDef[defName="GutWorms"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimtarol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>GutWorms</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimtarol"][not(descriptionHyperlinks/HediffDef="MuscleParasites") and /Defs/HediffDef[defName="MuscleParasites"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimtarol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>MuscleParasites</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimtarol"][not(descriptionHyperlinks/HediffDef="BrainWorm") and /Defs/HediffDef[defName="BrainWorm"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimtarol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BrainWorm</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimtarol"][not(descriptionHyperlinks/HediffDef="HeartWorm") and /Defs/HediffDef[defName="HeartWorm"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimtarol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>HeartWorm</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimtarol"][not(descriptionHyperlinks/HediffDef="LungWorms") and /Defs/HediffDef[defName="LungWorms"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimtarol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>LungWorms</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSRimzac"]</xpath>
+    <value>
+      <description>One dose lasts four days. Progress during treatment depends on the diagnosis. Persistent distress recedes over about twelve days per stage, crisis states take about twelve days, and PTSD requires twenty active treatment days.\n\nTreats the following conditions:\n- persistent distress\n- psychiatric crisis warning\n- acute psychiatric crisis\n- posttraumatic stress disorder</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimzac"][not(descriptionHyperlinks/HediffDef="Unease") and /Defs/HediffDef[defName="Unease"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimzac"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Unease</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimzac"][not(descriptionHyperlinks/HediffDef="SuicidePreparation") and /Defs/HediffDef[defName="SuicidePreparation"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimzac"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SuicidePreparation</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimzac"][not(descriptionHyperlinks/HediffDef="SuicideAttempt") and /Defs/HediffDef[defName="SuicideAttempt"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimzac"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SuicideAttempt</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimzac"][not(descriptionHyperlinks/HediffDef="PTSD") and /Defs/HediffDef[defName="PTSD"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimzac"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>PTSD</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSRimzac"][not(descriptionHyperlinks/HediffDef="Stupor") and /Defs/HediffDef[defName="Stupor"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSRimzac"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Stupor</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"]</xpath>
+    <value>
+      <description>An advanced mechanite injection that treats all chemical addictions present when the course begins. The course takes three days for the first addiction and two extra days for each additional addiction.\n\nTreats the following conditions:\n- tranquiazepin addiction\n- alcohol addiction\n- ambrosia addiction\n- go-juice addiction\n- luciferium need\n- psychite addiction\n- smokeleaf dependence\n- wake-up addiction\n- methadone addiction\n- synchronisity addiction\n- Nicotine dependence\n- caffeine addiction\n- mental dependency\n- opium dependency</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="TranquiazepinAddiction") and /Defs/HediffDef[defName="TranquiazepinAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>TranquiazepinAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="AlcoholAddiction") and /Defs/HediffDef[defName="AlcoholAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>AlcoholAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="AmbrosiaAddiction") and /Defs/HediffDef[defName="AmbrosiaAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>AmbrosiaAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="GoJuiceAddiction") and /Defs/HediffDef[defName="GoJuiceAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>GoJuiceAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="LuciferiumAddiction") and /Defs/HediffDef[defName="LuciferiumAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>LuciferiumAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="PsychiteAddiction") and /Defs/HediffDef[defName="PsychiteAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>PsychiteAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="SmokeleafAddiction") and /Defs/HediffDef[defName="SmokeleafAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SmokeleafAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="WakeUpAddiction") and /Defs/HediffDef[defName="WakeUpAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>WakeUpAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="MethadoneAddiction") and /Defs/HediffDef[defName="MethadoneAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>MethadoneAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="SynchronisityAddiction") and /Defs/HediffDef[defName="SynchronisityAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SynchronisityAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="NicotineAddiction") and /Defs/HediffDef[defName="NicotineAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>NicotineAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="CaffeineAddiction") and /Defs/HediffDef[defName="CaffeineAddiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>CaffeineAddiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="MSMental_Addiction") and /Defs/HediffDef[defName="MSMental_Addiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>MSMental_Addiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"][not(descriptionHyperlinks/HediffDef="MSOpium_Addiction") and /Defs/HediffDef[defName="MSOpium_Addiction"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSScrubnites"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>MSOpium_Addiction</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSSmellSalts"]</xpath>
+    <value>
+      <description>Give once to reduce lingering drowsiness caused by a sleeping tablet or Tranquiazepin.\n\nRelieves symptoms of the following conditions:\n- drowsiness from a sleeping tablet\n- drowsiness from Tranquiazepin</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSSmellSalts"][not(descriptionHyperlinks/HediffDef="MSRimSnooze_High") and /Defs/HediffDef[defName="MSRimSnooze_High"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSSmellSalts"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>MSRimSnooze_High</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSSmellSalts"][not(descriptionHyperlinks/HediffDef="TranquiazepinHigh") and /Defs/HediffDef[defName="TranquiazepinHigh"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSSmellSalts"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>TranquiazepinHigh</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSSmellSalts"][not(descriptionHyperlinks/ThingDef="MSRimSnooze") and /Defs/ThingDef[defName="MSRimSnooze"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSSmellSalts"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSRimSnooze</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSSmellSalts"][not(descriptionHyperlinks/ThingDef="Tranquiazepin") and /Defs/ThingDef[defName="Tranquiazepin"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSSmellSalts"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>Tranquiazepin</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSStent"]</xpath>
+    <value>
+      <description>An arterial stent used in the existing surgery for arterial narrowing.\n\nUse in the operations to install an arterial or cerebral stent.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSStent"][not(descriptionHyperlinks/HediffDef="HeartArteryBlockage") and /Defs/HediffDef[defName="HeartArteryBlockage"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSStent"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>HeartArteryBlockage</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSStent"][not(descriptionHyperlinks/HediffDef="CerebralArteryStenosis") and /Defs/HediffDef[defName="CerebralArteryStenosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSStent"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>CerebralArteryStenosis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSStent"][not(descriptionHyperlinks/RecipeDef="MSArterialStent") and /Defs/RecipeDef[defName="MSArterialStent"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSStent"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>MSArterialStent</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSStent"][not(descriptionHyperlinks/RecipeDef="MSCerebralStentDO") and /Defs/RecipeDef[defName="MSCerebralStentDO"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSStent"]/descriptionHyperlinks</xpath>
+      <value>
+        <RecipeDef>MSCerebralStentDO</RecipeDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSVinacol"]</xpath>
+    <value>
+      <description>A dose lasts four days. A full course takes six days for a benign growth, ten for carcinoma and fourteen for blood cancer. Treatment causes fatigue and increases the need for food.\n\nTreats the following conditions:\n- benign growth\n- carcinoma\n- blood cancer</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSVinacol"][not(descriptionHyperlinks/HediffDef="BenignGrowth") and /Defs/HediffDef[defName="BenignGrowth"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSVinacol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BenignGrowth</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSVinacol"][not(descriptionHyperlinks/HediffDef="Carcinoma") and /Defs/HediffDef[defName="Carcinoma"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSVinacol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Carcinoma</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSVinacol"][not(descriptionHyperlinks/HediffDef="BloodCancer") and /Defs/HediffDef[defName="BloodCancer"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MSVinacol"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>BloodCancer</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MechSerumHealer"]</xpath>
+    <value>
+      <description>A one-use super-dose of mechanites tuned to heal health conditions. The mechanites will target and heal the single worst health condition affecting someone at any given time. Works even on health conditions that would otherwise be incurable. The mechanites can even transmute themselves into organic matter, forming new limbs or organs as needed.\n\nUse on a patient with a serious injury or condition. The serum selects one eligible problem itself, with priority given to severe conditions.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MechSerumHealer"][not(descriptionHyperlinks/HediffDef="Parkinsons") and /Defs/HediffDef[defName="Parkinsons"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MechSerumHealer"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Parkinsons</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MechSerumHealer"][not(descriptionHyperlinks/HediffDef="MultipleSclerosis") and /Defs/HediffDef[defName="MultipleSclerosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MechSerumHealer"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>MultipleSclerosis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MechSerumHealer"][not(descriptionHyperlinks/HediffDef="ResurrectionPsychosis") and /Defs/HediffDef[defName="ResurrectionPsychosis"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MechSerumHealer"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>ResurrectionPsychosis</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MechSerumHealer"][not(descriptionHyperlinks/HediffDef="ChemicalDamageSevere") and /Defs/HediffDef[defName="ChemicalDamageSevere"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MechSerumHealer"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>ChemicalDamageSevere</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MechSerumHealer"][not(descriptionHyperlinks/HediffDef="ChemicalDamageModerate") and /Defs/HediffDef[defName="ChemicalDamageModerate"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MechSerumHealer"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>ChemicalDamageModerate</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MechSerumResurrector"]</xpath>
+    <value>
+      <description>A one-use super-dose of mechanites tuned to resurrect the dead. Administered to a corpse, mechanites repair broken-down tissues and kickstart the body back to life. Unfortunately, the resurrected sometimes come back with brain damage, blindness, or progressive psychosis. Outcomes are better when the mechanites are administered to a fresher body. If a body is preserved, it can even be resurrected long after death.\n\nThe resurrected also experience limited retrograde amnesia, forgetting some recent memories and social interactions.\n\nUse on a corpse to restore life. The condition of the corpse affects the risk of lasting complications.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MedicalDrink"]</xpath>
+    <value>
+      <description>Provides weak antibacterial support for one day during an existing wound infection.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MedicalDrink"][not(descriptionHyperlinks/HediffDef="WoundInfection") and /Defs/HediffDef[defName="WoundInfection"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MedicalDrink"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>WoundInfection</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Penoxycyline"]</xpath>
+    <value>
+      <description>A drug for preventing infections before they take hold. Blocks malaria, sleeping sickness, plague. Must be taken every five days to remain effective.\n\nThis drug only prevents new infections. It does not cure existing infections - even those that are not yet discovered.\n\nTake it before infection to maintain protection.\n\nProtects against the following conditions:\n- malaria (P. rimparum)\n- sleeping sickness\n- plague in humans and animals</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Penoxycyline"][not(descriptionHyperlinks/HediffDef="Malaria") and /Defs/HediffDef[defName="Malaria"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Penoxycyline"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Malaria</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Penoxycyline"][not(descriptionHyperlinks/HediffDef="SleepingSickness") and /Defs/HediffDef[defName="SleepingSickness"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Penoxycyline"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>SleepingSickness</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Penoxycyline"][not(descriptionHyperlinks/HediffDef="Plague") and /Defs/HediffDef[defName="Plague"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Penoxycyline"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Plague</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Penoxycyline"][not(descriptionHyperlinks/HediffDef="Animal_Plague") and /Defs/HediffDef[defName="Animal_Plague"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Penoxycyline"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Animal_Plague</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Tranquiazepin"]</xpath>
+    <value>
+      <description>Short emergency calming with drowsiness. The reduction in mental-break threshold is limited; calming medicines do not add their threshold reductions. Does not cure the underlying disorder.\n\nUse for temporary calming during severe agitation. Smelling salts can reduce lingering drowsiness.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Tranquiazepin"][not(descriptionHyperlinks/ThingDef="MSSmellSalts") and /Defs/ThingDef[defName="MSSmellSalts"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Tranquiazepin"]/descriptionHyperlinks</xpath>
+      <value>
+        <ThingDef>MSSmellSalts</ThingDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Tritoxylon"]</xpath>
+    <value>
+      <description>Modest immune-response support only during an active bacterial, viral or protozoan infection. Increases food and rest needs. No prevention, no tumour or chronic-disease cure.\n\nSupports immunity during an active infection while the patient is still developing immunity.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="VG_Ibuprofen"]</xpath>
+    <value>
+      <description>Basic analgesia with mild drowsiness. Does not stack pain suppression with stronger drugs.\n\nUse for pain from injuries or illness.</description>
+      <descriptionHyperlinks Merge="true"/>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="VG_Ibuprofen"][not(descriptionHyperlinks/HediffDef="Migraine") and /Defs/HediffDef[defName="Migraine"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="VG_Ibuprofen"]/descriptionHyperlinks</xpath>
+      <value>
+        <HediffDef>Migraine</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Vaccine_AcuteBacterial"]/descriptionHyperlinks[not(HediffDef="Dysentery") and /Defs/HediffDef[defName="Dysentery"]]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[defName="Vaccine_AcuteBacterial"]/descriptionHyperlinks/HediffDef[.="LungRot"]</xpath>
+      <order>Prepend</order>
+      <value>
+        <HediffDef>Dysentery</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Vaccine_AcuteBacterial"]/descriptionHyperlinks[not(HediffDef="Cholera") and /Defs/HediffDef[defName="Cholera"]]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[defName="Vaccine_AcuteBacterial"]/descriptionHyperlinks/HediffDef[.="LungRot"]</xpath>
+      <order>Prepend</order>
+      <value>
+        <HediffDef>Cholera</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Vaccine_AcuteBacterial"]/descriptionHyperlinks[not(HediffDef="BloodRot") and /Defs/HediffDef[defName="BloodRot"]]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[defName="Vaccine_AcuteBacterial"]/descriptionHyperlinks/HediffDef[.="ScariaInfection"]</xpath>
+      <order>Prepend</order>
+      <value>
+        <HediffDef>BloodRot</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Vaccine_Universal"]/descriptionHyperlinks[not(HediffDef="Dysentery") and /Defs/HediffDef[defName="Dysentery"]]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[defName="Vaccine_Universal"]/descriptionHyperlinks/HediffDef[.="LungRot"]</xpath>
+      <order>Prepend</order>
+      <value>
+        <HediffDef>Dysentery</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Vaccine_Universal"]/descriptionHyperlinks[not(HediffDef="Cholera") and /Defs/HediffDef[defName="Cholera"]]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[defName="Vaccine_Universal"]/descriptionHyperlinks/HediffDef[.="LungRot"]</xpath>
+      <order>Prepend</order>
+      <value>
+        <HediffDef>Cholera</HediffDef>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Vaccine_Universal"]/descriptionHyperlinks[not(HediffDef="BloodRot") and /Defs/HediffDef[defName="BloodRot"]]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThingDef[defName="Vaccine_Universal"]/descriptionHyperlinks/HediffDef[.="ScariaInfection"]</xpath>
+      <order>Prepend</order>
+      <value>
+        <HediffDef>BloodRot</HediffDef>
+      </value>
+    </match>
+  </Operation>
+</Patch>

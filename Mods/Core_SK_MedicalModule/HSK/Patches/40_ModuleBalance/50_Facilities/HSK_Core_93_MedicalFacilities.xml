@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationInsert">
+    <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_MFacilities"]/defNames/li[text()="industrial_surg_lamp"]</xpath>
+    <order>Prepend</order>
+    <value>
+      <li>MS_DStand</li>
+      <li>IV_Blood</li>
+      <li>IV_Multi_Electric</li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="HospitalBed"]/statBases</xpath>
+    <value>
+      <Comfort>0.75</Comfort>
+    </value>
+  </Operation>
+</Patch>

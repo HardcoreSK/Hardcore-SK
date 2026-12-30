@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Filth_CommonColdGerms"]</xpath>
+    <value>
+      <label>common cold germs</label>
+      <graphicData>
+        <texPath>Things/Filth/Grainy</texPath>
+        <color>(91,75,65,000)</color>
+      </graphicData>
+      <filth>
+        <disappearsInDays>0.25</disappearsInDays>
+        <cleaningWorkToReduceThickness>5</cleaningWorkToReduceThickness>
+        <canFilthAttach>true</canFilthAttach>
+      </filth>
+      <statBases>
+        <Beauty>0</Beauty>
+        <Cleanliness>-1</Cleanliness>
+      </statBases>
+      <thingClass>CommunicableDiseases.Filth_Germ</thingClass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers/li[@Class="CommunicableDiseases.HediffGiver_CommunicateDiseaseDirect" and diseaseDef="CommonCold"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers/li[@Class="CommunicableDiseases.HediffGiver_CommunicateDiseaseDirect" and diseaseDef="CommonCold"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers</xpath>
+    <value>
+      <li Class="CommunicableDiseases.HediffGiver_CommunicateDiseaseDirect">
+        <diseaseDef>CommonCold</diseaseDef>
+        <diseaseFilth>Filth_CommonColdGerms</diseaseFilth>
+        <germDropRate>100</germDropRate>
+        <humanlikeDisease>true</humanlikeDisease>
+        <animalDisease>false</animalDisease>
+        <hediff>CommonCold</hediff>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers</xpath>
+    <value>
+      <li Class="CommunicableDiseases.HediffGiver_CommunicateDiseaseDirect">
+        <diseaseDef>HansenKampffDisease</diseaseDef>
+        <diseaseFilth>Filth_HansenKampffDiseaseGerms</diseaseFilth>
+        <germDropRate>40</germDropRate>
+        <humanlikeDisease>true</humanlikeDisease>
+        <animalDisease>false</animalDisease>
+        <hediff>HansenKampffDisease</hediff>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="HansenKampffDisease"]</xpath>
+    <value>
+      <isInfection>true</isInfection>
+      <possiblePathways Merge="true">
+        <SK_ContagiousGerms>Patient recently had contact with infectious germs</SK_ContagiousGerms>
+      </possiblePathways>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffGiverSetDef[defName="Human"]/hediffGivers</xpath>
+    <value>
+      <li Class="CommunicableDiseases.HediffGiver_CommunicateDiseaseDirect">
+        <diseaseDef>Tuberculosis</diseaseDef>
+        <diseaseFilth>Filth_TuberculosisGerms</diseaseFilth>
+        <germDropRate>100</germDropRate>
+        <humanlikeDisease>true</humanlikeDisease>
+        <animalDisease>false</animalDisease>
+        <hediff>Tuberculosis</hediff>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="Tuberculosis"]</xpath>
+    <value>
+      <isInfection>true</isInfection>
+      <possiblePathways Merge="true">
+        <SK_ContagiousGerms>Patient recently had contact with infectious germs</SK_ContagiousGerms>
+      </possiblePathways>
+    </value>
+  </Operation>
+</Patch>

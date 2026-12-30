@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>Bloodstem</defName>
+    <label>bloodstem Leaf</label>
+    <description>An exotic red leaf with coagulating properties.</description>
+	<tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>Things/Item/Resource/IV_Bloodstem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.026</Mass>
+      <Flammability>1.0</Flammability>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>PlantMatter</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>20</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+  
+</Defs>

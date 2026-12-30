@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- BrainWiring is available only with Royalty. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Joywire"]</xpath>
+    <value>
+      <description>A brain implant that improves the user's mood and makes it harder to concentrate. Crafting requires neural chips. Installation requires implantation VI.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Joywire"]/recipeMaker</xpath>
+    <value>
+      <researchPrerequisite>BrainWiring</researchPrerequisite>
+    </value>
+  </Operation>
+</Patch>

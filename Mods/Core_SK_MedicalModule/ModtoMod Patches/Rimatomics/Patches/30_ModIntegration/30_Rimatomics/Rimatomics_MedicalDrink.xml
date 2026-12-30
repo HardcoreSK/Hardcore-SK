@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PotassiumIodide"]/costList/HealrootTincture</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="PotassiumIodide"]/costList/HealrootTincture</xpath>
+          <value>
+            <MedicalDrink>3</MedicalDrink>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeTincture"]</xpath>
+    <value>
+      <products>
+        <MedicalDrink>1</MedicalDrink>
+      </products>
+      <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+      <jobString>Preparing pharmaceuticals.</jobString>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <skillRequirements Inherit="False">
+        <Medicine>3</Medicine>
+      </skillRequirements>
+      <label>make antibiotic from mushrooms</label>
+      <description>Produce 1 unit(s). Ingredients include all required formulation and packaging. Single and batch variants use the same ingredients per dose where both are available.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeTinctureHealroot"]</xpath>
+    <value>
+      <products>
+        <MedicalDrink>1</MedicalDrink>
+      </products>
+      <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+      <jobString>Preparing pharmaceuticals.</jobString>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <skillRequirements Inherit="False">
+        <Medicine>3</Medicine>
+      </skillRequirements>
+      <label>make antibiotic from medicinal plants</label>
+      <description>Use healroot or aloe to make one dose of antibiotic.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon"]</xpath>
+    <value>
+      <label>make activated charcoal x5</label>
+      <description>Make five activated charcoal tablets from charcoal or coal.</description>
+      <jobString>Making activated charcoal tablets.</jobString>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon"]/products</xpath>
+    <value>
+      <ActivatedCarbon>5</ActivatedCarbon>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="VG_BulkIbuprofen"]</xpath>
+    <value>
+      <allowMixingIngredients>true</allowMixingIngredients>
+      <effectWorking>Cook</effectWorking>
+      <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Neutroamine</li>
+            </thingDefs>
+          </filter>
+          <count>5</count>
+        </li>
+      </ingredients>
+      <jobString>Preparing pharmaceuticals.</jobString>
+      <products Inherit="False">
+        <VG_Ibuprofen>5</VG_Ibuprofen>
+      </products>
+      <researchPrerequisite>Drugs_C2</researchPrerequisite>
+      <skillRequirements Inherit="False">
+        <Medicine>8</Medicine>
+      </skillRequirements>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <label>make Painstopper x5</label>
+      <description>Produce 5 unit(s). Ingredients include all required formulation and packaging. Single and batch variants use the same ingredients per dose where both are available.</description>
+      <workAmount>800</workAmount>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeTinctureBulk"]</xpath>
+    <value>
+      <ingredientValueGetterClass>IngredientValueGetter_Volume</ingredientValueGetterClass>
+      <jobString>Preparing pharmaceuticals.</jobString>
+      <products Inherit="False">
+        <MedicalDrink>5</MedicalDrink>
+      </products>
+      <soundWorking>Recipe_CookMeal</soundWorking>
+      <workAmount>1600</workAmount>
+      <skillRequirements Inherit="False">
+        <Medicine>3</Medicine>
+      </skillRequirements>
+      <label>make antibiotic from mushrooms x5</label>
+      <description>Produce 5 unit(s). Ingredients include all required formulation and packaging. Single and batch variants use the same ingredients per dose where both are available.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="BrewMedicalDrink"]</xpath>
+    <value>
+      <label>make antibiotic by fermentation</label>
+      <description>Ferment healroot or aloe with hops or yeast.</description>
+      <jobString>Preparing an antibiotic.</jobString>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeNaturalNeutroamine"]/ingredients/li/filter/thingDefs/li[text()="Hypericum"] | Defs/RecipeDef[defName="MakeNaturalNeutroamine"]/fixedIngredientFilter/thingDefs/li[text()="Hypericum"]</xpath>
+    <value>
+      <li>Salt</li>
+    </value>
+  </Operation>
+</Patch>

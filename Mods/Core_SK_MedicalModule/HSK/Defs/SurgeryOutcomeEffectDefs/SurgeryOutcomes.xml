@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SurgeryOutcomeEffectDef ParentName="SurgeryOutcomeBase">
+    <defName>MedicalProcedureFailure</defName>
+    <outcomes Inherit="False">
+      <li Class="SurgeryOutcomeSuccess"/>
+      <li Class="SurgeryOutcome_Failure">
+        <failure>true</failure>
+        <chance>1</chance>
+        <totalDamage>0</totalDamage>
+        <applyEffectsToPart>true</applyEffectsToPart>
+        <letterLabel>Procedure failed ({PATIENT_labelShort})</letterLabel>
+        <letterText>{PATIENT_labelShort} - {RECIPE_label}. The supplies were used up. The wound still needs treatment.</letterText>
+      </li>
+    </outcomes>
+  </SurgeryOutcomeEffectDef>
+  <SurgeryOutcomeEffectDef ParentName="SurgeryOutcomeBase">
+    <defName>MedicalLocalFailure</defName>
+    <outcomes Inherit="False">
+      <li Class="SurgeryOutcomeSuccess"/>
+      <li Class="SK.Medical.Surgery.LocalNecrosisFailure">
+        <failure>true</failure>
+        <chance>1</chance>
+        <totalDamage>0</totalDamage>
+        <applyEffectsToPart>true</applyEffectsToPart>
+        <letterLabel>Procedure failed ({PATIENT_labelShort})</letterLabel>
+        <letterText>{PATIENT_labelShort} - {RECIPE_label}. Only the treated body part was at risk.</letterText>
+      </li>
+    </outcomes>
+  </SurgeryOutcomeEffectDef>
+  <SurgeryOutcomeEffectDef ParentName="SurgeryOutcomeBase">
+    <defName>MedicalRoutineFailure</defName>
+    <outcomes Inherit="False">
+      <li Class="SurgeryOutcomeSuccess"/>
+      <li Class="SurgeryOutcome_Failure">
+        <failure>true</failure>
+        <chance>1</chance>
+        <totalDamage>12</totalDamage>
+        <applyEffectsToPart>true</applyEffectsToPart>
+        <letterLabel>Procedure failed ({PATIENT_labelShort})</letterLabel>
+        <letterText>{PATIENT_labelShort} - {RECIPE_label}. The patient may have sustained an injury.</letterText>
+      </li>
+    </outcomes>
+  </SurgeryOutcomeEffectDef>
+</Defs>

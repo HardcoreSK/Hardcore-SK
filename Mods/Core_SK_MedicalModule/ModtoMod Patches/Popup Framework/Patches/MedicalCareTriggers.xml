@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/MainButtonDef[defName="Work"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalStaff</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MSRimoxicillin"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalCourses</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ResearchProjectDef[defName="Vaccination"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalVaccination</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="Vaccine_CommonViral" or
+                      defName="Vaccine_SevereViral" or
+                      defName="Vaccine_AcuteBacterial" or
+                      defName="Vaccine_ChronicBacterial" or
+                      defName="Vaccine_Protozoal" or
+                      defName="Vaccine_Universal"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalVaccination</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="HemogenPack"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalTransfusion</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ResearchProjectDef[defName="AddictionTreatment"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalAddictions</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"]</xpath>
+    <value>
+      <li Class="PopupFramework.ShowPopupExtension">
+        <popupDef>MedicalAddictions</popupDef>
+        <tickDelay>0</tickDelay>
+      </li>
+    </value>
+  </Operation>
+</Patch>

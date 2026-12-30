@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Inject_MSImmunisation"]/ingredients/li/filter/thingDefs/li[text()="MSWipes"]</xpath>
+    <value>
+      <li>MedicineIndustrial</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Inject_MSImmunisation"]/fixedIngredientFilter/thingDefs/li[text()="MSWipes"]</xpath>
+    <value>
+      <li>MedicineIndustrial</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Inject_MSCerebrax"]/ingredients/li/filter/thingDefs/li[text()="MSWipes"]</xpath>
+    <value>
+      <li>MedicineIndustrial</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Inject_MSCerebrax"]/fixedIngredientFilter/thingDefs/li[text()="MSWipes"]</xpath>
+    <value>
+      <li>MedicineIndustrial</li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="Inject_MSImmunisation" or defName="Inject_MSCerebrax"]</xpath>
+    <value>
+      <surgeryOutcomeEffect IsNull="True" Inherit="False"/>
+      <surgerySuccessChanceFactor>1</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+    </value>
+  </Operation>
+</Patch>

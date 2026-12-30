@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+
+	<ThingDef ParentName="MakeableDrugPillBase">
+		<defName>Painkillers</defName>
+		<label>painkillers</label>
+		<description>Reduces pain by 70% once ingested.</description>
+		<graphicData>
+		  <texPath>Things/Item/Drugs/Painkillers</texPath>
+		  <graphicClass>Graphic_StackCount</graphicClass>
+		</graphicData>
+		<socialPropernessMatters>false</socialPropernessMatters>
+		<rotatable>false</rotatable>
+		<statBases>
+		  <WorkToMake>500</WorkToMake>
+		  <MarketValue>16</MarketValue>
+		  <Mass>0.005</Mass>
+		</statBases>
+		<techLevel>Industrial</techLevel>
+		<ingestible>
+		  <drugCategory>Medical</drugCategory>
+		  <outcomeDoers>
+			<li Class="IngestionOutcomeDoer_GiveHediff">
+			  <hediffDef>IV_Drug_Painkiller_Hediff</hediffDef>
+			  <severity>1.0</severity>
+			</li>
+		  </outcomeDoers>
+		</ingestible>
+		<recipeMaker>
+			<researchPrerequisite>PenoxycylineProduction</researchPrerequisite>
+		  <recipeUsers>
+			<li>DrugLab</li>
+		  </recipeUsers>
+		</recipeMaker>
+		<costList>
+		  <Neutroamine>2</Neutroamine>
+		</costList>
+		<comps>
+		  <li Class="CompProperties_Drug">
+			<listOrder>1000</listOrder>
+		  </li>
+		</comps>
+	</ThingDef>
+  
+    <ThingDef ParentName="MakeableDrugPillBase">
+		<defName>Antibiotics</defName>
+		<label>antibiotics</label>
+		<description>Increases blood filtration by 25%, speeding up recovery from an infection / increasing the rate at which a pawn becomes immune to an illness.</description>
+		<graphicData>
+		  <texPath>Things/Item/Drugs/Antibiotics</texPath>
+		  <graphicClass>Graphic_StackCount</graphicClass>
+		</graphicData>
+		<socialPropernessMatters>false</socialPropernessMatters>
+		<rotatable>false</rotatable>
+		<statBases>
+		  <WorkToMake>500</WorkToMake>
+		  <MarketValue>16</MarketValue>
+		  <Mass>0.005</Mass>
+		</statBases>
+		<techLevel>Industrial</techLevel>
+		<ingestible>
+		  <drugCategory>Medical</drugCategory>
+		  <outcomeDoers>
+			<li Class="IngestionOutcomeDoer_GiveHediff">
+			  <hediffDef>IV_Drug_Antibiotics_Hediff</hediffDef>
+			  <severity>1.0</severity>
+			</li>
+		  </outcomeDoers>
+		</ingestible>
+		<recipeMaker>
+			<researchPrerequisite>PenoxycylineProduction</researchPrerequisite>
+		  <recipeUsers>
+			<li>DrugLab</li>
+		  </recipeUsers>
+		</recipeMaker>
+		<costList>
+		  <Neutroamine>2</Neutroamine>
+		  <MedicineHerbal>1</MedicineHerbal>
+		</costList>
+		<comps>
+		  <li Class="CompProperties_Drug">
+			<listOrder>1000</listOrder>
+		  </li>
+		</comps>
+	</ThingDef>
+	
+</Defs>

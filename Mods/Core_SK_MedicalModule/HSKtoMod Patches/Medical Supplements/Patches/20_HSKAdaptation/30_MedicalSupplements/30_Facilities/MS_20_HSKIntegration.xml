@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_CookingStuff"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_CookingStuff"]</xpath>
+      <value>
+        <defNames Merge="true">
+          <li>MSStimLab</li>
+        </defNames>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Medicine"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Medicine"]</xpath>
+      <value>
+        <defNames Merge="true">
+          <li>MSDrugMixer</li>
+        </defNames>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_FoodContainers"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_FoodContainers"]</xpath>
+      <value>
+        <defNames Merge="true">
+          <li>DrugCabinet</li>
+        </defNames>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DrugCabinetFridge"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_FoodContainers"]</xpath>
+      <value>
+        <defNames Merge="true">
+          <li>DrugCabinetFridge</li>
+        </defNames>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DrugCabinet"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="DrugCabinet"]</xpath>
+      <value>
+        <researchPrerequisites Inherit="false">
+          <li>Storage_C1</li>
+        </researchPrerequisites>
+        <costList>
+          <Glass>15</Glass>
+          <ComponentIndustrial>2</ComponentIndustrial>
+        </costList>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DrugCabinetFridge"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="DrugCabinetFridge"]</xpath>
+      <value>
+        <researchPrerequisites Inherit="false">
+          <li>Storage_C3</li>
+        </researchPrerequisites>
+        <costList>
+          <Rubber>15</Rubber>
+          <Plastic>10</Plastic>
+          <ComponentIndustrial>5</ComponentIndustrial>
+          <ElectronicComponents>3</ElectronicComponents>
+        </costList>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Battery"]</xpath>
+    <value>
+      <costList>
+        <MSSulphuricAcid>15</MSSulphuricAcid>
+        <ComponentIndustrial>5</ComponentIndustrial>
+        <ElectronicComponents>3</ElectronicComponents>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="Hygiene_31"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="MS_DStand"]</xpath>
+      <value>
+        <researchPrerequisites Inherit="false">
+          <li>Hygiene_31</li>
+        </researchPrerequisites>
+      </value>
+    </match>
+    <nomatch Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="MS_DStand"]</xpath>
+      <value>
+        <researchPrerequisites Inherit="false">
+          <li>MedicineProduction</li>
+        </researchPrerequisites>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

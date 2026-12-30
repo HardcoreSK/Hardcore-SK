@@ -1,0 +1,308 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="BasicBedBase"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[@Name="BasicBedBase"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <match Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[@Name="BasicBedBase"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+        <value>
+          <linkableFacilities Merge="true">
+            <li>MS_DStand</li>
+          </linkableFacilities>
+        </value>
+      </match>
+      <nomatch Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[@Name="BasicBedBase"]</xpath>
+        <value>
+          <comps Merge="true">
+            <li Class="CompProperties_AffectedByFacilities">
+              <linkableFacilities>
+                <li>MS_DStand</li>
+              </linkableFacilities>
+            </li>
+          </comps>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Bed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="Bed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <value>
+        <linkableFacilities Merge="true">
+          <li>MS_DStand</li>
+        </linkableFacilities>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DoubleBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="DoubleBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <value>
+        <linkableFacilities Merge="true">
+          <li>MS_DStand</li>
+        </linkableFacilities>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RoyalBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="RoyalBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <value>
+        <linkableFacilities Merge="true">
+          <li>MS_DStand</li>
+        </linkableFacilities>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="HospitalBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="HospitalBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <value>
+        <linkableFacilities Merge="true">
+          <li>MS_DStand</li>
+        </linkableFacilities>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="SleepingSpot"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="SleepingSpot"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <value>
+        <linkableFacilities Merge="true">
+          <li>MS_DStand</li>
+        </linkableFacilities>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Bedroll"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="Bedroll"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <value>
+        <linkableFacilities Merge="true">
+          <li>MS_DStand</li>
+        </linkableFacilities>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="BedrollDouble"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="BedrollDouble"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <value>
+        <linkableFacilities Merge="true">
+          <li>MS_DStand</li>
+        </linkableFacilities>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMedicalMatEarly" or defName="MSMedicalMat" or
+                         defName="MSMedicalMatSpacer" or defName="MSMedicalMatUltra"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <value>
+      <linkableFacilities Merge="true">
+        <li>AdvancedVitalsMonitor</li>
+        <li>medieval_surg_washpan</li>
+        <li>medieval_surg_instruments</li>
+        <li>medieval_surg_lamp</li>
+        <li>industrial_surg_instruments</li>
+        <li>industrial_surg_lamp</li>
+        <li>space_surg_instruments</li>
+        <li>space_surg_lamp</li>
+      </linkableFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AnimalSleepingSpot"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AnimalSleepingSpot"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <match Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="AnimalSleepingSpot"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+        <value>
+          <linkableFacilities Merge="true">
+            <li>MS_DStand</li>
+          </linkableFacilities>
+        </value>
+      </match>
+      <nomatch Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="AnimalSleepingSpot"]</xpath>
+        <value>
+          <comps Merge="true">
+            <li Class="CompProperties_AffectedByFacilities">
+              <linkableFacilities>
+                <li>MS_DStand</li>
+              </linkableFacilities>
+            </li>
+          </comps>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AnimalSleepingBox"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AnimalSleepingBox"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <match Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="AnimalSleepingBox"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+        <value>
+          <linkableFacilities Merge="true">
+            <li>MS_DStand</li>
+          </linkableFacilities>
+        </value>
+      </match>
+      <nomatch Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="AnimalSleepingBox"]</xpath>
+        <value>
+          <comps Merge="true">
+            <li Class="CompProperties_AffectedByFacilities">
+              <linkableFacilities>
+                <li>MS_DStand</li>
+              </linkableFacilities>
+            </li>
+          </comps>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AnimalBed"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="AnimalBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <match Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="AnimalBed"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+        <value>
+          <linkableFacilities Merge="true">
+            <li>MS_DStand</li>
+          </linkableFacilities>
+        </value>
+      </match>
+      <nomatch Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="AnimalBed"]</xpath>
+        <value>
+          <comps Merge="true">
+            <li Class="CompProperties_AffectedByFacilities">
+              <linkableFacilities>
+                <li>MS_DStand</li>
+              </linkableFacilities>
+            </li>
+          </comps>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DrugLab"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="DrugLab"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+      <match Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="DrugLab"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+        <value>
+          <linkableFacilities Merge="true">
+            <li>DrugCabinet</li>
+          </linkableFacilities>
+        </value>
+      </match>
+      <nomatch Class="SK.PatchOperationReplaceExtended">
+        <xpath>Defs/ThingDef[defName="DrugLab"]</xpath>
+        <value>
+          <comps Merge="true">
+            <li Class="CompProperties_AffectedByFacilities">
+              <linkableFacilities>
+                <li>DrugCabinet</li>
+              </linkableFacilities>
+            </li>
+          </comps>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DrugCabinetFridge"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="DrugLab"]</xpath>
+      <match Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName="DrugLab"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+        <match Class="SK.PatchOperationReplaceExtended">
+          <xpath>Defs/ThingDef[defName="DrugLab"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+          <value>
+            <linkableFacilities Merge="true">
+              <li>DrugCabinetFridge</li>
+            </linkableFacilities>
+          </value>
+        </match>
+        <nomatch Class="SK.PatchOperationReplaceExtended">
+          <xpath>Defs/ThingDef[defName="DrugLab"]</xpath>
+          <value>
+            <comps Merge="true">
+              <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                  <li>DrugCabinetFridge</li>
+                </linkableFacilities>
+              </li>
+            </comps>
+          </value>
+        </nomatch>
+      </match>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMedicalMatEarly"]/statBases</xpath>
+    <value>
+      <MedicalTendQualityOffset>0.03</MedicalTendQualityOffset>
+      <ImmunityGainSpeedFactor>1.04</ImmunityGainSpeedFactor>
+      <Comfort>0.40</Comfort>
+      <SurgerySuccessChanceFactor>0.90</SurgerySuccessChanceFactor>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMedicalMat"]/statBases</xpath>
+    <value>
+      <MedicalTendQualityOffset>0.06</MedicalTendQualityOffset>
+      <ImmunityGainSpeedFactor>1.07</ImmunityGainSpeedFactor>
+      <Comfort>0.50</Comfort>
+      <SurgerySuccessChanceFactor>0.95</SurgerySuccessChanceFactor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatEarly"]/ingredients/li/filter/thingDefs[li="MedicineHerbal"]</xpath>
+    <value>
+      <categories>
+        <li>MedicinalPlants</li>
+      </categories>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatEarly"]/fixedIngredientFilter/thingDefs[li="MedicineHerbal"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeMsMedicalMatEarly"]/fixedIngredientFilter/categories</xpath>
+    <value>
+      <li>MedicinalPlants</li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMedicalMatSpacer"]/statBases</xpath>
+    <value>
+      <MedicalTendQualityOffset>0.08</MedicalTendQualityOffset>
+      <ImmunityGainSpeedFactor>1.12</ImmunityGainSpeedFactor>
+      <Comfort>0.60</Comfort>
+      <SurgerySuccessChanceFactor>1.00</SurgerySuccessChanceFactor>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSMedicalMatUltra"]/statBases</xpath>
+    <value>
+      <MedicalTendQualityOffset>0.09</MedicalTendQualityOffset>
+      <ImmunityGainSpeedFactor>1.16</ImmunityGainSpeedFactor>
+      <Comfort>0.65</Comfort>
+      <SurgerySuccessChanceFactor>1.05</SurgerySuccessChanceFactor>
+    </value>
+  </Operation>
+</Patch>

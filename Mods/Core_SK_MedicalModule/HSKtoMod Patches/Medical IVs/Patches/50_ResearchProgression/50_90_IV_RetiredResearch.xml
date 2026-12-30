@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ResearchProjectDef[defName="IV_Glitterworld_Research_Electric" or defName="BloodStemMK2" or defName="IV_Research_Normal"]</xpath>
+  </Operation>
+  <!-- Electrical IV unlocks have moved to the shared clinical branch. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ResearchProjectDef[defName="IV_Electrical_Research"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ResearchTabDef[defName="MedicalIV"]</xpath>
+  </Operation>
+</Patch>

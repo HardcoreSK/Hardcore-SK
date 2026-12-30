@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Add wild bloodstem only to biomes that already support wild healroot. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &gt; 0.03]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &gt; 0.03]</xpath>
+      <value>
+        <IV_BloodStemPlant>0.04</IV_BloodStemPlant>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &lt;= 0.03]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/BiomeDef/wildPlants[Plant_HealrootWild &lt;= 0.03]</xpath>
+      <value>
+        <IV_BloodStemPlant>0.02</IV_BloodStemPlant>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="IV_BloodStemPlant"]/graphicData</xpath>
+    <value>
+      <graphicClass>Graphic_Random</graphicClass>
+      <texPath>Things/Plants/IV_BloodstemPlant/IV_BloodstemPlantMature</texPath>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="IV_BloodStemPlant"]/plant</xpath>
+    <value>
+      <purpose>Health</purpose>
+      <immatureGraphicPath>Things/Plants/IV_BloodstemPlant/IV_BloodstemPlantImmature</immatureGraphicPath>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ProduceHemogen"]</xpath>
+    <value>
+      <workSkill>Medicine</workSkill>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Bloodstem"]/statBases</xpath>
+    <value>
+      <Bulk>0.05</Bulk>
+    </value>
+  </Operation>
+</Patch>

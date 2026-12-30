@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <!-- Tending and surgery rules for realistic bandages.
+       List RecipeDef names under allowedOperations. The settings window reads the same list. -->
+  <SK.Medical.Settings.SurgicalBandageRules>
+    <defName>MedicalBandageRules</defName>
+    <dressingsOnly>
+      <li>Bandagekit</li>
+    </dressingsOnly>
+    <surgicalBandages>
+      <li>MSASBandage</li>
+      <li>MSNanoBandage</li>
+    </surgicalBandages>
+    <!-- Optional defNames are matched only when the corresponding mod is present.
+         additionalBandages affects tending only. -->
+    <additionalBandages>
+      <li>AYYarrowBandage</li>
+    </additionalBandages>
+    <additionalTendableHediffs>
+      <li>CA_Knick_Hand</li>
+      <li>CA_Knick_Arm</li>
+      <li>CA_Knick_Foot</li>
+      <li>CA_Knick_Leg</li>
+      <li>CA_Sprain_Hand</li>
+      <li>CA_Sprain_Arm</li>
+      <li>CA_Sprain_Foot</li>
+      <li>CA_Sprain_Leg</li>
+    </additionalTendableHediffs>
+    <allowedOperations>
+      <li>ExtractTooth</li>
+      <li>ExciseNecrosisMinor</li>
+      <li>ExciseNecrosisLimb</li>
+      <li>RemoveBodyPart</li>
+      <li>InstallPegLeg</li>
+      <li>InstallHookHand</li>
+    </allowedOperations>
+  </SK.Medical.Settings.SurgicalBandageRules>
+</Defs>

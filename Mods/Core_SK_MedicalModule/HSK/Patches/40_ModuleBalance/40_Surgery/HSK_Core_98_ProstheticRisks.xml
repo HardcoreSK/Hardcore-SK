@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Eyes, jaw and ribs -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallArchotechEye" or defName="InstallBionicEye" or defName="InstallBionicTongue" or
+           defName="InstallBionicJaw" or defName="InstallMedicalRib" or defName="RemoveMedicalRib" or
+           defName="InstallDruggedRib" or defName="RemoveDruggedRib" or defName="InstallAdrenalineRib" or
+           defName="RemoveAdrenalineRib"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallArchotechEye" or defName="InstallBionicEye" or defName="InstallBionicTongue" or
+           defName="InstallBionicJaw" or defName="InstallMedicalRib" or defName="RemoveMedicalRib" or
+           defName="InstallDruggedRib" or defName="RemoveDruggedRib" or defName="InstallAdrenalineRib" or
+           defName="RemoveAdrenalineRib"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.05</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallPainkillerRib" or defName="RemovePainkillerRib" or defName="InstallHeaterRib" or
+           defName="RemoveHeaterRib" or defName="InstallCoolerRib" or defName="RemoveCoolerRib" or
+           defName="InstallCoagulatorRib" or defName="RemoveCoagulatorRib" or defName="InstallTacticalCorneaImplant" or
+           defName="RemoveTacticalCorneaImplant"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallPainkillerRib" or defName="RemovePainkillerRib" or defName="InstallHeaterRib" or
+           defName="RemoveHeaterRib" or defName="InstallCoolerRib" or defName="RemoveCoolerRib" or
+           defName="InstallCoagulatorRib" or defName="RemoveCoagulatorRib" or defName="InstallTacticalCorneaImplant" or
+           defName="RemoveTacticalCorneaImplant"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.05</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallNaturalEye" or defName="InstallNaturalJaw" or defName="InstinctOptimizingEyes"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallNaturalEye" or defName="InstallNaturalJaw" or defName="InstinctOptimizingEyes"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.05</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Limbs and soft tissue -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallArchotechArm" or defName="InstallArchotechLeg" or defName="InstallBionicArm" or
+           defName="InstallBionicLeg" or defName="InstallDeathAcidifier" or defName="InstallPowerClaw" or
+           defName="InstallCoagulator" or defName="RemoveCoagulator" or defName="InstallHealingEnhancer" or
+           defName="RemoveHealingEnhancer"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallArchotechArm" or defName="InstallArchotechLeg" or defName="InstallBionicArm" or
+           defName="InstallBionicLeg" or defName="InstallDeathAcidifier" or defName="InstallPowerClaw" or
+           defName="InstallCoagulator" or defName="RemoveCoagulator" or defName="InstallHealingEnhancer" or
+           defName="RemoveHealingEnhancer"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallToughskinGland" or defName="RemoveToughskinGland" or defName="InstallArmorskinGland" or
+           defName="RemoveArmorskinGland" or defName="InstallStoneskinGland" or defName="RemoveStoneskinGland" or
+           defName="InstallAestheticShaper" or defName="RemoveAestheticShaper" or defName="InstallLoveEnhancer" or
+           defName="RemoveLoveEnhancer"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallToughskinGland" or defName="RemoveToughskinGland" or defName="InstallArmorskinGland" or
+           defName="RemoveArmorskinGland" or defName="InstallStoneskinGland" or defName="RemoveStoneskinGland" or
+           defName="InstallAestheticShaper" or defName="RemoveAestheticShaper" or defName="InstallLoveEnhancer" or
+           defName="RemoveLoveEnhancer"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallDrillArm" or defName="InstallFieldHand" or defName="InstallHandTalon" or
+           defName="RemoveHandTalon" or defName="InstallElbowBlade" or defName="RemoveElbowBlade" or
+           defName="InstallKneeSpike" or defName="RemoveKneeSpike" or defName="InstallVenomFangs" or
+           defName="RemoveVenomFangs"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallDrillArm" or defName="InstallFieldHand" or defName="InstallHandTalon" or
+           defName="RemoveHandTalon" or defName="InstallElbowBlade" or defName="RemoveElbowBlade" or
+           defName="InstallKneeSpike" or defName="RemoveKneeSpike" or defName="InstallVenomFangs" or
+           defName="RemoveVenomFangs"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallVenomTalon" or defName="RemoveVenomTalon" or defName="InstallVacskinGland" or
+           defName="RemoveVacskinGland" or defName="InstallBionicHand" or defName="InstallBionicFoot" or
+           defName="InstallGTHand" or defName="InstallGTFoot" or defName="InstallNaturalLeg" or
+           defName="InstallNaturalArm"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallVenomTalon" or defName="RemoveVenomTalon" or defName="InstallVacskinGland" or
+           defName="RemoveVacskinGland" or defName="InstallBionicHand" or defName="InstallBionicFoot" or
+           defName="InstallGTHand" or defName="InstallGTFoot" or defName="InstallNaturalLeg" or
+           defName="InstallNaturalArm"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallNaturalFoot" or defName="InstallNaturalHand" or defName="InstinctOptimizingHands" or
+           defName="InstinctOptimizingFoot" or defName="InstallMuscleStimulatorArms" or defName="InstallMuscleStimulatorLegs" or
+           defName="RemoveMuscleStimulatorArms" or defName="RemoveMuscleStimulatorLegs" or defName="InstallHygieneEnhancer"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallNaturalFoot" or defName="InstallNaturalHand" or defName="InstinctOptimizingHands" or
+           defName="InstinctOptimizingFoot" or defName="InstallMuscleStimulatorArms" or defName="InstallMuscleStimulatorLegs" or
+           defName="RemoveMuscleStimulatorArms" or defName="RemoveMuscleStimulatorLegs" or defName="InstallHygieneEnhancer"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Neural interfaces and spine -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallBionicSpine" or defName="InstallJoywire" or defName="InstallPainstopper" or
+           defName="RemovePainstopper" or defName="InstallPsychicSensitizer" or defName="RemovePsychicSensitizer" or
+           defName="InstallPsychicHarmonizer" or defName="RemovePsychicHarmonizer" or defName="InstallPsychicReader" or
+           defName="RemovePsychicReader"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallBionicSpine" or defName="InstallJoywire" or defName="InstallPainstopper" or
+           defName="RemovePainstopper" or defName="InstallPsychicSensitizer" or defName="RemovePsychicSensitizer" or
+           defName="InstallPsychicHarmonizer" or defName="RemovePsychicHarmonizer" or defName="InstallPsychicReader" or
+           defName="RemovePsychicReader"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallNeurocalculator" or defName="RemoveNeurocalculator" or defName="InstallLearningAssistant" or
+           defName="RemoveLearningAssistant" or defName="InstallCircadianAssistant" or defName="RemoveCircadianAssistant" or
+           defName="InstallCircadianHalfCycler" or defName="RemoveCircadianHalfCycler" or defName="InstallMindscrew" or
+           defName="InstallPilotAssistant"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallNeurocalculator" or defName="RemoveNeurocalculator" or defName="InstallLearningAssistant" or
+           defName="RemoveLearningAssistant" or defName="InstallCircadianAssistant" or defName="RemoveCircadianAssistant" or
+           defName="InstallCircadianHalfCycler" or defName="RemoveCircadianHalfCycler" or defName="InstallMindscrew" or
+           defName="InstallPilotAssistant"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="RemovePilotAssistant" or defName="InstallBrainStimulator" or defName="RemoveBrainStimulator" or
+           defName="InstallAIChip" or defName="RemoveAIChip" or defName="InstallBionicNeck" or
+           defName="InstallGTSpine" or defName="InstallGTNeck" or defName="InstallConstructorCore" or
+           defName="RemoveConstructorCore"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="RemovePilotAssistant" or defName="InstallBrainStimulator" or defName="RemoveBrainStimulator" or
+           defName="InstallAIChip" or defName="RemoveAIChip" or defName="InstallBionicNeck" or
+           defName="InstallGTSpine" or defName="InstallGTNeck" or defName="InstallConstructorCore" or
+           defName="RemoveConstructorCore"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallFarmerCore" or defName="RemoveFarmerCore" or defName="InstallMinerCore" or
+           defName="RemoveMinerCore" or defName="InstallDoctorCore" or defName="RemoveDoctorCore" or
+           defName="InstallDiplomatCore" or defName="RemoveDiplomatCore" or defName="InstallAuxiliaryAI_Sharpshooter" or
+           defName="RemoveAuxiliaryAI_Sharpshooter"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallFarmerCore" or defName="RemoveFarmerCore" or defName="InstallMinerCore" or
+           defName="RemoveMinerCore" or defName="InstallDoctorCore" or defName="RemoveDoctorCore" or
+           defName="InstallDiplomatCore" or defName="RemoveDiplomatCore" or defName="InstallAuxiliaryAI_Sharpshooter" or
+           defName="RemoveAuxiliaryAI_Sharpshooter"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallAuxiliaryAI_Commando" or defName="RemoveAuxiliaryAI_Commando" or defName="InstallAuxiliaryAI_Brawler" or
+           defName="RemoveAuxiliaryAI_Brawler" or defName="InstallAIPersonaCore" or defName="RemoveAIPersonaCore" or
+           defName="OrganicOptimizing" or defName="InstallSenexium"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallAuxiliaryAI_Commando" or defName="RemoveAuxiliaryAI_Commando" or defName="InstallAuxiliaryAI_Brawler" or
+           defName="RemoveAuxiliaryAI_Brawler" or defName="InstallAIPersonaCore" or defName="RemoveAIPersonaCore" or
+           defName="OrganicOptimizing" or defName="InstallSenexium"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.1</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Heart -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallBionicHeart" or defName="InstallNaturalHeart" or defName="InstallSimpleProstheticHeart" or
+           defName="InstallGTHeart"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallBionicHeart" or defName="InstallNaturalHeart" or defName="InstallSimpleProstheticHeart" or
+           defName="InstallGTHeart"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.15</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Internal organs -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallBionicStomach" or defName="InstallNaturalLung" or defName="InstallNaturalKidney" or
+           defName="InstallNaturalLiver" or defName="InstallImmunoenhancer" or defName="RemoveImmunoenhancer" or
+           defName="InstallDetoxifierStomach" or defName="InstallReprocessorStomach" or defName="InstallNuclearStomach" or
+           defName="InstallDetoxifierLung"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallBionicStomach" or defName="InstallNaturalLung" or defName="InstallNaturalKidney" or
+           defName="InstallNaturalLiver" or defName="InstallImmunoenhancer" or defName="RemoveImmunoenhancer" or
+           defName="InstallDetoxifierStomach" or defName="InstallReprocessorStomach" or defName="InstallNuclearStomach" or
+           defName="InstallDetoxifierLung"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.9</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.05</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallDetoxifierKidney" or defName="InstallGTLung" or defName="InstallGTKidney" or
+           defName="InstallGTLiver" or defName="InstallGTStomach" or defName="InstallNaturalStomach" or
+           defName="InstallBionicLung" or defName="InstallBionicLiver" or defName="InstallBionicKidney" or
+           defName="InstallBionicBladder"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallDetoxifierKidney" or defName="InstallGTLung" or defName="InstallGTKidney" or
+           defName="InstallGTLiver" or defName="InstallGTStomach" or defName="InstallNaturalStomach" or
+           defName="InstallBionicLung" or defName="InstallBionicLiver" or defName="InstallBionicKidney" or
+           defName="InstallBionicBladder"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.9</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.05</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Peripheral parts -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallBionicEar" or defName="InstallCochlearImplant" or defName="InstallGastroAnalyzer" or
+           defName="RemoveGastroAnalyzer" or defName="InstallAestheticNose" or defName="RemoveAestheticNose" or
+           defName="InstallGTEar" or defName="InstallNaturalEar" or defName="InstallNaturalNose" or
+           defName="InstallOrassanTail"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallBionicEar" or defName="InstallCochlearImplant" or defName="InstallGastroAnalyzer" or
+           defName="RemoveGastroAnalyzer" or defName="InstallAestheticNose" or defName="RemoveAestheticNose" or
+           defName="InstallGTEar" or defName="InstallNaturalEar" or defName="InstallNaturalNose" or
+           defName="InstallOrassanTail"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.25</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallBionicTail" or defName="InstallPlasteelClaws" or defName="InstallCyberneticTail" or
+           defName="InstallArtificialNose"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallBionicTail" or defName="InstallPlasteelClaws" or defName="InstallCyberneticTail" or
+           defName="InstallArtificialNose"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.25</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Simple limbs -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallPegLeg" or defName="InstallWoodenHand" or defName="InstallWoodenFoot" or
+           defName="InstallSimpleProstheticLeg" or defName="InstallSimpleProstheticArm" or defName="InstallHookHand" or
+           defName="InstallSimpleProstheticHand" or defName="InstallSimpleProstheticFoot"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallPegLeg" or defName="InstallWoodenHand" or defName="InstallWoodenFoot" or
+           defName="InstallSimpleProstheticLeg" or defName="InstallSimpleProstheticArm" or defName="InstallHookHand" or
+           defName="InstallSimpleProstheticHand" or defName="InstallSimpleProstheticFoot"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.25</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Minor replacements -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallDenture" or defName="InstallGTDentures" or defName="InstallClothTail" or
+           defName="InstallGlassEye" or defName="RepairCosmeticEar" or defName="RepairCosmeticNose" or
+           defName="RepairFinger" or defName="RepairToe"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallDenture" or defName="InstallGTDentures" or defName="InstallClothTail" or
+           defName="InstallGlassEye" or defName="RepairCosmeticEar" or defName="RepairCosmeticNose" or
+           defName="RepairFinger" or defName="RepairToe"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalLocalFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Eye covering -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallEyePatch"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallEyePatch"]</xpath>
+      <value>
+        <surgeryOutcomeEffect IsNull="True" Inherit="False"/>
+        <anesthetize>false</anesthetize>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      </value>
+    </match>
+  </Operation>
+  <!-- Skeletal reconstruction -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallArtificialBone_Small" or defName="InstallArtificialBone_Medium" or defName="InstallArtificialBonePiece_Large" or
+           defName="InstallArtificialPelvis"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallArtificialBone_Small" or defName="InstallArtificialBone_Medium" or defName="InstallArtificialBonePiece_Large" or
+           defName="InstallArtificialPelvis"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.95</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.03</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Structural reinforcement -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallExoskeletonSuit" or defName="RemoveExoskeletonSuit" or defName="InstallProtectiveExoskeleton" or
+           defName="RemoveProtectiveExoskeleton"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallExoskeletonSuit" or defName="RemoveExoskeletonSuit" or defName="InstallProtectiveExoskeleton" or
+           defName="RemoveProtectiveExoskeleton"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>0.95</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0.03</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+  <!-- Emergency life support -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="InstallLifeSupportHeart" or defName="InstallLifeSupportLung" or defName="InstallLifeSupportKidney" or
+           defName="InstallLifeSupportLiver" or defName="InstallLifeSupportStomach"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/RecipeDef[defName="InstallLifeSupportHeart" or defName="InstallLifeSupportLung" or defName="InstallLifeSupportKidney" or
+           defName="InstallLifeSupportLiver" or defName="InstallLifeSupportStomach"]</xpath>
+      <value>
+        <surgerySuccessChanceFactor>1.5</surgerySuccessChanceFactor>
+        <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+        <surgeryOutcomeEffect>MedicalRoutineFailure</surgeryOutcomeEffect>
+      </value>
+    </match>
+  </Operation>
+</Patch>

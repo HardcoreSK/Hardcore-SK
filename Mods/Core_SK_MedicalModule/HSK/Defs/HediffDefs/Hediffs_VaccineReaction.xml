@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+    <HediffDef>
+        <defName>VaccineReaction</defName>
+        <hediffClass>Hediff_High</hediffClass>
+        <label>side Effect</label>
+        <description>Side effects of the vaccine, lasting 1-2 days.</description>
+        <defaultLabelColor>(1,1,0)</defaultLabelColor>
+        <scenarioCanAdd>true</scenarioCanAdd>
+        <maxSeverity>1.0</maxSeverity>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>60000~120000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <painOffset>0.02</painOffset>
+                <capMods>
+                    <li>
+                        <capacity>BloodFiltration</capacity>
+                        <offset>-0.05</offset>
+                    </li>
+                </capMods>
+            </li>
+        </stages>
+    </HediffDef>
+</Defs>

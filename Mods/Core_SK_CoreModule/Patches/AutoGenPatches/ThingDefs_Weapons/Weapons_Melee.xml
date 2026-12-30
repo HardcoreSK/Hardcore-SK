@@ -103,6 +103,7 @@
 			<description>Noble two-handed weapon of the ancients, the longsword can be used for slashing or stabbing and is deadly in the right hands.</description>
 			<graphicData>
 				<texPath>Things/Weapons/Melee/Longsword</texPath>
+				<drawSize>(1.3,1.3)</drawSize>
 				<graphicClass>Graphic_Single</graphicClass>
                 <shaderType>CutoutComplex</shaderType>
 			</graphicData>
@@ -212,7 +213,7 @@
 			</equippedStatOffsets>
 			<equippedAngleOffset>-45</equippedAngleOffset>
 			<techLevel>Industrial</techLevel>
-			<weaponTags Merge="True">
+			<weaponTags>
 				<li>MidworldMelee</li>
 				<li>CE_Sidearm_Melee</li>
 				<li>CE_OneHandedWeapon</li>
@@ -242,7 +243,7 @@
 					<linkedBodyPartsGroup>Point</linkedBodyPartsGroup>
 				</li>
 			</tools>
-			<weaponClasses Merge="True">
+			<weaponClasses>
 				<li>MeleePiercer</li>
 			</weaponClasses>
 			<thingCategories>
@@ -263,6 +264,12 @@
 			<li>FueledSmithy</li>
 		</value>
 	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="MeleeWeapon_Knife"]/recipeMaker</xpath>
+		<value>
+			<researchPrerequisite>Metals_C1</researchPrerequisite>
+		</value>
+	</Operation>
 	<Operation Class="SK.PatchOperationReplaceExtended">
 		<xpath>Defs/ThingDef[defName="MeleeWeapon_Ikwa"]</xpath>
 		<value>
@@ -270,6 +277,7 @@
 			<description>A short one-handed primitive spear, designed to be driven into vital organs with a quick thrust.</description>
 			<graphicData>
 				<texPath>Things/Weapons/Melee/Ikwa</texPath>
+				<drawSize>(1.15,1.15)</drawSize>
 				<graphicClass>Graphic_Single</graphicClass>
                 <shaderType>CutoutComplex</shaderType>
 			</graphicData>
@@ -342,6 +350,7 @@
 		<value>
 			<graphicData>
 				<texPath>Things/Weapons/Melee/Spear</texPath>
+				<drawSize>(1.85,1.85)</drawSize>
 				<graphicClass>Graphic_Single</graphicClass>
                 <shaderType>CutoutComplex</shaderType>
 			</graphicData>
@@ -477,9 +486,9 @@
 			<stuffCategories>
 				<li>Woody</li>
 			</stuffCategories>
-			<costStuffCount>60</costStuffCount>
+			<costStuffCount>40</costStuffCount>
 			<statBases>
-				<WorkToMake>5500</WorkToMake>
+				<WorkToMake>2000</WorkToMake>
 				<DeteriorationRate>1</DeteriorationRate>
 				<Bulk>6</Bulk>
 				<Mass>2.5</Mass>
@@ -516,6 +525,7 @@
 		<value>
             <graphicData DeepReplace="True">
                 <texPath>Things/Weapons/Melee/BreachAxe</texPath>
+                <drawSize>(1.25,1.25)</drawSize>
                 <graphicClass>Graphic_Single</graphicClass>
                 <shaderType>CutoutComplex</shaderType>
             </graphicData>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Supply beacon and player-facing flare -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef/stockGenerators/li[thingDef="MSGPSBeaconMeds" or thingDef="MSMedSupplyFlare"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/TraderKindDef/stockGenerators/li[thingDef="MSGPSBeaconMeds" or thingDef="MSMedSupplyFlare"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MSGPSBeaconMeds" or defName="MSMedSupplyFlare" or @Name="BaseMSMakeableFlare"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MSGPSBeaconMeds" or defName="MSMedSupplyFlare" or @Name="BaseMSMakeableFlare"]</xpath>
+    </match>
+  </Operation>
+  <!-- Flare projectile and marker gas -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Grenade_MSMedSupplyFlare" or defName="Gas_MSFlareMark" or @Name="BaseMSFlareProjectile"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="Grenade_MSMedSupplyFlare" or defName="Gas_MSFlareMark" or @Name="BaseMSFlareProjectile"]</xpath>
+    </match>
+  </Operation>
+</Patch>

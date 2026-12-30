@@ -1,0 +1,719 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Blood"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_Base">
+        <defName>IV_Blood</defName>
+        <thingClass>IV.Traditional.IV_Blood</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Blood</texPath>
+          <shaderType>CutoutComplex</shaderType>
+        </graphicData>
+        <costList Inherit="False">
+          <Wire>10</Wire>
+          <ComponentIndustrial>5</ComponentIndustrial>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>HemogenPack</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>false</electric>
+            <defaultMode>Blood</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <label>medical infusion pump</label>
+        <description>Select one therapy: blood, nutrition, pain relief, antibiotic support or sedation. Consumes the corresponding supply only when needed by patients in connected medical beds. Powered pumps require electricity and use 20% fewer supplies.</description>
+        <researchPrerequisites Inherit="False">
+          <li>Clinical_C1</li>
+        </researchPrerequisites>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Nutrition"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_Base">
+        <defName>IV_Nutrition</defName>
+        <label>infusion pump (nutrition)</label>
+        <thingClass>IV.Traditional.IV_Nutrition</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Food</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>Clinical_C1</li>
+        </researchPrerequisites>
+        <description>Provides nutrition to an immobile patient. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList Inherit="False">
+          <Wire>10</Wire>
+          <ComponentIndustrial>5</ComponentIndustrial>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <building>
+          <buildingTags>
+            <li>Production</li>
+          </buildingTags>
+        </building>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <categories>
+                <li>FoodRaw</li>
+              </categories>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>false</electric>
+            <defaultMode>Nutrition</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Painkiller"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_Base">
+        <defName>IV_Painkiller</defName>
+        <label>infusion pump (pain relief)</label>
+        <thingClass>IV.Traditional.IV_Painkiller</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Painkiller</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>Clinical_C1</li>
+        </researchPrerequisites>
+        <description>Reduces the amount of pain a colonist experiences by 95%. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList Inherit="False">
+          <Wire>10</Wire>
+          <ComponentIndustrial>5</ComponentIndustrial>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>VG_Ibuprofen</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>false</electric>
+            <defaultMode>Painkiller</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Antibiotics"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_Base">
+        <defName>IV_Antibiotics</defName>
+        <label>infusion pump (antibiotics)</label>
+        <thingClass>IV.Traditional.IV_Antibiotic</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Antibiotics</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>Clinical_C1</li>
+        </researchPrerequisites>
+        <description>Improves a colonist's blood filtration stat, thereby reducing the time it takes to develop immunity against an illness. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList Inherit="False">
+          <Wire>10</Wire>
+          <ComponentIndustrial>5</ComponentIndustrial>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>MedicalDrink</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>false</electric>
+            <defaultMode>Antibiotic</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Anesthetic"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_Base">
+        <defName>IV_Anesthetic</defName>
+        <label>infusion pump (sedation)</label>
+        <thingClass>IV.Traditional.IV_Anesthetic</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Anesthetic</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>Clinical_C1</li>
+        </researchPrerequisites>
+        <description>Keeps a pawn in a permanent medically-induced coma. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList Inherit="False">
+          <Wire>10</Wire>
+          <ComponentIndustrial>5</ComponentIndustrial>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>Neutroamine</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>false</electric>
+            <defaultMode>Anesthetic</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Blood_Electric"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_E_Base">
+        <defName>IV_Blood_Electric</defName>
+        <label>electric infusion pump (blood support)</label>
+        <thingClass>IV.Electrical.IV_E_Blood</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Blood_Electrical</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>VitalsMonitor</li>
+        </researchPrerequisites>
+        <description>Cuts the rate at which a pawn bleeds out by 75%, which can buy valuable time whilst preparing for treatment. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList>
+          <Wire>10</Wire>
+          <ElectronicComponents>5</ElectronicComponents>
+          <Mechanism>5</Mechanism>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Power">
+            <compClass>CompPowerTrader</compClass>
+            <basePowerConsumption>500</basePowerConsumption>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>HemogenPack</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>true</electric>
+            <defaultMode>Blood</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Nutrition_Electric"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_E_Base">
+        <defName>IV_Nutrition_Electric</defName>
+        <label>electric infusion pump (nutrition)</label>
+        <thingClass>IV.Electrical.IV_E_Nutrition</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Food_Electrical</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>VitalsMonitor</li>
+        </researchPrerequisites>
+        <description>Provides nutrition to an immobile patient. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList>
+          <Wire>10</Wire>
+          <ElectronicComponents>5</ElectronicComponents>
+          <Mechanism>5</Mechanism>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <building>
+          <buildingTags>
+            <li>Production</li>
+          </buildingTags>
+        </building>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Power">
+            <compClass>CompPowerTrader</compClass>
+            <basePowerConsumption>500</basePowerConsumption>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <categories>
+                <li>FoodRaw</li>
+              </categories>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>true</electric>
+            <defaultMode>Nutrition</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Painkiller_Electric"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_E_Base">
+        <defName>IV_Painkiller_Electric</defName>
+        <label>electric infusion pump (pain relief)</label>
+        <thingClass>IV.Electrical.IV_E_Painkiller</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Killer_Electrical</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>VitalsMonitor</li>
+        </researchPrerequisites>
+        <description>Reduces the amount of pain a colonist experiences by 95%. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList>
+          <Wire>10</Wire>
+          <ElectronicComponents>5</ElectronicComponents>
+          <Mechanism>5</Mechanism>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Power">
+            <compClass>CompPowerTrader</compClass>
+            <basePowerConsumption>500</basePowerConsumption>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>VG_Ibuprofen</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>true</electric>
+            <defaultMode>Painkiller</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Antibiotics_Electric"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_E_Base">
+        <defName>IV_Antibiotics_Electric</defName>
+        <label>electric infusion pump (antibiotics)</label>
+        <thingClass>IV.Electrical.IV_E_Antibiotic</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Antibiotics_Electrical</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>VitalsMonitor</li>
+        </researchPrerequisites>
+        <description>Improves a colonist's blood filtration stat, reducing the time it takes to develop immunity against an illness. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList>
+          <Wire>10</Wire>
+          <ElectronicComponents>5</ElectronicComponents>
+          <Mechanism>5</Mechanism>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Power">
+            <compClass>CompPowerTrader</compClass>
+            <basePowerConsumption>500</basePowerConsumption>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>MedicalDrink</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>true</electric>
+            <defaultMode>Antibiotic</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Anesthetic_Electric"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_E_Base">
+        <defName>IV_Anesthetic_Electric</defName>
+        <label>electric infusion pump (sedation)</label>
+        <thingClass>IV.Electrical.IV_E_Anesthetic</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Anesthetic_Electrical</texPath>
+        </graphicData>
+        <researchPrerequisites Inherit="False">
+          <li>VitalsMonitor</li>
+        </researchPrerequisites>
+        <description>Keeps a pawn in a permanent medically-induced coma. Also provides a 5% and 10% boost in medical tend quality and surgery success chance when placed adjacent to a hospital bed.</description>
+        <costList>
+          <Wire>10</Wire>
+          <ElectronicComponents>5</ElectronicComponents>
+          <Mechanism>5</Mechanism>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Power">
+            <compClass>CompPowerTrader</compClass>
+            <basePowerConsumption>500</basePowerConsumption>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>Neutroamine</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>true</electric>
+            <defaultMode>Anesthetic</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <designationCategory IsNull="true"/>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IV_Multi_Electric"]</xpath>
+    <value>
+      <ThingDef ParentName="IV_E_Base">
+        <defName>IV_Multi_Electric</defName>
+        <thingClass>IV.Electrical.IV_E_Glitterworld</thingClass>
+        <graphicData>
+          <texPath>Things/Building/Misc/IV_Multi_Electrical</texPath>
+          <shaderType>CutoutComplex</shaderType>
+        </graphicData>
+        <costList>
+          <Wire>10</Wire>
+          <ElectronicComponents>5</ElectronicComponents>
+          <Mechanism>5</Mechanism>
+          <Glass>20</Glass>
+          <Plastic>5</Plastic>
+        </costList>
+        <stuffCategories Inherit="False">
+          <li>RuggedMetallic</li>
+        </stuffCategories>
+        <costStuffCount>30</costStuffCount>
+        <comps Inherit="False">
+          <li Class="CompProperties_Flickable"/>
+          <li Class="CompProperties_Facility">
+            <canLinkToMedBedsOnly>true</canLinkToMedBedsOnly>
+            <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+            <maxSimultaneous>5</maxSimultaneous>
+          </li>
+          <li Class="CompProperties_Power">
+            <compClass>CompPowerTrader</compClass>
+            <basePowerConsumption>500</basePowerConsumption>
+          </li>
+          <li Class="CompProperties_Refuelable">
+            <fuelCapacity>5</fuelCapacity>
+            <initialFuelPercent>0</initialFuelPercent>
+            <fuelConsumptionRate>0</fuelConsumptionRate>
+            <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
+            <fuelMultiplier>1</fuelMultiplier>
+            <factorByDifficulty>false</factorByDifficulty>
+            <showFuelGizmo>true</showFuelGizmo>
+            <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+            <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            <canEjectFuel>false</canEjectFuel>
+            <fuelFilter>
+              <thingDefs>
+                <li>HemogenPack</li>
+              </thingDefs>
+            </fuelFilter>
+          </li>
+          <li Class="SK.Medical.Infusion.CompProperties_HSKPump">
+            <electric>true</electric>
+            <defaultMode>Blood</defaultMode>
+            <electricConsumptionFactor>.8</electricConsumptionFactor>
+            <intervalTicks>80</intervalTicks>
+          </li>
+        </comps>
+        <label>electric medical infusion pump</label>
+        <description>Select one therapy: blood, nutrition, pain relief, antibiotic support or sedation. Consumes the corresponding supply only when needed by patients in connected medical beds. Powered pumps require electricity and use 20% fewer supplies.</description>
+        <researchPrerequisites Inherit="False">
+          <li>VitalsMonitor</li>
+        </researchPrerequisites>
+        <designatorDropdown IsNull="true"/>
+      </ThingDef>
+    </value>
+  </Operation>
+</Patch>

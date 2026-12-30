@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"]</xpath>
+    <value>
+      <costList>
+        <MSInjector_Unit>1</MSInjector_Unit>
+        <MSMetasis_Vial>4</MSMetasis_Vial>
+        <BioMicrochips>1</BioMicrochips>
+        <ArchiteCapsule>2</ArchiteCapsule>
+        <MedicineUltratech>2</MedicineUltratech>
+        <Methadone>5</Methadone>
+      </costList>
+      <techLevel>Ultra</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"]/recipeMaker</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeBulkScrubnites"]</xpath>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="MSScrubnites"]/statBases</xpath>
+    <value>
+      <WorkToMake>10000</WorkToMake>
+    </value>
+  </Operation>
+</Patch>

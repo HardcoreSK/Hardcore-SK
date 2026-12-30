@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef ParentName="DiseaseBase">
+    <defName>EncapsulatedPlague</defName>
+    <label>encapsulated pathogen (plague)</label>
+    <description>Carries the pathogen, which can cause the disease to break out at any time.</description>
+    <descriptionHyperlinks>
+      <HediffDef>Plague</HediffDef>
+      <HediffDef>BenignGrowth</HediffDef>
+    </descriptionHyperlinks>
+    <stages>
+      <li>
+        <partEfficiencyOffset>-0.1</partEfficiencyOffset>
+        <hediffGivers>
+          <li Class="HediffGiver_Random">
+            <hediff>Plague</hediff>
+            <mtbDays>90</mtbDays>
+          </li>
+          <li Class="HediffGiver_Random">
+            <hediff>BenignGrowth</hediff>
+            <mtbDays>45</mtbDays>
+            <canAffectAnyLivePart>true</canAffectAnyLivePart>
+          </li>
+        </hediffGivers>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

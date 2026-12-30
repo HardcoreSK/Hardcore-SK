@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+
+  <RecipeDef MayRequire="Ludeon.Rimworld.Biotech">
+		<defName>ProduceHemogen</defName>
+		<label>produce hemogen pack</label>
+		<description>Synthesize hemogen from bloodstem</description>
+		<jobString>Synthesizing hemogen</jobString>
+		<effectWorking>Cremate</effectWorking>
+		<soundWorking>Recipe_Cremate</soundWorking>
+		<workAmount>1000</workAmount>
+		<workSkill>Intellectual</workSkill>
+		<recipeUsers>
+			 <li>DrugLab</li>
+		 </recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Bloodstem</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Bloodstem</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<HemogenPack>1</HemogenPack>
+		</products>
+		<researchPrerequisite>BloodStemMK2</researchPrerequisite>
+	</RecipeDef>
+	
+</Defs>

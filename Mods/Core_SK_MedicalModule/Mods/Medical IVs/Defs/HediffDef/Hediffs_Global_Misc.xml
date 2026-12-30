@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+
+	<HediffDef Abstract="True" Name="IVHediffBase" ParentName="DiseaseBase">
+		<initialSeverity>0.01</initialSeverity>
+		<maxSeverity>0.01</maxSeverity>
+		<isBad>false</isBad>
+		<comps>
+		  <li Class="HediffCompProperties_Disappears">
+			<disappearsAfterTicks>100~100</disappearsAfterTicks>
+		  </li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef ParentName="IVHediffBase">
+		<defName>IV_Blood_Hediff</defName>
+		<defaultLabelColor>(1, 0.2, 0.2)</defaultLabelColor>
+		<label>intravenous Therapy (Blood)</label>
+		<description>Intravenous Therapy (Blood)</description>
+		<stages>
+		  <li>
+			<capMods>
+			  <li>
+				<capacity>BleedRate</capacity>
+				<offset>-0.75</offset>
+			  </li>
+			</capMods>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef ParentName="IVHediffBase">
+		<defName>IV_Painkiller_Hediff</defName>
+		<defaultLabelColor>(1, 1, 0.2)</defaultLabelColor>
+		<label>intravenous Therapy (Painkiller)</label>
+		<description>Intravenous Therapy (Painkiller)</description>
+		<stages>
+		  <li>
+			<painFactor>0.05</painFactor>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef ParentName="IVHediffBase">
+		<defName>IV_Nutrition_Hediff</defName>
+		<defaultLabelColor>(0.2, 1, 0.2)</defaultLabelColor>
+		<label>intravenous Therapy (Nutrition)</label>
+		<description>Intravenous Therapy (Nutrition)</description>
+		<stages>
+		  <li>
+			<hungerRateFactor>0.0</hungerRateFactor>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef ParentName="IVHediffBase">
+		<defName>IV_Antibiotics_Hediff</defName>
+		<defaultLabelColor>(0.5, 0.5, 1)</defaultLabelColor>
+		<label>intravenous Therapy (Antibiotics)</label>
+		<description>Intravenous Therapy (Antibiotics)</description>
+		<stages>
+		  <li>
+			<capMods>
+			  <li>
+				<capacity>BloodFiltration</capacity>
+				<offset>0.5</offset>
+			  </li>
+			</capMods>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef ParentName="IVHediffBase">
+		<defName>IV_Anesthetic_Hediff</defName>
+		<defaultLabelColor>(0.7, 0.7, 0.8)</defaultLabelColor>
+		<label>intravenous Therapy (Anesthetic)</label>
+		<description>Intravenous Therapy (Anesthetic)</description>
+		<stages>
+		  <li>
+			<capMods>
+			  <li>
+				<capacity>Consciousness</capacity>
+				<setMax>0.1</setMax>
+			  </li>
+			</capMods>
+		  </li>
+		</stages>
+	</HediffDef>
+	
+
+</Defs>

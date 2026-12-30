@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- The blood IV uses the vanilla totalBleedFactor directly. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/StatDef[defName="BleedRate"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="IV_Blood_Hediff"]/stages/li/capMods/li[capacity="BleedRate"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="IV_Blood_Hediff"]/stages/li/capMods/li[capacity="BleedRate"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnCapacityDef[defName="BleedRate" and (not(workerClass) or workerClass="PawnCapacityWorker" or workerClass="Verse.PawnCapacityWorker")]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/PawnCapacityDef[defName="BleedRate" and (not(workerClass) or workerClass="PawnCapacityWorker" or workerClass="Verse.PawnCapacityWorker")]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/HediffDef[defName="IV_Blood_Hediff"]/stages/li[1]</xpath>
+    <value>
+      <totalBleedFactor>0.25</totalBleedFactor>
+    </value>
+  </Operation>
+</Patch>

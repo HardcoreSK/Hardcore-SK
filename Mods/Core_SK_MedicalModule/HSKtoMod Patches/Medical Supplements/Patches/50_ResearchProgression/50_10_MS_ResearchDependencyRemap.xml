@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSRimCodamol"] |
+      Defs/*/researchPrerequisites/li[text()="MSRimCodamol"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSRimCodamol"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSRimCodamol"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSRimCodamol"] |
+      Defs/*/researchPrerequisites/li[text()="MSRimCodamol"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSRimCodamol"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSRimCodamol"]</xpath>
+      <value>
+        <li>MSOpium</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSRimCodamol"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSRimCodamol"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSRimCodamol"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSRimCodamol"]</xpath>
+      <value>
+        <researchPrerequisite>MSOpium</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSMorphine"] |
+      Defs/*/researchPrerequisites/li[text()="MSMorphine"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSMorphine"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSMorphine"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSMorphine"] |
+      Defs/*/researchPrerequisites/li[text()="MSMorphine"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSMorphine"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSMorphine"]</xpath>
+      <value>
+        <li>MSOpium</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSMorphine"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSMorphine"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSMorphine"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSMorphine"]</xpath>
+      <value>
+        <researchPrerequisite>MSOpium</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName!="MSVinca"]/prerequisites/li[text()="MSPhenol"] |
+      Defs/*/researchPrerequisites/li[text()="MSPhenol"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSPhenol"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSPhenol"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef[defName!="MSVinca"]/prerequisites/li[text()="MSPhenol"] |
+      Defs/*/researchPrerequisites/li[text()="MSPhenol"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSPhenol"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSPhenol"]</xpath>
+      <value>
+        <li>MSGlycerol</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSPhenol"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSPhenol"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSPhenol"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSPhenol"]</xpath>
+      <value>
+        <researchPrerequisite>MSGlycerol</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSRimzac"] |
+      Defs/*/researchPrerequisites/li[text()="MSRimzac"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSRimzac"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSRimzac"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSRimzac"] |
+      Defs/*/researchPrerequisites/li[text()="MSRimzac"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSRimzac"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSRimzac"]</xpath>
+      <value>
+        <li>MSClarity</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSRimzac"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSRimzac"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSRimzac"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSRimzac"]</xpath>
+      <value>
+        <researchPrerequisite>MSClarity</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSPlacebo"] |
+      Defs/*/researchPrerequisites/li[text()="MSPlacebo"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSPlacebo"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSPlacebo"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSPlacebo"] |
+      Defs/*/researchPrerequisites/li[text()="MSPlacebo"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSPlacebo"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSPlacebo"]</xpath>
+      <value>
+        <li>MSClarity</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSPlacebo"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSPlacebo"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSPlacebo"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSPlacebo"]</xpath>
+      <value>
+        <researchPrerequisite>MSClarity</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSVinacol"] |
+      Defs/*/researchPrerequisites/li[text()="MSVinacol"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSVinacol"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSVinacol"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSVinacol"] |
+      Defs/*/researchPrerequisites/li[text()="MSVinacol"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSVinacol"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSVinacol"]</xpath>
+      <value>
+        <li>MSVinca</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSVinacol"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSVinacol"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSVinacol"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSVinacol"]</xpath>
+      <value>
+        <researchPrerequisite>MSVinca</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSAntinites"] |
+      Defs/*/researchPrerequisites/li[text()="MSAntinites"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSAntinites"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSAntinites"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSAntinites"] |
+      Defs/*/researchPrerequisites/li[text()="MSAntinites"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSAntinites"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSAntinites"]</xpath>
+      <value>
+        <li>MSMetasis</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSAntinites"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSAntinites"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSAntinites"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSAntinites"]</xpath>
+      <value>
+        <researchPrerequisite>MSMetasis</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSAndrogen"] |
+      Defs/*/researchPrerequisites/li[text()="MSAndrogen"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSAndrogen"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSAndrogen"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSAndrogen"] |
+      Defs/*/researchPrerequisites/li[text()="MSAndrogen"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSAndrogen"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSAndrogen"]</xpath>
+      <value>
+        <li>MSBattleStims</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSAndrogen"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSAndrogen"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSAndrogen"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSAndrogen"]</xpath>
+      <value>
+        <researchPrerequisite>MSBattleStims</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSRimProPlus"] |
+      Defs/*/researchPrerequisites/li[text()="MSRimProPlus"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSRimProPlus"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSRimProPlus"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MSRimProPlus"] |
+      Defs/*/researchPrerequisites/li[text()="MSRimProPlus"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MSRimProPlus"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MSRimProPlus"]</xpath>
+      <value>
+        <li>MSBattleStims</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MSRimProPlus"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSRimProPlus"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MSRimProPlus"] | Defs/*/recipeMaker/researchPrerequisite[text()="MSRimProPlus"]</xpath>
+      <value>
+        <researchPrerequisite>MSBattleStims</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MethylanphenamidProduction"] |
+      Defs/*/researchPrerequisites/li[text()="MethylanphenamidProduction"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MethylanphenamidProduction"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MethylanphenamidProduction"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="MethylanphenamidProduction"] |
+      Defs/*/researchPrerequisites/li[text()="MethylanphenamidProduction"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="MethylanphenamidProduction"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="MethylanphenamidProduction"]</xpath>
+      <value>
+        <li>MSClarity</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="MethylanphenamidProduction"] | Defs/*/recipeMaker/researchPrerequisite[text()="MethylanphenamidProduction"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="MethylanphenamidProduction"] | Defs/*/recipeMaker/researchPrerequisite[text()="MethylanphenamidProduction"]</xpath>
+      <value>
+        <researchPrerequisite>MSClarity</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="TranquAnalgetProduction"] |
+      Defs/*/researchPrerequisites/li[text()="TranquAnalgetProduction"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="TranquAnalgetProduction"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="TranquAnalgetProduction"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef/prerequisites/li[text()="TranquAnalgetProduction"] |
+      Defs/*/researchPrerequisites/li[text()="TranquAnalgetProduction"] | Defs/*/recipeMaker/researchPrerequisites/li[text()="TranquAnalgetProduction"] |
+      Defs/*/plant/sowResearchPrerequisites/li[text()="TranquAnalgetProduction"]</xpath>
+      <value>
+        <li>MSOpium</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/*/researchPrerequisite[text()="TranquAnalgetProduction"] | Defs/*/recipeMaker/researchPrerequisite[text()="TranquAnalgetProduction"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/*/researchPrerequisite[text()="TranquAnalgetProduction"] | Defs/*/recipeMaker/researchPrerequisite[text()="TranquAnalgetProduction"]</xpath>
+      <value>
+        <researchPrerequisite>MSOpium</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+</Patch>

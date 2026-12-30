@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeNeutroFromGlycerol" or defName="MakeBulkNeutroFromGlycerol"]</xpath>
+    <value>
+      <fixedIngredientFilter Inherit="False">
+        <thingDefs>
+          <li>MSGlycerol</li>
+          <li>Chemfuel</li>
+          <li>NeutroPetals</li>
+        </thingDefs>
+      </fixedIngredientFilter>
+      <researchPrerequisite IsNull="True" Inherit="False"/>
+      <researchPrerequisites Inherit="False">
+        <li>MSGlycerol</li>
+        <li>Drugs_C2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeNeutroFromGlycerol"]/ingredients</xpath>
+    <value>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>NeutroPetals</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeNeutroFromGlycerol"]</xpath>
+    <value>
+      <label>make neutroamine with glycerol x5</label>
+      <workAmount>1200</workAmount>
+      <description>Process neutroflower petals with glycerol to produce 5 neutroamine.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeBulkNeutroFromGlycerol"]/ingredients</xpath>
+    <value>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>NeutroPetals</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="MakeBulkNeutroFromGlycerol"]</xpath>
+    <value>
+      <label>make neutroamine with glycerol x25</label>
+      <workAmount>5700</workAmount>
+      <description>Process neutroflower petals with glycerol to produce 25 neutroamine.</description>
+    </value>
+  </Operation>
+</Patch>

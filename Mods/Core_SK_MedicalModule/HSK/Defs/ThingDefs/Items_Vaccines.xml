@@ -1,0 +1,433 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="DrugPillBase">
+    <defName>Vaccine_CommonViral</defName>
+    <label>common viral vaccine</label>
+    <description>One dose permanently reduces the risk of each listed condition by 80%. It does not cure existing disease. Only the strongest vaccine applies.\n\nProtects against the following conditions:\n- flu in humans and animals\n- common cold\n- SARS</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Buyable</tradeability>
+    <tradeTags Inherit="False">
+      <li>MedicalGroupVaccine</li>
+    </tradeTags>
+    <stackLimit>10</stackLimit>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Medical/Vaccine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Serums</li>
+    </thingCategories>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <ingestCommandString>Administer {0}</ingestCommandString>
+      <ingestReportString>Administering {0}.</ingestReportString>
+      <outcomeDoers Inherit="False">
+        <li Class="SK.Medical.IngestionOutcomeDoer_VaccineCourse"/>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>VaccineReaction</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1101</listOrder>
+        <overdoseSeverityOffset>0~0</overdoseSeverityOffset>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="SK.Medical.VaccineCourse">
+        <protection>0.8</protection>
+        <memories>
+          <li>ImmuneMemory_Flu</li>
+          <li>ImmuneMemory_Animal_Flu</li>
+          <li>ImmuneMemory_CommonCold</li>
+          <li>ImmuneMemory_Coronavirus</li>
+        </memories>
+      </li>
+    </modExtensions>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <descriptionHyperlinks>
+      <HediffDef>Flu</HediffDef>
+      <HediffDef>Animal_Flu</HediffDef>
+      <HediffDef>CommonCold</HediffDef>
+      <HediffDef>Coronavirus</HediffDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase">
+    <defName>Vaccine_SevereViral</defName>
+    <label>severe viral vaccine</label>
+    <description>One dose permanently reduces the risk of each listed condition by 75%. It does not cure existing disease. Only the strongest vaccine applies.\n\nProtects against the following conditions:\n- measles\n- hepatitis K\n- ebola</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Buyable</tradeability>
+    <tradeTags Inherit="False">
+      <li>MedicalGroupVaccine</li>
+    </tradeTags>
+    <stackLimit>10</stackLimit>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Medical/Vaccine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Serums</li>
+    </thingCategories>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <ingestCommandString>Administer {0}</ingestCommandString>
+      <ingestReportString>Administering {0}.</ingestReportString>
+      <outcomeDoers Inherit="False">
+        <li Class="SK.Medical.IngestionOutcomeDoer_VaccineCourse"/>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>VaccineReaction</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1102</listOrder>
+        <overdoseSeverityOffset>0~0</overdoseSeverityOffset>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="SK.Medical.VaccineCourse">
+        <protection>0.75</protection>
+        <memories>
+          <li>ImmuneMemory_Measles</li>
+          <li>ImmuneMemory_HepatitisK</li>
+          <li>ImmuneMemory_Ebola</li>
+        </memories>
+      </li>
+    </modExtensions>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <descriptionHyperlinks>
+      <HediffDef>Measles</HediffDef>
+      <HediffDef>HepatitisK</HediffDef>
+      <HediffDef>Ebola</HediffDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase">
+    <defName>Vaccine_AcuteBacterial</defName>
+    <label>acute bacterial vaccine</label>
+    <description>One dose permanently reduces the risk of each listed condition by 75%. It does not cure existing disease. Only the strongest vaccine applies.\n\nProtects against the following conditions:\n- plague in humans and animals\n- pneumonia\n- strep throat\n- otitis\n- dysentery\n- cholera\n- lung rot\n- blood rot (Royalty)\n- scaria and early scaria infection</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Buyable</tradeability>
+    <tradeTags Inherit="False">
+      <li>MedicalGroupVaccine</li>
+    </tradeTags>
+    <stackLimit>10</stackLimit>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Medical/Vaccine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>1400</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Serums</li>
+    </thingCategories>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <ingestCommandString>Administer {0}</ingestCommandString>
+      <ingestReportString>Administering {0}.</ingestReportString>
+      <outcomeDoers Inherit="False">
+        <li Class="SK.Medical.IngestionOutcomeDoer_VaccineCourse"/>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>VaccineReaction</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1103</listOrder>
+        <overdoseSeverityOffset>0~0</overdoseSeverityOffset>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="SK.Medical.VaccineCourse">
+        <protection>0.75</protection>
+        <memories>
+          <li>ImmuneMemory_Plague</li>
+          <li>ImmuneMemory_Animal_Plague</li>
+          <li>ImmuneMemory_Pneumonia</li>
+          <li>ImmuneMemory_StrepThroat</li>
+          <li>ImmuneMemory_Earache</li>
+          <li>ImmuneMemory_Dysentery</li>
+          <li>ImmuneMemory_Cholera</li>
+          <li>ImmuneMemory_LungRot</li>
+          <li MayRequire="Ludeon.RimWorld.Royalty">ImmuneMemory_BloodRot</li>
+          <li>ImmuneMemory_Scaria</li>
+        </memories>
+      </li>
+    </modExtensions>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <descriptionHyperlinks>
+      <HediffDef>Plague</HediffDef>
+      <HediffDef>Animal_Plague</HediffDef>
+      <HediffDef>Pneumonia</HediffDef>
+      <HediffDef>StrepThroat</HediffDef>
+      <HediffDef>Earache</HediffDef>
+      <HediffDef>LungRot</HediffDef>
+      <HediffDef>ScariaInfection</HediffDef>
+      <HediffDef>Scaria</HediffDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase">
+    <defName>Vaccine_ChronicBacterial</defName>
+    <label>chronic bacterial vaccine</label>
+    <description>One dose permanently reduces the risk of each listed condition by 85%. It does not cure existing disease. Only the strongest vaccine applies.\n\nProtects against the following conditions:\n- active and latent tuberculosis\n- Hansen-Kampff disease</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Buyable</tradeability>
+    <tradeTags Inherit="False">
+      <li>MedicalGroupVaccine</li>
+    </tradeTags>
+    <stackLimit>10</stackLimit>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Medical/Vaccine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Serums</li>
+    </thingCategories>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <ingestCommandString>Administer {0}</ingestCommandString>
+      <ingestReportString>Administering {0}.</ingestReportString>
+      <outcomeDoers Inherit="False">
+        <li Class="SK.Medical.IngestionOutcomeDoer_VaccineCourse"/>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>VaccineReaction</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1104</listOrder>
+        <overdoseSeverityOffset>0~0</overdoseSeverityOffset>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="SK.Medical.VaccineCourse">
+        <protection>0.85</protection>
+        <memories>
+          <li>ImmuneMemory_Tuberculosis</li>
+          <li>ImmuneMemory_HansenKampffDisease</li>
+        </memories>
+      </li>
+    </modExtensions>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <descriptionHyperlinks>
+      <HediffDef>Tuberculosis</HediffDef>
+      <HediffDef>EncapsulatedTuberculosis</HediffDef>
+      <HediffDef>HansenKampffDisease</HediffDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase">
+    <defName>Vaccine_Protozoal</defName>
+    <label>protozoal vaccine</label>
+    <description>One dose permanently reduces the risk of each listed condition by 80%. It does not cure existing disease. Only the strongest vaccine applies.\n\nProtects against the following conditions:\n- malaria (P. rimparum)\n- sleeping sickness</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Buyable</tradeability>
+    <tradeTags Inherit="False">
+      <li>MedicalGroupVaccine</li>
+    </tradeTags>
+    <stackLimit>10</stackLimit>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Medical/Vaccine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>1350</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Serums</li>
+    </thingCategories>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <ingestCommandString>Administer {0}</ingestCommandString>
+      <ingestReportString>Administering {0}.</ingestReportString>
+      <outcomeDoers Inherit="False">
+        <li Class="SK.Medical.IngestionOutcomeDoer_VaccineCourse"/>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>VaccineReaction</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1105</listOrder>
+        <overdoseSeverityOffset>0~0</overdoseSeverityOffset>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="SK.Medical.VaccineCourse">
+        <protection>0.8</protection>
+        <memories>
+          <li>ImmuneMemory_Malaria</li>
+          <li>ImmuneMemory_SleepingSickness</li>
+        </memories>
+      </li>
+    </modExtensions>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <descriptionHyperlinks>
+      <HediffDef>Malaria</HediffDef>
+      <HediffDef>SleepingSickness</HediffDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+  <ThingDef ParentName="DrugPillBase">
+    <defName>Vaccine_Universal</defName>
+    <label>universal archite vaccine</label>
+    <description>One dose permanently reduces the risk of each listed condition by 98%. It does not cure existing disease. Only the strongest vaccine applies.\n\nProtects against the following conditions:\n- flu in humans and animals\n- common cold\n- SARS\n- measles\n- hepatitis K\n- ebola\n- wound infection\n- plague in humans and animals\n- sepsis\n- pneumonia\n- strep throat\n- otitis\n- dysentery\n- cholera\n- lung rot\n- blood rot (Royalty)\n- scaria and early scaria infection\n- active and latent tuberculosis\n- Hansen-Kampff disease\n- malaria (P. rimparum)\n- sleeping sickness\n- gut worms\n- muscle parasites\n- brain worm\n- heart worm\n- lung worms\n- fibrous mechanites\n- sensory mechanites\n- lymphatic mechanites\n- benign growth\n- carcinoma\n- blood cancer</description>
+    <techLevel>Ultra</techLevel>
+    <tradeability>None</tradeability>
+    <tradeTags Inherit="False"/>
+    <stackLimit>10</stackLimit>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Medical/Vaccine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>9700</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Serums</li>
+    </thingCategories>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <ingestCommandString>Administer {0}</ingestCommandString>
+      <ingestReportString>Administering {0}.</ingestReportString>
+      <outcomeDoers Inherit="False">
+        <li Class="SK.Medical.IngestionOutcomeDoer_VaccineCourse"/>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>VaccineReaction</hediffDef>
+          <severity>1</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1106</listOrder>
+        <overdoseSeverityOffset>0~0</overdoseSeverityOffset>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="SK.Medical.VaccineCourse">
+        <protection>0.98</protection>
+        <memories>
+          <li>ImmuneMemory_Flu</li>
+          <li>ImmuneMemory_Animal_Flu</li>
+          <li>ImmuneMemory_CommonCold</li>
+          <li>ImmuneMemory_Coronavirus</li>
+          <li>ImmuneMemory_Measles</li>
+          <li>ImmuneMemory_HepatitisK</li>
+          <li>ImmuneMemory_Ebola</li>
+          <li>ImmuneMemory_WoundInfection</li>
+          <li>ImmuneMemory_Plague</li>
+          <li>ImmuneMemory_Animal_Plague</li>
+          <li>ImmuneMemory_Sepsis</li>
+          <li>ImmuneMemory_Pneumonia</li>
+          <li>ImmuneMemory_StrepThroat</li>
+          <li>ImmuneMemory_Earache</li>
+          <li>ImmuneMemory_Dysentery</li>
+          <li>ImmuneMemory_Cholera</li>
+          <li>ImmuneMemory_LungRot</li>
+          <li MayRequire="Ludeon.RimWorld.Royalty">ImmuneMemory_BloodRot</li>
+          <li>ImmuneMemory_Tuberculosis</li>
+          <li>ImmuneMemory_HansenKampffDisease</li>
+          <li>ImmuneMemory_Malaria</li>
+          <li>ImmuneMemory_SleepingSickness</li>
+          <li>ImmuneMemory_GutWorms</li>
+          <li>ImmuneMemory_MuscleParasites</li>
+          <li>ImmuneMemory_BrainWorm</li>
+          <li>ImmuneMemory_HeartWorm</li>
+          <li>ImmuneMemory_LungWorms</li>
+          <li>ImmuneMemory_FibrousMechanites</li>
+          <li>ImmuneMemory_SensoryMechanites</li>
+          <li>ImmuneMemory_LymphaticMechanites</li>
+          <li>ImmuneMemory_Carcinoma</li>
+          <li>ImmuneMemory_BenignGrowth</li>
+          <li>ImmuneMemory_BloodCancer</li>
+          <li>ImmuneMemory_Scaria</li>
+        </memories>
+      </li>
+    </modExtensions>
+    <thingSetMakerTags>
+      <li>RewardStandardCore</li>
+    </thingSetMakerTags>
+    <descriptionHyperlinks>
+      <HediffDef>Flu</HediffDef>
+      <HediffDef>Animal_Flu</HediffDef>
+      <HediffDef>CommonCold</HediffDef>
+      <HediffDef>Coronavirus</HediffDef>
+      <HediffDef>Measles</HediffDef>
+      <HediffDef>HepatitisK</HediffDef>
+      <HediffDef>Ebola</HediffDef>
+      <HediffDef>WoundInfection</HediffDef>
+      <HediffDef>Plague</HediffDef>
+      <HediffDef>Animal_Plague</HediffDef>
+      <HediffDef>Sepsis</HediffDef>
+      <HediffDef>Pneumonia</HediffDef>
+      <HediffDef>StrepThroat</HediffDef>
+      <HediffDef>Earache</HediffDef>
+      <HediffDef>LungRot</HediffDef>
+      <HediffDef>ScariaInfection</HediffDef>
+      <HediffDef>Tuberculosis</HediffDef>
+      <HediffDef>EncapsulatedTuberculosis</HediffDef>
+      <HediffDef>HansenKampffDisease</HediffDef>
+      <HediffDef>Scaria</HediffDef>
+      <HediffDef>Malaria</HediffDef>
+      <HediffDef>SleepingSickness</HediffDef>
+      <HediffDef>GutWorms</HediffDef>
+      <HediffDef>MuscleParasites</HediffDef>
+      <HediffDef>BrainWorm</HediffDef>
+      <HediffDef>HeartWorm</HediffDef>
+      <HediffDef>LungWorms</HediffDef>
+      <HediffDef>FibrousMechanites</HediffDef>
+      <HediffDef>SensoryMechanites</HediffDef>
+      <HediffDef>LymphaticMechanites</HediffDef>
+      <HediffDef>BenignGrowth</HediffDef>
+      <HediffDef>Carcinoma</HediffDef>
+      <HediffDef>BloodCancer</HediffDef>
+    </descriptionHyperlinks>
+  </ThingDef>
+</Defs>

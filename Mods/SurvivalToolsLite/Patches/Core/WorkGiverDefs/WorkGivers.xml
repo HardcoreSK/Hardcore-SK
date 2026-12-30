@@ -74,9 +74,10 @@
         </value>
     </Operation>
 -->
-    <!-- Cooking 
+
+    <!-- Cooking -->
     <Operation Class="PatchOperationAddModExtension">
-        <xpath>Defs/WorkGiverDef[defName="DoBillsCook"]</xpath>
+        <xpath>Defs/WorkGiverDef[defName="DoBillsCook" or defName="DoBillsCookCampfire" or defName="DoBillsKitchenTable" or defName="DoBillsBake"]</xpath>
         <value>
             <li Class="SurvivalToolsLite.WorkGiverExtension">
                 <requiredStats>
@@ -84,6 +85,18 @@
                 </requiredStats>
             </li>
         </value>
-	</Operation>
--->
+    </Operation>
+
+    <!-- Butchering -->
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>Defs/WorkGiverDef[defName="DoBillsButcherFlesh"]</xpath>
+        <value>
+            <li Class="SurvivalToolsLite.WorkGiverExtension">
+                <requiredStats>
+                    <li>ButcheryFleshSpeed</li>
+                    <li>ButcheryFleshEfficiency</li>
+                </requiredStats>
+            </li>
+        </value>
+    </Operation>
 </Patch>

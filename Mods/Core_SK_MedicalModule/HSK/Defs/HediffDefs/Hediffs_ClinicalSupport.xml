@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+    <HediffDef>
+        <defName>WoundAntisepsis</defName>
+        <label>treated wounds</label>
+        <description>Antiseptic protection applies only to wounds treated while the cream was active. It lowers their infection risk for one day and does not protect new wounds or cure existing infection.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <initialSeverity>1</initialSeverity>
+        <comps>
+            <li Class="SK.Medical.Therapy.HediffCompProperties_WoundAntisepsis"/>
+        </comps>
+    </HediffDef>
+    <HediffDef>
+        <defName>OrganScarring</defName>
+        <label>tissue scarring</label>
+        <description>Permanent damage to the affected tissue. Use the “treat tissue scarring” operation. For brain scars, use “repair permanent brain injury”.</description>
+        <descriptionHyperlinks>
+            <RecipeDef>RepairOrganScarring</RecipeDef>
+        </descriptionHyperlinks>
+        <hediffClass>SK.Diseases.Overhauled.Hediff_OrganScarring</hediffClass>
+        <initialSeverity>3</initialSeverity>
+        <isBad>true</isBad>
+        <tendable>false</tendable>
+        <injuryProps>
+            <painPerSeverity>0.0252</painPerSeverity>
+            <averagePainPerSeverityPermanent>0.00625</averagePainPerSeverityPermanent>
+            <bleedRate>0</bleedRate>
+            <destroyedLabel>destroyed</destroyedLabel>
+        </injuryProps>
+        <comps>
+            <li Class="HediffCompProperties_GetsPermanent">
+                <permanentLabel>scar</permanentLabel>
+            </li>
+        </comps>
+    </HediffDef>
+</Defs>

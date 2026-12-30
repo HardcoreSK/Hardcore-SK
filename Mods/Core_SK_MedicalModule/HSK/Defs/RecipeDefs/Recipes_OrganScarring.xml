@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <RecipeDef ParentName="SurgeryRepairScar">
+    <defName>RepairOrganScarring</defName>
+    <label>treat tissue scarring</label>
+    <description>Remove one scar left by disease or a medical complication from the affected body part.</description>
+    <jobString>Removing scar tissue.</jobString>
+    <removesHediff>OrganScarring</removesHediff>
+    <appliedOnFixedBodyParts Inherit="False"/>
+    <descriptionHyperlinks>
+      <HediffDef>OrganScarring</HediffDef>
+    </descriptionHyperlinks>
+    <researchPrerequisite IsNull="True" Inherit="False"/>
+    <researchPrerequisites Inherit="False">
+      <li>Heal_B1</li>
+      <li>Clinical_C1</li>
+    </researchPrerequisites>
+    <surgerySuccessChanceFactor>0.95</surgerySuccessChanceFactor>
+    <deathOnFailedSurgeryChance>0.03</deathOnFailedSurgeryChance>
+  </RecipeDef>
+</Defs>

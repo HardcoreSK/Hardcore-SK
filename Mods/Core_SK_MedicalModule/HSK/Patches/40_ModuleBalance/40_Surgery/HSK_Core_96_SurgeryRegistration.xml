@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Register module surgeries on the shared humanlike pawn template. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[@Name="BaseHumanlikePawn"]</xpath>
+    <value>
+      <recipes Merge="True">
+        <li>Appendicectomy</li>
+        <li>PerformBrainSurgery</li>
+        <li>ExciseBenignGrowth</li>
+        <li>ExciseNecrosisMinor</li>
+        <li>ExciseNecrosisLimb</li>
+        <li>ExciseNecrosis</li>
+        <li>ExtractTooth</li>
+        <li>ControlledSedation</li>
+        <li>Inject_MSImmunisation</li>
+        <li>Inject_MSCerebrax</li>
+        <li>MSArterialStent</li>
+        <li>MSBadBackDiscs</li>
+        <li>MSCerebralStentDO</li>
+        <li>DrainPneumothorax</li>
+        <li>RepairOrganScarring</li>
+      </recipes>
+    </value>
+  </Operation>
+  <!-- Replace the original Human-only registrations with inherited recipes. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[@Name="BrainSurgery" or defName="PerformBrainSurgery"
+      or defName="Appendicectomy" or defName="ExciseBenignGrowth" or defName="ExciseNecrosis" or defName="ExciseNecrosisMinor" or defName="ExciseNecrosisLimb"
+      or defName="ExtractTooth" or defName="ControlledSedation"]/recipeUsers/li[text()="Human"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="Inject_MSImmunisation" or defName="Inject_MSCerebrax"
+      or defName="MSArterialStent" or defName="MSBadBackDiscs"]/recipeUsers/li[text()="Human"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MSCerebralStentDO"]/recipeUsers/li[text()="Human"]</xpath>
+  </Operation>
+</Patch>

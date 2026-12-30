@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="SK_Medicine_Cabinet"]/building/fixedStorageSettings/filter</xpath>
+    <value>
+      <categories Merge="true">
+        <li>MedicalDrugs</li>
+        <li>Serums</li>
+      </categories>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingCategoryDef[defName="Serums"]</xpath>
+    <value>
+      <label>injections</label>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingCategoryDef[defName="Tents"]</xpath>
+    <value>
+      <label>portable furniture</label>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Penoxycyline"]</xpath>
+    <value>
+      <thingCategories Inherit="False">
+        <li>MedicalDrugs</li>
+      </thingCategories>
+    </value>
+  </Operation>
+</Patch>

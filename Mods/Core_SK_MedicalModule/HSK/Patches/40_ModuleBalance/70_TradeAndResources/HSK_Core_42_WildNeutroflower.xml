@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- Match the lowest existing HSK weight. Leave all existing biome entries intact. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/BiomeDef[defName="BorealForest" or defName="Grasslands" or
+                         defName="HmcRedwoodForest" or defName="HmcIronWoodForest" or defName="HmcBambooGrove"]/wildPlants[not(Plant_NeutroFlower)]</xpath>
+    <value>
+      <Plant_NeutroFlower>0.01</Plant_NeutroFlower>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="VacskinGland"]</xpath>
+    <value>
+      <description>A waxy coating prevents vacuum burns and increases resistance to vacuum and cold. Movement is reduced by 10%. Craft at a bionics workbench after researching skin glands. Installation and removal require implantation VIII.</description>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="VacskinGland"]/recipeMaker</xpath>
+    <value>
+      <recipeUsers Inherit="False">
+        <li>TableBionics</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="InstallVacskinGland" or defName="RemoveVacskinGland"]</xpath>
+    <value>
+      <researchPrerequisite>Prosthesis_install_D4</researchPrerequisite>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExtractTooth"]</xpath>
+    <value>
+      <surgerySuccessChanceFactor>2.5</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+      <surgeryOutcomeEffect>MedicalLocalFailure</surgeryOutcomeEffect>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExtractTooth"]/ingredients/li</xpath>
+    <value>
+      <count>1</count>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExciseBenignGrowth"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>8</Medicine>
+      </skillRequirements>
+      <surgerySuccessChanceFactor>1.1</surgerySuccessChanceFactor>
+      <deathOnFailedSurgeryChance>0.03</deathOnFailedSurgeryChance>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExciseBenignGrowth"]/ingredients/li</xpath>
+    <value>
+      <count>3</count>
+    </value>
+  </Operation>
+</Patch>

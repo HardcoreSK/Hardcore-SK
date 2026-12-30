@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <!-- These chronic thyroid conditions are excluded from the medical module. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs//hediffGivers/li[hediff="Hypothyroidism" or hediff="Hyperthyroidism"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs//hediffGivers/li[hediff="Hypothyroidism" or hediff="Hyperthyroidism"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Hypothyroidism" or defName="Hyperthyroidism"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/HediffDef[defName="Hypothyroidism" or defName="Hyperthyroidism"]</xpath>
+    </match>
+  </Operation>
+</Patch>

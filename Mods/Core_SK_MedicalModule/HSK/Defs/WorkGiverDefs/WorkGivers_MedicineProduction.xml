@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <WorkGiverDef>
+    <defName>DoBillsMedicalSharedCooking</defName>
+    <label>cooking at shared stations</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Cooking</workType>
+    <priorityInType>39</priorityInType>
+    <fixedBillGiverDefs>
+      <li>DrugLab</li>
+    </fixedBillGiverDefs>
+    <verb>work at</verb>
+    <gerund>working at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <modExtensions>
+      <li Class="SK.TaggedRecipesOnly" />
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>DoBillsMedicalSharedCrafting</defName>
+    <label>crafting at shared stations</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>94</priorityInType>
+    <fixedBillGiverDefs>
+      <li>Campfire</li>
+      <li>CraftingSpot</li>
+    </fixedBillGiverDefs>
+    <verb>work at</verb>
+    <gerund>working at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <modExtensions>
+      <li Class="SK.TaggedRecipesOnly" />
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>DoBillsMedicalSharedSmithing</defName>
+    <label>smithing at shared stations</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>49</priorityInType>
+    <fixedBillGiverDefs>
+      <li>DrugLab</li>
+      <li>EAF</li>
+      <li>ElectricSmelter</li>
+      <li>ElectricTailoringBench</li>
+      <li>HandTailoringBench</li>
+      <li>Kiln</li>
+      <li>meditable</li>
+      <li>TableBasicProsthetic</li>
+      <li>TableSawmillElectric</li>
+      <li>TableSawmillHand</li>
+    </fixedBillGiverDefs>
+    <verb>work at</verb>
+    <gerund>working at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <modExtensions>
+      <li Class="SK.TaggedRecipesOnly" />
+    </modExtensions>
+  </WorkGiverDef>
+</Defs>

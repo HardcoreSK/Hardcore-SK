@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Cholera" and ../HediffDef[defName="Dysentery"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HediffDef[defName="DetoxifierStomach"]/stages/li[makeImmuneTo/li="GutWorms"]/makeImmuneTo</xpath>
+      <value>
+        <li>Cholera</li>
+        <li>Dysentery</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

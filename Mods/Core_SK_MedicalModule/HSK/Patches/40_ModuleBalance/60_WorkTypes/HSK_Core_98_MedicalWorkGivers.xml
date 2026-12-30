@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsMedical"]</xpath>
+    <value>
+      <label>make medicines</label>
+      <verb>make medicines at</verb>
+      <gerund>making medicines at</gerund>
+      <priorityInType>11</priorityInType>
+      <fixedBillGiverDefs Inherit="False">
+        <li>Brewery</li>
+        <li>ButcherSpot</li>
+        <li>Campfire</li>
+        <li>CraftingSpot</li>
+        <li>DrugLab</li>
+        <li>ElectricBrewery</li>
+        <li>ElectricStove</li>
+        <li>ElectricTailoringBench</li>
+        <li>FueledStove</li>
+        <li>HandTailoringBench</li>
+        <li>Kiln</li>
+        <li>LeatherworkerTable</li>
+        <li>meditable</li>
+        <li>MSStimLab</li>
+        <li>OpenHearth</li>
+        <li>soylenttable</li>
+        <li>TableButcher</li>
+        <li>TableKitchen</li>
+        <li>TablePrimitiveProsthetic</li>
+      </fixedBillGiverDefs>
+      <modExtensions>
+        <li Class="SK.TaggedRecipesOnly">
+          <defaultBenches>
+            <li>meditable</li>
+            <li>MSStimLab</li>
+          </defaultBenches>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Cooking on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExtractMSPoppySeeds" or defName="MakeSurfactant" or defName="MakeSurfactant_CoconutSubstitute" or defName="MakeTallow"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Crafting on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="ExtractMSOpiumLatex" or defName="MakeBlocksSandstone" or defName="MakeCeramics" or defName="MakeCharcoal_Hand" or
+                          defName="MakeClayBricks" or defName="MakeMSOpiumPipe" or defName="SmashCorpseMechanoid" or defName="VulcanizeRubber"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Crafting</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Berserk_herb" or defName="Psycho" or defName="SmokeleafJoint" or defName="TobaccoCigar" or
+                         defName="TobaccoCigarChocolate" or defName="TobaccoCigarette"][not(recipeMaker/@IsNull="True" or recipeMaker/@IsNull="true") and not(normalize-space(recipeMaker/requiredGiverWorkType))]</xpath>
+    <value>
+      <recipeMaker Merge="true">
+        <requiredGiverWorkType>Crafting</requiredGiverWorkType>
+      </recipeMaker>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Hauling on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="BurnThings" or defName="CremateCorpse" or defName="Make_AshFromFecalSludge"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Hauling</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <!-- Ordinary orders requiring Smithing on these shared stations. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/RecipeDef[defName="Make_ComponentMedieval" or defName="MakeBulkMSInjectorUnit" or defName="MakeMSInjectorUnit" or defName="SmeltWeapon"][not(normalize-space(requiredGiverWorkType))]</xpath>
+    <value>
+      <requiredGiverWorkType>Smithing</requiredGiverWorkType>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="Apparel_HazardHelmet" or defName="Apparel_HazardVest" or defName="Apparel_KidHelmet" or defName="DeployableTent" or
+                         defName="DeployableTentMedium" or defName="lifesupport" or defName="PEMC_Tool_Medbag"][not(recipeMaker/@IsNull="True" or recipeMaker/@IsNull="true") and not(normalize-space(recipeMaker/requiredGiverWorkType))]</xpath>
+    <value>
+      <recipeMaker Merge="true">
+        <requiredGiverWorkType>Smithing</requiredGiverWorkType>
+      </recipeMaker>
+    </value>
+  </Operation>
+</Patch>
