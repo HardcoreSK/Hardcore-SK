@@ -46,8 +46,7 @@
       <li>Rimatomics.ITab_RimatomicsResearch</li>
     </inspectorTabs>
     <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
+      <li Class="SK.CompProperties_IdlePower">
         <basePowerConsumption>250</basePowerConsumption>
         <shortCircuitInRain>true</shortCircuitInRain>
         <idlePowerDraw>50</idlePowerDraw>
@@ -114,6 +113,7 @@
 		<Mechanism>12</Mechanism>
 	</costList>
     <altitudeLayer>Building</altitudeLayer>
+    <tickerType>Normal</tickerType>
     <fillPercent>0.5</fillPercent>
     <useHitPoints>True</useHitPoints>
     <statBases>
@@ -133,8 +133,7 @@
       <li>ITab_Bills</li>
     </inspectorTabs>
     <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
+      <li Class="SK.CompProperties_IdlePower">
         <shortCircuitInRain>true</shortCircuitInRain>
         <basePowerConsumption>500</basePowerConsumption>
         <idlePowerDraw>100</idlePowerDraw>
@@ -164,8 +163,8 @@
     <constructionSkillPrerequisite>12</constructionSkillPrerequisite>
 
   </ThingDef>
-  
-  
+
+
 
   <ThingDef ParentName="BasedRimatomicsMom"  Class="Rimatomics.RimatomicsThingDef">
     <defName>ResearchReactor</defName>
@@ -192,7 +191,7 @@
       <Flammability>1.0</Flammability>
       <Beauty>-40</Beauty>
     </statBases>
-    <tickerType>Normal</tickerType>    
+    <tickerType>Normal</tickerType>
     <canOverlapZones>false</canOverlapZones>
     <size>(4,4)</size>
 	<stuffCategories>
@@ -257,7 +256,7 @@
       <Flammability>1.0</Flammability>
       <Beauty>-40</Beauty>
     </statBases>
-    <tickerType>Normal</tickerType>   
+    <tickerType>Normal</tickerType>
     <size>(4,3)</size>
 	<stuffCategories>
 		<li>StrongMetallic</li>
@@ -322,7 +321,7 @@
 			<WorkToBuild>24000</WorkToBuild>
 			<Flammability>1.0</Flammability>
 			<Beauty>-20</Beauty>
-		</statBases>	
+		</statBases>
 		<size>(4,4)</size>
 		<stuffCategories>
 			<li>StrongMetallic</li>

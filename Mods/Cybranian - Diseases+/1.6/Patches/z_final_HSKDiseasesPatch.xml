@@ -26,7 +26,7 @@
 			</li>
 		</operations>
 	</Operation>
-    
+
     <!--Replacing deleted mod diseases-->
     <Operation Class="PatchOperationAdd">
         <xpath>Defs/HediffDef[defName="DimonSever000_Tuberculosis"]/descriptionHyperlinks</xpath>
@@ -36,8 +36,8 @@
     </Operation>
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/HediffDef[
-            defName="DimonSever000_Tuberculosis" or 
-            defName="Plague" or 
+            defName="DimonSever000_Tuberculosis" or
+            defName="Plague" or
             defName="Malaria" or
             defName="SleepingSickness"
         ]/comps/li["Diseases.Hediffs.HediffCompProperties_Storage"]/comps/li/hediffDefs/li[text()="DimonSever000_Fever"]</xpath>
@@ -59,7 +59,7 @@
     </Operation>
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/HediffDef[
-            defName="Flu" or 
+            defName="Flu" or
             defName="Hypothermia"
         ]/comps/li["Diseases.Hediffs.HediffCompProperties_Storage"]/comps/li/hediffDefs/li[text()="DimonSever000_Pneumonia"]</xpath>
         <value>
@@ -72,7 +72,7 @@
             <li>CommonCold</li>
         </value>
     </Operation>
-    
+
     <!--Adding synergy to mod diseases-->
     <Operation Class="PatchOperationAdd">
         <xpath>Defs/HediffDef[defName="DimonSever000_Otitis"]/comps/li["Diseases.Hediffs.HediffCompProperties_Storage"]/comps/li/hediffDefs</xpath>
@@ -86,8 +86,8 @@
             <HediffDef>Earache</HediffDef>
         </value>
     </Operation>
-    
-    
+
+
     <!--Adding synergy to HSK diseases-->
 	<Operation Class="SK.PatchOperationReplaceExtended">
         <xpath>Defs/HediffDef[defName="CommonCold"]</xpath>
@@ -250,6 +250,19 @@
         <xpath>Defs/HediffDef[defName="DimonSever000_Depression"]/comps/li["HediffCompProperties_Immunizable"]/severityPerDayNotImmune</xpath>
         <value>
             <severityPerDayNotImmune>0.05</severityPerDayNotImmune>
+        </value>
+    </Operation>
+
+    <!-- Human already appears in recipeUsers. BaseHumanlikePawn also includes a covert machine. -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/RecipeDef[starts-with(defName,"DimonSever000_") and recipeUsers/li="Human"]/recipeUsers</xpath>
+        <value>
+            <li>Alien_Nova</li>
+            <li>Alien_Dova</li>
+            <li>Norbal</li>
+            <li>Alien_Orassan</li>
+            <li MayRequire="skyarkhangel.asarirace">Alien_Asari</li>
+            <li MayRequire="Solaris.RatkinRaceMod">Ratkin</li>
         </value>
     </Operation>
 </Patch>

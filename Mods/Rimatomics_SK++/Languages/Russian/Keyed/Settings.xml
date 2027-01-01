@@ -1,87 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RimatomicsPlusPlus.SettingsCategory>Rimatomics++</RimatomicsPlusPlus.SettingsCategory>
+    <RimatomicsPlusPlus.SettingsCategory>Ядерная энергетика Rimatomics++</RimatomicsPlusPlus.SettingsCategory>
 
     <!-- base -->
 
-    <RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Label>Nukes ignore heavy weapons systems</RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Label>
-    <RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Description>You can't launch transport pods at a location with heavy weapons systems.\nAn ICBM would also get shot down, right?</RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Description>
+    <RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Label>Ядерные боеприпасы игнорируют ограничения тяжёлого оружия</RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Label>
+    <RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Description>Системы тяжёлого вооружения защищают территорию от транспортных капсул.\nЭта настройка определяет, могут ли они сбить и межконтинентальную ракету.</RimatomicsPlusPlus.NukesIgnoreHeavyWeaponsSystems.Description>
 
-    <RimatomicsPlusPlus.SettlementDestructionGoodwill.Label>Settlement destruction goodwill gain</RimatomicsPlusPlus.SettlementDestructionGoodwill.Label>
-    <RimatomicsPlusPlus.SettlementDestructionGoodwill.Description>Destroying a faction's settlement gives you +20 goodwill with every faction that is hostile to them.\nNuking settlements is generally easier, so should give less goodwill.</RimatomicsPlusPlus.SettlementDestructionGoodwill.Description>
+    <RimatomicsPlusPlus.SettlementDestructionGoodwill.Label>Отношения при уничтожении поселения</RimatomicsPlusPlus.SettlementDestructionGoodwill.Label>
+    <RimatomicsPlusPlus.SettlementDestructionGoodwill.Description>Уничтожение поселения даёт +20 к отношениям с каждой враждебной ему фракцией.\nЯдерный удар упрощает задачу, поэтому награду можно снизить.</RimatomicsPlusPlus.SettlementDestructionGoodwill.Description>
 
-    <RimatomicsPlusPlus.FalloutInSpace.Label>Nuclear fallout in space</RimatomicsPlusPlus.FalloutInSpace.Label>
-    <RimatomicsPlusPlus.FalloutInSpace.Description>High-yield nuclear detonations usually spread fallout to the surrounding tiles.\nDoesn't really make sense for that to happen in the vacuum of space though...</RimatomicsPlusPlus.FalloutInSpace.Description>
+    <RimatomicsPlusPlus.FalloutInSpace.Label>Радиоактивные осадки в космосе</RimatomicsPlusPlus.FalloutInSpace.Label>
+    <RimatomicsPlusPlus.FalloutInSpace.Description>Мощные ядерные взрывы обычно вызывают радиоактивные осадки в соседних клетках мира.\nНастройка определяет, распространяется ли этот эффект на космос.</RimatomicsPlusPlus.FalloutInSpace.Description>
 
     <!-- patches -->
 
-    <RimatomicsPlusPlus.Patches.Label>Patches</RimatomicsPlusPlus.Patches.Label>
-    <RimatomicsPlusPlus.Patches.Description>Changing any of these will require a restart, hover over each one for more details.</RimatomicsPlusPlus.Patches.Description>
+    <RimatomicsPlusPlus.Patches.Label>Исправления</RimatomicsPlusPlus.Patches.Label>
+    <RimatomicsPlusPlus.Patches.Description>После изменения любого из этих параметров необходимо перезапустить игру. Наведите мышь на параметр для подробностей.</RimatomicsPlusPlus.Patches.Description>
 
     <!-- c# -->
 
-    <RimatomicsPlusPlus.LaunchPadTargeting.Label>Liberator targeting (Building_LaunchPad.StartChoosingDestination)</RimatomicsPlusPlus.LaunchPadTargeting.Label>
-    <RimatomicsPlusPlus.LaunchPadTargeting.Description>Overhauls world tile targeting logic and UI for strategic missile launches.\n\nWhen Disabled:\n- Targeting tiles on different layers will not work.\n- Looking at far away tiles will cause noticeable frame drops even when the guidance system upgrade is unlocked.\n- The "nukes ignore heavy weapons systems" setting will not do anything.</RimatomicsPlusPlus.LaunchPadTargeting.Description>
+    <RimatomicsPlusPlus.LaunchPadTargeting.Label>Наведение «Освободителя» (Building_LaunchPad.StartChoosingDestination)</RimatomicsPlusPlus.LaunchPadTargeting.Label>
+    <RimatomicsPlusPlus.LaunchPadTargeting.Description>Меняет выбор целей на карте мира при запуске стратегических ракет.\n\nПри отключении действуют ограничения.\n- Нельзя наводиться на другие уровни карты.\n- Просмотр далёких клеток заметно снижает частоту кадров даже с усовершенствованной системой наведения.\n- Игнорирование систем тяжёлого вооружения ядерными ракетами не работает.</RimatomicsPlusPlus.LaunchPadTargeting.Description>
 
-    <RimatomicsPlusPlus.RailgunTargeting.Label>Punisher targeting (Building_Railgun.StartChoosingDestination)</RimatomicsPlusPlus.RailgunTargeting.Label>
-    <RimatomicsPlusPlus.RailgunTargeting.Description>Overhauls world tile targeting logic and UI for fire missions.\n\nWhen Disabled:\n- Targeting tiles on different layers will not work.\n- The ABOS upgrade will not allow Punishers to fire mission their own map.\n- The EEPA upgrade will not impact maximum fire mission range.\n- The ABOS and EEPA upgrades will not impact pulse size.</RimatomicsPlusPlus.RailgunTargeting.Description>
+    <RimatomicsPlusPlus.RailgunTargeting.Label>Наведение «Карателя» (Building_Railgun.StartChoosingDestination)</RimatomicsPlusPlus.RailgunTargeting.Label>
+    <RimatomicsPlusPlus.RailgunTargeting.Description>Меняет выбор целей на карте мира при артиллерийском обстреле.\n\nПри отключении действуют ограничения.\n- Нельзя выбирать цели на других уровнях карты.\n- Система ABOS не позволит «Карателю» обстреливать собственную карту.\n- Ускоритель EEPA не увеличит предельную дальность обстрела.\n- ABOS и EEPA не повлияют на размер импульса.</RimatomicsPlusPlus.RailgunTargeting.Description>
 
-    <RimatomicsPlusPlus.RadiationWarnings.Label>Radiation warnings (DubUtils.applyRads)</RimatomicsPlusPlus.RadiationWarnings.Label>
-    <RimatomicsPlusPlus.RadiationWarnings.Description>Suppresses the console warning spam that occurs when a pawn is irradiated.</RimatomicsPlusPlus.RadiationWarnings.Description>
+    <RimatomicsPlusPlus.RadiationWarnings.Label>Предупреждения об облучении (DubUtils.applyRads)</RimatomicsPlusPlus.RadiationWarnings.Label>
+    <RimatomicsPlusPlus.RadiationWarnings.Description>Устраняет повторяющиеся предупреждения об облучении персонажа в журнале.</RimatomicsPlusPlus.RadiationWarnings.Description>
 
-    <RimatomicsPlusPlus.NukeWorldObject.Label>ICBM world object (BaseMissile.Tick)</RimatomicsPlusPlus.NukeWorldObject.Label>
-    <RimatomicsPlusPlus.NukeWorldObject.Description>Replaces the strategic missile world object with a custom one.\n\nWhen Disabled:\n- Targeting tiles on different layers will not work.\n- The afterburners upgrade will not do anything.\n- The "settlement destruction goodwill gain" and "nuclear fallout in space" settings will not do anything.</RimatomicsPlusPlus.NukeWorldObject.Description>
+    <RimatomicsPlusPlus.NukeWorldObject.Label>МБР на карте мира (BaseMissile.Tick)</RimatomicsPlusPlus.NukeWorldObject.Label>
+    <RimatomicsPlusPlus.NukeWorldObject.Description>Заменяет стратегическую ракету на карте мира.\n\nПри отключении действуют ограничения.\n- Нельзя выбирать цели на других уровнях карты.\n- Форсажные камеры не действуют.\n- Настройки отношений при уничтожении поселений и осадков в космосе не действуют.</RimatomicsPlusPlus.NukeWorldObject.Description>
 
-    <RimatomicsPlusPlus.SabotWorldObject.Label>Sabot world object (Verb_Railgun.TryCastFireMission)</RimatomicsPlusPlus.SabotWorldObject.Label>
-    <RimatomicsPlusPlus.SabotWorldObject.Description>Replaces the sabot world object with a custom one.\n\nWhen Disabled:\n- Targeting tiles on different layers will not work.\n- The ABOS upgrade will not impact sabot world travel speed.</RimatomicsPlusPlus.SabotWorldObject.Description>
+    <RimatomicsPlusPlus.SabotWorldObject.Label>Подкалиберный снаряд на карте мира (Verb_Railgun.TryCastFireMission)</RimatomicsPlusPlus.SabotWorldObject.Label>
+    <RimatomicsPlusPlus.SabotWorldObject.Description>Заменяет подкалиберный снаряд на карте мира.\n\nПри отключении действуют ограничения.\n- Нельзя выбирать цели на других уровнях карты.\n- Улучшение ABOS не повлияет на скорость полёта снаряда по карте мира.</RimatomicsPlusPlus.SabotWorldObject.Description>
 
-    <RimatomicsPlusPlus.BatteryAlert.Label>Need batteries alert (Alert_NeedBatteries.NeedBatteries)</RimatomicsPlusPlus.BatteryAlert.Label>
-    <RimatomicsPlusPlus.BatteryAlert.Description>Stops the "need batteries" alert from appearing if you have PPCs or similar buildings.</RimatomicsPlusPlus.BatteryAlert.Description>
+    <RimatomicsPlusPlus.BatteryAlert.Label>Оповещение о необходимости аккумуляторов (Alert_NeedBatteries.NeedBatteries)</RimatomicsPlusPlus.BatteryAlert.Label>
+    <RimatomicsPlusPlus.BatteryAlert.Description>Скрывает предупреждение о нехватке аккумуляторов при наличии импульсных конденсаторов или аналогичных построек.</RimatomicsPlusPlus.BatteryAlert.Description>
 
-    <RimatomicsPlusPlus.NukeCellFlash.Label>Nuclear explosion cell flashes (NuclearStrike.Flash)</RimatomicsPlusPlus.NukeCellFlash.Label>
-    <RimatomicsPlusPlus.NukeCellFlash.Description>Fixes errors caused by nuclear explosions trying to update terrain on out-of-bounds cells.</RimatomicsPlusPlus.NukeCellFlash.Description>
+    <RimatomicsPlusPlus.NukeCellFlash.Label>Клетки ядерного взрыва (NuclearStrike.Flash)</RimatomicsPlusPlus.NukeCellFlash.Label>
+    <RimatomicsPlusPlus.NukeCellFlash.Description>Устраняет ошибки при попытке изменить рельеф за пределами карты после ядерного взрыва.</RimatomicsPlusPlus.NukeCellFlash.Description>
 
-    <RimatomicsPlusPlus.RailgunSpread.Label>Punisher spread (Building_Railgun.spread)</RimatomicsPlusPlus.RailgunSpread.Label>
-    <RimatomicsPlusPlus.RailgunSpread.Description>Adds buttons for adjusting fire mission spread on Punishers with the targeting chip upgrade.</RimatomicsPlusPlus.RailgunSpread.Description>
+    <RimatomicsPlusPlus.RailgunSpread.Label>Разброс «Карателя» (Building_Railgun.spread)</RimatomicsPlusPlus.RailgunSpread.Label>
+    <RimatomicsPlusPlus.RailgunSpread.Description>Добавляет «Карателю» кнопки регулировки разброса при обстреле.</RimatomicsPlusPlus.RailgunSpread.Description>
 
-    <RimatomicsPlusPlus.RailgunLOS.Label>Punisher line of sight (Verb_Railgun.CanHitCellFromCellIgnoringRange)</RimatomicsPlusPlus.RailgunLOS.Label>
-    <RimatomicsPlusPlus.RailgunLOS.Description>Enables firing without line of sight when the ABOS upgrade is installed.</RimatomicsPlusPlus.RailgunLOS.Description>
+    <RimatomicsPlusPlus.RailgunLOS.Label>Линия видимости «Карателя» (Verb_Railgun.CanHitCellFromCellIgnoringRange)</RimatomicsPlusPlus.RailgunLOS.Label>
+    <RimatomicsPlusPlus.RailgunLOS.Description>Позволяет стрелять без прямой видимости после установки ABOS.</RimatomicsPlusPlus.RailgunLOS.Description>
 
-    <RimatomicsPlusPlus.FuelRodUI.Label>Fuel rod UI (Dialog_ReactorConsole.drawSlot)</RimatomicsPlusPlus.FuelRodUI.Label>
-    <RimatomicsPlusPlus.FuelRodUI.Description>Fixes text wrapping issues when displaying fuel rod power in the reactor control UI.</RimatomicsPlusPlus.FuelRodUI.Description>
+    <RimatomicsPlusPlus.FuelRodUI.Label>Окно топливных стержней (Dialog_ReactorConsole.drawSlot)</RimatomicsPlusPlus.FuelRodUI.Label>
+    <RimatomicsPlusPlus.FuelRodUI.Description>Исправляет перенос строк при отображении мощности топливных стержней.</RimatomicsPlusPlus.FuelRodUI.Description>
 
-    <RimatomicsPlusPlus.ResearchBenchInspect.Label>Research bench inspect string (Building_RimatomicsResearchBench.GetInspectString)</RimatomicsPlusPlus.ResearchBenchInspect.Label>
-    <RimatomicsPlusPlus.ResearchBenchInspect.Description>Adds information about what is currently being researched in the inspect pane of Rimatomics research benches.</RimatomicsPlusPlus.ResearchBenchInspect.Description>
+    <RimatomicsPlusPlus.ResearchBenchInspect.Label>Сведения об исследовательском столе (Building_RimatomicsResearchBench.GetInspectString)</RimatomicsPlusPlus.ResearchBenchInspect.Label>
+    <RimatomicsPlusPlus.ResearchBenchInspect.Description>Показывает текущее исследование в сведениях об исследовательском столе.</RimatomicsPlusPlus.ResearchBenchInspect.Description>
 
     <!-- multiplayer -->
 
-    <RimatomicsPlusPlus.NukeFalloutMultiplayer.Label>[MP] Nuclear explosion fallout RNG (NuclearStrike.StartStrike)</RimatomicsPlusPlus.NukeFalloutMultiplayer.Label>
-    <RimatomicsPlusPlus.NukeFalloutMultiplayer.Description>Fixes potential desyncs caused by non-deterministic RNG related to the duration of fallout caused by high yield nuclear explosions.</RimatomicsPlusPlus.NukeFalloutMultiplayer.Description>
+    <RimatomicsPlusPlus.NukeFalloutMultiplayer.Label>[MP] Ядерные взрывы (NuclearStrike.StartStrike)</RimatomicsPlusPlus.NukeFalloutMultiplayer.Label>
+    <RimatomicsPlusPlus.NukeFalloutMultiplayer.Description>Устраняет возможную рассинхронизацию из-за случайных эффектов ядерных взрывов.</RimatomicsPlusPlus.NukeFalloutMultiplayer.Description>
 
-    <RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Label>[MP] Energy weapon burst (Building_EnergyWeapon.BeginBurst)</RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Label>
-    <RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Description>Fixes potential desyncs caused by this method. I'm not sure how nor why this method is desyncing, but hopefully this fixes it...</RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Description>
+    <RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Label>[MP] Энергетическое оружие (Building_EnergyWeapon.BeginBurst)</RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Label>
+    <RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Description>Устраняет возможную рассинхронизацию при использовании энергетического оружия.</RimatomicsPlusPlus.EnergyWeaponBurstMultiplayer.Description>
 
-    <RimatomicsPlusPlus.ReactorManMultiplayer.Label>[MP] Manned reactor consoles (ReactorControl.GetFloatMenuOptions)</RimatomicsPlusPlus.ReactorManMultiplayer.Label>
-    <RimatomicsPlusPlus.ReactorManMultiplayer.Description>Fixes desyncs caused by opening the reactor UI with a pawn instead of directly. This will also change the setting in Rimatomics.</RimatomicsPlusPlus.ReactorManMultiplayer.Description>
+    <RimatomicsPlusPlus.ReactorManMultiplayer.Label>[MP] Реактор с оператором (ReactorControl.GetFloatMenuOptions)</RimatomicsPlusPlus.ReactorManMultiplayer.Label>
+    <RimatomicsPlusPlus.ReactorManMultiplayer.Description>Устраняет рассинхронизацию при открытии пульта реактора с оператором.</RimatomicsPlusPlus.ReactorManMultiplayer.Description>
 
-    <RimatomicsPlusPlus.SiloYieldMultiplayer.Label>[MP] Liberator yield buttons (MissileSilo.GetGizmos)</RimatomicsPlusPlus.SiloYieldMultiplayer.Label>
-    <RimatomicsPlusPlus.SiloYieldMultiplayer.Description>Fixes desyncs caused by changing nuclear missile yields.</RimatomicsPlusPlus.SiloYieldMultiplayer.Description>
+    <RimatomicsPlusPlus.SiloYieldMultiplayer.Label>[MP] Мощность заряда «Освободителя» (MissileSilo.GetGizmos)</RimatomicsPlusPlus.SiloYieldMultiplayer.Label>
+    <RimatomicsPlusPlus.SiloYieldMultiplayer.Description>Устраняет рассинхронизацию при изменении мощности ядерного заряда.</RimatomicsPlusPlus.SiloYieldMultiplayer.Description>
 
-    <RimatomicsPlusPlus.WeaponsBenchMultiplayer.Label>[MP] Weapons bench tick seeding (Building_WeaponsBench.Tick)</RimatomicsPlusPlus.WeaponsBenchMultiplayer.Label>
-    <RimatomicsPlusPlus.WeaponsBenchMultiplayer.Description>Fixes potential desyncs caused by randomly-generated laser VFX positioning on weapons benches.</RimatomicsPlusPlus.WeaponsBenchMultiplayer.Description>
+    <RimatomicsPlusPlus.WeaponsBenchMultiplayer.Label>[MP] Оружейный стол (Building_WeaponsBench.Tick)</RimatomicsPlusPlus.WeaponsBenchMultiplayer.Label>
+    <RimatomicsPlusPlus.WeaponsBenchMultiplayer.Description>Устраняет возможную рассинхронизацию из-за случайных визуальных эффектов лазера.</RimatomicsPlusPlus.WeaponsBenchMultiplayer.Description>
 
     <!-- xml -->
 
-    <RimatomicsPlusPlus.Research.Label>Rimatomics research project (XML)</RimatomicsPlusPlus.Research.Label>
-    <RimatomicsPlusPlus.Research.Description>Moves the Rimatomics research project to the main tab and adjusts its cost to 1000.</RimatomicsPlusPlus.Research.Description>
+    <RimatomicsPlusPlus.Research.Label>Исследования Rimatomics (XML)</RimatomicsPlusPlus.Research.Label>
+    <RimatomicsPlusPlus.Research.Description>Переносит исследование Rimatomics на основную вкладку и устанавливает стоимость 1000.</RimatomicsPlusPlus.Research.Description>
 
-    <RimatomicsPlusPlus.FatalRad.Label>Fatal radiation exposure (XML)</RimatomicsPlusPlus.FatalRad.Label>
-    <RimatomicsPlusPlus.FatalRad.Description>Removes the stage labels of the fatal radiation exposure (i.e. acute radiation syndome) hediff.\n\nThis option is only really here to disable if a translation is breaking.</RimatomicsPlusPlus.FatalRad.Description>
+    <RimatomicsPlusPlus.FatalRad.Label>Смертельное облучение (XML)</RimatomicsPlusPlus.FatalRad.Label>
+    <RimatomicsPlusPlus.FatalRad.Description>Убирает подписи стадий острой лучевой болезни.\n\nОтключите эту настройку при проблемах с переводом.</RimatomicsPlusPlus.FatalRad.Description>
 
-    <RimatomicsPlusPlus.Ordering.Label>UI ordering (XML)</RimatomicsPlusPlus.Ordering.Label>
-    <RimatomicsPlusPlus.Ordering.Description>Tweaks the UI ordering of all the buildings in the Rimatomics tab of the architect menu.</RimatomicsPlusPlus.Ordering.Description>
+    <RimatomicsPlusPlus.Ordering.Label>Порядок элементов интерфейса (XML)</RimatomicsPlusPlus.Ordering.Label>
+    <RimatomicsPlusPlus.Ordering.Description>Меняет порядок построек на вкладке строительства Rimatomics.</RimatomicsPlusPlus.Ordering.Description>
 
-    <RimatomicsPlusPlus.PipeDeconstruct.Label>Deconstruct pipes button (XML)</RimatomicsPlusPlus.PipeDeconstruct.Label>
-    <RimatomicsPlusPlus.PipeDeconstruct.Description>Removes the "Deconstruct Pipes" button from the Rimatomics architect tab.</RimatomicsPlusPlus.PipeDeconstruct.Description>
+    <RimatomicsPlusPlus.PipeDeconstruct.Label>Кнопка демонтажа труб (XML)</RimatomicsPlusPlus.PipeDeconstruct.Label>
+    <RimatomicsPlusPlus.PipeDeconstruct.Description>Убирает кнопку демонтажа труб со вкладки строительства Rimatomics.</RimatomicsPlusPlus.PipeDeconstruct.Description>
 
 </LanguageData>

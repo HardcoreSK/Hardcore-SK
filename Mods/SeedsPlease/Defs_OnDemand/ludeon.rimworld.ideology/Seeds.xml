@@ -130,45 +130,4 @@
       <Seed_Fibercorn>4</Seed_Fibercorn>
     </products>
   </RecipeDef>
-  
-  <SeedsPlease.SeedDef ParentName="SeedBase">
-    <defName>Seed_Timbershroom</defName>
-    <label>timbershroom spores</label>
-    <sources>
-      <li>Plant_Timbershroom</li>
-    </sources>
-    <graphicData><texPath>Things/Item/Seeds/Timbershroom</texPath></graphicData>
-    <seed>
-      <harvestFactor>1.0</harvestFactor>
-      <seedFactor>1.5</seedFactor>
-      <baseChance>0.95</baseChance>
-      <extraChance>0.45</extraChance>
-    </seed>
-  </SeedsPlease.SeedDef>
-  
-   <RecipeDef ParentName="ExtractSeed">
-    <defName>ExtractSeed_Timbershroom</defName>
-    <label>extract timbershroom spores</label>
-    <description>Extract spores from Fungus</description>
-    <ingredients>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>RawFungus</li>
-          </thingDefs>
-        </filter>
-        <count>12</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <thingDefs>
-        <li>RawFungus</li>
-      </thingDefs>
-    </fixedIngredientFilter>
-    <products>
-      <Seed_Timbershroom>4</Seed_Timbershroom>
-    </products>
-	<researchPrerequisite>Fungiponics_A1</researchPrerequisite>
-  </RecipeDef>
-  
 </Defs>
