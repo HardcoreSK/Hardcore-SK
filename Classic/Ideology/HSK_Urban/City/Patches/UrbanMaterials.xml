@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The basic canteen chair sits between an HSK stool and a proper dining chair.
+       The same def is used for rows of old chairs on expedition maps. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_DiningChair"]/costList</xpath>
+    <value>
+      <costList>
+        <WoodPlank>32</WoodPlank>
+        <ComponentMedieval>2</ComponentMedieval>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_DiningChair"]/statBases/Comfort</xpath>
+    <value><Comfort>0.4</Comfort></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_DiningChair"]/statBases/Beauty</xpath>
+    <value><Beauty>2</Beauty></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_DiningChair"]/statBases/WorkToBuild</xpath>
+    <value><WorkToBuild>850</WorkToBuild></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AM_DiningChair"]</xpath>
+    <value>
+      <resourcesFractionWhenDeconstructed>0.125</resourcesFractionWhenDeconstructed>
+      <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    </value>
+  </Operation>
+
+  <!-- Match HSK CeramicTile. Pigment is consumed on application. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TerrainDef[@Name="AM_FloorBase"]/costList</xpath>
+    <value>
+      <costList><ConcreteResource>1</ConcreteResource><Ceramics>2</Ceramics></costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TerrainDef[@Name="AM_FloorBase"]</xpath>
+    <value>
+      <researchPrerequisites><li>Ceramic_floor_C1</li></researchPrerequisites>
+      <resourcesFractionWhenDeconstructed>0.1</resourcesFractionWhenDeconstructed>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@ParentName="AM_FloorLabeling"]/costList</xpath>
+    <value><costList><Dye>1</Dye></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[@Name="AM_FloorLabeling"]</xpath>
+    <value>
+      <researchPrerequisites><li>Concrete_floor_C1</li></researchPrerequisites>
+      <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+      <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    </value>
+  </Operation>
+
+  <!-- Do not salvage invar and slag from paper bags, cases, signs and displays.
+       The explicit scrap ranges on the vehicles and armoured gates remain. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="AM_NonfunctionalBuilding_Package" or @Name="AM_NonfunctionalBuilding_Impassable" or @Name="AM_NonfunctionalBuilding_Unloadable" or @Name="AM_NonfunctionalBuilding_StreetPlate"]/killedLeavings</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="AM_NonDeconstructibleAncientBuildingBase"]/killedLeavings</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@Name="AM_Ruins_Non_Rotatable" or @Name="AM_Ruins_NonDetachable"]/killedLeavings</xpath>
+    <value><killedLeavings><ChunkSlagSteel>1</ChunkSlagSteel></killedLeavings></value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="AM_NonfunctionalBuilding_StreetPlate" or ((@ParentName="AM_NonfunctionalBuilding" or @ParentName="AM_NonfunctionalBuilding_Unloadable" or @ParentName="AM_NonfunctionalBuilding_Impassable") and (costList/SteelBar="1" or starts-with(defName,"AM_PaperBox_")))]/costList</xpath>
+  </Operation>
+
+  <!-- Small fixtures that have already been looted are worth little. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[(@ParentName="AM_NonfunctionalBuilding_Unloadable" or @ParentName="AM_NonfunctionalBuilding_Impassable") and costList/SteelBar="15" and defName!="AM_MallWoodenBench"]/costList</xpath>
+    <value><costList><Steel>2</Steel></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_MallWoodenBench" or defName="AM_MallPew" or defName="AM_MallBench" or defName="AM_Crosstie"]/costList</xpath>
+    <value><costList><WoodPlank>6</WoodPlank></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="AM_Crosstie"]/killedLeavings</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="AM_IndicatorLine" or defName="AM_IndicatorLine_Yellow"]/costList</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_Rail"]/costList</xpath>
+    <value><costList><Steel>4</Steel></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[(starts-with(defName,"AM_BlockedStairs") or starts-with(defName,"AM_BlockedElevators") or defName="AM_BlockedUndergroundGarageEntrance")]/costList</xpath>
+    <value><costList><CrushedStone>8</CrushedStone></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[starts-with(defName,"AM_RollingShutter") or defName="AM_brokedLogisticsTerminal"]/costList</xpath>
+    <value><costList><Steel>4</Steel></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[starts-with(defName,"AM_ArmoredGate") or defName="AM_AncientTruckCarriages" or defName="AM_FreightTrainCarriages"]/costList</xpath>
+    <value><costList><Steel>12</Steel></costList></value>
+  </Operation>
+
+  <!-- Preserve recoverable VVE parts. Dismantling a wreck is the only way to
+       get them. Blowing it up only yields its existing scrap range. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[starts-with(defName,"AM_") and costList/VVE_EngineBlock]/costList/SteelBar</xpath>
+    <value><Steel>20</Steel></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[starts-with(defName,"AM_") and costList/VVE_EngineBlock]</xpath>
+    <value>
+      <resourcesFractionWhenDeconstructed>0.1</resourcesFractionWhenDeconstructed>
+      <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    </value>
+  </Operation>
+
+  <!-- Found equipment has real salvage value, but no free precision chips.
+       Preserve the separate bills of the dismantling bench. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_LargeScreenTelevision"]/costList</xpath>
+    <value><costList><Steel>16</Steel><Glass>8</Glass><Wire>6</Wire><ElectronicComponents>2</ElectronicComponents></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_SmallGenerator"]/costList</xpath>
+    <value><costList><Steel>24</Steel><Wire>12</Wire><ComponentIndustrial>3</ComponentIndustrial><Mechanism>1</Mechanism></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_TransportPod"]/costList</xpath>
+    <value><costList><Steel>20</Steel><Wire>6</Wire><ComponentIndustrial>1</ComponentIndustrial></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_AncientDismantlingWorkbench"]/costList</xpath>
+    <value><costList><Steel>40</Steel><Wire>8</Wire><ComponentIndustrial>4</ComponentIndustrial><Mechanism>2</Mechanism></costList></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AM_LargeScreenTelevision" or defName="AM_SmallGenerator" or defName="AM_TransportPod" or defName="AM_AncientDismantlingWorkbench"]</xpath>
+    <value>
+      <resourcesFractionWhenDeconstructed>0.2</resourcesFractionWhenDeconstructed>
+      <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    </value>
+  </Operation>
+
+  <!-- Smelting recovered guns must not turn a single pistol into a pile
+       of invar. Do not edit the CE verbs, ammunition or advanced alloys. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@ParentName="AMGun"]/costList/SteelBar[text()="30"]</xpath>
+    <value><Steel>8</Steel></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@ParentName="AMGun"]/costList/SteelBar[text()="40" or text()="50"]</xpath>
+    <value><Steel>12</Steel></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@ParentName="AMGun"]/costList/SteelBar[text()="60" or text()="70"]</xpath>
+    <value><Steel>16</Steel></value>
+  </Operation>
+</Patch>

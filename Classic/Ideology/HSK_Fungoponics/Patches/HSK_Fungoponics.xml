@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Keep designationCategory, footprint, blueprint and frame for old maps. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FungiponicsBasin"]</xpath>
+    <value><canGenerateDefaultDesignator>false</canGenerateDefaultDesignator></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ArchitectSense.DesignationSubCategoryDef/defNames/li[text()="FungiponicsBasin"]</xpath>
+    <value><li>HSK_FungoponicRack</li></value>
+  </Operation>
+</Patch>

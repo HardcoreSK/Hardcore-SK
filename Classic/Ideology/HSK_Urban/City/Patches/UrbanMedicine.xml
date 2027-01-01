@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Like other HSK pain suppression and muscle implants. Keep both
+       the surgery ingredients and the penalties of these recovered organs. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="InstallIntegratedTorsoArmor" or defName="InstallRampageParasite"]</xpath>
+    <value>
+      <researchPrerequisite>Prosthesis_install_D2</researchPrerequisite>
+      <skillRequirements Inherit="False">
+        <Medicine>10</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+</Patch>

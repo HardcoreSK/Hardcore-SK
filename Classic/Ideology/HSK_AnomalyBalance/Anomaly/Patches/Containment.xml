@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Место изоляции, ручное извлечение и первые ритуалы оставляем как в ХСК.
+       У сборщика и верстака нет сплава в смете. Первый слиток не требует платформы. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BioferriteShaper"]/researchPrerequisites</xpath>
+    <value><li>Metals_C1</li><li>MicroelectronicsBasics</li></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeBioferriteAlloy"]/researchPrerequisite</xpath>
+    <value>
+      <researchPrerequisites><li>BioferriteShaping</li><li>Metals_C1</li><li>MicroelectronicsBasics</li></researchPrerequisites>
+      <targetCountAdjustment>10</targetCountAdjustment>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BioferriteHarvester"]/researchPrerequisites</xpath>
+    <value><li>MicroelectronicsBasics</li><li>Oil_Industry_C1</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="HoldingPlatform"]/researchPrerequisites</xpath>
+    <value><li>Concrete_C1</li><li>BioferriteShaping</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ElectricInhibitor" or defName="ProximityDetector" or defName="Building_HorrorScanner"]/researchPrerequisites</xpath>
+    <value><li>Electronics_C2</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ShardInhibitor"]/researchPrerequisites</xpath>
+    <value><li>Glass_B1</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="SleepSuppressor" or defName="FrenzyInducer"]/researchPrerequisites</xpath>
+    <value><li>MicroelectronicsBasics</li><li>BioferriteShaping</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ProximityDetector" or defName="Electroharvester" or defName="BioferriteGenerator" or defName="AtmosphericHeater"]/researchPrerequisites</xpath>
+    <value><li>BioferriteShaping</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Electroharvester"]/researchPrerequisites</xpath>
+    <value><li>Generators_C2</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BioferriteGenerator" or defName="AtmosphericHeater"]/researchPrerequisites</xpath>
+    <value><li>Generators_C3</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AtmosphericHeater"]/researchPrerequisites</xpath>
+    <value><li>AirConditioning</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TerrainDef[defName="BioferritePlate"]/researchPrerequisites</xpath>
+    <value><li>Metal_floor_C1</li></value>
+  </Operation>
+
+  <!-- У приборов свой порог монтажа. Не меняем их мощность, радиус и компоненты. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BioferriteHarvester" or defName="HoldingPlatform" or defName="BioferriteShaper"]</xpath>
+    <value><constructionSkillPrerequisite>6</constructionSkillPrerequisite></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ProximityDetector" or defName="Building_HorrorScanner" or defName="SerumCentrifuge"]</xpath>
+    <value><constructionSkillPrerequisite>8</constructionSkillPrerequisite></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="BioferriteShaper" or defName="SerumCentrifuge"]/statBases/WorkToBuild</xpath>
+    <value><WorkToBuild>6000</WorkToBuild></value>
+  </Operation>
+</Patch>

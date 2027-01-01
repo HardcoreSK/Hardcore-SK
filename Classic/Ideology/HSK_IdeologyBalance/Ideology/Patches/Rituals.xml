@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Племенные обряды допускают материалы, доступные до металлургии и ткачества. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Ideogram"]/stuffCategories</xpath>
+		<value>
+			<li>Woody</li>
+			<li>Stony</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="SacrificialFlag"]/stuffCategories</xpath>
+		<value>
+			<li>Leathery</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Drum"]/costList/ComponentMedieval</xpath>
+		<value>
+			<ComponentMedieval>4</ComponentMedieval>
+		</value>
+	</Operation>
+
+	<!-- Кафедра усиливает речь. Само место ритуала по-прежнему бесплатно. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Lectern"]</xpath>
+		<value>
+			<researchPrerequisites>
+				<li>Art_A1</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="GibbetCage"]</xpath>
+		<value>
+			<researchPrerequisites>
+				<li>Craft_B1</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="StylingStation"]/researchPrerequisites</xpath>
+		<value>
+			<li>Glass_B1</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Reliquary"]/researchPrerequisites</xpath>
+		<value>
+			<li>Art_B1</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Reliquary"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>200</costStuffCount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Reliquary"]/costList/GoldBar</xpath>
+		<value>
+			<GoldBar>20</GoldBar>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Reliquary"]/costList/ComponentMedieval</xpath>
+		<value>
+			<ComponentMedieval>16</ComponentMedieval>
+		</value>
+	</Operation>
+
+	<!-- Как у большой скульптуры. Станок и фильтры рецепта наследуются от SculptureBase. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="SculptureTerror"]</xpath>
+		<value>
+			<recipeMaker>
+				<researchPrerequisite>Art_B2</researchPrerequisite>
+			</recipeMaker>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="SculptureTerror"]/costStuffCount</xpath>
+		<value>
+			<costStuffCount>110</costStuffCount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="SculptureTerror"]/statBases/WorkToMake</xpath>
+		<value>
+			<WorkToMake>15000</WorkToMake>
+		</value>
+	</Operation>
+
+	<!-- Электроника уже требует электричества. Оба устройства открываются одновременно. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="LightBall" or defName="Loudspeaker"]/researchPrerequisites/li[.="Electricity"]</xpath>
+		<value>
+			<li>MicroelectronicsBasics</li>
+			<li>Enjoyment_A2</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="LightBall" or defName="Loudspeaker"]</xpath>
+		<value>
+			<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="LightBall" or defName="Loudspeaker"]/costList</xpath>
+		<value>
+			<Wire>4</Wire>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="LightBall"]/statBases/WorkToBuild</xpath>
+		<value>
+			<WorkToBuild>2200</WorkToBuild>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Loudspeaker"]/statBases/WorkToBuild</xpath>
+		<value>
+			<WorkToBuild>1800</WorkToBuild>
+		</value>
+	</Operation>
+</Patch>

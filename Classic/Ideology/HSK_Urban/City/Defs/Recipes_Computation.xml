@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A sealed processor is more valuable to a trader. Unpacking is optional
+       and irreversible. Both GPU variants already work in the original mod. -->
+  <RecipeDef>
+    <defName>HSK_UnpackAncientCPU</defName>
+    <label>unpack ancient processor</label>
+    <description>Open one sealed processor and prepare it for installation in a computation center. Removing the packaging lowers its resale value.</description>
+    <jobString>Unpacking an ancient processor.</jobString>
+    <workAmount>300</workAmount>
+    <workSpeedStat>ElectronicCraftingSpeed</workSpeedStat>
+    <researchPrerequisite>Components_D2</researchPrerequisite>
+    <recipeUsers>
+      <li>TableElectronics</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AM_PackagedCPU</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AM_PackagedCPU</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <AM_CPU>1</AM_CPU>
+    </products>
+  </RecipeDef>
+</Defs>

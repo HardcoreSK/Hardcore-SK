@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- У повязки на глаза свои станки и скорость. Убираем повтор от родителя, сохраняя ограничение мема. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_Blindfold"]/recipeMaker/recipeUsers</xpath>
+    <value><recipeUsers Inherit="False"><li>LeatherworkerTable</li><li>HandTailoringBench</li><li>ElectricTailoringBench</li></recipeUsers></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_Blindfold"]/recipeMaker/workSpeedStat</xpath>
+    <value><workSpeedStat>TailoringSpeed</workSpeedStat></value>
+  </Operation>
+  <!-- Простые головные уборы можно сделать на том же верстаке, что и кухлянку. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_Headwrap" or defName="Apparel_Broadwrap" or defName="Apparel_Blindfold" or defName="Apparel_Shadecone" or defName="Apparel_Tailcap" or defName="Apparel_Flophat"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisite>Apparel_A1</researchPrerequisite></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Apparel_Headwrap" or defName="Apparel_Broadwrap" or defName="Apparel_Blindfold" or defName="Apparel_Shadecone" or defName="Apparel_Tailcap" or defName="Apparel_Flophat"]/recipeMaker</xpath>
+    <value><skillRequirements><Crafting>1</Crafting></skillRequirements></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Apparel_Headwrap" or defName="Apparel_Broadwrap" or defName="Apparel_Shadecone" or defName="Apparel_Tailcap" or defName="Apparel_Flophat"]/recipeMaker</xpath>
+    <value><recipeUsers Inherit="False"><li>LeatherworkerTable</li><li>HandTailoringBench</li><li>ElectricTailoringBench</li></recipeUsers></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Apparel_Headwrap" or defName="Apparel_Broadwrap" or defName="Apparel_Shadecone" or defName="Apparel_Tailcap" or defName="Apparel_Flophat" or defName="Apparel_BodyStrap" or defName="Apparel_Collar" or defName="Apparel_Burka" or defName="Apparel_AuthorityCap"]/recipeMaker</xpath>
+    <value><workSpeedStat>TailoringSpeed</workSpeedStat></value>
+  </Operation>
+  <!-- Шлейка и ошейник остаются на производстве одежды II. Фуражка и бурка требуют более сложного пошива. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Apparel_BodyStrap" or defName="Apparel_Collar"]/recipeMaker</xpath>
+    <value><skillRequirements><Crafting>3</Crafting></skillRequirements></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_Burka" or defName="Apparel_AuthorityCap"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisite>ComplexClothing</researchPrerequisite></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Apparel_Burka" or defName="Apparel_AuthorityCap"]/recipeMaker</xpath>
+    <value><skillRequirements><Crafting>5</Crafting></skillRequirements></value>
+  </Operation>
+  <!-- Маска и накладка из дерева или металла. Условия идеологии для короны задаёт само дополнение. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_VisageMask" or defName="Apparel_Slicecap"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>Art_A1</li><li>Craft_B1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Apparel_VisageMask" or defName="Apparel_Slicecap"]/recipeMaker</xpath>
+    <value>
+      <recipeUsers Inherit="False"><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+      <workSpeedStat>SmithingSpeed</workSpeedStat>
+      <skillRequirements><Crafting>3</Crafting></skillRequirements>
+      <effectWorking>Smith</effectWorking><soundWorking>Recipe_Smith</soundWorking>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_VisageMask" or defName="Apparel_Slicecap"]/statBases/WorkToMake</xpath>
+    <value><WorkToMake>3000</WorkToMake></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_TortureCrown"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisite>Craft_B1</researchPrerequisite></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_TortureCrown"]/recipeMaker/workSpeedStat</xpath>
+    <value><workSpeedStat>SmithingSpeed</workSpeedStat></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Apparel_TortureCrown"]/recipeMaker</xpath>
+    <value><skillRequirements><Crafting>5</Crafting></skillRequirements></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_TortureCrown"]/statBases/WorkToMake</xpath>
+    <value><WorkToMake>3600</WorkToMake></value>
+  </Operation>
+</Patch>

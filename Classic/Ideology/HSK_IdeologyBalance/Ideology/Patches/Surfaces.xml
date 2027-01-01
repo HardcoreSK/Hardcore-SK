@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Три семейства по пять пород. Сохраняем обработку камня из общего родителя DLC. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TerrainDef[@Name="IdeoStoneTileBase"]/researchPrerequisites</xpath>
+    <value><li>Stone_floor_B4</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TerrainDef[defName="Boards_Totemic"]</xpath>
+    <value><researchPrerequisites><li>Wooden_floor_B2</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TerrainDef[defName="Plates_Spikecore"]</xpath>
+    <value><researchPrerequisites><li>Metal_floor_B1</li></researchPrerequisites></value>
+  </Operation>
+  <!-- Съёмные украшения не занимают место пола. Стиль и рецепты материалов наследуются без изменений. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AnimalistSlab_Medium" or defName="AnimalistSlab_Broad" or defName="TotemicSlab_Medium" or defName="TotemicSlab_Broad"]</xpath>
+    <value><researchPrerequisites><li>Art_A1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RusticRug_Medium" or defName="RusticRug_Broad"]</xpath>
+    <value><researchPrerequisites><li>Carpets_A2</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="SpikecoreFloorStar_Medium" or defName="SpikecoreFloorStar_Broad"]</xpath>
+    <value><researchPrerequisites><li>Metal_floor_B1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="MorbidSlab_Medium" or defName="MorbidSlab_Broad"]/researchPrerequisites</xpath>
+    <value><li>Art_B1</li></value>
+  </Operation>
+</Patch>

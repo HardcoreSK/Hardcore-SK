@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Only the ambient passes inherited from the common map generator.
+       Keep the GenStepDefs available for explicit site and quest requests. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/MapGeneratorDef[@Name="MapCommonBase"]/genSteps/li[
+      .="ScatterRuinsSimple" or .="ScatterRoadDebris" or .="ScatterCaveDebris" or
+      .="AncientUtilityBuilding" or .="MechanoidRemains" or .="AncientTurret" or
+      .="AncientMechs" or .="AncientLandingPad" or .="AncientFences" or
+      .="AncientPipelineSection" or .="AncientJunkClusters" or .="AncientPollutionJunk"
+    ]</xpath>
+  </Operation>
+</Patch>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Keep Economy's one-plank covering below the four-plank Construction I roof.
+       Patch only these stats so the existing costs, materials and saves stay valid. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="HMH_RoofShingleWood_Buildable"]/statBases</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="HMH_RoofShingleWood_Buildable"]/statBases</xpath>
+      <value>
+        <MaxHitPoints>35</MaxHitPoints>
+        <SolarWeb-Stratum-Insulation>0.68</SolarWeb-Stratum-Insulation>
+        <SolarWeb-Stratum-ThermalConductivity>0.32</SolarWeb-Stratum-ThermalConductivity>
+        <SolarWeb-Stratum-DamageThreshold>1</SolarWeb-Stratum-DamageThreshold>
+        <SolarWeb-Stratum-ArmorRating>0.05</SolarWeb-Stratum-ArmorRating>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Mud keeps its fire resistance and beauty penalty. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="HMH_RoofMud_Buildable"]/statBases</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="HMH_RoofMud_Buildable"]/statBases</xpath>
+      <value>
+        <MaxHitPoints>40</MaxHitPoints>
+        <SolarWeb-Stratum-Insulation>0.70</SolarWeb-Stratum-Insulation>
+        <SolarWeb-Stratum-ThermalConductivity>0.30</SolarWeb-Stratum-ThermalConductivity>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Stratum checks rooftop and hanging attachments independently during placement. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/SolarWeb.Stratum.Defs.StratumRoofDef[defName="HMH_RoofShingleWood" or defName="HMH_RoofMud"]/modExtensions/li[@Class="SolarWeb.Stratum.DefModExtensions.BuildableRoofExtension"]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/SolarWeb.Stratum.Defs.StratumRoofDef[defName="HMH_RoofShingleWood" or defName="HMH_RoofMud"]/modExtensions/li[@Class="SolarWeb.Stratum.DefModExtensions.BuildableRoofExtension"]</xpath>
+      <value>
+        <allowRooftopAttachments>false</allowRooftopAttachments>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Move the controller's previous tech requirements to the heavy canopy.
+       The shared controller can then operate the light canopy at Electronics II.
+       Its circuit is made at that tier, while a spacer component requires Components_D1. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RetractableRoofConsole" and researchPrerequisites/li="Electronics_D1" and researchPrerequisites/li="Roof_D3" and ../ThingDef[defName="SolarWeb-Stratum-RetractableRoof_Buildable" and researchPrerequisites/li="Electronics_C2" and researchPrerequisites/li="Roof_D3"]]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RetractableRoof_Buildable"]/researchPrerequisites/li[.="Electronics_C2"]</xpath>
+          <value><li>Electronics_D1</li></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RetractableRoofConsole"]/researchPrerequisites/li[.="Electronics_D1"]</xpath>
+          <value><li>Electronics_C2</li></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RetractableRoofConsole"]/researchPrerequisites/li[.="Roof_D3"]</xpath>
+          <value><li>Roof_D2</li></value>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RetractableRoofConsole"]/costList[ComponentSpacer=1 and not(Electronics)]</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RetractableRoofConsole"]/costList/ComponentSpacer</xpath>
+            <value><Electronics>1</Electronics></value>
+          </match>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

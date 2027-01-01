@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <!-- Relative ThreatSmall weight. Keep the original day, cooldown and storyteller entry. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/IncidentDef[defName="MysteriousTransmission"]/baseChance</xpath>
+        <value><baseChance>0.015</baseChance></value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/IncidentDef[defName="MysteriousTransmission"]/workerClass</xpath>
+        <value><workerClass>HskLocal.SealedWreck.CargoIncident</workerClass></value>
+    </Operation>
+</Patch>

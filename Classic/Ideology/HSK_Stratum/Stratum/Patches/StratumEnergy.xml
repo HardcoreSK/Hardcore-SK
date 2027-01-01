@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- All amounts are per occupied cell. Preserve the stock components, EMP,
+       breakdowns, stuff selection, research and the 1x1 footprint of existing panels. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RooftopSolarGenerator"]</xpath>
+    <value Merge="true">
+      <statBases Merge="true">
+        <WorkToBuild>600</WorkToBuild>
+      </statBases>
+      <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+      <costStuffCount>12</costStuffCount>
+      <costList DeepReplace="true">
+        <Glass>9</Glass>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <ElectronicComponents>1</ElectronicComponents>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RooftopSolarGenerator"]/comps/li[compClass="SolarWeb.Stratum.ThingComps.PowerPlantSolarRooftop"]/basePowerConsumption</xpath>
+    <value><basePowerConsumption>-150</basePowerConsumption></value>
+  </Operation>
+
+  <!-- Economy removes the electronics from these tiles. Restore the dependency
+       at the scale of a solar cell rather than charging a complete panel per tile. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RoofSolarShingles_Buildable" or defName="SolarWeb-Stratum-SolarSkylight_Buildable"]/costList[not(ElectronicComponents) and not(HSK_SolarCell)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RoofSolarShingles_Buildable" or defName="SolarWeb-Stratum-SolarSkylight_Buildable"]/costList[not(ElectronicComponents) and not(HSK_SolarCell)]</xpath>
+      <value><HSK_SolarCell>1</HSK_SolarCell></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-SolarHullPlate_Buildable"]/costList[not(ElectronicComponents) and not(HSK_SolarCell)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-SolarHullPlate_Buildable"]/costList[not(ElectronicComponents) and not(HSK_SolarCell)]</xpath>
+      <value><HSK_SolarCell>2</HSK_SolarCell></value>
+    </match>
+  </Operation>
+
+  <!-- At 19 cells the nominal cooling capacity equals one industrial cooler.
+       Retain the outdoor-temperature penalty and thermostat control. -->
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-ThermalRadiatorRoof_Buildable"]</xpath>
+    <value Merge="true">
+      <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+      <costStuffCount>5</costStuffCount>
+      <costList DeepReplace="true">
+        <SilverBar>2</SilverBar>
+        <Rubber>2</Rubber>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <ElectronicComponents>1</ElectronicComponents>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/SolarWeb.Stratum.Defs.StratumRoofDef[defName="SolarWeb-Stratum-ThermalRadiatorRoof"]/modExtensions/li[@Class="SolarWeb.Stratum.DefModExtensions.ActiveRadiatorRoofExtension"]</xpath>
+    <value>
+      <powerDrawActive>40</powerDrawActive>
+      <powerDrawStandby>3</powerDrawStandby>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-Thermostat"]</xpath>
+    <value Merge="true">
+      <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+      <costStuffCount>5</costStuffCount>
+      <costList DeepReplace="true">
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <Electronics>1</Electronics>
+      </costList>
+    </value>
+  </Operation>
+</Patch>

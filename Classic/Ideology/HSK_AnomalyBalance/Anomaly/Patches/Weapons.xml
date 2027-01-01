@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- У турели полная очередь из трёх выстрелов. CE требует более короткую
+       прицельную очередь. Система питания и боеприпас взяты из Core SK. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Gun_TacticalTurret"]/comps/li[@Class="CombatExtended.CompProperties_FireModes"]/aimedBurstShotCount</xpath>
+    <value><aimedBurstShotCount>2</aimedBurstShotCount></value>
+  </Operation>
+  <!-- У ХСК PrecisionRifling означает снайперские винтовки. Общая ступень
+       даёт продвинутый оружейный стол, узлы двух систем открываются отдельно. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="BioferriteIgnition"]/prerequisites/li[.="PrecisionRifling"]</xpath>
+    <value><li>Range_C2</li></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="BuildHellcatRifle"]/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>BioferriteIgnition</li><li>Rifles_C2</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="BuildIncinerator"]/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>BioferriteIgnition</li><li>HeavyTurrets</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="BuildIncinerator"]//thingDefs/li[.="AdvRifle_Component"]</xpath>
+    <value><li>Heavy_Component</li></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="BuildIncinerator"]/workAmount</xpath>
+    <value><workAmount>19500</workAmount></value>
+  </Operation>
+  <!-- Переплавка возвращает пять оружейных деталей каждого образца. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="BuildHellcatRifle" or defName="BuildIncinerator"]/ingredients/li[filter/thingDefs/li="Weapon_Parts"]/count</xpath>
+    <value><count>5</count></value>
+  </Operation>
+
+  <!-- Болты наследовали три ранних станка вне зависимости от выбора ХСК.
+       Согласуем статический список с поздним добавлением рабочих мест CE. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="NerveSpiker"]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <recipeUsers Inherit="False">
+        <li>BioferriteShaper</li>
+        <li MayRequire="hsk.local.bowyer">HSK_BowyerTable</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="NerveSpiker"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>BioferriteExtraction</li><li>BioferriteShaping</li><li>Greatbow</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_NerveSpikerBolt"]</xpath>
+    <value>
+      <recipeUsers Inherit="False">
+        <li>BioferriteShaper</li>
+        <li MayRequire="hsk.local.bowyer">HSK_BowyerTable</li>
+      </recipeUsers>
+      <researchPrerequisites><li>BioferriteShaping</li><li>Greatbow</li></researchPrerequisites>
+      <skillRequirements><Crafting>3</Crafting></skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Ammo_NerveSpikerBolt"]/tradeTags</xpath>
+    <value>
+      <tradeTags Inherit="False">
+        <li>CE_AmmoInjector</li>
+        <li>CE_Ammo</li>
+        <li>CE_AutoEnableTrade</li>
+        <li>CE_PreIndustrialAmmo</li>
+        <li>CE_AutoEnableCrafting_BioferriteShaper</li>
+        <li MayRequire="hsk.local.bowyer">CE_AutoEnableCrafting_HSK_BowyerTable</li>
+      </tradeTags>
+    </value>
+  </Operation>
+
+  <!-- CE и Core SK записывают два одиночных условия. После наследования
+       сохранялось лишь Pistols_C2, поэтому явно требуем обе технологии. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_FlareBioferrite"]/researchPrerequisite</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_FlareBioferrite"]</xpath>
+    <value>
+      <researchPrerequisites><li>DisruptorFlares</li><li>Pistols_C2</li></researchPrerequisites>
+      <targetCountAdjustment>10</targetCountAdjustment>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_FlareBioferrite"]/fixedIngredientFilter/thingDefs</xpath>
+    <value><li>Prometheum</li></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_Flamethrower_Bioferrite"]/researchPrerequisite</xpath>
+    <value>
+      <researchPrerequisites><li>BioferriteIgnition</li><li>Chemistry_C2</li></researchPrerequisites>
+      <targetCountAdjustment>100</targetCountAdjustment>
+    </value>
+  </Operation>
+  <!-- Сохраняем взрывные устройства от родителя TrapIEDBase. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="TrapIED_Deadlife"]</xpath>
+    <value><researchPrerequisites><li>DeadlifeDust</li></researchPrerequisites></value>
+  </Operation>
+  <!-- Число снарядов в описании и сокращённом названии CE совпадает с products. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeShell_Deadlife"]/label</xpath>
+    <value><label>make 81mm deadlife mortar shells x2</label></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeShell_Deadlife"]/modExtensions/li[@Class="CombatExtended.GenericLabelExtension"]/genericLabel</xpath>
+    <value><genericLabel>make mortar shells (Deadlife) x2</genericLabel></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeShell_Deadlife"]/modExtensions/li[@Class="CombatExtended.GenericLabelExtension"]/genericDescription</xpath>
+    <value><genericDescription>Craft 2 mortar shells (Deadlife).</genericDescription></value>
+  </Operation>
+</Patch>
