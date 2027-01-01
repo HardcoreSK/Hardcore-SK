@@ -1,0 +1,3529 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planettea"]/baseCost</xpath>
+    <value>
+      <baseCost>150</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planettea"]/techLevel</xpath>
+    <value>
+      <techLevel>Medieval</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planettea"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Medicine_A1</li>
+        <li>Cocoa</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planettea"]/researchViewX</xpath>
+    <value>
+      <researchViewX>0</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planettea"]/researchViewY</xpath>
+    <value>
+      <researchViewY>0</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Planettea"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planetcocktail"]/baseCost</xpath>
+    <value>
+      <baseCost>250</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planetcocktail"]/techLevel</xpath>
+    <value>
+      <techLevel>Medieval</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planetcocktail"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Planettea</li>
+        <li>Brewing</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planetcocktail"]/researchViewX</xpath>
+    <value>
+      <researchViewX>1</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Planetcocktail"]/researchViewY</xpath>
+    <value>
+      <researchViewY>0</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Planetcocktail"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RefinePlanetarium"]/baseCost</xpath>
+    <value>
+      <baseCost>800</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RefinePlanetarium"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RefinePlanetarium"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Electricity</li>
+        <li>Medicine_B1</li>
+        <li>MicroelectronicsBasics</li>
+        <li>Glass_B1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RefinePlanetarium"]/researchViewX</xpath>
+    <value>
+      <researchViewX>2</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RefinePlanetarium"]/researchViewY</xpath>
+    <value>
+      <researchViewY>0</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RefinePlanetarium"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RefinePlanetarium"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Massrefinery"]/baseCost</xpath>
+    <value>
+      <baseCost>1900</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Massrefinery"]/techLevel</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Massrefinery"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>GeothermalPower</li>
+        <li>RefinePlanetarium</li>
+        <li>RBheavyindustry</li>
+        <li>Components_D1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Massrefinery"]/researchViewX</xpath>
+    <value>
+      <researchViewX>5</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Massrefinery"]/researchViewY</xpath>
+    <value>
+      <researchViewY>0</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Massrefinery"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Massrefinery"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsettlement"]/baseCost</xpath>
+    <value>
+      <baseCost>350</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsettlement"]/techLevel</xpath>
+    <value>
+      <techLevel>Medieval</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsettlement"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>ComplexFurniture</li>
+        <li>Craft_B1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsettlement"]/researchViewX</xpath>
+    <value>
+      <researchViewX>0</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsettlement"]/researchViewY</xpath>
+    <value>
+      <researchViewY>1.1</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsettlement"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunararchitecture"]/baseCost</xpath>
+    <value>
+      <baseCost>650</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunararchitecture"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunararchitecture"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Electricity</li>
+        <li>Glass_B1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunararchitecture"]/researchViewX</xpath>
+    <value>
+      <researchViewX>1</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunararchitecture"]/researchViewY</xpath>
+    <value>
+      <researchViewY>1.1</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunararchitecture"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarinternet"]/baseCost</xpath>
+    <value>
+      <baseCost>200</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarinternet"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarinternet"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Electronics_C2</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarinternet"]/researchViewX</xpath>
+    <value>
+      <researchViewX>3</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarinternet"]/researchViewY</xpath>
+    <value>
+      <researchViewY>1.1</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarinternet"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarinternet"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsewing"]/baseCost</xpath>
+    <value>
+      <baseCost>450</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsewing"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsewing"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>ComplexClothing</li>
+        <li>Fabrication</li>
+        <li>MicroelectronicsBasics</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsewing"]/researchViewX</xpath>
+    <value>
+      <researchViewX>0</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsewing"]/researchViewY</xpath>
+    <value>
+      <researchViewY>2.2</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsewing"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarsewing"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Moonthread"]/baseCost</xpath>
+    <value>
+      <baseCost>650</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Moonthread"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Moonthread"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Lunarsewing</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Moonthread"]/researchViewX</xpath>
+    <value>
+      <researchViewX>1</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Moonthread"]/researchViewY</xpath>
+    <value>
+      <researchViewY>2.2</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Moonthread"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Moonthread"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="EFClothing"]/baseCost</xpath>
+    <value>
+      <baseCost>800</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="EFClothing"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="EFClothing"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Moonthread</li>
+        <li>AdvancedFabrication</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="EFClothing"]/researchViewX</xpath>
+    <value>
+      <researchViewX>2</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="EFClothing"]/researchViewY</xpath>
+    <value>
+      <researchViewY>2.2</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="EFClothing"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="EFClothing"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="officiaryclothing"]/baseCost</xpath>
+    <value>
+      <baseCost>550</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="officiaryclothing"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="officiaryclothing"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>EFClothing</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="officiaryclothing"]/researchViewX</xpath>
+    <value>
+      <researchViewX>3</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="officiaryclothing"]/researchViewY</xpath>
+    <value>
+      <researchViewY>2.2</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="officiaryclothing"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="officiaryclothing"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBMoonsilk"]/baseCost</xpath>
+    <value>
+      <baseCost>1600</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBMoonsilk"]/techLevel</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBMoonsilk"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Moonthread</li>
+        <li>NanoBreeder</li>
+        <li>Devilstrand</li>
+        <li>Metals_D1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBMoonsilk"]/researchViewX</xpath>
+    <value>
+      <researchViewX>6</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBMoonsilk"]/researchViewY</xpath>
+    <value>
+      <researchViewY>2.2</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBMoonsilk"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBMoonsilk"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Specialclothing"]/baseCost</xpath>
+    <value>
+      <baseCost>1450</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Specialclothing"]/techLevel</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Specialclothing"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>RBMoonsilk</li>
+        <li>officiaryclothing</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Specialclothing"]/researchViewX</xpath>
+    <value>
+      <researchViewX>7</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Specialclothing"]/researchViewY</xpath>
+    <value>
+      <researchViewY>2.2</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Specialclothing"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Specialclothing"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarmachining"]/baseCost</xpath>
+    <value>
+      <baseCost>500</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarmachining"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarmachining"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Machining</li>
+        <li>MicroelectronicsBasics</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarmachining"]/researchViewX</xpath>
+    <value>
+      <researchViewX>0</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarmachining"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarmachining"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Lunarmachining"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBPDW"]/baseCost</xpath>
+    <value>
+      <baseCost>300</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBPDW"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBPDW"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Lunarmachining</li>
+        <li>SMG_C2</li>
+        <li>Gunsmithing</li>
+        <li>Oil_Industry_C5</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBPDW"]/researchViewX</xpath>
+    <value>
+      <researchViewX>1</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBPDW"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBPDW"]</xpath>
+    <value>
+      <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBPDW"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldWeapon"]/baseCost</xpath>
+    <value>
+      <baseCost>950</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldWeapon"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldWeapon"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Lunarmachining</li>
+        <li>Rifles_C2</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldWeapon"]/researchViewX</xpath>
+    <value>
+      <researchViewX>2</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldWeapon"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldWeapon"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldWeapon"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="ElectrothermalChemical"]/baseCost</xpath>
+    <value>
+      <baseCost>1400</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="ElectrothermalChemical"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="ElectrothermalChemical"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>RBFieldWeapon</li>
+        <li>Electronics_C2</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="ElectrothermalChemical"]/researchViewX</xpath>
+    <value>
+      <researchViewX>3</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="ElectrothermalChemical"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="ElectrothermalChemical"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="ElectrothermalChemical"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBheavyindustry"]/baseCost</xpath>
+    <value>
+      <baseCost>1100</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBheavyindustry"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBheavyindustry"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>Lunarmachining</li>
+        <li>Electronics_C2</li>
+        <li>Research_table_C2</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBheavyindustry"]/researchViewX</xpath>
+    <value>
+      <researchViewX>4</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBheavyindustry"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBheavyindustry"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBheavyindustry"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="NanoBreeder"]/baseCost</xpath>
+    <value>
+      <baseCost>1800</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="NanoBreeder"]/techLevel</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="NanoBreeder"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>RBheavyindustry</li>
+        <li>AdvancedFabrication</li>
+        <li>Electronics_D1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="NanoBreeder"]/researchViewX</xpath>
+    <value>
+      <researchViewX>5</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="NanoBreeder"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="NanoBreeder"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="NanoBreeder"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBEnergyweapon"]/baseCost</xpath>
+    <value>
+      <baseCost>1500</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBEnergyweapon"]/techLevel</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBEnergyweapon"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>RBFieldWeapon</li>
+        <li>Charge_weapons_D</li>
+        <li>Metals_D1</li>
+        <li>Components_D3</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBEnergyweapon"]/researchViewX</xpath>
+    <value>
+      <researchViewX>6</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBEnergyweapon"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBEnergyweapon"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBEnergyweapon"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBLuminousCore"]/baseCost</xpath>
+    <value>
+      <baseCost>1750</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBLuminousCore"]/techLevel</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBLuminousCore"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>NanoBreeder</li>
+        <li>RBEnergyweapon</li>
+        <li>Massrefinery</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBLuminousCore"]/researchViewX</xpath>
+    <value>
+      <researchViewX>7</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBLuminousCore"]/researchViewY</xpath>
+    <value>
+      <researchViewY>3.3</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBLuminousCore"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBLuminousCore"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldGear"]/baseCost</xpath>
+    <value>
+      <baseCost>500</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldGear"]/techLevel</xpath>
+    <value>
+      <techLevel>Industrial</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldGear"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>FlakArmor</li>
+        <li>Lunarmachining</li>
+        <li>Moonthread</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldGear"]/researchViewX</xpath>
+    <value>
+      <researchViewX>3</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldGear"]/researchViewY</xpath>
+    <value>
+      <researchViewY>4.4</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldGear"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBFieldGear"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabTerminal</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBpowerarmor"]/baseCost</xpath>
+    <value>
+      <baseCost>2600</baseCost>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBpowerarmor"]/techLevel</xpath>
+    <value>
+      <techLevel>Ultra</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBpowerarmor"]/prerequisites</xpath>
+    <value>
+      <prerequisites Inherit="False">
+        <li>PoweredArmor</li>
+        <li>RBFieldGear</li>
+        <li>RBLuminousCore</li>
+        <li>Droids_D1</li>
+      </prerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBpowerarmor"]/researchViewX</xpath>
+    <value>
+      <researchViewX>8</researchViewX>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="RBpowerarmor"]/researchViewY</xpath>
+    <value>
+      <researchViewY>4.4</researchViewY>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBpowerarmor"]</xpath>
+    <value>
+      <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="RBpowerarmor"]</xpath>
+    <value>
+      <requiredResearchFacilities Inherit="False">
+        <li>LabStation</li>
+        <li>MultiAnalyzer</li>
+      </requiredResearchFacilities>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTailoringBench"]/constructionSkillPrerequisite</xpath>
+    <value>
+      <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTailoringBench"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>5600</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTailoringBench"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+    <value>
+      <basePowerConsumption>450</basePowerConsumption>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTailoringBench"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>110</Steel>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <ElectronicComponents>3</ElectronicComponents>
+        <Mechanism>5</Mechanism>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTableMachining"]/constructionSkillPrerequisite</xpath>
+    <value>
+      <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTableMachining"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>5800</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTableMachining"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+    <value>
+      <basePowerConsumption>600</basePowerConsumption>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTableMachining"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>145</Steel>
+        <ComponentIndustrial>12</ComponentIndustrial>
+        <ElectronicComponents>5</ElectronicComponents>
+        <Mechanism>8</Mechanism>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Laptop"]/constructionSkillPrerequisite</xpath>
+    <value>
+      <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Laptop"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>4800</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Laptop"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+    <value>
+      <basePowerConsumption>120</basePowerConsumption>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Laptop"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>22</Steel>
+        <Plastic>25</Plastic>
+        <Glass>8</Glass>
+        <Electronics>2</Electronics>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Printer"]/constructionSkillPrerequisite</xpath>
+    <value>
+      <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Printer"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>1700</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Printer"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+    <value>
+      <basePowerConsumption>30</basePowerConsumption>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Printer"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>18</Steel>
+        <Plastic>12</Plastic>
+        <ElectronicComponents>1</ElectronicComponents>
+        <Mechanism>2</Mechanism>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Planetariumrefinery"]/constructionSkillPrerequisite</xpath>
+    <value>
+      <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Planetariumrefinery"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>4500</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Planetariumrefinery"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+    <value>
+      <basePowerConsumption>350</basePowerConsumption>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Planetariumrefinery"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>95</Steel>
+        <Glass>30</Glass>
+        <ComponentIndustrial>7</ComponentIndustrial>
+        <ElectronicComponents>2</ElectronicComponents>
+        <Mechanism>4</Mechanism>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RBMassRefinery"]/constructionSkillPrerequisite</xpath>
+    <value>
+      <constructionSkillPrerequisite>14</constructionSkillPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RBMassRefinery"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>12500</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RBMassRefinery"]/comps/li[@Class="CompProperties_Power"]/basePowerConsumption</xpath>
+    <value>
+      <basePowerConsumption>-400</basePowerConsumption>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RBMassRefinery"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>360</Steel>
+        <ReinforcedConcrete>85</ReinforcedConcrete>
+        <Rubber>45</Rubber>
+        <Glass>40</Glass>
+        <Electronics>10</Electronics>
+        <AdvMechanism>4</AdvMechanism>
+        <ComponentSpacer>4</ComponentSpacer>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_MoonTailoringBench"]/building/unpoweredWorkTableWorkSpeedFactor</xpath>
+    <value>
+      <unpoweredWorkTableWorkSpeedFactor>0</unpoweredWorkTableWorkSpeedFactor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_PDW"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>15500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_PDW"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_HG"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>9200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_HG"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AR"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>19500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AR"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>13</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_SG"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>12500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_SG"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_DMR"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>19200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_DMR"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>13</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_MG"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>21600</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_MG"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>14</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AT"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>23500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AT"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>13</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_HGEC"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>6200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_HGEC"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>11</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_SGEC"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>7500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_SGEC"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>11</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AREC"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>13000</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AREC"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>13</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_DMREC"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>10800</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_DMREC"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>14</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_MGEC"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>11500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_MGEC"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>15</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AREC"]/recipeMaker/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>ElectrothermalChemical</li>
+        <li>Rifles_C2</li>
+        <li>Grenade_launchers_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AREC"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <RB_F_AR>1</RB_F_AR>
+        <RB_ECbox>1</RB_ECbox>
+        <Rifle_Component>1</Rifle_Component>
+        <Weapon_Parts>2</Weapon_Parts>
+        <ComponentIndustrial>3</ComponentIndustrial>
+        <Steel>10</Steel>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AREC"]/statBases/Mass</xpath>
+    <value>
+      <Mass>4.9</Mass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_F_AREC"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>2490</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_ChargedBoltActionRifle"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>28200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_ChargedBoltActionRifle"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>15</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_ChargedBoltActionRifle"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Charged_Component>1</Charged_Component>
+        <Weapon_Parts>5</Weapon_Parts>
+        <ComponentSpacer>10</ComponentSpacer>
+        <Plasteel>20</Plasteel>
+        <Plastic>27</Plastic>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_ECbox"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>6200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_ECbox"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>12</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_ECbox"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>10</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+        <ElectronicComponents>1</ElectronicComponents>
+        <CopperBar>6</CopperBar>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_ECbox"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>420</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_BionicTail"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>11500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_BionicTail"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>14</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_BionicTail"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentAdvanced>3</ComponentAdvanced>
+        <Biomatter>12</Biomatter>
+        <SyntheticFibers>8</SyntheticFibers>
+        <ArtificialBone>3</ArtificialBone>
+        <Microchips>1</Microchips>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_BionicTail"]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <recipeUsers Inherit="False">
+        <li>RB_MoonTableMachining</li>
+        <li>TableBionics</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantryuniform"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>10100</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Infantryuniform"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantryuniform"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>75</Moonthread>
+        <ComponentIndustrial>3</ComponentIndustrial>
+        <Steel>12</Steel>
+        <Compaste>6</Compaste>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantrynewuniform"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>10100</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Infantrynewuniform"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantrynewuniform"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>75</Moonthread>
+        <ComponentIndustrial>3</ComponentIndustrial>
+        <Steel>12</Steel>
+        <Compaste>6</Compaste>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantryvest"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>7200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Infantryvest"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>11</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantryvest"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>50</Moonthread>
+        <ComponentIndustrial>5</ComponentIndustrial>
+        <Steel>30</Steel>
+        <Compaste>12</Compaste>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantryhelmet"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>10600</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Infantryhelmet"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>11</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Infantryhelmet"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>35</Steel>
+        <ComponentIndustrial>4</ComponentIndustrial>
+        <Compaste>10</Compaste>
+        <ReinforcedGlass>5</ReinforcedGlass>
+        <Kevlar>20</Kevlar>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantrySuit"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>39000</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantrySuit"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>17</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantrySuit"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Plasteel>85</Plasteel>
+        <Carbon>20</Carbon>
+        <Compaste>18</Compaste>
+        <SyntheticFibers>15</SyntheticFibers>
+        <MagneticMaterial>5</MagneticMaterial>
+        <Hexcell>9</Hexcell>
+        <RBLuminousCore>1</RBLuminousCore>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantryhelmet"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>18500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantryhelmet"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>16</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantryhelmet"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Plasteel>45</Plasteel>
+        <Carbon>12</Carbon>
+        <Compaste>12</Compaste>
+        <SyntheticFibers>8</SyntheticFibers>
+        <MagneticMaterial>2</MagneticMaterial>
+        <Hexcell>5</Hexcell>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantrySuit"]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <recipeUsers Inherit="False">
+        <li>RB_MoonTableMachining</li>
+        <li>HyperTailoringBench</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_RegularInfantryhelmet"]/recipeMaker/recipeUsers</xpath>
+    <value>
+      <recipeUsers Inherit="False">
+        <li>RB_MoonTableMachining</li>
+        <li>HyperTailoringBench</li>
+      </recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Camisole"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>1350</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Camisole"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>3</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Camisole"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>1</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_CasualTshirt"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>4900</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_CasualTshirt"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_CasualTshirt"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>3</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Apron"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>4500</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Apron"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Apron"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Earjacket"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>7400</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Earjacket"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Earjacket"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Casualribbonshirt"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>5200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Casualribbonshirt"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Casualribbonshirt"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>3</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Casualtieshirt"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>5200</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Casualtieshirt"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Casualtieshirt"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>3</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Starjacket"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>7400</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Starjacket"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Starjacket"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Blazer"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>6700</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Blazer"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Blazer"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Headribbon"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>1450</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Headribbon"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>3</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Headribbon"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>1</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Fashionhat"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>2100</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Fashionhat"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Fashionhat"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>1</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Summerfit"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>5700</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Summerfit"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Summerfit"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>3</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Winterknit"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>6100</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Winterknit"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Winterknit"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>3</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Winterouter"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>8900</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Winterouter"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>9</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Winterouter"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>5</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Winterhat"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>1950</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Winterhat"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Winterhat"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Neckscarf"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>2300</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Neckscarf"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Neckscarf"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <ComponentIndustrial>1</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Summerouter"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>9</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Summerouter"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>80</Moonthread>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Summerhat"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Summerhat"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>30</Moonthread>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Cookwear"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>9</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Cookwear"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>65</Moonthread>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Cookhat"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Cookhat"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>25</Moonthread>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Technician"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Technician"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>65</Moonthread>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Handygirl"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Handygirl"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>65</Moonthread>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Subofficer"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Subofficer"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>75</Moonthread>
+        <Silver>5</Silver>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Subofficerhat"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>9</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Subofficerhat"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>30</Moonthread>
+        <Silver>3</Silver>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_SeniorOfficer"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>12</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_SeniorOfficer"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>100</Moonthread>
+        <Gold>3</Gold>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_SeniorOfficerhat"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_SeniorOfficerhat"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>45</Moonthread>
+        <Gold>1</Gold>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Energymanager"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Energymanager"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>75</Moonthread>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_HighCloak"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>11</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_HighCloak"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonthread>60</Moonthread>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Energygown"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>14</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Energygown"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonsilk>60</Moonsilk>
+        <ComponentIndustrial>4</ComponentIndustrial>
+        <Microchips>1</Microchips>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Inteligown"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>14</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Inteligown"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Moonsilk>60</Moonsilk>
+        <ComponentIndustrial>4</ComponentIndustrial>
+        <Microchips>1</Microchips>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Glasses"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>3600</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Glasses"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Glasses"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <Glass>6</Glass>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Glasses"]/costStuffCount</xpath>
+    <value>
+      <costStuffCount>6</costStuffCount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Metalpot"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>2000</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Metalpot"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Safehelmet"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>3900</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_Safehelmet"]/recipeMaker</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RB_Safehelmet"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>20</Steel>
+        <Plastic>8</Plastic>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="Make_Moonthread"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Make_Moonthread"]/workAmount</xpath>
+    <value>
+      <workAmount>4200</workAmount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="Make_Moonsilk"]</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>14</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Make_Moonsilk"]/workAmount</xpath>
+    <value>
+      <workAmount>5400</workAmount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Make_Moonthread"]/ingredients</xpath>
+    <value>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Cloth</li>
+            </thingDefs>
+          </filter>
+          <count>40</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Silver</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+        <li>
+          <filter>
+            <categories>
+              <li>Leathers</li>
+            </categories>
+            <disallowedThingDefs>
+              <li>Leather_Thrumbo</li>
+              <li>Leather_Human</li>
+              <li>Leather_Patch</li>
+            </disallowedThingDefs>
+          </filter>
+          <count>25</count>
+        </li>
+      </ingredients>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Make_Moonsilk"]/ingredients</xpath>
+    <value>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>DevilstrandCloth</li>
+            </thingDefs>
+          </filter>
+          <count>15</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Moonthread</li>
+            </thingDefs>
+          </filter>
+          <count>20</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Plasteel</li>
+            </thingDefs>
+          </filter>
+          <count>3</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Silver</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+      </ingredients>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Make_Moonsilk"]/fixedIngredientFilter</xpath>
+    <value>
+      <fixedIngredientFilter Inherit="False">
+        <thingDefs>
+          <li>DevilstrandCloth</li>
+          <li>Moonthread</li>
+          <li>Plasteel</li>
+          <li>Silver</li>
+        </thingDefs>
+      </fixedIngredientFilter>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Make_Moonsilk"]/targetCountAdjustment</xpath>
+    <value>
+      <targetCountAdjustment>25</targetCountAdjustment>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Moonthread"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>3.6</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Moonsilk"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>14</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Core"]/ingredients</xpath>
+    <value>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>RefinedPlanetarium</li>
+            </thingDefs>
+          </filter>
+          <count>28</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Plasteel</li>
+            </thingDefs>
+          </filter>
+          <count>12</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>ComponentSpacer</li>
+            </thingDefs>
+          </filter>
+          <count>2</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>MagneticMaterial</li>
+            </thingDefs>
+          </filter>
+          <count>3</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Microchips</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+      </ingredients>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Core"]/fixedIngredientFilter</xpath>
+    <value>
+      <fixedIngredientFilter Inherit="False">
+        <thingDefs>
+          <li>RefinedPlanetarium</li>
+          <li>Plasteel</li>
+          <li>ComponentSpacer</li>
+          <li>MagneticMaterial</li>
+          <li>Microchips</li>
+        </thingDefs>
+      </fixedIngredientFilter>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Core"]/workAmount</xpath>
+    <value>
+      <workAmount>14500</workAmount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Core"]/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Crafting>16</Crafting>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Core"]</xpath>
+    <value>
+      <description>Спрессовать недельную добычу геотермального очистителя с ферротитаном и собрать управляющую электронику для силовой брони.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RBLuminousCore"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>3000</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Collect"]/workAmount</xpath>
+    <value>
+      <workAmount>2600</workAmount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Collect"]</xpath>
+    <value>
+      <workSpeedStat>CookSpeed</workSpeedStat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Collect"]/ingredients</xpath>
+    <value>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Charcoal</li>
+            </thingDefs>
+          </filter>
+          <count>10</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>MedicineHerbal</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>WoodLog</li>
+            </thingDefs>
+          </filter>
+          <count>6</count>
+        </li>
+      </ingredients>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Collect"]/fixedIngredientFilter</xpath>
+    <value>
+      <fixedIngredientFilter Inherit="False">
+        <thingDefs>
+          <li>Charcoal</li>
+          <li>MedicineHerbal</li>
+          <li>WoodLog</li>
+        </thingDefs>
+      </fixedIngredientFilter>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Collect"]/description</xpath>
+    <value>
+      <description>Задержать минеральную пыль на древесном угле и промыть отваром лечебного корня. Изготовление одной дозы требует 10 единиц угля, 6 древесины и лекарственную траву.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Purify"]/workAmount</xpath>
+    <value>
+      <workAmount>2200</workAmount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Purify"]/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Medicine>7</Medicine>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Purify"]/researchPrerequisite</xpath>
+    <value>
+      <researchPrerequisite>DrugProduction</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Purify"]/ingredients</xpath>
+    <value>
+      <ingredients Inherit="False">
+        <li>
+          <filter>
+            <thingDefs>
+              <li>RB_Braincrystal</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>Charcoal</li>
+            </thingDefs>
+          </filter>
+          <count>4</count>
+        </li>
+        <li>
+          <filter>
+            <thingDefs>
+              <li>MedicineHerbal</li>
+            </thingDefs>
+          </filter>
+          <count>1</count>
+        </li>
+      </ingredients>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Purify"]/fixedIngredientFilter</xpath>
+    <value>
+      <fixedIngredientFilter Inherit="False">
+        <thingDefs>
+          <li>RB_Braincrystal</li>
+          <li>Charcoal</li>
+          <li>MedicineHerbal</li>
+        </thingDefs>
+      </fixedIngredientFilter>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="HSK_RB_Purify"]</xpath>
+    <value>
+      <description>Извлечь из одного мозгового кристалла две дозы. Осадок очищают древесным углём и лекарственными травами.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Planetariumrefinery"]/comps/li[@Class="CompProperties_Spawner"]/spawnCount</xpath>
+    <value>
+      <spawnCount>4</spawnCount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Planetariumrefinery"]/comps/li[@Class="CompProperties_Spawner"]/spawnIntervalRange</xpath>
+    <value>
+      <spawnIntervalRange Inherit="False">
+        <min>360000</min>
+        <max>360000</max>
+      </spawnIntervalRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PlanetariumTea"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Cooking>4</Cooking>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PlanetariumTea"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>600</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PlanetariumTea"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>48</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HSK_RB_Cocktail"]/recipeMaker/skillRequirements</xpath>
+    <value>
+      <skillRequirements Inherit="False">
+        <Cooking>5</Cooking>
+      </skillRequirements>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HSK_RB_Cocktail"]/statBases/WorkToMake</xpath>
+    <value>
+      <WorkToMake>740</WorkToMake>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HSK_RB_Cocktail"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>56</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Work_Report"]</xpath>
+    <value>
+      <tradeability>None</tradeability>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Work_Report"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>16</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Donated_Coin"]</xpath>
+    <value>
+      <tradeability>None</tradeability>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Donated_Coin"]/statBases/MarketValue</xpath>
+    <value>
+      <MarketValue>16</MarketValue>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_BL_Light_Swich"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_BC_Trash_Can"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Water_Dispenser"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_BC_Ground_Decoration"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Sofa"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Tables_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Double_Sofa"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Tables_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Double_2Sofa"]</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Tables_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Park_Bench"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Dining_Chair"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Tables_B2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Low_Dining_Chair"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Tables_B2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Desk"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Dining_Table"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Dining_2x2Table"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Elegance_Window"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Glass_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_SHS_Bed"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Beds_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_SHS_DoubleBed"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Beds_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Dresser"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Beds_C3</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Bedside_Table"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Beds_C2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Bookshelf"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Storage_B2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Bookshelf_empty"]</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Storage_B2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Mirror"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Lamp_Floor"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Lamp_Table"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Wall_Light"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Flowerpot"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Accessory_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Iron_Tyrant_Sofa"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Wobble_Iron_Stool"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Little_Wobble_Stool"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SuperAffordable_Workstation"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SuperSavings_Foam_Planter"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Accessory_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Stingy_Lamp_Floor"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Stingy_Lamp_Table"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Garage_load-bearing_column"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Construction_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Building_column"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Construction_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Apartment_Wall"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Apartment_Door"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_High_Glass_Door"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Glass_Wall"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Workshop_Door"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Apartment_Window_B"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunarsettlement</li>
+        <li>Glass_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight_allTime"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight_Wood_allTime"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight_Wood"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_outdoorlight"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_2outdoorlight"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Light_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="LSK_Glass_Wall"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>6</Steel>
+        <Glass>10</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_High_Glass_Door"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>6</Steel>
+        <Glass>16</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="LSK_Apartment_Window_B"]</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>6</Steel>
+        <Glass>6</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Elegance_Window"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>6</Steel>
+        <Glass>5</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Mirror"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>6</Steel>
+        <Glass>6</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight_allTime"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>10</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+        <Glass>3</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight_allTime"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>1400</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight_Wood_allTime"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>10</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+        <Glass>3</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_Streetlight_Wood_allTime"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>1400</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_outdoorlight"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>4</Steel>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <Glass>1</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_RB_outdoorlight"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>900</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Lamp_Table"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>4</Steel>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <Glass>1</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Lamp_Table"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>900</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Lamp_Floor"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>4</Steel>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <Glass>1</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Lamp_Floor"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>900</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Wall_Light"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>4</Steel>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <Glass>1</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_SHS_Wall_Light"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>900</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Stingy_Lamp_Floor"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>4</Steel>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <Glass>1</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Stingy_Lamp_Floor"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>900</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Stingy_Lamp_Table"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Steel>4</Steel>
+        <ComponentIndustrial>1</ComponentIndustrial>
+        <Glass>1</Glass>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="LSK_Stingy_Lamp_Table"]/statBases/WorkToBuild</xpath>
+    <value>
+      <WorkToBuild>900</WorkToBuild>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TerrainDef[defName="LSK_RB_Wood_Floor"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>Wooden_floor_A1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TerrainDef[defName="LSK_RB_Wood_Floor"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <WoodPlank>4</WoodPlank>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TerrainDef[defName="LSK_RB_Office_Blanket"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Lunararchitecture</li>
+        <li>CarpetMaking</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TerrainDef[defName="LSK_RB_Office_Blanket"]/costList</xpath>
+    <value>
+      <costList Inherit="False">
+        <Cloth>12</Cloth>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_EnergySupply"]/combatPower</xpath>
+    <value>
+      <combatPower>35</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_Technician"]/combatPower</xpath>
+    <value>
+      <combatPower>60</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_Worker"]/combatPower</xpath>
+    <value>
+      <combatPower>55</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_SubOfficer"]/combatPower</xpath>
+    <value>
+      <combatPower>58</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_EliteOfficer"]/combatPower</xpath>
+    <value>
+      <combatPower>65</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_FRifleGL"]/combatPower</xpath>
+    <value>
+      <combatPower>175</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_FSniper"]/combatPower</xpath>
+    <value>
+      <combatPower>160</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_RGunner"]/combatPower</xpath>
+    <value>
+      <combatPower>255</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[@Name="RabbitishFactionBase"]/pawnGroupMakers/li[kindDef="Combat" and maxTotalPoints="10000"]/options</xpath>
+    <value>
+      <RB_EnergySupply>1</RB_EnergySupply>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[@Name="RabbitishFactionBase"]/pawnGroupMakers/li[kindDef="Combat" and maxTotalPoints="10000"]/options[RB_RGunner="30"]</xpath>
+    <value>
+      <RB_FRifle>16</RB_FRifle>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[@Name="RabbitishFactionBase"]/pawnGroupMakers/li[kindDef="Combat" and maxTotalPoints="10000"]/options[RB_RGunner="30"]</xpath>
+    <value>
+      <RB_FSapper>4</RB_FSapper>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[@Name="RabbitishFactionBase"]/pawnGroupMakers/li[kindDef="Combat" and maxTotalPoints="10000"]/options[RB_FMachinegunner]</xpath>
+    <value>
+      <RB_FRifleGL>2</RB_FRifleGL>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_EnergySupply"]//li[thingDef="RefinedPlanetarium"]/countRange</xpath>
+    <value>
+      <countRange>4~6</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_SubOfficer"]//li[thingDef="RefinedPlanetarium"]/countRange</xpath>
+    <value>
+      <countRange>2~3</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_EliteOfficer"]//li[thingDef="RefinedPlanetarium"]/countRange</xpath>
+    <value>
+      <countRange>3~4</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RB_Wanderer"]//li[thingDef="RefinedPlanetarium"]/countRange</xpath>
+    <value>
+      <countRange>2~3</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ScenarioDef[defName="RB_Scenario"]/scenario/parts/li[thingDef="RefinedPlanetarium"]/count</xpath>
+    <value>
+      <count>12</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ScenarioDef[defName="RB_Scenario"]/scenario/parts/li[thingDef="MedicineIndustrial"]/count</xpath>
+    <value>
+      <count>8</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ScenarioDef[defName="RB_Scenario"]/scenario/parts/li[thingDef="ComponentIndustrial"]/count</xpath>
+    <value>
+      <count>12</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ScenarioDef[defName="RB_Scenario"]/scenario/parts/li[thingDef="Steel" and count="450"]/count</xpath>
+    <value>
+      <count>180</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ScenarioDef[defName="RB_Scenario"]/scenario/parts/li[thingDef="Steel" and count="720"]/count</xpath>
+    <value>
+      <count>120</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[@Name="RabbitishFactionBase"]/caravanTraderKinds</xpath>
+    <value>
+      <li>HSK_RB_SpiceCaravan</li>
+    </value>
+  </Operation>
+</Patch>

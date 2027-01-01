@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Ratkin"]/tools</xpath>
+    <value>
+      <tools Inherit="False">
+        <li Class="CombatExtended.ToolCE">
+          <label>left fist</label>
+          <capacities>
+            <li>Scratch</li>
+          </capacities>
+          <power>3</power>
+          <cooldownTime>1.11</cooldownTime>
+          <chanceFactor>0.45</chanceFactor>
+          <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>2.3</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.6</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>left fist</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>3</power>
+          <cooldownTime>1.2</cooldownTime>
+          <chanceFactor>0.5</chanceFactor>
+          <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>1.7</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>right fist</label>
+          <capacities>
+            <li>Scratch</li>
+          </capacities>
+          <power>3</power>
+          <cooldownTime>1.11</cooldownTime>
+          <chanceFactor>0.45</chanceFactor>
+          <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>2.3</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.6</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>right fist</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>3</power>
+          <cooldownTime>1.2</cooldownTime>
+          <chanceFactor>0.5</chanceFactor>
+          <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>1.8</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>teeth</label>
+          <capacities>
+            <li>Bite</li>
+          </capacities>
+          <power>5</power>
+          <cooldownTime>1.32</cooldownTime>
+          <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+          <chanceFactor>0.3</chanceFactor>
+          <armorPenetrationBlunt>2.4</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.7</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>head</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>3</power>
+          <cooldownTime>2.4</cooldownTime>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <chanceFactor>0.2</chanceFactor>
+          <armorPenetrationBlunt>2.6</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RK_KingHamster"]/tools</xpath>
+    <value>
+      <tools Inherit="False">
+        <li Class="CombatExtended.ToolCE">
+          <label>head</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>11</power>
+          <cooldownTime>2</cooldownTime>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+          <armorPenetrationBlunt>4.95</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>left paw</label>
+          <labelNoLocation>paw</labelNoLocation>
+          <capacities>
+            <li>Scratch</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>1.7</cooldownTime>
+          <linkedBodyPartsGroup>FrontLeftLeg</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>3.6</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.44</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>right paw</label>
+          <labelNoLocation>paw</labelNoLocation>
+          <capacities>
+            <li>Scratch</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>1.7</cooldownTime>
+          <linkedBodyPartsGroup>FrontRightLeg</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>3.6</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.44</armorPenetrationSharp>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <capacities>
+            <li>Bite</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>1.7</cooldownTime>
+          <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+          <chanceFactor>0.5</chanceFactor>
+          <armorPenetrationBlunt>3.6</armorPenetrationBlunt>
+          <armorPenetrationSharp>1.44</armorPenetrationSharp>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="RK_KingHamster"]</xpath>
+    <value>
+      <li Class="CombatExtended.RacePropertiesExtensionCE">
+        <bodyShape>Quadruped</bodyShape>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//groups[not(li="CoveredByNaturalArmor") and (../def="Torso" or ../def="Head" or ../def="Neck" or ../def="Eye" or ../def="Ear" or ../def="Nose" or ../def="Arm" or ../def="Leg" or ../def="Shoulder" or ../def="Hand" or ../def="Foot" or ../def="RK_BodyPart_Tail")]</xpath>
+    <value>
+      <li>CoveredByNaturalArmor</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Shoulder" and (woundAnchorTag="LeftShoulder" or contains(customLabel,"left "))]/groups[not(li="LeftShoulder")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Shoulder" and (woundAnchorTag="LeftShoulder" or contains(customLabel,"left "))]/groups[not(li="LeftShoulder")]</xpath>
+      <value>
+        <li>LeftShoulder</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Arm" and (woundAnchorTag="LeftArm" or contains(customLabel,"left "))]/groups[not(li="LeftArm")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Arm" and (woundAnchorTag="LeftArm" or contains(customLabel,"left "))]/groups[not(li="LeftArm")]</xpath>
+      <value>
+        <li>LeftArm</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Shoulder" and (woundAnchorTag="RightShoulder" or contains(customLabel,"right "))]/groups[not(li="RightShoulder")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Shoulder" and (woundAnchorTag="RightShoulder" or contains(customLabel,"right "))]/groups[not(li="RightShoulder")]</xpath>
+      <value>
+        <li>RightShoulder</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Arm" and (woundAnchorTag="RightArm" or contains(customLabel,"right "))]/groups[not(li="RightArm")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/BodyDef[defName="RK_Body_Ratkin"]//li[def="Arm" and (woundAnchorTag="RightArm" or contains(customLabel,"right "))]/groups[not(li="RightArm")]</xpath>
+      <value>
+        <li>RightArm</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

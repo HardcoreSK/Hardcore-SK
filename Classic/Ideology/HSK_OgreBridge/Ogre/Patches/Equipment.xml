@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- HSK's adult tribalwear uses Tribal. Retain Neolithic for children's gear. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[@Name="FPOGRETribalBase" or @Name="HalfOgreBase" or defName="FP_OGRE_Slave" or defName="HalfOgre_Slave"]/apparelTags</xpath>
+    <value><li>Tribal</li></value>
+  </Operation>
+  <!-- Large raids may otherwise fill with ogres when cheaper roles hit their limits. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="FP_OGRE_Tribal_Berserker" or defName="FP_OGRE_Pirate_Berserker"]</xpath>
+    <value><requiredWorkTags><li>Violent</li></requiredWorkTags><maxPerGroup>1</maxPerGroup></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="FP_OGRE_Tribal_Berserker" or defName="FP_OGRE_Pirate_Berserker"]/apparelRequired</xpath>
+    <value><li>Apparel_TribalA</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace"]/alienRace/raceRestriction/whiteApparelList</xpath>
+    <value>
+      <li MayRequire="Ludeon.RimWorld.Biotech">Apparel_KidTribal</li>
+      <li MayRequire="Ludeon.RimWorld.Biotech">Apparel_KidParka</li>
+    </value>
+  </Operation>
+  <!-- Only the five basic work tools, no general weapon unlock. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace"]/alienRace/raceRestriction/whiteWeaponList</xpath>
+    <value>
+      <li>Tool_PrimitivePickaxe</li>
+      <li>Tool_PrimitiveHandaxe</li>
+      <li>Tool_PrimitiveHammer</li>
+      <li>Tool_PrimitiveSickle</li>
+      <li MayRequire="hsk.local.primitivetools">HSK_PrimitiveKnife</li>
+    </value>
+  </Operation>
+  <!-- Leave room for clothing as well as a collar. Keep age-appropriate apparel. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="FP_OGRE_Slave" or defName="HalfOgre_Slave"]/apparelMoney</xpath>
+    <value><apparelMoney>200~350</apparelMoney></value>
+  </Operation>
+  <!-- Both smithies are already inherited from the melee base. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleeone" or defName="FP_OGRE_meleetwo"]/recipeMaker/recipeUsers</xpath>
+  </Operation>
+  <!-- Follow the HSK stone filters, including the bill's initial filter. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="Make_FP_OGRE_rock"]/ingredients/li/filter | Defs/RecipeDef[defName="Make_FP_OGRE_rock"]/fixedIngredientFilter</xpath>
+    <value>
+      <disallowedThingDefs>
+        <li>CollapsedReinforcedConcrete</li>
+        <li>ChunkClaystone</li>
+        <li>ZF_ChunkMudstone</li>
+        <li>ZF_ChunkPegmatite</li>
+        <li>ZF_ChunkDunite</li>
+      </disallowedThingDefs>
+    </value>
+  </Operation>
+  <!-- A wooden club follows the local crafting spot recipe. A bronze head
+       needs the same technology as a mace. The kiln also works before mechanisms. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleeone"]/recipeMaker</xpath>
+    <value><recipeUsers Inherit="False"><li>CraftingSpot</li></recipeUsers></value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleeone"]/recipeMaker/effectWorking | Defs/ThingDef[defName="FP_OGRE_meleeone"]/recipeMaker/soundWorking</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleetwo"]/recipeMaker</xpath>
+    <value>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <recipeUsers><li>Kiln</li></recipeUsers>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleetwo"]/techLevel</xpath>
+    <value><techLevel>Medieval</techLevel></value>
+  </Operation>
+</Patch>

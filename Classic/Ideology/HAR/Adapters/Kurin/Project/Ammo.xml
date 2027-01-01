@@ -1,0 +1,35 @@
+<Defs>
+  <CombatExtended.AmmoCategoryDef>
+    <defName>KurinBlade</defName>
+    <label>throwing blade</label>
+    
+    <description>Balanced steel throwing blade for a Kurin surigum harness.</description>
+  </CombatExtended.AmmoCategoryDef>
+  <CombatExtended.AmmoSetDef>
+    <defName>AmmoSet_KurinBlade</defName><label>surigum blades</label>
+    <ammoTypes><Ammo_KurinBlade>Kurin_Bullet_Surigum</Ammo_KurinBlade></ammoTypes>
+  </CombatExtended.AmmoSetDef>
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="NeolithicAmmoBase">
+    <defName>Ammo_KurinBlade</defName><label>surigum blade</label>
+    <description>A sharpened, balanced throwing knife. Undamaged blades can be retrieved after combat.</description>
+    <thingCategories><li>AmmoNeolithic</li></thingCategories>
+    <graphicData><texPath>Kurin/Weapon/Surigum/Texture</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <statBases><MarketValue>5</MarketValue><Mass>0.14</Mass><Bulk>0.12</Bulk><Flammability>0</Flammability></statBases>
+    <tradeTags><li>CE_AutoEnableTrade</li></tradeTags>
+    <stackLimit>60</stackLimit><ammoClass>KurinBlade</ammoClass>
+  </ThingDef>
+  <RecipeDef ParentName="AmmoRecipeNeolithicBase">
+    <defName>MakeAmmo_KurinBlade</defName>
+    <label>forge 12 surigum blades</label>
+    <description>Forge a dozen throwing knives for the Kurin harness.</description>
+    <jobString>Forging throwing knives.</jobString>
+    <workAmount>2000</workAmount>
+    <workSpeedStat>SmithingSpeed</workSpeedStat>
+    <ingredients><li><filter><thingDefs><li>WroughtIron</li></thingDefs></filter><count>6</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>WroughtIron</li></thingDefs></fixedIngredientFilter>
+    <products><Ammo_KurinBlade>12</Ammo_KurinBlade></products>
+    <researchPrerequisite>Kurin_CombatT2</researchPrerequisite>
+    <recipeUsers Inherit="False"><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+  </RecipeDef>
+</Defs>
+

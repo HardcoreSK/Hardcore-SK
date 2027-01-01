@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>HSK_Anty_RefleumBatch</defName>
+    <label>refine 50 refleum</label>
+    <description>Bind exoskeleton plates to steel with nutritional jelly. Produces a small batch without an incubator or transition refleum.</description>
+    <jobString>Refining refleum.</jobString>
+    <workAmount>12000</workAmount>
+    <workSkill>Crafting</workSkill>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <ingredients>
+      <li><filter><thingDefs><li>AntyExoskeleton</li></thingDefs></filter><count>80</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>40</count></li>
+      <li><filter><thingDefs><li>Nutritional_jelly_thing</li></thingDefs></filter><count>3</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AntyExoskeleton</li>
+        <li>Steel</li>
+        <li>Nutritional_jelly_thing</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products><Refleum>50</Refleum></products>
+    <researchPrerequisite>Largecolony</researchPrerequisite>
+    <recipeUsers><li>AntyCopyTableMachining</li></recipeUsers>
+  </RecipeDef>
+</Defs>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- After the Kurin bridge. Only firearm fighters inherit a light HSK ammo belt.
+       Their original Kurin clothes, weapons and CE magazine rules are unchanged. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[(@ParentName="Kurin_HostileBase" or @ParentName="Kurin_RepublicBase") and isFighter="true" and weaponTags/li[.="Gun" or .="Kurin_Rifle" or .="Kurin_Sniper_Rifle" or .="Kurin_Carbine" or .="Kurin_Shotgun"] and not(apparelRequired) and not(../PawnKindDef[@Name="Kurin_HostileBase" or @Name="Kurin_RepublicBase"]/apparelRequired/li[.="Apparel_Ammobelt"])]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnKindDef[(@ParentName="Kurin_HostileBase" or @ParentName="Kurin_RepublicBase") and isFighter="true" and weaponTags/li[.="Gun" or .="Kurin_Rifle" or .="Kurin_Sniper_Rifle" or .="Kurin_Carbine" or .="Kurin_Shotgun"] and not(apparelRequired) and not(../PawnKindDef[@Name="Kurin_HostileBase" or @Name="Kurin_RepublicBase"]/apparelRequired/li[.="Apparel_Ammobelt"])]</xpath>
+      <value>
+        <apparelRequired>
+          <li>Apparel_Ammobelt</li>
+        </apparelRequired>
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,472 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RK_Unique_Kira"]/weaponTags/li[.="RK_MeleeWeapon"]</xpath>
+    <value>
+      <li>RK_MeleeWeapon_Short</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[@Name="RKBasePawnKind"]/combatPower</xpath>
+    <value>
+      <combatPower>80</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinNoble"]/combatPower</xpath>
+    <value>
+      <combatPower>70</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinPriest"]/combatPower</xpath>
+    <value>
+      <combatPower>100</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinMerchant"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>4</min>
+          <max>6</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMerchant"]/combatPower</xpath>
+    <value>
+      <combatPower>180</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMerchant"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>3000</min>
+        <max>3500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinCombatant"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>8</min>
+          <max>12</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinCombatant"]/combatPower</xpath>
+    <value>
+      <combatPower>215</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinCombatant"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>1200</min>
+        <max>2000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinVanguard"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>3</min>
+          <max>5</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinVanguard"]/combatPower</xpath>
+    <value>
+      <combatPower>210</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinVanguard"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>2000</min>
+        <max>3500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinDefender"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinDefender"]/combatPower</xpath>
+    <value>
+      <combatPower>180</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinDefender"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>2000</min>
+        <max>3500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinSoldier"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>4</min>
+          <max>6</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinSoldier"]/combatPower</xpath>
+    <value>
+      <combatPower>240</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinSoldier"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>1100</min>
+        <max>2000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteGuardener"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>6</min>
+          <max>8</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteGuardener"]/combatPower</xpath>
+    <value>
+      <combatPower>215</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteGuardener"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>3000</min>
+        <max>5000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinKnight"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinKnight"]/combatPower</xpath>
+    <value>
+      <combatPower>160</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinKnight"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>2000</min>
+        <max>3500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteDefender"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteDefender"]/combatPower</xpath>
+    <value>
+      <combatPower>220</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteDefender"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>600</min>
+        <max>3000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinKnightCommander"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinKnightCommander"]/combatPower</xpath>
+    <value>
+      <combatPower>235</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinKnightCommander"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>2000</min>
+        <max>4500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RK_PawnKind_StandardBearer"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RK_PawnKind_StandardBearer"]/combatPower</xpath>
+    <value>
+      <combatPower>205</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RK_PawnKind_StandardBearer"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>2000</min>
+        <max>3500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteSoldier"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>4</min>
+          <max>6</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteSoldier"]/combatPower</xpath>
+    <value>
+      <combatPower>375</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinEliteSoldier"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>3500</min>
+        <max>5000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinDemonMan"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>6</min>
+          <max>10</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinDemonMan"]/combatPower</xpath>
+    <value>
+      <combatPower>350</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinDemonMan"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>1500</min>
+        <max>3000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinPettyThief"]/combatPower</xpath>
+    <value>
+      <combatPower>100</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinMurderer"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMurderer"]/combatPower</xpath>
+    <value>
+      <combatPower>125</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMurderer"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>3000</min>
+        <max>3500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinVagabond"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>2</min>
+          <max>6</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinVagabond"]/combatPower</xpath>
+    <value>
+      <combatPower>235</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinVagabond"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>3000</min>
+        <max>5000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinMercenaryLight"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>4</min>
+          <max>6</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMercenaryLight"]/combatPower</xpath>
+    <value>
+      <combatPower>70</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMercenaryLight"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>1500</min>
+        <max>3000</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RatkinMercenary"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>4</min>
+          <max>6</max>
+        </primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMercenary"]/combatPower</xpath>
+    <value>
+      <combatPower>45</combatPower>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RatkinMercenary"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>1500</min>
+        <max>3500</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RK_PawnKind_Wanderer"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RK_PawnKind_CaravanLeader"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RK_PawnKind_CaravanGuard"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/PawnKindDef[defName="RK_Unique_Kira"]</xpath>
+    <value>
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>2~3</primaryMagazineCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="RK_Unique_Kira"]/weaponMoney</xpath>
+    <value>
+      <weaponMoney>
+        <min>400</min>
+        <max>800</max>
+      </weaponMoney>
+    </value>
+  </Operation>
+</Patch>

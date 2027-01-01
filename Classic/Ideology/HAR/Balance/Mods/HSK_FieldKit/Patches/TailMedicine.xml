@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- RW 1.7 provides two medicines in the implant base. Keep exactly that inherited slot. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[@Name="SurgeryInstallImplantBase"]/ingredients/li[count="2" and filter/categories/li="Medicine"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/RecipeDef[@ParentName="SurgeryInstallBodyPartArtificialBase" and (defName="Kiiro_InstallArtificialTail" or defName="Kiiro_InstallBionicTail")]/ingredients[not(@Inherit="False")]/li[count="2" and filter/categories/li="Medicine" and not(filter/thingDefs)]</xpath>
+    </match>
+  </Operation>
+  <!-- Kiiro_Race already lists both surgeries. Inheriting Human duplicates them via HAR. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[@ParentName="SurgeryInstallBodyPartArtificialBase" and (defName="Kiiro_InstallArtificialTail" or defName="Kiiro_InstallBionicTail") and not(recipeUsers)]</xpath>
+    <value><recipeUsers Inherit="False" /></value>
+  </Operation>
+</Patch>

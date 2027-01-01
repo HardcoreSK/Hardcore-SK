@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryBuilding"]/thingClass</xpath>
+    <value>
+      <thingClass>CombatExtended.Building_TurretGunCE</thingClass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryBuilding"]/inspectorTabs</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryWeapon"]/comps</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryWeapon"]/building</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryBuilding_Cannon"]/thingClass</xpath>
+    <value>
+      <thingClass>CombatExtended.Building_TurretGunCE</thingClass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryBuilding_Cannon"]/inspectorTabs</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryWeapon_Cannon"]/comps</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="RK_BaseArtilleryWeapon_Cannon"]/building</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Weapon_Ballista"]</xpath>
+    <value>
+      <statBases>
+        <SightsEfficiency>1.15</SightsEfficiency>
+        <ShotSpread>0.44</ShotSpread>
+        <SwayFactor>1.22</SwayFactor>
+        <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
+      </statBases>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RK_Weapon_Ballista"]/verbs</xpath>
+    <value>
+      <verbs Inherit="False">
+        <li Class="CombatExtended.VerbPropertiesCE">
+          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <defaultProjectile>Projectile_MetallicBolt</defaultProjectile>
+          <warmupTime>1.27</warmupTime>
+          <range>44</range>
+          <minRange>4</minRange>
+          <burstShotCount>4</burstShotCount>
+          <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+          <soundCast>BallistaShot</soundCast>
+          <recoilAmount>1.2</recoilAmount>
+          <targetParams>
+            <canTargetLocations>true</canTargetLocations>
+          </targetParams>
+        </li>
+      </verbs>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Weapon_Ballista"]</xpath>
+    <value>
+      <comps>
+        <li Class="CombatExtended.CompProperties_AmmoUser">
+          <magazineSize>4</magazineSize>
+          <reloadTime>4.25</reloadTime>
+          <ammoSet>AmmoSet_Bolt</ammoSet>
+        </li>
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Building_CannonTurret"]</xpath>
+    <value>
+      <statBases>
+        <SightsEfficiency>1.15</SightsEfficiency>
+        <ShotSpread>0.44</ShotSpread>
+        <SwayFactor>1.22</SwayFactor>
+        <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
+      </statBases>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RK_Building_CannonTurret"]/verbs</xpath>
+    <value>
+      <verbs Inherit="False">
+        <li Class="CombatExtended.VerbPropertiesCE">
+          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <defaultProjectile>Stone_Ball</defaultProjectile>
+          <warmupTime>4.4</warmupTime>
+          <range>32</range>
+          <minRange>4</minRange>
+          <burstShotCount>1</burstShotCount>
+          <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+          <soundCast>RKCannonShot</soundCast>
+          <recoilAmount>1.2</recoilAmount>
+          <targetParams>
+            <canTargetLocations>true</canTargetLocations>
+          </targetParams>
+        </li>
+      </verbs>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Building_CannonTurret"]</xpath>
+    <value>
+      <comps>
+        <li Class="CombatExtended.CompProperties_AmmoUser">
+          <magazineSize>1</magazineSize>
+          <reloadTime>8.5</reloadTime>
+          <ammoSet>AmmoSet_Catapult</ammoSet>
+        </li>
+        <li Class="CombatExtended.CompProperties_Charges">
+          <chargeSpeeds>
+            <li>30</li>
+            <li>50</li>
+            <li>70</li>
+            <li>90</li>
+            <li>120</li>
+          </chargeSpeeds>
+        </li>
+      </comps>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/RecipeDef[defName="Make_RK_Ammo_CannonBall"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="RK_Ammo_CannonBall"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="RK_Ammo_BallistaBoltNormal"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="RK_Ammo_BallistaBoltAP"]</xpath>
+  </Operation>
+</Patch>

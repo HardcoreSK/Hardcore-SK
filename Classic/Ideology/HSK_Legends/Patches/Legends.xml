@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Keep the original incident names, categories and scenario exclusions.
+       PEMC rituals share two incidents, so natural arrivals have an extra gate in code. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/IncidentDef[defName="EclipseFeral" or defName="IcicatPasses" or defName="FeenixPasses"]/baseChance</xpath>
+    <value><baseChance>0.015</baseChance></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/IncidentDef[defName="EclipseFeral" or defName="IcicatPasses" or defName="FeenixPasses"]/workerClass</xpath>
+    <value><workerClass>HskLegends.Arrival</workerClass></value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/IncidentDef[defName="IcicatPasses"]/gameCondition | Defs/IncidentDef[defName="IcicatPasses"]/durationDays</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Barghest" or defName="Kirin" or defName="Feenix"]/comps</xpath>
+    <value><li><compClass>HskLegends.Bond</compClass></li></value>
+  </Operation>
+</Patch>

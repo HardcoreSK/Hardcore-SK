@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <IssueDef MayRequire="ludeon.rimworld.ideology, ludeon.rimworld.biotech">
+    <defName>HSKR_Childhood</defName>
+    <label>children of different peoples</label>
+    <iconPath>UI/Issues/Charity</iconPath>
+  </IssueDef>
+
+  <PreceptDef MayRequire="ludeon.rimworld.ideology, ludeon.rimworld.biotech">
+    <defName>HSKR_SharedCradle</defName>
+    <issue>HSKR_Childhood</issue>
+    <label>shared cradle</label>
+    <description>We welcome children of all peoples. Free adult colonists gain +2 mood when a free child or baby of another race in our colony lives on their map. This bonus does not stack.</description>
+    <impact>Low</impact>
+    <defaultSelectionWeight>0</defaultSelectionWeight>
+    <selectionWeight>0</selectionWeight>
+    <canGenerateAsSpecialPrecept>false</canGenerateAsSpecialPrecept>
+    <conflictingMemes><li>HAR_Xenophobia</li></conflictingMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>HSKR_ChildrenTogether</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef MayRequire="ludeon.rimworld.ideology, ludeon.rimworld.biotech">
+    <defName>HSKR_ChildrenTogether</defName>
+    <workerClass>HskRaces.SharedCradle</workerClass>
+    <doNotApplyToQuestLodgers>true</doNotApplyToQuestLodgers>
+    <stages>
+      <li>
+        <label>children of different peoples</label>
+        <description>I'm glad children of another people are growing up here. We have much to learn from one another.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

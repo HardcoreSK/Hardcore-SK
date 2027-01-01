@@ -1,0 +1,710 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Core_SK spells its Insectoid parent InstectoidBase. Keep its think trees, blood and flesh. -->
+  <ThingDef Name="HSKSwarmCasteBase" ParentName="InstectoidBase" Abstract="True">
+    <statBases>
+      <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+      <ComfyTemperatureMax>90</ComfyTemperatureMax>
+      <MarketValue>4000</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <ImmunityGainSpeed>3</ImmunityGainSpeed>
+      <MeleeCritChance>0</MeleeCritChance>
+      <Wildness>0.9</Wildness>
+    </statBases>
+    <race>
+      <body>Antis</body>
+      <baseHungerRate>0.7</baseHungerRate>
+      <maxPreyBodySize>2.2</maxPreyBodySize>
+      <herdAnimal>true</herdAnimal>
+      <predator>true</predator>
+      <petness>0</petness>
+      <foodType>Corpse, CarnivoreAnimal, CarnivoreAnimalStrict</foodType>
+      <gestationPeriodDays>12</gestationPeriodDays>
+      <trainability>Advanced</trainability>
+      <useMeatFrom>Megaspider</useMeatFrom>
+      <manhunterOnTameFailChance>0.4</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>0.3</manhunterOnDamageChance>
+      <lifeExpectancy>12</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>EusocialInsectLarva</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>EusocialInsectJuvenile</def>
+          <minAge>0.03</minAge>
+        </li>
+        <li>
+          <def>EusocialInsectAdultShearable</def>
+          <minAge>0.4</minAge>
+          <soundWounded>HSKSwarm_Hurt</soundWounded>
+          <soundDeath>HSKSwarm_Death</soundDeath>
+          <soundCall>Pawn_Insectoid_Cry</soundCall>
+          <soundAngry>Pawn_Insectoid_Cry2</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+    </race>
+    <modExtensions>
+      <li Class="CombatExtended.RacePropertiesExtensionCE">
+        <bodyShape>Quadruped</bodyShape>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HSKSwarmCasteBase">
+    <defName>HSKSwarm_Spitter</defName>
+    <label>spitter</label>
+    <description>A spitter can drive defenders out of cover with a pool of acid. Move clear of the marked ground before the acid lands and keep away until it dissipates.</description>
+    <statBases>
+      <Mass>54</Mass>
+      <MoveSpeed>4.65</MoveSpeed>
+      <ArmorRating_Sharp>1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.9</ArmorRating_Blunt>
+      <MeleeDodgeChance>0.1</MeleeDodgeChance>
+      <MeleeParryChance>0.08</MeleeParryChance>
+    </statBases>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>left foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>1.7</cooldownTime>
+        <linkedBodyPartsGroup>AntisLeftForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.1</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.3</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>right foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>1.7</cooldownTime>
+        <linkedBodyPartsGroup>AntisRightForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.1</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.3</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2.7</cooldownTime>
+        <linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.6</armorPenetrationSharp>
+        <armorPenetrationBlunt>2.1</armorPenetrationBlunt>
+      </li>
+    </tools>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>125</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>600</RegenInterval>
+        <RegenValue>5</RegenValue>
+        <MinArmorPct>0.5</MinArmorPct>
+      </li>
+    </comps>
+    <butcherProducts>
+      <Chitin>10</Chitin>
+    </butcherProducts>
+    <race>
+      <baseBodySize>0.75</baseBodySize>
+      <baseHealthScale>1.2</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>HSKSwarm_Spitter</defName>
+    <label>spitter</label>
+    <labelPlural>spitters</labelPlural>
+    <race>HSKSwarm_Spitter</race>
+    <defaultFactionDef>Insectoid</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <combatPower>250</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <lifeStages>
+      <li>
+        <label>spitter larva</label>
+        <labelPlural>spitter larvae</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Spitter/Spitter</texPath>
+          <drawSize>0.65</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.2</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Spitter/Spitter</texPath>
+          <drawSize>1.1</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Spitter/Spitter</texPath>
+          <drawSize>1.45</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.95</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="HSKSwarmCasteBase">
+    <defName>HSKSwarm_Weaver</defName>
+    <label>weaver</label>
+    <description>A weaver catches prey in sticky silk. The web loosens over time, but a nearby ally can free the victim sooner.</description>
+    <statBases>
+      <Mass>46</Mass>
+      <MoveSpeed>4.9</MoveSpeed>
+      <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.7</ArmorRating_Blunt>
+      <MeleeDodgeChance>0.12</MeleeDodgeChance>
+      <MeleeParryChance>0.08</MeleeParryChance>
+    </statBases>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>left foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>AntisLeftForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.15</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.4</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>right foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>AntisRightForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.15</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.4</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2.8</cooldownTime>
+        <linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.65</armorPenetrationSharp>
+        <armorPenetrationBlunt>2.1</armorPenetrationBlunt>
+      </li>
+    </tools>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>100</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>600</RegenInterval>
+        <RegenValue>5</RegenValue>
+        <MinArmorPct>0.5</MinArmorPct>
+      </li>
+    </comps>
+    <butcherProducts>
+      <Chitin>9</Chitin>
+    </butcherProducts>
+    <race>
+      <baseBodySize>0.65</baseBodySize>
+      <baseHealthScale>1.1</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>HSKSwarm_Weaver</defName>
+    <label>weaver</label>
+    <labelPlural>weavers</labelPlural>
+    <race>HSKSwarm_Weaver</race>
+    <defaultFactionDef>Insectoid</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <combatPower>240</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <lifeStages>
+      <li>
+        <label>weaver larva</label>
+        <labelPlural>weaver larvae</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Weaver/Weaver</texPath>
+          <drawSize>0.55</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.1</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Weaver/Weaver</texPath>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.5</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Weaver/Weaver</texPath>
+          <drawSize>1.35</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.85</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="HSKSwarmCasteBase">
+    <defName>HSKSwarm_Herald</defName>
+    <label>herald</label>
+    <description>A herald calls nearby insectoids to strike together. Separate it from the pack or bring it down before the swarm closes in.</description>
+    <statBases>
+      <Mass>61</Mass>
+      <MoveSpeed>4.7</MoveSpeed>
+      <ArmorRating_Sharp>1.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>2.5</ArmorRating_Blunt>
+      <MeleeDodgeChance>0.1</MeleeDodgeChance>
+      <MeleeParryChance>0.09</MeleeParryChance>
+    </statBases>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>left foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>7</power>
+        <cooldownTime>1.7</cooldownTime>
+        <linkedBodyPartsGroup>AntisLeftForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.3</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.9</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>right foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>7</power>
+        <cooldownTime>1.7</cooldownTime>
+        <linkedBodyPartsGroup>AntisRightForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.3</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.9</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>2.9</cooldownTime>
+        <linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup>
+        <armorPenetrationSharp>3</armorPenetrationSharp>
+        <armorPenetrationBlunt>2.3</armorPenetrationBlunt>
+      </li>
+    </tools>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>180</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>600</RegenInterval>
+        <RegenValue>5</RegenValue>
+        <MinArmorPct>0.5</MinArmorPct>
+      </li>
+    </comps>
+    <butcherProducts>
+      <Chitin>13</Chitin>
+    </butcherProducts>
+    <race>
+      <baseBodySize>0.85</baseBodySize>
+      <baseHealthScale>1.45</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>HSKSwarm_Herald</defName>
+    <label>herald</label>
+    <labelPlural>heralds</labelPlural>
+    <race>HSKSwarm_Herald</race>
+    <defaultFactionDef>Insectoid</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <combatPower>265</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <lifeStages>
+      <li>
+        <label>herald larva</label>
+        <labelPlural>herald larvae</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Herald/Herald</texPath>
+          <drawSize>0.75</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.3</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Herald/Herald</texPath>
+          <drawSize>1.15</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.65</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Herald/Herald</texPath>
+          <drawSize>1.55</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>2.05</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="HSKSwarmCasteBase">
+    <defName>HSKSwarm_Burrower</defName>
+    <label>burrower</label>
+    <description>A burrower tears a breach in an outer wall for the swarm. Scraping at the wall gives defenders a chance to stop it or cover the breach.</description>
+    <statBases>
+      <Mass>78</Mass>
+      <MoveSpeed>4</MoveSpeed>
+      <ArmorRating_Sharp>2.05</ArmorRating_Sharp>
+      <ArmorRating_Blunt>3.1</ArmorRating_Blunt>
+      <MeleeDodgeChance>0.07</MeleeDodgeChance>
+      <MeleeParryChance>0.08</MeleeParryChance>
+    </statBases>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>left foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>1.75</cooldownTime>
+        <linkedBodyPartsGroup>AntisLeftForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.65</armorPenetrationSharp>
+        <armorPenetrationBlunt>4.6</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>right foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>1.75</cooldownTime>
+        <linkedBodyPartsGroup>AntisRightForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.65</armorPenetrationSharp>
+        <armorPenetrationBlunt>4.6</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>15</power>
+        <cooldownTime>3.35</cooldownTime>
+        <linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup>
+        <armorPenetrationSharp>3.7</armorPenetrationSharp>
+        <armorPenetrationBlunt>4.5</armorPenetrationBlunt>
+      </li>
+    </tools>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>300</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>600</RegenInterval>
+        <RegenValue>5</RegenValue>
+        <MinArmorPct>0.5</MinArmorPct>
+      </li>
+    </comps>
+    <butcherProducts>
+      <Chitin>20</Chitin>
+    </butcherProducts>
+    <race>
+      <baseBodySize>1.1</baseBodySize>
+      <baseHealthScale>2.05</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>HSKSwarm_Burrower</defName>
+    <label>burrower</label>
+    <labelPlural>burrowers</labelPlural>
+    <race>HSKSwarm_Burrower</race>
+    <defaultFactionDef>Insectoid</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <combatPower>270</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <lifeStages>
+      <li>
+        <label>burrower larva</label>
+        <labelPlural>burrower larvae</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Burrower/Burrower</texPath>
+          <drawSize>0.9</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.45</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Burrower/Burrower</texPath>
+          <drawSize>1.35</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.85</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Burrower/Burrower</texPath>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>2.25</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="HSKSwarmCasteBase">
+    <defName>HSKSwarm_Bat</defName>
+    <label>winged hunter</label>
+    <description>A winged hunter swoops over the front line to reach exposed targets in the rear. Keep someone close enough to protect isolated shooters.</description>
+    <statBases>
+      <Mass>39</Mass>
+      <MoveSpeed>5.35</MoveSpeed>
+      <ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.5</ArmorRating_Blunt>
+      <MeleeDodgeChance>0.16</MeleeDodgeChance>
+      <MeleeParryChance>0.06</MeleeParryChance>
+    </statBases>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>left foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>1.5</cooldownTime>
+        <linkedBodyPartsGroup>AntisLeftForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.25</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.2</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>right foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>1.5</cooldownTime>
+        <linkedBodyPartsGroup>AntisRightForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.25</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.2</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2.8</cooldownTime>
+        <linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.9</armorPenetrationSharp>
+        <armorPenetrationBlunt>2.2</armorPenetrationBlunt>
+      </li>
+    </tools>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>85</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>600</RegenInterval>
+        <RegenValue>5</RegenValue>
+        <MinArmorPct>0.5</MinArmorPct>
+      </li>
+    </comps>
+    <butcherProducts>
+      <Chitin>8</Chitin>
+    </butcherProducts>
+    <race>
+      <baseBodySize>0.55</baseBodySize>
+      <baseHealthScale>0.95</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>HSKSwarm_Bat</defName>
+    <label>winged hunter</label>
+    <labelPlural>winged hunters</labelPlural>
+    <race>HSKSwarm_Bat</race>
+    <defaultFactionDef>Insectoid</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <combatPower>245</combatPower>
+    <maxPerGroup>2</maxPerGroup>
+    <lifeStages>
+      <li>
+        <label>winged hunter larva</label>
+        <labelPlural>winged hunter larvae</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Bat/Bat</texPath>
+          <drawSize>0.55</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.1</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Bat/Bat</texPath>
+          <drawSize>1.05</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.55</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Bat/Bat</texPath>
+          <drawSize>1.4</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.9</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="HSKSwarmCasteBase">
+    <defName>HSKSwarm_Reaper</defName>
+    <label>reaper</label>
+    <description>A reaper drags fallen prey away from the fight. Intercept it while the victim is still within reach.</description>
+    <statBases>
+      <Mass>68</Mass>
+      <MoveSpeed>4.85</MoveSpeed>
+      <ArmorRating_Sharp>1.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>2.6</ArmorRating_Blunt>
+      <MeleeDodgeChance>0.11</MeleeDodgeChance>
+      <MeleeParryChance>0.11</MeleeParryChance>
+    </statBases>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>left foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>1.65</cooldownTime>
+        <linkedBodyPartsGroup>AntisLeftForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.9</armorPenetrationSharp>
+        <armorPenetrationBlunt>4.45</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>right foreleg</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>1.65</cooldownTime>
+        <linkedBodyPartsGroup>AntisRightForeleg</linkedBodyPartsGroup>
+        <armorPenetrationSharp>2.9</armorPenetrationSharp>
+        <armorPenetrationBlunt>4.45</armorPenetrationBlunt>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>13</power>
+        <cooldownTime>3</cooldownTime>
+        <linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup>
+        <armorPenetrationSharp>3.5</armorPenetrationSharp>
+        <armorPenetrationBlunt>3.15</armorPenetrationBlunt>
+      </li>
+    </tools>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>210</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>600</RegenInterval>
+        <RegenValue>5</RegenValue>
+        <MinArmorPct>0.5</MinArmorPct>
+      </li>
+    </comps>
+    <butcherProducts>
+      <Chitin>15</Chitin>
+    </butcherProducts>
+    <race>
+      <baseBodySize>0.95</baseBodySize>
+      <baseHealthScale>1.65</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>HSKSwarm_Reaper</defName>
+    <label>reaper</label>
+    <labelPlural>reapers</labelPlural>
+    <race>HSKSwarm_Reaper</race>
+    <defaultFactionDef>Insectoid</defaultFactionDef>
+    <aiAvoidCover>true</aiAvoidCover>
+    <combatPower>275</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <lifeStages>
+      <li>
+        <label>reaper larva</label>
+        <labelPlural>reaper larvae</labelPlural>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Reaper/Reaper</texPath>
+          <drawSize>0.8</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.35</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Reaper/Reaper</texPath>
+          <drawSize>1.25</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>1.75</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HSKSwarm/Reaper/Reaper</texPath>
+          <drawSize>1.65</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Dessicated/CritterDessicatedSmall</texPath>
+          <drawSize>2.15</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>

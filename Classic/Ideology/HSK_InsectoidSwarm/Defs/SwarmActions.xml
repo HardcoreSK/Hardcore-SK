@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>HSKSwarm_Telegraph</defName>
+    <driverClass>HskSwarm.JobDriver_Telegraph</driverClass>
+    <reportString>preparing a swarm attack.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+  <HediffDef>
+    <defName>HSKSwarm_Silk</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>sticky silk</label>
+    <description>Slows movement briefly. An adjacent ally can tear the silk away.</description>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>360</disappearsAfterTicks></li>
+    </comps>
+    <stages>
+      <li><statFactors><MoveSpeed>0.22</MoveSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>HSKSwarm_Chorus</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>herald's call</label>
+    <description>Nearby swarm fighters move together faster while the herald can be heard.</description>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>35</disappearsAfterTicks></li>
+    </comps>
+    <stages>
+      <li><statFactors><MoveSpeed>1.10</MoveSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+</Defs>
