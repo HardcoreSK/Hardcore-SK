@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PreceptDef[defName="HAR_AlienDating_Prohibited"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PreceptDef[defName="HAR_AlienDating_Prohibited"]/comps</xpath>
+          <value>
+            <li Class="PreceptComp_UnwillingToDo">
+              <eventDef>HAR_AlienDating_SharedBed</eventDef>
+            </li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs</xpath>
+          <value>
+            <ThoughtDef>
+              <defName>HSK_AlienDating_Partner</defName>
+              <thoughtClass>Thought_MemorySocial</thoughtClass>
+              <durationDays>5</durationDays>
+              <stackLimit>100</stackLimit>
+              <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+              <stages>
+                <li>
+                  <label>romance with a partner of another race</label>
+                  <baseOpinionOffset>5</baseOpinionOffset>
+                </li>
+              </stages>
+            </ThoughtDef>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PreceptDef[defName="HAR_AlienDating_Preferred"]</xpath>
+          <value>
+            <comps>
+              <li Class="HskClassic.PartnerOpinion">
+                <eventDef>HAR_AlienDating_Dating</eventDef>
+                <thought>HSK_AlienDating_Partner</thought>
+              </li>
+            </comps>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

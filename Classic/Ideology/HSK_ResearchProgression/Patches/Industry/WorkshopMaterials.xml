@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Поздние способы производства не закрывают ранние одноимённые изделия. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeCupronickelAlloy"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metals_C2" and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeCupronickelAlloy"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metals_C2" and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+      <value><researchPrerequisites><li>Metals_C2</li><li>Metals_C3</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeCupronickelAlloy"]/researchPrerequisites
+      [(li="Metals_C2" or ../researchPrerequisite="Metals_C2") and not(li="Metals_C3") and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeCupronickelAlloy"]/researchPrerequisites
+      [(li="Metals_C2" or ../researchPrerequisite="Metals_C2") and not(li="Metals_C3") and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+      <value><li>Metals_C3</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeSilicon_Set"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metals_C1" and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeSilicon_Set"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metals_C1" and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+      <value><researchPrerequisites><li>Metals_C1</li><li>Metals_C3</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeSilicon_Set"]/researchPrerequisites
+      [(li="Metals_C1" or ../researchPrerequisite="Metals_C1") and not(li="Metals_C3") and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeSilicon_Set"]/researchPrerequisites
+      [(li="Metals_C1" or ../researchPrerequisite="Metals_C1") and not(li="Metals_C3") and /Defs/ResearchProjectDef[defName="Metals_C3"]]</xpath>
+      <value><li>Metals_C3</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="Make_ComponentMedievalBronze"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_0" and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="Make_ComponentMedievalBronze"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_0" and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+      <value><researchPrerequisites><li>Craft_0</li><li>Metallurgy_B4</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="Make_ComponentMedievalBronze"]/researchPrerequisites
+      [(li="Craft_0" or ../researchPrerequisite="Craft_0") and not(li="Metallurgy_B4") and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="Make_ComponentMedievalBronze"]/researchPrerequisites
+      [(li="Craft_0" or ../researchPrerequisite="Craft_0") and not(li="Metallurgy_B4") and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+      <value><li>Metallurgy_B4</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeBronze_Foundry" or defName="MakeLeadBars_Foundry" or defName="MakeTinBars_Foundry"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_B1" and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeBronze_Foundry" or defName="MakeLeadBars_Foundry" or defName="MakeTinBars_Foundry"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_B1" and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+      <value><researchPrerequisites><li>Craft_B1</li><li>Metallurgy_B4</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeBronze_Foundry" or defName="MakeLeadBars_Foundry" or defName="MakeTinBars_Foundry"]/researchPrerequisites
+      [(li="Craft_B1" or ../researchPrerequisite="Craft_B1") and not(li="Metallurgy_B4") and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeBronze_Foundry" or defName="MakeLeadBars_Foundry" or defName="MakeTinBars_Foundry"]/researchPrerequisites
+      [(li="Craft_B1" or ../researchPrerequisite="Craft_B1") and not(li="Metallurgy_B4") and /Defs/ResearchProjectDef[defName="Metallurgy_B4"]]</xpath>
+      <value><li>Metallurgy_B4</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookPaint" or defName="CookPaintDye"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Art_A1" and /Defs/ResearchProjectDef[defName="Food_B4"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookPaint" or defName="CookPaintDye"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Art_A1" and /Defs/ResearchProjectDef[defName="Food_B4"]]</xpath>
+      <value><researchPrerequisites><li>Art_A1</li><li>Food_B4</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookPaint" or defName="CookPaintDye"]/researchPrerequisites
+      [(li="Art_A1" or ../researchPrerequisite="Art_A1") and not(li="Food_B4") and /Defs/ResearchProjectDef[defName="Food_B4"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookPaint" or defName="CookPaintDye"]/researchPrerequisites
+      [(li="Art_A1" or ../researchPrerequisite="Art_A1") and not(li="Food_B4") and /Defs/ResearchProjectDef[defName="Food_B4"]]</xpath>
+      <value><li>Food_B4</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeSurfactant_Polymers"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Oil_Industry_C5" and /Defs/ResearchProjectDef[defName="Chemistry_C2"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeSurfactant_Polymers"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Oil_Industry_C5" and /Defs/ResearchProjectDef[defName="Chemistry_C2"]]</xpath>
+      <value><researchPrerequisites><li>Oil_Industry_C5</li><li>Chemistry_C2</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeSurfactant_Polymers"]/researchPrerequisites
+      [(li="Oil_Industry_C5" or ../researchPrerequisite="Oil_Industry_C5") and not(li="Chemistry_C2") and /Defs/ResearchProjectDef[defName="Chemistry_C2"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeSurfactant_Polymers"]/researchPrerequisites
+      [(li="Oil_Industry_C5" or ../researchPrerequisite="Oil_Industry_C5") and not(li="Chemistry_C2") and /Defs/ResearchProjectDef[defName="Chemistry_C2"]]</xpath>
+      <value><li>Chemistry_C2</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeGlassBatch"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Glass_B1" and /Defs/ResearchProjectDef[defName="Glass_C1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeGlassBatch"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Glass_B1" and /Defs/ResearchProjectDef[defName="Glass_C1"]]</xpath>
+      <value><researchPrerequisites><li>Glass_B1</li><li>Glass_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeGlassBatch"]/researchPrerequisites
+      [(li="Glass_B1" or ../researchPrerequisite="Glass_B1") and not(li="Glass_C1") and /Defs/ResearchProjectDef[defName="Glass_C1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeGlassBatch"]/researchPrerequisites
+      [(li="Glass_B1" or ../researchPrerequisite="Glass_B1") and not(li="Glass_C1") and /Defs/ResearchProjectDef[defName="Glass_C1"]]</xpath>
+      <value><li>Glass_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="coke_process"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metallurgy_B3" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="coke_process"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metallurgy_B3" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><researchPrerequisites><li>Metallurgy_B3</li><li>Ceramics_A1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="coke_process"]/researchPrerequisites
+      [(li="Metallurgy_B3" or ../researchPrerequisite="Metallurgy_B3") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="coke_process"]/researchPrerequisites
+      [(li="Metallurgy_B3" or ../researchPrerequisite="Metallurgy_B3") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><li>Ceramics_A1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="wootz_process"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Steel_B1" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="wootz_process"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Steel_B1" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><researchPrerequisites><li>Steel_B1</li><li>Ceramics_A1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="wootz_process"]/researchPrerequisites
+      [(li="Steel_B1" or ../researchPrerequisite="Steel_B1") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="wootz_process"]/researchPrerequisites
+      [(li="Steel_B1" or ../researchPrerequisite="Steel_B1") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><li>Ceramics_A1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon_Process"][not(researchPrerequisites)]
+      /researchPrerequisite[.="DrugProduction" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon_Process"][not(researchPrerequisites)]
+      /researchPrerequisite[.="DrugProduction" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><researchPrerequisites><li>DrugProduction</li><li>Ceramics_A1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon_Process"]/researchPrerequisites
+      [(li="DrugProduction" or ../researchPrerequisite="DrugProduction") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeActivatedCarbon_Process"]/researchPrerequisites
+      [(li="DrugProduction" or ../researchPrerequisite="DrugProduction") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><li>Ceramics_A1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="Vile_KilnClayBricks" or defName="Vile_KilnSandstone"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_B1" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="Vile_KilnClayBricks" or defName="Vile_KilnSandstone"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_B1" and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><researchPrerequisites><li>Craft_B1</li><li>Ceramics_A1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="Vile_KilnClayBricks" or defName="Vile_KilnSandstone"]/researchPrerequisites
+      [(li="Craft_B1" or ../researchPrerequisite="Craft_B1") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="Vile_KilnClayBricks" or defName="Vile_KilnSandstone"]/researchPrerequisites
+      [(li="Craft_B1" or ../researchPrerequisite="Craft_B1") and not(li="Ceramics_A1") and /Defs/ResearchProjectDef[defName="Ceramics_A1"]]</xpath>
+      <value><li>Ceramics_A1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="RoughMakeLivingFirePowder" or defName="RoughMakeLivingFrostPowder"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_B1" and /Defs/ResearchProjectDef[defName="Stonecutting"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="RoughMakeLivingFirePowder" or defName="RoughMakeLivingFrostPowder"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Craft_B1" and /Defs/ResearchProjectDef[defName="Stonecutting"]]</xpath>
+      <value><researchPrerequisites><li>Craft_B1</li><li>Stonecutting</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="RoughMakeLivingFirePowder" or defName="RoughMakeLivingFrostPowder"]/researchPrerequisites
+      [(li="Craft_B1" or ../researchPrerequisite="Craft_B1") and not(li="Stonecutting") and /Defs/ResearchProjectDef[defName="Stonecutting"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="RoughMakeLivingFirePowder" or defName="RoughMakeLivingFrostPowder"]/researchPrerequisites
+      [(li="Craft_B1" or ../researchPrerequisite="Craft_B1") and not(li="Stonecutting") and /Defs/ResearchProjectDef[defName="Stonecutting"]]</xpath>
+      <value><li>Stonecutting</li></value>
+    </match>
+  </Operation>
+</Patch>

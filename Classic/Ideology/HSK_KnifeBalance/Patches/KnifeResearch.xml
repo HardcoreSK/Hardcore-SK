@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- All three workstations use the same generated Make_MeleeWeapon_Knife. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="MeleeWeapon_Knife"]/recipeMaker</xpath>
+    <value>
+      <researchPrerequisite>Craft_B1</researchPrerequisite>
+    </value>
+  </Operation>
+</Patch>

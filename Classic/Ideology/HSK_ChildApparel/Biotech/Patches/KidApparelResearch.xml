@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Match TribalA and Parka before the Make_ recipes are generated. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Apparel_A1"]]/ThingDef[defName="Apparel_KidTribal"]/recipeMaker/researchPrerequisite</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_KidTribal"]/recipeMaker/researchPrerequisite</xpath>
+      <value>
+        <researchPrerequisite Inherit="False">Apparel_A1</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Apparel_B3"]]/ThingDef[defName="Apparel_KidParka"]/recipeMaker/researchPrerequisite</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_KidParka"]/recipeMaker/researchPrerequisite</xpath>
+      <value>
+        <researchPrerequisite Inherit="False">Apparel_B3</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+</Patch>

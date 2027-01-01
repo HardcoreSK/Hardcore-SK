@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- В HSK обе постройки для сена имеют эффективный WorkToBuild 1. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="HayBale"]/statBases[not(WorkToBuild)]</xpath>
+    <value><WorkToBuild>100</WorkToBuild></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="SK_Hayloft"]/statBases[not(WorkToBuild)]</xpath>
+    <value><WorkToBuild>600</WorkToBuild></value>
+  </Operation>
+
+  <!-- Сохраняем размеры, лимиты, исследования, фильтры, графику и идентификаторы. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="JDS_Wooden_Crate"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_1ResourcesCrate" or defName="JDS_2ResourcesCrate" or defName="JDS_3ResourcesCrate" or defName="JDS_4ResourcesCrate" or defName="JDS_5ResourcesCrate" or defName="JDS_6ResourcesCrate" or defName="JDS_7ResourcesCrate" or defName="JDS_8ResourcesCrate" or defName="JDS_9ResourcesCrate" or defName="JDS_10ResourcesCrate"]/costList/WoodPlank</xpath>
+          <value><WoodPlank>50</WoodPlank></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_1ResourcesCrate" or defName="JDS_2ResourcesCrate" or defName="JDS_3ResourcesCrate" or defName="JDS_4ResourcesCrate" or defName="JDS_5ResourcesCrate" or defName="JDS_6ResourcesCrate" or defName="JDS_7ResourcesCrate" or defName="JDS_8ResourcesCrate" or defName="JDS_9ResourcesCrate" or defName="JDS_10ResourcesCrate"]/costList/ComponentMedieval</xpath>
+          <value><ComponentMedieval>2</ComponentMedieval></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Wooden_Crate_Three" or defName="JDS_Wooden_Crate_four"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>1400</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Wooden_Crate_Two" or defName="JDS_Wooden_Crate_C"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>900</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Wooden_Crate_Large"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>1800</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Large_A_Pallet" or defName="JDS_Large_B_Pallet" or defName="JDS_Large_C_Pallet" or defName="JDS_Large_D_Pallet" or defName="JDS_Large_E_Pallet"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>1600</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Metal_Crate_Small_Pile"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>2400</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Metal_Crate_Pile"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>2500</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Metal_Crate_Large_Pile" or defName="JDS_Metal_Crate_Bigger_Pile"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>3300</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Industrial_Dumpster_Chunk" or defName="JDS_Industrial_Dumpster_Slag"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>14400</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDSRefrigerator"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>1000</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDSMegaFridge"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>4200</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDSSafe"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>800</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDSBeer_Crate"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>450</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDSPallet_Container"]/costList/Plasteel</xpath>
+          <value><Plasteel>10</Plasteel></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDS_Large_Chemfuel_Storage"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>3400</WorkToBuild></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="JDSSilo"]/statBases/WorkToBuild</xpath>
+          <value><WorkToBuild>6500</WorkToBuild></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

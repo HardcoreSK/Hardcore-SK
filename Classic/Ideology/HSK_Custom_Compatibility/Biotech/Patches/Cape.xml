@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Biotech also enables the cape. Only Royalty supplies the HSK recipe's noble research. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[not(ResearchProjectDef[defName="NobleApparel"]) and ResearchProjectDef[defName="ComplexClothing"]]/ThingDef[defName="Apparel_Cape"]/recipeMaker/researchPrerequisite[.="NobleApparel"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_Cape"]/recipeMaker/researchPrerequisite[.="NobleApparel"]</xpath>
+      <value>
+        <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      </value>
+    </match>
+  </Operation>
+</Patch>

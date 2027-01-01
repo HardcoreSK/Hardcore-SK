@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Components II joins Electronics III (microchips) and Components I
+       (advanced components). Keep the original hardware, costs and GPU class. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_VirutalMiner"]/researchPrerequisites/li[text()="MicroelectronicsBasics"]</xpath>
+    <value>
+      <li>Components_D2</li>
+    </value>
+  </Operation>
+
+  <!-- Limit the computing centre to expedition clues. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_VirutalMiner"]/modExtensions/li/products</xpath>
+    <value>
+      <products>
+        <AM_IntelMap>1</AM_IntelMap>
+        <AM_DilapidatedMap>1</AM_DilapidatedMap>
+        <AM_WayBill>1</AM_WayBill>
+      </products>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_VirutalMiner"]/modExtensions/li/tickToProduce</xpath>
+    <value>
+      <tickToProduce>900000</tickToProduce>
+    </value>
+  </Operation>
+</Patch>

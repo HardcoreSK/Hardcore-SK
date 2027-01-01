@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The launcher and the rifle's secondary verb both consume grenades.
+       Only the two bills depend on this technology. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RB_F_AT" or defName="RB_F_AREC"]/recipeMaker/researchPrerequisites[not(li="Grenade_C1")]</xpath>
+    <value><li>Grenade_C1</li></value>
+  </Operation>
+</Patch>

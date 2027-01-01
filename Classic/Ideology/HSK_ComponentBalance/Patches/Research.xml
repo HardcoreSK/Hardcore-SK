@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Сам стол уже открывает Craft_B1 в HSK_TribalUnlocks. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="Make_ComponentIndustrial" or defName="MakeWires_Hand"]/researchPrerequisite[text()="Craft_0"]</xpath>
+    <value><researchPrerequisite>Craft_B1</researchPrerequisite></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="MDoor"]/researchPrerequisites</xpath>
+    <value><li>Craft_B1</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ElectricTreePot"]/researchPrerequisites</xpath>
+    <value><li>MicroelectronicsBasics</li></value>
+  </Operation>
+</Patch>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="SerumCentrifuge"]/researchPrerequisites</xpath>
+    <value><li>MedicineProduction</li><li>Chemistry_C2</li></value>
+  </Operation>
+  <!-- Для хирургии сохраняются родные требования к знаниям и пациенту.
+       Осмотр на заражение доступен по обычным правилам. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="GhoulInfusion"]/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>GhoulInfusion</li><li>Clinical_B1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="BlissLobotomy"]/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>BlissLobotomy</li><li>Clinical_B1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="GhoulPlating" or defName="GhoulBarbs" or defName="SK_GhoulClaw" or defName="AdrenalHeart" or defName="MetalbloodHeart" or defName="CorrosiveHeart"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>GhoulEnhancements</li><li>BioferriteShaping</li><li>Prosthesis_making_C1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RevenantVertebrae"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>RevenantInvisibility</li><li>BioferriteShaping</li><li>Prosthesis_making_C1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="GhoulPlating" or defName="GhoulBarbs" or defName="Apparel_CultistMask" or defName="Apparel_CeremonialCultistMask"]/recipeMaker/recipeUsers</xpath>
+    <value><recipeUsers Inherit="False"><li>BioferriteShaper</li></recipeUsers></value>
+  </Operation>
+  <!-- В ХСК только готовый сплав имеет категорию материала Bioferrite. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_CultistMask" or defName="Apparel_CeremonialCultistMask"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>BioferriteExtraction</li><li>BioferriteShaping</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Apparel_LabCoat"]/recipeMaker/researchPrerequisite</xpath>
+    <value>
+      <researchPrerequisite IsNull="True" />
+      <researchPrerequisites><li>ComplexClothing</li><li>Apparel_C2</li><li>Research_table_C1</li></researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[defName="VoidSculpture"]/recipeMaker/recipeUsers</xpath>
+    <attribute>Inherit</attribute>
+    <value>False</value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VoidSculpture"]/recipeMaker/researchPrerequisite</xpath>
+    <value><researchPrerequisites><li>VoidSculptures</li><li>BioferriteShaping</li><li>Art_B1</li></researchPrerequisites></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ShardBeacon"]/researchPrerequisites</xpath>
+    <value><li>BioferriteShaping</li></value>
+  </Operation>
+  <!-- Обычные болты в HSK_Bowyer уже имеют адресное исключение.
+       Этот рецепт без него расходовал за раз столько же сплава, сколько сам шипомёт. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HSKMoreHardcore.HardcoreSettingsDef[defName="HSK_HardcoreSettings"]/ammoCraftExcludedRecipes[not(li="MakeAmmo_NerveSpikerBolt")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HSKMoreHardcore.HardcoreSettingsDef[defName="HSK_HardcoreSettings"]/ammoCraftExcludedRecipes</xpath>
+      <value><li>MakeAmmo_NerveSpikerBolt</li></value>
+    </match>
+  </Operation>
+</Patch>

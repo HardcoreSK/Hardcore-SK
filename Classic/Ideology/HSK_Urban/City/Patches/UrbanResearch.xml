@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- HSK makes this a found-only bench. Unlock the four basic bills rather
+       than construction. Advanced disassembly already has both prerequisites.
+       Keep the shared HSK mechanoid recycling bill independent. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[not(designationCategory) and defName="AM_AncientDismantlingWorkbench"]/researchPrerequisites[li="AM_RecyclingAssembly" and count(li)=1]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[(defName="AM_DecomposingWeapons" or defName="AM_DisassembleLightArmor" or defName="AM_DisassembleHeavyArmor" or defName="AM_DisassemblePolyethylenePlate") and recipeUsers/li="AM_AncientDismantlingWorkbench" and not(researchPrerequisite or researchPrerequisites)]</xpath>
+    <value>
+      <researchPrerequisites>
+        <li>AM_RecyclingAssembly</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+</Patch>

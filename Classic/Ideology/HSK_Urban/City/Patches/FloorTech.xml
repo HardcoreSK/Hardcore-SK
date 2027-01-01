@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Only player-built entrances. The exits and generated passages in ruins
+       must work even when an expedition arrives before these projects. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_Entrance_LargeElevator"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Autodoors</li>
+        <li>Concrete_C1</li>
+        <li>GroundPenetratingScanner</li>
+        <li>Components_D1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+
+  <!-- Both ends of both freight variants need the same logistics research.
+       Suppress the extra MicroelectronicsBasics inherited from AM_ShelfBase. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_MaterialElevatorA" or defName="AM_MaterialElevatorB" or defName="AM_MaterialElevatorC" or defName="AM_MaterialElevatorD"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Autodoors</li>
+        <li>Concrete_C1</li>
+        <li>GroundPenetratingScanner</li>
+        <li>Components_D1</li>
+        <li>Storage_C2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+
+  <!-- The HSK power distributor uses invar and two microchips. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_ElectricalBox"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites Inherit="False">
+        <li>Electrical_engineering_C2</li>
+        <li>Metals_C3</li>
+        <li>Electronics_D1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+</Patch>

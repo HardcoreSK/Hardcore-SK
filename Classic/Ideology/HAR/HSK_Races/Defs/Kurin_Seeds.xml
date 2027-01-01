@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SeedsPlease.SeedDef ParentName="SeedBase">
+    <defName>Seed_Convallaria</defName>
+    <label>семена конвалларии</label>
+    <description>Посевной материал конвалларии. Семена продаются у торговцев и выращиваются из культуры волокон на столе обработки растений.</description>
+    <sources>
+      <li>Plant_Convallaria</li>
+    </sources>
+    <statBases>
+      <MarketValue>24.99</MarketValue>
+    </statBases>
+  </SeedsPlease.SeedDef>
+  <RecipeDef ParentName="ExtractSeed">
+    <defName>HSKR_Kurin_ConvallariaSeeds</defName>
+    <label>подготовить семена конвалларии ×2</label>
+    <description>Вырастить два семени конвалларии на хлопковом субстрате из четырёх единиц синткани.</description>
+    <jobString>Выращивает семена конвалларии.</jobString>
+    <researchPrerequisite>Kurin_Flower</researchPrerequisite>
+    <workAmount>1600</workAmount>
+    <workSkill>Plants</workSkill>
+    <workSpeedStat>PlantWorkSpeed</workSpeedStat>
+    <skillRequirements>
+      <Plants>12</Plants>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawCotton</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Synthread</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawCotton</li>
+        <li>Synthread</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Seed_Convallaria>2</Seed_Convallaria>
+    </products>
+  </RecipeDef>
+</Defs>

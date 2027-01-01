@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- These parents only exist when Biotech is loaded. -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[@Name="SK.SK_BaseMechanoidWalkerDummy" or @Name="SK.ApparelChildIndustrialBaseDummy" or @Name="SK.ApparelChildNeolithicBaseDummy"]</xpath>
+	</Operation>
+
+	<!-- HAR reads the entries even when MayRequire is on their container. -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/AlienRace.ThingDef_AlienRace/alienRace/generalSettings/raceGenes[@MayRequire="Ludeon.RimWorld.Biotech"] | Defs/AlienRace.ThingDef_AlienRace/alienRace/raceRestriction/whiteGeneListEndo[@MayRequire="Ludeon.RimWorld.Biotech"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="CE_Apparel_KidBackpack"]</xpath>
+	</Operation>
+
+	<!-- HSK mech weapons use both rounds even without Biotech. -->
+	<Operation Class="PatchOperationAttributeRemove">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_80x256mmFuel_Incendiary" or defName="MakeAmmo_15x65mmDiffusingCharged_Buck"]</xpath>
+		<attribute>MayRequire</attribute>
+	</Operation>
+
+</Patch>

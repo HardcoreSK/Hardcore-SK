@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Cultivate"]/defNames</xpath>
+    <value>
+      <li>HSK_FungalSubstrate</li>
+    </value>
+  </Operation>
+  <!-- Use the local DLC texture only when the DLC is loaded. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TerrainDef[defName="FungalGravel"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/TerrainDef[defName="HSK_FungalSubstrate"]/texturePath</xpath>
+      <value>
+        <texturePath>Terrain/Surfaces/FungalGravel</texturePath>
+      </value>
+    </match>
+  </Operation>
+</Patch>

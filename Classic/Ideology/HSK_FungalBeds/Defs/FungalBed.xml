@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A removable top layer, not a conversion of the underlying soil or rock. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>HSK_FungalSubstrate</defName>
+    <label>mushroom substrate</label>
+    <description>A layer of compost, soil and rubble for growing mushrooms. Spread under a roof on firm ground or stone, then create a growing zone. Keep out sunlight and lamps. Button mushrooms can grow in the dark here. Cave fungi require Fungiponics II and their respective spores. Remove with the Remove floor order.</description>
+    <texturePath>Terrain/Surfaces/Soil</texturePath>
+    <color>(131,98,86)</color>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>321</renderPrecedence>
+    <pathCost>2</pathCost>
+    <fertility>0.9</fertility>
+    <designationCategory>SK_category_terraform</designationCategory>
+    <researchPrerequisites>
+      <li>Terraform_A1</li>
+      <li>Fungiponics_A1</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>HskLocal.PlaceWorker_FungalSubstrate</li>
+    </placeWorkers>
+    <statBases>
+      <Beauty>-1</Beauty>
+      <Cleanliness>-1</Cleanliness>
+      <WorkToBuild>1000</WorkToBuild>
+    </statBases>
+    <costList>
+      <Compost>6</Compost>
+      <Dirt>2</Dirt>
+      <CrushedStone>2</CrushedStone>
+    </costList>
+  </TerrainDef>
+</Defs>

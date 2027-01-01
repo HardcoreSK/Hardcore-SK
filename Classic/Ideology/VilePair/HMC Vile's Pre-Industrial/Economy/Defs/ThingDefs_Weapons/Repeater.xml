@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RangedWeaponMedievalBase">
+    <defName>Vile_RepeatingCrossbow</defName>
+    <label>Repeating Nu Gong</label>
+    <description>With a magazine of 20 bolts, high rate of fire, and firing two bolts at once, it seems like a beast, but the user will soon find that it fires easily-deflected bolts with terrible accuracy at a very short range. It is however, fairly compact and is a good self-defense weapon for unskilled noncombatants. For added lethality, poison-tipped bolts are often used.</description>
+    <graphicData>
+      <texPath>Things/Weapons/VileBows/RepeatingCrossbow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Crossbow_I_hold</soundInteract>
+    <stuffCategories>
+      <li>WoodLogs</li>
+    </stuffCategories>
+    <costStuffCount>55</costStuffCount>
+    <costList>
+      <ComponentMedieval>10</ComponentMedieval>
+    </costList>
+    <statBases>
+      <SightsEfficiency>0.05</SightsEfficiency>
+      <ShotSpread>2</ShotSpread>
+      <SwayFactor>0.9</SwayFactor>
+      <Bulk>5</Bulk>
+      <Mass>3</Mass>
+      <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+      <WorkToMake>8500</WorkToMake>
+    </statBases>
+    <weaponTags>
+      <li>CE_Bow</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>ShortShots</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Projectile_LightBolt</defaultProjectile>
+        <warmupTime>0.3</warmupTime>
+        <range>16</range>
+        <soundCast>Crossbow_S_hold</soundCast>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <burstShotCount>2</burstShotCount>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>20</magazineSize>
+        <reloadTime>4.0</reloadTime>
+        <ammoSet>Vile_RepeaterBolts</ammoSet>
+        <throwMote>false</throwMote>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes" />
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>Bow_B2</researchPrerequisite>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>HSK_BowyerTable</li>
+      </recipeUsers>
+    </recipeMaker>
+    <thingCategories>
+      <li>CrossbarRanged</li>
+    </thingCategories>
+  </ThingDef>
+  <CombatExtended.AmmoSetDef>
+    <defName>Vile_RepeaterBolts</defName>
+    <label>repeating crossbow bolts</label>
+    <ammoTypes>
+      <Ammo_Bolt_Light>Projectile_LightBolt</Ammo_Bolt_Light>
+      <Ammo_Bolt_Light_Venom>Projectile_LightVenomBolt</Ammo_Bolt_Light_Venom>
+    </ammoTypes>
+  </CombatExtended.AmmoSetDef>
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="AmmoBoltBase">
+    <defName>Ammo_Bolt_Light_Venom</defName>
+    <label>light venom bolt</label>
+    <description>A light venomed bolt.</description>
+    <graphicData>
+      <texPath>Things/Ammunition/LightVenomBolt</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>0.15</MarketValue>
+      <Mass>0.07</Mass>
+      <Bulk>0.05</Bulk>
+    </statBases>
+    <ammoClass>VenomArrow</ammoClass>
+    <generateAllowChance>0.15</generateAllowChance>
+  </ThingDef>
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="BaseBoltProjectile">
+    <defName>Projectile_LightVenomBolt</defName>
+    <label>light venom bolt</label>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>ArrowVenom</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <armorPenetrationBlunt>4</armorPenetrationBlunt>
+      <armorPenetrationSharp>2.5</armorPenetrationSharp>
+      <preExplosionSpawnChance>0.6</preExplosionSpawnChance>
+      <preExplosionSpawnThingDef>Ammo_Bolt_Light</preExplosionSpawnThingDef>
+      <secondaryDamage>
+        <li>
+          <def>ArrowHighVelocity</def>
+          <amount>10</amount>
+        </li>
+      </secondaryDamage>
+      <speed>62</speed>
+    </projectile>
+  </ThingDef>
+  <RecipeDef ParentName="AmmoRecipeNeolithicBase">
+    <defName>MakeAmmo_Bolt_Light_Venom</defName>
+    <label>make venom light bolts x60</label>
+    <description>Craft 60 venom bolts.</description>
+    <jobString>Making venom bolts.</jobString>
+    <workAmount>850</workAmount>
+    <skillRequirements>
+      <Medicine>7</Medicine>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Wooden</li>
+          </categories>
+        </filter>
+        <count>7</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+      <categories>
+        <li>Wooden</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <Ammo_Bolt_Light_Venom>60</Ammo_Bolt_Light_Venom>
+    </products>
+    <researchPrerequisite>Bow_B2</researchPrerequisite>
+    <targetCountAdjustment>60</targetCountAdjustment>
+    <recipeUsers Inherit="False">
+      <li>HSK_BowyerTable</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>

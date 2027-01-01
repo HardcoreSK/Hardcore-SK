@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Core SK explicitly clears this list. Keep the hand bench with the first forge. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FabricationBench"]/researchPrerequisites</xpath>
+    <value>
+      <researchPrerequisites>
+        <li>Craft_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+
+  <!-- Stratum is optional. Its wind-driven roof vent follows the HSK wall vent. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RotaryTurbineVent" and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-RotaryTurbineVent"]</xpath>
+      <value>
+        <researchPrerequisites>
+          <li>AirConditioning</li>
+        </researchPrerequisites>
+      </value>
+    </match>
+  </Operation>
+</Patch>

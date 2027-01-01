@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Range_C2 остаётся обязательным для этих выстрелов. Допуск верстака добавляется только их рецептам. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_30x29mmGrenade_HE" or defName="MakeAmmo_30x29mmGrenade_HE_TFuzed" or defName="MakeAmmo_30x29mmGrenade_HEDP" or defName="MakeAmmo_30x29mmGrenade_Smoke" or defName="MakeAmmo_40x46mmGrenade_HE" or defName="MakeAmmo_40x46mmGrenade_HE_TFuzed" or defName="MakeAmmo_40x46mmGrenade_HEDP" or defName="MakeAmmo_40x46mmGrenade_Smoke")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_30x29mmGrenade_HE" or defName="MakeAmmo_30x29mmGrenade_HE_TFuzed" or defName="MakeAmmo_30x29mmGrenade_HEDP" or defName="MakeAmmo_30x29mmGrenade_Smoke" or defName="MakeAmmo_40x46mmGrenade_HE" or defName="MakeAmmo_40x46mmGrenade_HE_TFuzed" or defName="MakeAmmo_40x46mmGrenade_HEDP" or defName="MakeAmmo_40x46mmGrenade_Smoke")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Range_C2</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_20x102mm_FMJ" or defName="MakeAmmo_20x102mm_HE" or defName="MakeAmmo_20x102mm_Incendiary" or defName="MakeAmmo_30x173mm_FMJ" or defName="MakeAmmo_30x173mm_HE" or defName="MakeAmmo_30x173mm_Incendiary" or defName="MakeAmmo_20x102mm_Sabot")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_20x102mm_FMJ" or defName="MakeAmmo_20x102mm_HE" or defName="MakeAmmo_20x102mm_Incendiary" or defName="MakeAmmo_30x173mm_FMJ" or defName="MakeAmmo_30x173mm_HE" or defName="MakeAmmo_30x173mm_Incendiary" or defName="MakeAmmo_20x102mm_Sabot")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Range_C2</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_RPG7Grenade_HEAT" or defName="MakeAmmo_RPG7Grenade_Thermobaric" or defName="MakeAmmo_RPG7Grenade_Frag" or defName="MakeAmmo_SPG9Rocket_HEAT" or defName="MakeAmmo_SPG9Rocket_Frag" or defName="MakeAmmo_M72LAW" or defName="MakeAmmo_130mmRocketMissile")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_RPG7Grenade_HEAT" or defName="MakeAmmo_RPG7Grenade_Thermobaric" or defName="MakeAmmo_RPG7Grenade_Frag" or defName="MakeAmmo_SPG9Rocket_HEAT" or defName="MakeAmmo_SPG9Rocket_Frag" or defName="MakeAmmo_M72LAW" or defName="MakeAmmo_130mmRocketMissile")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Range_C2</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <!-- У 30×64 Core SK явно обнуляет список допусков. Первая модель использует Grenade_launchers_C1. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Grenade_launchers_C1"]]/RecipeDef[(defName="MakeAmmo_30x64mmFuel_Incendiary" or defName="MakeAmmo_30x64mmFuel_Thermobaric" or defName="MakeAmmo_30x64mmFuel_Foam")]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Grenade_launchers_C1"]]/RecipeDef[(defName="MakeAmmo_30x64mmFuel_Incendiary" or defName="MakeAmmo_30x64mmFuel_Thermobaric" or defName="MakeAmmo_30x64mmFuel_Foam")]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite>Grenade_launchers_C1</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <!-- У 80×256 переносим унаследованный ChargedShot в список. Для дерева остаётся одно поле с двумя условиями. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="ChargedShot"]][ResearchProjectDef[defName="Grenade_C1"]][RecipeDef[@Name="ChargeAmmoRecipeBase" and researchPrerequisite="ChargedShot"]]/RecipeDef[(defName="MakeAmmo_80x256mmFuel_Incendiary" or defName="MakeAmmo_80x256mmFuel_Thermobaric")][@ParentName="ChargeAmmoRecipeBase" and not(researchPrerequisite) and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="ChargedShot"]][ResearchProjectDef[defName="Grenade_C1"]][RecipeDef[@Name="ChargeAmmoRecipeBase" and researchPrerequisite="ChargedShot"]]/RecipeDef[(defName="MakeAmmo_80x256mmFuel_Incendiary" or defName="MakeAmmo_80x256mmFuel_Thermobaric")][@ParentName="ChargeAmmoRecipeBase" and not(researchPrerequisite) and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>ChargedShot</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="ToxGas"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeToxGrenade")][not(researchPrerequisites)]/researchPrerequisite[text()="ToxGas"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="ToxGas"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeToxGrenade")][not(researchPrerequisites)]/researchPrerequisite[text()="ToxGas"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>ToxGas</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <!-- 81 мм и 90 мм. Первые потребители — миномёт, зенитное орудие и Roadkill. Ветка Mortars уже включает верстак. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeShell_HighExplosive")]/researchPrerequisite[text()="Machining"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeShell_HighExplosive")]/researchPrerequisite[text()="Machining"]</xpath>
+      <value><researchPrerequisite>Mortars</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeShell_HighExplosive_HFuzed" or defName="MakeShell_Incendiary" or defName="MakeShell_EMP" or defName="MakeShell_Firefoam" or defName="MakeShell_Smoke")]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeShell_HighExplosive_HFuzed" or defName="MakeShell_Incendiary" or defName="MakeShell_EMP" or defName="MakeShell_Firefoam" or defName="MakeShell_Smoke")]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite>Mortars</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeShell_Toxic")]/researchPrerequisites[li="ToxGas" and not(li="Mortars")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeShell_Toxic")]/researchPrerequisites[li="ToxGas" and not(li="Mortars")]</xpath>
+      <value><li>Mortars</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeAmmo_90mmCannonShell_HEAT" or defName="MakeAmmo_90mmCannonShell_HE" or defName="MakeAmmo_90mmCannonShell_HE_TFuzed" or defName="MakeAmmo_90mmCannonShell_EMP" or defName="MakeAmmo_90mmCannonShell_AP" or defName="MakeAmmo_90mmCannonShell_APCR")]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeAmmo_90mmCannonShell_HEAT" or defName="MakeAmmo_90mmCannonShell_HE" or defName="MakeAmmo_90mmCannonShell_HE_TFuzed" or defName="MakeAmmo_90mmCannonShell_EMP" or defName="MakeAmmo_90mmCannonShell_AP" or defName="MakeAmmo_90mmCannonShell_APCR")]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite>Mortars</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <!-- Снаряд 120 мм для танковой установки. Миномётные заготовки 120 мм не получают исполнителя. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeAmmo_120mmCannonShell_HE")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/RecipeDef[(defName="MakeAmmo_120mmCannonShell_HE")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+      <value><researchPrerequisite>Mortars</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Artillery_C2"]]/RecipeDef[(defName="MakeAmmo_120mmCannonShell_EMP")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Artillery_C2"]]/RecipeDef[(defName="MakeAmmo_120mmCannonShell_EMP")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+      <value><researchPrerequisite>Artillery_C2</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <!-- Требования к 155 мм, HEAT 120 мм, ЭМИ и токсичным гранатам уже ведут через гранатомёты к верстаку. -->
+</Patch>

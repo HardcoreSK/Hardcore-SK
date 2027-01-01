@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Keep the HSK recipe IDs on both Kiln and ElectricSmelter. Only these separate processes use the timed ceramic kiln. -->
+	<RecipeDef Class="UniversalFermenterSK.RecipeDef_UF">
+		<defName>Vile_KilnClayBricks</defName>
+		<label>bake clay bricks (x30)</label>
+		<description>Bake bricks out of soft clay. Takes 30 hours.</description>
+		<jobString>Baking clay into bricks.</jobString>
+		<workAmount>800</workAmount>
+		<workSpeedStat>SmeltingSpeed</workSpeedStat>
+		<effectWorking>Smelt</effectWorking>
+		<soundWorking>Interact_Repair</soundWorking>
+		<recipeUsers>
+			<li>Vile_CeramicKiln</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SoftClay</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+		</ingredients>
+		<products>
+			<ClayBrick>30</ClayBrick>
+		</products>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>SoftClay</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<workSkillLearnFactor>0.8</workSkillLearnFactor>
+		<researchPrerequisite>Craft_B1</researchPrerequisite>
+		<usesTemperature>false</usesTemperature>
+		<processDays>1.25</processDays>
+	</RecipeDef>
+
+	<RecipeDef Class="UniversalFermenterSK.RecipeDef_UF">
+		<defName>Vile_KilnSandstone</defName>
+		<label>bake sandstone blocks (x20)</label>
+		<description>Bake sandstone blocks. Takes 30 hours.</description>
+		<jobString>Baking sandstone blocks.</jobString>
+		<workAmount>800</workAmount>
+		<workSpeedStat>StonecuttingSpeed</workSpeedStat>
+		<effectWorking>Smelt</effectWorking>
+		<soundWorking>Interact_Repair</soundWorking>
+		<recipeUsers>
+			<li>Vile_CeramicKiln</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SandResource</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+		</ingredients>
+		<products>
+			<BlocksSandstone>20</BlocksSandstone>
+		</products>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>SandResource</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<workSkill>Crafting</workSkill>
+		<researchPrerequisite>Craft_B1</researchPrerequisite>
+		<usesTemperature>false</usesTemperature>
+		<processDays>1.25</processDays>
+	</RecipeDef>
+</Defs>

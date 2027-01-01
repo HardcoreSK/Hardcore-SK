@@ -1,4 +1,24 @@
-# Rimworld Hardcore SK 1.7
+# RimWorld Hardcore SK 1.7
+
+Ветка [development](https://github.com/RogeVenham/Hardcore-SK-Reworked/tree/development) содержит локальные модули и исходники HSK Reworked. Для [дополнительных модов](Classic/Ideology/CuratedMods/README.md) смотрите перечень внешних зависимостей. Установочные файлы самой игры и DLC в репозиторий не входят.
+
+## Правила внесения изменений
+
+**Любые изменения репозитория проходят через [OpenSpec](openspec/README.md).** Это касается кода, баланса, графики, переводов, конфигурации, состава сборки и документации.
+
+1. До начала работы сверьтесь с [основной спецификацией](openspec/specs/main/spec.md) и найдите открытое изменение через `openspec list`. Если подходящего нет, создайте его командой `openspec new change <имя>`.
+2. Опишите цель, задачи и затронутые требования. Если меняется поведение, добавьте сценарии проверки. Для правок без изменения требований укажите причину и `skip_specs: true` в `.openspec.yaml` самого изменения.
+3. После реализации выполните проверки, запустите `openspec validate <имя> --strict`, затем `openspec archive <имя>` и `openspec validate --all --strict`.
+
+## Classic • RimWorld 1.7 без дополнений
+
+Для игры без DLC используйте [профиль Classic](Classic/README.md). Он сохраняет основные механики HSK и исходный порядок модов. Обычная сборка с пятью DLC остаётся доступна через корневой `ModsConfig.xml`.
+
+For RimWorld 1.7 without expansions, use the [Classic profile](Classic/README.md). The root manifest and load order still describe the full pack.
+
+## RimWorld 1.7 с Ideology
+
+Для игры с одним дополнением используйте [профиль Ideology](Classic/Ideology/README.md). Запускайте его через `Start-Ideology.cmd`. Сохранения и настройки хранятся отдельно от Classic в `IdeologyData`.
 
 [![Logo](https://i.imgur.com/WP7w2sM.png)](https://github.com/skyarkhangel/Hardcore-SK)
 <!-- you cant center markdown images -->
@@ -44,13 +64,13 @@ For Windows users:
 
 * Steam usually stores it in `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorld.exe`
 
-### Manual installation
+### Manual installation with all five expansions
 
 [Master](https://github.com/HardcoreSK/Hardcore-SK/tree/master) - Stable version/branch of the project usually a version behind the latest Rimworld. Currently for version 1.6.
 
 [Development](https://github.com/HardcoreSK/Hardcore-SK/tree/development) - Work-in-progress version for 1.7. Development branch gets regular updates and usually less stable than Master.
 
-1. Install [master](https://github.com/HardcoreSK/Hardcore-SK/tree/master) for Rimworld version 1.6, or [development](https://github.com/HardcoreSK/Hardcore-SK/tree/development) for Rimworld version 1.7.
+1. Use [development](https://github.com/RogeVenham/Hardcore-SK-Reworked/tree/development) for RimWorld 1.7. Back up your settings and saves before updating.
 
 2. Go to the folder you installed the game in and delete all mods inside your `Rimworld\Mods\` folder.
 

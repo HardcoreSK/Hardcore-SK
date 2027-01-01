@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- HAR resolves heads via HeadTypeDef. Use Core SK body graphics explicitly,
+       including its dedicated Biotech child path instead of the 128 px fallback. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace" or defName="HalfOgre"]/alienRace/graphicPaths</xpath>
+    <value>
+      <graphicPaths>
+        <skinShader>CutoutSkin</skinShader>
+        <body>
+          <path>Things/Pawn/Humanlike/Bodies/Naked_Hulk</path>
+          <bodytypeGraphics>
+            <Male>Things/Pawn/Humanlike/Bodies/Naked_Male</Male>
+            <Female>Things/Pawn/Humanlike/Bodies/Naked_Female</Female>
+            <Thin>Things/Pawn/Humanlike/Bodies/Naked_Thin</Thin>
+            <Hulk>Things/Pawn/Humanlike/Bodies/Naked_Hulk</Hulk>
+            <Fat>Things/Pawn/Humanlike/Bodies/Naked_Fat</Fat>
+            <Child MayRequire="Ludeon.RimWorld.Biotech">Things/Pawn/Humanlike/Bodies/Child/Naked_Child</Child>
+            <Baby MayRequire="Ludeon.RimWorld.Biotech">Things/Pawn/Humanlike/Bodies/Naked_Baby</Baby>
+          </bodytypeGraphics>
+        </body>
+      </graphicPaths>
+    </value>
+  </Operation>
+  <!-- Reduce clipping in the colonist bar without changing in-world scale. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace"]/alienRace/generalSettings/alienPartGenerator/customPortraitDrawSize</xpath>
+    <value><customPortraitDrawSize>(1.18, 1.18)</customPortraitDrawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace"]/alienRace/generalSettings/alienPartGenerator/customPortraitHeadDrawSize</xpath>
+    <value><customPortraitHeadDrawSize>(1.18, 1.18)</customPortraitHeadDrawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="HalfOgre"]/alienRace/generalSettings/alienPartGenerator/customPortraitDrawSize</xpath>
+    <value><customPortraitDrawSize>(1.08, 1.08)</customPortraitDrawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="HalfOgre"]/alienRace/generalSettings/alienPartGenerator/customPortraitHeadDrawSize</xpath>
+    <value><customPortraitHeadDrawSize>(1.08, 1.08)</customPortraitHeadDrawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace"]/alienRace/generalSettings/alienPartGenerator/headTypes</xpath>
+    <value><headTypes Inherit="False"><li>Male_AverageWide</li><li>Female_AverageWide</li></headTypes></value>
+  </Operation>
+  <!-- Match the horizontal SK artwork and the grip of the ordinary club. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleeone" or defName="FP_OGRE_meleetwo"]/equippedAngleOffset</xpath>
+    <value><equippedAngleOffset>-65</equippedAngleOffset></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleeone"]/graphicData/texPath</xpath>
+    <value><texPath>Things/Weapons/Melee/Club</texPath></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FP_OGRE_meleetwo"]/graphicData/texPath</xpath>
+    <value><texPath>Things/Weapons/Melee/Morningstar</texPath><shaderType>CutoutComplex</shaderType></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="FPOGRE_Rock" or defName="FP_OGRE_rock_Thrown"]/graphicData/texPath</xpath>
+    <value><texPath>Things/Ammo/Neolithic/SlingBall/Stone/Stone_a</texPath></value>
+  </Operation>
+</Patch>

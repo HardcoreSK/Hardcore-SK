@@ -34,7 +34,10 @@
 	<Operation Class="SK.PatchOperationReplaceExtended">
 		<xpath>Defs/ThingDef[defName="FecalSludge"]</xpath>
 		<value>
+			<!-- Each drum holds 25 former units. Preserve HSK mass, CE bulk and storage per stack. -->
+			<stackLimit>20</stackLimit>
 			<statBases Merge="true">
+				<Mass>1.25</Mass>
 				<Bulk>0.25</Bulk>
 			</statBases>
 		</value>

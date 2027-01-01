@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Для обоих аппаратов нужны интегральные микросхемы. Электроника II уже
+       включает электронику I. Медицинская ветка совпадает с ксеногенетикой. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Biosculpting" or defName="NeuralSupercharger"]/prerequisites/li[.="MicroelectronicsBasics"]</xpath>
+    <value>
+      <li>Electronics_C2</li>
+      <li>VitalsMonitor</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="Biosculpting" or defName="NeuralSupercharger"]/researchViewX</xpath>
+    <value><researchViewX>12.00</researchViewX></value>
+  </Operation>
+
+  <!-- Биочан открывается с производством протезов IV. Вариант Elldar расходует
+       биоматерию, а исходный цикл Ideology обходится без неё. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="BiosculpterPod"]/comps/li[key="bioregeneration" and extraRequiredIngredients/Biomatter &gt; 0]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="Bioregeneration"]/prerequisites</xpath>
+      <value><li>Prosthesis_making_D1</li></value>
+    </match>
+  </Operation>
+  <!-- Восстановление тела расходует передовые медикаменты. Условие действует
+       только на этот цикл и сохраняет обязательную биорегенерацию. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="BiosculpterPod"]/comps/li[key="bodyrestoration" and extraRequiredIngredients/MedicineUltratech &gt; 0]/requiredResearch[li="Bioregeneration"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="BiosculpterPod"]/comps/li[key="bodyrestoration"]/requiredResearch</xpath>
+      <value><li>Medicine_D1</li></value>
+    </match>
+  </Operation>
+
+  <!-- Стимулятор сна использует обычные электронные компоненты. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="SleepAccelerator"]/researchPrerequisites</xpath>
+    <value><li>Clinical_C1</li></value>
+  </Operation>
+  <!-- Нейронный стимулятор требует такой же квалификации строителя, как
+       биоскульптор и стимулятор сна. Объём работ сопоставим с анализатором. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="NeuralSupercharger"]</xpath>
+    <value><constructionSkillPrerequisite>8</constructionSkillPrerequisite></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="NeuralSupercharger"]/statBases/WorkToBuild</xpath>
+    <value><WorkToBuild>8000</WorkToBuild></value>
+  </Operation>
+</Patch>

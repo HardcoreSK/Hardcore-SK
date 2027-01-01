@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Apply before inheritance. Keep the parent fridge's cooling extension. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="sbz_SingleWallFridge" or defName="sbz_DoubleWallFridge"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="sbz_SingleWallFridge" or defName="sbz_DoubleWallFridge"]</xpath>
+          <value>
+            <altitudeLayer>BuildingOnTop</altitudeLayer>
+            <clearBuildingArea>false</clearBuildingArea>
+            <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
+            <placeWorkers><li>HskAdditionalStorage.MountPlacement</li></placeWorkers>
+            <modExtensions><li Class="SK.WallAttachmentExtension"/></modExtensions>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="sbz_SingleWallFridge" or defName="sbz_DoubleWallFridge"]/building</xpath>
+          <value><isEdifice>false</isEdifice></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="sbz_SingleWallFridge" or defName="sbz_DoubleWallFridge"]/fillPercent</xpath>
+          <value><fillPercent Inherit="false">0.99</fillPercent></value>
+        </li>
+        <!-- Keep the catalogue icons and the original draw size and paint shader.
+             Construction graphics and the ASF renderer must use the same doors. -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="sbz_SingleWallFridge"]</xpath>
+          <value><uiIconPath>Things/Building/Storage/Fridge/sbz_SingleWallFridge_south</uiIconPath></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="sbz_DoubleWallFridge"]</xpath>
+          <value><uiIconPath>Things/Building/Storage/Fridge/sbz_DoubleWallFridge_south</uiIconPath></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="sbz_SingleWallFridge"]/graphicData/texPath | Defs/AdaptiveStorage.GraphicsDef[defName="sbz_SingleWallFridgeASF"]/graphics/li/graphicData/texPath</xpath>
+          <value><texPath>Things/Building/HSKAdditionalStorage/Doors/FridgeDoors</texPath></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="sbz_DoubleWallFridge"]/graphicData/texPath | Defs/AdaptiveStorage.GraphicsDef[defName="sbz_DoubleWallFridgeASF"]/graphics/li/graphicData/texPath</xpath>
+          <value><texPath>Things/Building/HSKAdditionalStorage/Doors/DoubleFridgeDoors</texPath></value>
+        </li>
+        <!-- Closed doors. The stock overlay would otherwise put food and a
+             second sheet of glass back over the wall. -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/AdaptiveStorage.GraphicsDef[defName="sbz_SingleWallFridgeASF" or defName="sbz_DoubleWallFridgeASF"]/graphics/li/graphicDatas</xpath>
+        </li>
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/AdaptiveStorage.GraphicsDef[defName="sbz_SingleWallFridgeASF" or defName="sbz_DoubleWallFridgeASF"]/itemGraphics</xpath>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/AdaptiveStorage.GraphicsDef[defName="sbz_SingleWallFridgeASF" or defName="sbz_DoubleWallFridgeASF"]/showContainedItems</xpath>
+          <value><showContainedItems>false</showContainedItems></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/AdaptiveStorage.GraphicsDef[defName="sbz_SingleWallFridgeASF" or defName="sbz_DoubleWallFridgeASF"]</xpath>
+          <value><contentLabelStyle>None</contentLabelStyle></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

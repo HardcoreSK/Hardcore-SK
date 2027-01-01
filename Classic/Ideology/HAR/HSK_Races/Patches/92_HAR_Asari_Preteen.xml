@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- AsariPreTeenager inherits the Asari hair filter but lacks the child
+       stage used by the Biotech preteen. Preserve its age, size and health. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/LifeStageDef[defName="AsariPreTeenager" and @ParentName="AsariLifeStageBase" and not(developmentalStage)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/LifeStageDef[defName="AsariPreTeenager"]</xpath>
+      <value>
+        <developmentalStage>Child</developmentalStage>
+        <workerClass>LifeStageWorker_HumanlikeChild</workerClass>
+        <bodyWidth>1.125</bodyWidth>
+        <bodyDrawOffset>(0, 0, -0.1)</bodyDrawOffset>
+        <voxPitch>1.2</voxPitch>
+        <headSizeFactor>0.75</headSizeFactor>
+        <eyeSizeFactor>0.85</eyeSizeFactor>
+        <equipmentDrawDistanceFactor>0.55</equipmentDrawDistanceFactor>
+        <sittingOffset>0.3</sittingOffset>
+        <silhouetteGraphicData>
+          <texPath>Things/Pawn/Humanlike/Silhouettes/Silhouette_HumanChild</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </silhouetteGraphicData>
+      </value>
+    </match>
+  </Operation>
+</Patch>

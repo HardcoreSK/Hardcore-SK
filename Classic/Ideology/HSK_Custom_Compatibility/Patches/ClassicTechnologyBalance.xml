@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Core SK repurposes Fabrication for Apparel III and clears the inherited
+       bench. LabTerminal can already link only to Simple and HiTech. HAR+Ideology
+       retain SK.AdvancedResearchExtension for the HiTech alternative. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="Fabrication" and tab="Apparel_SK" and @ParentName="SK.IndustrialBaseDummy"]/requiredResearchBuilding[not(normalize-space(.))]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef[defName="Fabrication"]/requiredResearchBuilding[not(normalize-space(.))]</xpath>
+      <value>
+        <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Only the high-tech bench can host both devices. Give the research
+       selector the same minimum as the actual work and the parent project. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="HSKV_OrbitalAssault" and not(requiredResearchBuilding) and requiredResearchFacilities/li="LabStation" and requiredResearchFacilities/li="MultiAnalyzer"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="HSKV_OrbitalAssault"]</xpath>
+      <value>
+        <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+      </value>
+    </match>
+  </Operation>
+</Patch>

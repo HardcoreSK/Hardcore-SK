@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- В полном составе Core SK и Vile ссылаются на класс необязательного мода.
+       Только для лаборатории без дерева. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ResearchProjectDef/modExtensions/li[@Class="ResearchTreeSK.ResearchTreeSKModExtension"]</xpath>
+  </Operation>
+</Patch>

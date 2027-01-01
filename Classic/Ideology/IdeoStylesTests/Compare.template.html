@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ХСК · Стили интерьера</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111719;color:#f0f1ec;font:16px/1.48 "Segoe UI",sans-serif}main{max-width:1450px;padding:26px 4vw;margin:auto}header,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.03em;font-weight:650;margin:3px 0 10px}p,summary{margin:.5em 0;color:#c5cfcd}small{color:#86d3cb;font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}button,input,select{font:inherit;color:#e3ebe9;background:#202b2f;border:1px solid #39474a;padding:6px 12px;border-radius:6px;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffd99c}
+button:hover{background:#324045}button[aria-pressed=true]{background:#a1e0d1;border-color:#a1e0d1;color:#122020}a{color:#aedfd8;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+#stage{position:relative;isolation:isolate;width:min(100%,102vh);margin:auto;aspect-ratio:8/5;overflow:hidden;border:1px solid #526061;border-radius:9px;user-select:none;touch-action:pan-y;cursor:ew-resize}
+#stage img{position:absolute;inset:0;width:100%;height:auto;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rule{position:absolute;background:#fff9dd;width:2px;left:var(--cut);top:0;bottom:0;box-shadow:0 0 4px #000;pointer-events:none}
+#rule:before{content:"‹ ›";display:grid;place-items:center;white-space:pre;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);background:#fff9dd;color:#142223;width:34px;height:34px;box-shadow:0 2px 6px #0006;border-radius:100%;font-size:18px;font-weight:bold}
+.pill{position:absolute;top:10px;padding:4px 11px;background:#102024e6;border-radius:6px;font-size:14px}.before{left:10px}.after{right:10px;color:#a1e0d1}.controls{margin:10px auto 16px;width:min(100%,102vh);display:flex;align-items:center;gap:12px}
+#bar{flex:1;min-width:40px;padding:0;accent-color:#9bdacb}
+#desc{max-width:940px}details{margin-top:24px;padding-top:16px;border-top:1px solid #39474a}summary{cursor:pointer;color:#f0f1ec;font-size:20px;font-weight:600}.data{overflow:auto}table{border-collapse:collapse;font-size:14px;margin:14px 0;width:100%}td,th{padding:9px 10px;text-align:left;border-bottom:1px solid #324043}td:first-child{color:#b6dfcf}td code{overflow-wrap:anywhere;white-space:normal;font-size:12px;color:#c1cac7}.hint{font-size:14px;color:#aac0bd}
+@media(max-width:720px){body{font-size:14px}main{padding:16px}button{padding:6px 9px}#stage{width:100%}.controls{gap:6px}.row{gap:6px}.pill{font-size:11px}}
+</style>
+<main><header><div><small>Hardcore SK &nbsp; / &nbsp; RimWorld 1.7.5041</small><h1>Стили интерьера</h1></div><div>«Раскол» · 10 сравнений</div></header>
+<nav id="tabs" aria-label="Сцены"></nav>
+<div id="stage" style="--cut:50%"><img id="right" alt="Новая графика"><img id="left" alt="Исходная сборка"><div id="rule"></div><span class="pill before">До</span><span class="pill after">После</span></div>
+<div class="controls"><button id="was">До</button><input id="bar" type="range" min="0" max="100" value="50" aria-label="Доля исходного кадра"><button id="now">После</button><button id="split">50 / 50</button></div>
+<div class="row"><p id="desc"></p><div class="hint">Полный кадр &nbsp; <a id="rawOld" target="_blank">до</a> · <a id="rawNew" target="_blank">после</a></div></div>
+<p class="hint">Перетащите границу по кадру или переключайте кнопки. Снимки сделаны в игре при одинаковом масштабе и дневном освещении. Предметы и материалы расставлены на тестовой площадке. На карте игрока никаких построек не добавляется.</p>
+<details><summary>Что поменялось в каждом стиле</summary>
+<p>Из 109 действующих связей изменены все 92 варианта интерьера в 10 категориях. 17 вариантов одежды и головных уборов сохранены. Отдельно оформлены 10 напольных украшений и 8 рисунков покрытий. Пять видов камня и два набора по 63 цвета ковра дают вместе с досками, пластинами и шестиугольной плиткой 144 варианта полов.</p>
+<p>В исходной ХСК уже есть тотемный табурет и шесть тотемных столов. Два из этих столов добавляет Core SK. Стулья, столы и автодверь в новом моде используют детали базовых моделей ХСК. У картин Roo’s Painting Expansion сохранились полотна и маски, изменились рамы и опоры.</p>
+<div class="row"><select id="style" aria-label="Категория"><option value="">Все категории</option></select><input id="find" placeholder="Название или код" aria-label="Поиск"><span id="count"></span></div>
+<div class="data"><table><thead><tr><th>Стиль</th><th>Объект / клетки</th><th>Вариант / источник</th><th>Базовый рисунок ХСК</th><th>Что было в стиле</th></tr></thead><tbody id="items"></tbody></table></div>
+<p class="hint"><a href="Data/Inventory.tsv">Вся таблица связей</a> · <a href="Data/Graphics.tsv">708 сочетаний направлений и вариантов</a> · <a href="Data/Terrain.tsv">144 покрытия</a></p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const scenes=[
+["Chairs","Стулья","Вверху обычный стул ХСК из ткани. Ниже тотемный стул из такой же ткани и из голубого меха. Четыре столбца показывают все повороты."],
+["Dining","Столы","Столы из досок. Слева направо идут мрачный, тотемный, шипастый, деревенский и техностиль. Нижний ряд занимает 2×3 клетки по размерам ХСК."],
+["Paint","Окраска","У бирюзовых стульев меняет цвет обивка. Внизу стальные столы пяти стилей, включая поперечный поворот."],
+["Lights","Освещение","Колонны, торшеры и факелы. Внизу два табурета, два стеллажа и цветочный горшок. У техностиля нет отдельного варианта факела."],
+["Doors","Автодвери и полки","Четыре направления установки. В открытом поле автодверь сама выбирает ориентацию. Ниже стеллажи на две и одну клетку."],
+["Altar","Алтари","Мрачные и тотемные алтари из гранита. Показаны все четыре размера, средний развёрнут поперёк."],
+["Art","Скульптуры","Сверху христианский, исламский, индуистский и буддийский стили. Внизу мрачный, тотемный и анималистический стили и тотемная идеограмма. В сцене показана выборка из 63 скульптур."],
+["Studio","Мастерская","Три мольберта и пять серий картин. У полотен сохранены оригинальные сюжеты и цветовые маски Roo’s Painting Expansion."],
+["Floors","Ковры и плиты","На полу мрачная и тотемная плиты, звезда, тканый ковёр, анималистическая плита и христианская идеограмма."],
+["Tiles","Покрытия","Четыре стиля покрытий. В первом ряду мрамор и шестиугольная плитка, во втором два ковра, металлические пластины и тотемные доски."]
+];
+function cut(n){$('bar').value=n;n=+$('bar').value;$('stage').style.setProperty('--cut',n+'%');$('rule').hidden=n===0||n===100;document.querySelector('.before').hidden=n<12;document.querySelector('.after').hidden=n>88}
+function select(i){
+ const [key,title,desc]=scenes[i];$('desc').textContent=desc;
+ $('rawOld').href=$('left').src='Screens/Stock'+key+'.png';$('rawNew').href=$('right').src='Screens/Gallery'+key+'.png';
+ [...$('tabs').children].forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+}
+scenes.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>select(i);$('tabs').append(b)});
+$('bar').oninput=e=>cut(e.target.value);$('was').onclick=()=>cut(100);$('now').onclick=()=>cut(0);$('split').onclick=()=>cut(50);
+function move(e){const r=$('stage').getBoundingClientRect();cut(Math.round(100*(e.clientX-r.left)/r.width))}
+$('stage').onpointerdown=e=>{$('stage').setPointerCapture(e.pointerId);move(e)};
+$('stage').onpointermove=e=>{if($('stage').hasPointerCapture(e.pointerId)) move(e)};
+select(0);
+const all=INVENTORY_JSON;
+const rows=all.filter(r=>!r[1].startsWith('Apparel_'));
+[...new Set(rows.map(r=>r[0]))].sort().forEach(k=>$('style').add(new Option(k,k)));
+function list(){
+ const q=$('find').value.toLowerCase(),s=$('style').value;
+ const view=rows.filter(r=>(!s||r[0]===s)&&r.join(' ').toLowerCase().includes(q));
+ $('items').replaceChildren();$('count').textContent=view.length+' из '+rows.length;
+ for(const r of view){const tr=document.createElement('tr');for(const [i,t] of [r[0],r[2]+' '+r[3],r[5]+' · '+r[6],r[4],r[7]].entries()){const td=document.createElement('td');const e=document.createElement(i>1?'code':'span');e.textContent=t;td.append(e);tr.append(td)}$('items').append(tr)}
+}
+$('style').onchange=list;$('find').oninput=list;list();
+</script></html>

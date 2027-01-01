@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<GameConditionDef>
+		<defName>Drought</defName>
+		<conditionClass>SK.Events.GameCondition_Drought</conditionClass>
+		<label>Drought</label>
+		<description>An unusual drought has set in.\n\nCrops outside hydroponics basins will die quickly. Harvest what you can.</description>
+		<endMessage>The drought is ending.</endMessage>
+		<canBePermanent>false</canBePermanent>
+		<allowUnderground>false</allowUnderground>
+	</GameConditionDef>
+
+	<IncidentDef>
+		<defName>Drought</defName>
+		<label>drought</label>
+		<category>Misc</category>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>SK.Events.IncidentWorker_MakeGameConditionCC</workerClass>
+		<gameCondition>Drought</gameCondition>
+		<letterLabel>Drought</letterLabel>
+		<letterText>An unusual drought has set in.\n\nCrops outside hydroponics basins will die quickly. Harvest what you can.</letterText>
+		<letterDef>PurpleEvent</letterDef>
+		<!-- Keep Drought available to HSK events without doubling the random chance of AcidicSoil. -->
+		<baseChance>0</baseChance>
+		<minRefireDays>50</minRefireDays>
+		<earliestDay>18</earliestDay>
+		<durationDays>
+			<min>0.6</min>
+			<max>2.5</max>
+		</durationDays>
+		<modExtensions>
+			<li Class="SK.ExtendedIncident">
+				<allowedTemperatureRange>15~999</allowedTemperatureRange>
+				<allowedRainRate>0~0.01</allowedRainRate>
+				<allowedBiomeRainfall>0~3000</allowedBiomeRainfall>
+				<allowedAverageBiomeTemperature>10~999</allowedAverageBiomeTemperature>
+			</li>
+		</modExtensions>
+	</IncidentDef>
+
+</Defs>

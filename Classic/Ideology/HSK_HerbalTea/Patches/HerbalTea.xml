@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/RecipeDef[defName="MakeHerbalTea"]/researchPrerequisite</xpath>
+    <value>
+      <researchPrerequisite>Medicine_A1</researchPrerequisite>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HerbalTea"]/techLevel</xpath>
+    <value>
+      <techLevel>Neolithic</techLevel>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeHerbalTea"]/recipeUsers</xpath>
+    <value>
+      <li>Campfire</li>
+      <li>OpenHearth</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </value>
+  </Operation>
+</Patch>

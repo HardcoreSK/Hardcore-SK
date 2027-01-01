@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The five items inherit ExoticMisc from AM_HighValueItem. Keep AM_Intel
+       for trade in both directions on ordinary clues and for selling trophies.
+       None of these operations touches UseEffectGiveQuest or quest selection. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_DilapidatedMap" or defName="AM_IntelMap" or defName="AM_WayBill" or defName="AM_ConfidentialIntelMapA" or defName="AM_ConfidentialIntelMapB"]/tradeTags</xpath>
+    <value>
+      <tradeTags Inherit="False">
+        <li>AM_Intel</li>
+      </tradeTags>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="AM_WayBill" or defName="AM_ConfidentialIntelMapA" or defName="AM_ConfidentialIntelMapB"]</xpath>
+    <value>
+      <tradeability>Sellable</tradeability>
+    </value>
+  </Operation>
+
+  <!-- A tag generator draws zero or one kind and a single copy. Only street
+       and construction site clues can be stocked by the 11 traders and terminal. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef/stockGenerators/li[@Class="StockGenerator_Tag" and tradeTag="AM_Intel"]/thingDefCountRange</xpath>
+    <value>
+      <thingDefCountRange>0~1</thingDefCountRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef/stockGenerators/li[@Class="StockGenerator_Tag" and tradeTag="AM_Intel"]/countRange</xpath>
+    <value>
+      <countRange>1</countRange>
+    </value>
+  </Operation>
+
+  <!-- The logistics terminal rolls each generator directly. A closed case
+       priced at 10 could contain a weapon or intel. Keep the existing buyer
+       for salvage, but no sealed cases in newly generated stock. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/TraderKindDef[defName="AM_AncientLogisticsSystem"]/stockGenerators/li[@Class="StockGenerator_Tag" and tradeTag="AM_SalvageCase"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef[defName="AM_AncientLogisticsSystem"]/stockGenerators/li[thingDef="SteelBar"]/countRange</xpath>
+    <value>
+      <countRange>5~10</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef[defName="AM_AncientLogisticsSystem"]/stockGenerators/li[thingDef="AM_AramidCloth" or thingDef="Synthread"]/countRange</xpath>
+    <value>
+      <countRange>8~20</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef[defName="AM_AncientLogisticsSystem"]/stockGenerators/li[thingDef="Hyperweave"]/countRange</xpath>
+    <value>
+      <countRange>0~4</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef[defName="AM_AncientLogisticsSystem"]/stockGenerators/li[tradeTag="AM_Med"]/thingDefCountRange</xpath>
+    <value>
+      <thingDefCountRange>1~2</thingDefCountRange>
+    </value>
+  </Operation>
+  <!-- StockGenerator_Tag loops only for positive values. One weapon in
+       one of four rolls, no more than one unit per medical or weapon type. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef[defName="AM_AncientLogisticsSystem"]/stockGenerators/li[tradeTag="AM_WeaponRanged"]/thingDefCountRange</xpath>
+    <value>
+      <thingDefCountRange>-2~1</thingDefCountRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/TraderKindDef[defName="AM_AncientLogisticsSystem"]/stockGenerators/li[tradeTag="AM_Med" or tradeTag="AM_WeaponRanged"]/countRange</xpath>
+    <value>
+      <countRange>1</countRange>
+    </value>
+  </Operation>
+
+  <!-- New map layouts only. Do not feed a street or a warehouse expedition
+       back into a guaranteed copy of itself. Leave one construction clue. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[defName="AM_Street_A"]/thingDatas/li[def="AM_IntelMap" and (position="(62,0,1)" or position="(80,0,84)")]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[defName="AM_Street_A"]/thingDatas/li[def="AM_DilapidatedMap" and position="(81,0,84)"]/count</xpath>
+    <value>
+      <count>1</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[defName="AM_ReserveBunker"]/thingDatas/li[def="AM_WayBill" and position="(30,0,70)"]</xpath>
+  </Operation>
+
+  <!-- A single lead per location. Keep the railway copy at (61,0,63),
+       the bunker copy at (36,0,22), and one bill in each mall upstairs. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[defName="AM_ReserveRailway"]/thingDatas/li[def="AM_IntelMap" and (position="(64,0,59)" or (allPositions/li="(65, 0, 63)" and allPositions/li="(62, 0, 63)" and count(allPositions/li)=2))]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[defName="AM_Bunker_D"]/thingDatas/li[def="AM_IntelMap" and position="(36,0,24)"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[defName="AM_Supermarket_2L_L"]/thingDatas/li[def="AM_WayBill"]/allPositions/li[.="(88, 0, 20)" or .="(88, 0, 27)"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[defName="AM_Supermarket_2L_S"]/thingDatas/li[def="AM_WayBill"]/allPositions/li[.="(10, 0, 112)" or .="(20, 0, 127)"]</xpath>
+  </Operation>
+</Patch>

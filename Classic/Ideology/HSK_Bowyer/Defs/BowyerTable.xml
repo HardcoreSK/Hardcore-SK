@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SK_WorkTable">
+    <defName>HSK_BowyerTable</defName>
+    <label>bowyer's bench</label>
+    <description>A hand bench with bending pegs, a tillering jig and a rack for fletching arrows. Make longbows, recurve bows, heavy bows and arrows here. With the appropriate research and metal components, you can also assemble crossbows and craft bolts. Short bows and stone arrows can still be made at the basic workbench.</description>
+    <uiIconPath>UI/Commands/HSK_BowyerTable</uiIconPath>
+    <uiIconScale>1.08</uiIconScale>
+    <graphicData>
+      <texPath>Things/Building/Production/HSK_BowyerTable</texPath>
+      <graphicClass>SK.Graphic_SingleNoColor</graphicClass>
+      <drawSize>(3,1)</drawSize>
+      <drawRotated>true</drawRotated>
+      <shadowData>
+        <volume>(2.83,0.42,0.83)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(3,1)</size>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2001</uiOrder>
+    <techLevel>Neolithic</techLevel>
+    <researchPrerequisites>
+      <li>Bow_A1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>WoodLogs</li>
+    </stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <costList>
+      <ComponentMedieval>6</ComponentMedieval>
+    </costList>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Cleanliness>-2</Cleanliness>
+      <Beauty>-1</Beauty>
+      <WorkTableWorkSpeedFactor>0.75</WorkTableWorkSpeedFactor>
+      <Mass>45</Mass>
+    </statBases>
+    <building>
+      <uninstallWork>900</uninstallWork>
+    </building>
+    <comps>
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>Small_ToolCabinet</li>
+        </linkableFacilities>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- Keep a single fixed target per work giver, as on the HSK crafting table. -->
+  <WorkGiverDef>
+    <defName>HSK_DoBillsBowyerTable</defName>
+    <label>craft bows and arrows</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>105</priorityInType>
+    <fixedBillGiverDefs>
+      <li>HSK_BowyerTable</li>
+    </fixedBillGiverDefs>
+    <verb>work at</verb>
+    <gerund>working at</gerund>
+    <prioritizeSustains>true</prioritizeSustains>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

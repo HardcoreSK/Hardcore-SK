@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The local Ideology + Biotech profile also loads Classic. Use its gene renderer there. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[not(GeneDef[defName="Ears_Orassan"])]/AlienRace.ThingDef_AlienRace[defName="Alien_Orassan"]/alienRace/generalSettings/alienPartGenerator[not(bodyAddons/li[contains(path, "OrassanEars/")])]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Alien_Orassan"]/alienRace/generalSettings/alienPartGenerator/bodyAddons</xpath>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Alien_Orassan"]/alienRace/generalSettings/alienPartGenerator</xpath>
+            <value>
+              <bodyAddons />
+            </value>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Alien_Orassan"]/alienRace/generalSettings/alienPartGenerator/bodyAddons</xpath>
+          <!-- HAR adds 0.3 to front offsets. Keep ears in the pawn's own render layers,
+               just above hair (0.035) or behind the head in profile (0.010). -->
+          <value>
+            <li>
+              <path>Things/Pawn/Humanlike/OrassanEars/EarLeft</path>
+              <alignWithHead>true</alignWithHead>
+              <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+              <drawSize>(1,1)</drawSize>
+              <inFrontOfBody>true</inFrontOfBody>
+              <layerInvert>false</layerInvert>
+              <colorChannel>skin</colorChannel>
+              <conditions>
+                <BodyPart>
+                  <bodyPart>Ear</bodyPart>
+                  <bodyPartLabel>left ear</bodyPartLabel>
+                </BodyPart>
+                <RotStage>Fresh</RotStage>
+                <Apparel>
+                  <hiddenUnderApparelFor>
+                    <li>FullHead</li>
+                  </hiddenUnderApparelFor>
+                </Apparel>
+              </conditions>
+              <offsets>
+                <south>
+                  <offset>(-0.08,0.19)</offset>
+                  <layerOffset>-0.265</layerOffset>
+                </south>
+                <north>
+                  <offset>(0.02,0.16)</offset>
+                  <layerOffset>-0.265</layerOffset>
+                </north>
+                <east>
+                  <offset>(0.15,0.26)</offset>
+                  <layerOffset>-0.290</layerOffset>
+                </east>
+                <west>
+                  <offset>(0.15,0.26)</offset>
+                  <layerOffset>-0.265</layerOffset>
+                </west>
+              </offsets>
+            </li>
+            <li>
+              <path>Things/Pawn/Humanlike/OrassanEars/EarRight</path>
+              <linkVariantIndexWithPrevious>true</linkVariantIndexWithPrevious>
+              <alignWithHead>true</alignWithHead>
+              <scaleWithPawnDrawsize>true</scaleWithPawnDrawsize>
+              <drawSize>(1,1)</drawSize>
+              <inFrontOfBody>true</inFrontOfBody>
+              <layerInvert>false</layerInvert>
+              <colorChannel>skin</colorChannel>
+              <conditions>
+                <BodyPart>
+                  <bodyPart>Ear</bodyPart>
+                  <bodyPartLabel>right ear</bodyPartLabel>
+                </BodyPart>
+                <RotStage>Fresh</RotStage>
+                <Apparel>
+                  <hiddenUnderApparelFor>
+                    <li>FullHead</li>
+                  </hiddenUnderApparelFor>
+                </Apparel>
+              </conditions>
+              <offsets>
+                <south>
+                  <offset>(0.04,0.19)</offset>
+                  <layerOffset>-0.265</layerOffset>
+                </south>
+                <north>
+                  <offset>(-0.06,0.16)</offset>
+                  <layerOffset>-0.265</layerOffset>
+                </north>
+                <east>
+                  <offset>(0.15,0.26)</offset>
+                  <layerOffset>-0.265</layerOffset>
+                </east>
+                <west>
+                  <offset>(0.15,0.26)</offset>
+                  <layerOffset>-0.290</layerOffset>
+                </west>
+              </offsets>
+            </li>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

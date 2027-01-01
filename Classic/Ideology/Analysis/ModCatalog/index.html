@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Каталог модов HSK · RimWorld Dream</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffac62'/%3E%3Cellipse cx='16' cy='16' rx='16' ry='4' fill='none' stroke='%23ffac62' stroke-width='2' transform='rotate(-25 16 16)'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e131a;--panel:#171e28;--line:#2a3441;--mute:#a3b0c1;--ink:#f2f5fa;--warm:#ffb36b;--green:#73ddbc;--rad:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif}
+body:has(dialog[open]){overflow:hidden}html{scrollbar-gutter:stable}::selection{background:#ffb36b;color:#171e28}
+button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;line-height:1.35}
+button:hover{color:white}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.control:focus-within,.decision:focus-within,.search:focus-within{outline:2px solid var(--warm);outline-offset:2px}
+button,input,select{-webkit-tap-highlight-color:transparent}h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}.ico{display:inline-block;width:18px;height:18px;flex-shrink:0;vertical-align:-.2em}
+.wrap{width:min(1400px,93%);margin:auto}header{border-bottom:1px solid #252e3a;background:#10161e}
+.top,.brand,.dlc,#save,.eyebrow,.asidehead,.summary,.bar,.card,.titleline,.profile,.head,.actions,.meta{display:flex;align-items:center}
+.top{height:74px;gap:22px}.brand{gap:10px;font-size:21px;font-weight:650;letter-spacing:-.7px;line-height:1}.brand b{color:var(--warm);font-weight:inherit}
+.dlc{font-size:14px;color:var(--mute);border-left:1px solid #37404c;padding-left:22px;line-height:22px}
+.spacer{flex:1}
+#save{font-size:13px;gap:7px;color:var(--mute)}#save .ico{color:var(--green);width:16px}
+.subtle,.primary,.secondary{padding:10px 16px;min-height:40px;font-size:14px;font-weight:600;border-radius:9px}
+.subtle{color:#ced6e2;padding:10px 2px}.subtle:hover,.textbutton:hover{color:var(--warm)}
+.primary{background:var(--warm);color:#281c13;gap:9px;padding-inline:19px}.primary:hover{color:#140c04;background:#ffc68d}
+.secondary{background:#212b36;color:#edf1f9;border:1px solid #384451}.secondary:hover,.control:hover{border-color:#556579;background:#222d3b}
+.hero{margin:24px 0 25px;border:1px solid #2e3847;border-radius:17px;position:relative;background:#131d28;overflow:hidden;isolation:isolate}
+.art{position:absolute;height:100%;width:72%;right:0;top:0;z-index:-1}
+.caption{position:relative;padding:29px 3.1% 31px}.eyebrow,.asidehead h2,.overline{font-size:11.5px;font-weight:700;letter-spacing:1.65px;text-transform:uppercase}
+.eyebrow{gap:11px;color:var(--warm)}.eyebrow b{color:#7b8490}.signal{width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 10px #ffad5973}
+h1{font-size:clamp(34px,3.35vw,50px);font-weight:700;line-height:1.13;letter-spacing:-1.6px;margin:9px 0 10px}.caption p{color:#c3cedc;font-size:16px}
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:30px;align-items:start}
+aside{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3e4855 transparent}
+.asidehead{height:46px;padding-left:12px}.asidehead h2{color:var(--mute)}
+#cats{display:grid;gap:2px}#cats button{width:100%;padding:0 12px;min-height:39px;border-radius:9px;justify-content:flex-start;font-size:14px;gap:11px;color:#c7d0de;text-align:left}
+#cats button .ico{color:var(--tint,#98aabc);width:17px}
+#cats button:hover{background:#1b2430;color:#fff}
+#cats button[aria-pressed=true]{color:var(--warm);background:#ffb16914;font-weight:600}
+#cats button[aria-pressed=true] .ico,#cats button[aria-pressed=true] small{color:inherit}
+#cats small{margin-left:auto;color:#8f9db0;font-size:13px;font-variant-numeric:tabular-nums}
+.profile{margin:18px 0 10px;width:100%;border-top:1px solid var(--line);padding:17px 12px;justify-content:flex-start;text-align:left;color:var(--mute);font-size:13px}.profile .ico{color:var(--green)}.profile strong{color:#c9d4e4;font-weight:600;display:block;margin-bottom:4px}
+.sticky{position:sticky;top:0;z-index:3;background:var(--bg)}
+#tabs{display:flex;align-items:stretch;gap:clamp(18px,2.1vw,36px);border-bottom:1px solid var(--line)}
+#tabs button{padding:10px 0 15px;position:relative;font-size:15px;font-weight:550;color:#aab7c8;white-space:nowrap;gap:7px}
+#tabs button:hover,#tabs button[aria-pressed=true]{color:var(--ink)}
+#tabs button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--state);border-radius:8px}
+#tabs small,.badge,#fn{font-size:12px;font-style:normal;font-weight:600;min-width:22px;border-radius:6px;padding:2px 6px;background:#232d39;color:#bcc9d8;line-height:1.45}
+[data-s="all"]{--state:var(--warm);--wash:#ffb36b1c}
+[data-s="in"]{--state:var(--green);--wash:#4cddb414}
+[data-s="maybe"]{--state:#ffca73;--wash:#ffb23f14}
+[data-s="out"]{--state:#ff958e;--wash:#f2808014}
+[data-s="new"]{--state:#afbed1;--wash:#8398b412}
+#tabs .ico,.decision .ico:first-child{color:var(--state);stroke-width:2.35;width:16px}
+#tabs button[aria-pressed=true] small,#tabs button:not([data-s="new"]):not([data-s="all"]) small,.decision{color:var(--state);background:var(--wash)}
+.bar{gap:10px;margin-top:18px}.search,.control,.decision{display:flex;align-items:center;border:1px solid #303b48;border-radius:9px;font-size:14px;background:#171e28;min-height:43px;gap:10px;position:relative;cursor:pointer;white-space:nowrap;padding:0 14px}
+.search{flex:1;min-width:0;color:#98a8bb;cursor:text}.search input{padding:0;background:none;outline:none;border:none;min-width:0;height:41px;width:100%;color:var(--ink)}
+.search input::placeholder{color:#9aa8bb}.search:has(input:not(:placeholder-shown)) kbd,.search:focus-within kbd{display:none}kbd{padding:1px 6px;border:1px solid #3c4655;color:#abb8ca;border-radius:5px;font-size:12px;line-height:1.4}
+.control{color:#d5deeb;font-weight:500;gap:8px}.control .ico{color:#a7b5c8}.control .ico:last-of-type:not(:first-child),.decision .ico:last-child{width:14px;margin-left:4px}
+.control select,.decision select{position:absolute;inset:0;opacity:0;width:100%;height:100%}select,option{background:#1a222e;color:var(--ink)}
+.mobilecat,#fn:empty{display:none}
+#filter[aria-expanded=true],#filter.chosen{border-color:#dba66d;color:var(--warm)}#fn{color:#1a1410;background:var(--warm)}
+#filters{background:var(--panel);padding:12px 16px;border-radius:10px;display:flex;gap:12px;margin:10px 0;align-items:end}
+#filters label{flex:1;min-width:0;color:#afbdd0;font-size:13px}
+#filters select{display:block;width:100%;border:1px solid #394557;border-radius:7px;margin-top:6px;padding:7px;font-size:14px}
+#filters button{margin-bottom:8px}
+.summary{min-height:49px;gap:14px;font-size:13px;color:var(--mute)}
+.textbutton{font-size:13px;color:var(--warm);gap:6px}.textbutton .ico{width:15px}#deps{margin-left:auto;color:#c2cfde}#deps:hover{color:var(--warm)}#deps .ico{color:var(--warm)}
+#cards{display:grid;gap:10px}
+.card{gap:16px;background:var(--panel);border-radius:var(--rad);border:1px solid #293340;position:relative;cursor:pointer;padding:18px 16px 18px 19px;transition:background .15s,border-color .15s}
+.card:hover{background:#1b2430;border-color:#48576a}
+.tile{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--tint) 11%,transparent);color:var(--tint)}
+.tile .ico{width:24px;height:24px;stroke-width:1.65}
+.body{flex:1;min-width:0}.titleline{gap:7px 10px;flex-wrap:wrap}
+.modname{font-weight:650;color:#f5f8fc;font-size:17px;text-align:left;overflow-wrap:anywhere;letter-spacing:-.25px}.modname:after{position:absolute;inset:0;content:"";border-radius:var(--rad)}
+.card p{color:#b4c0cf;font-size:14px;line-height:1.5;margin:6px 0 0;max-width:84ch;overflow-wrap:anywhere}
+.catname{font-size:12px;color:var(--tint);display:inline-flex;align-items:center;gap:9px}.catname:before{content:"";width:3px;height:3px;border-radius:100%;background:#68798f}
+.badge{font-size:11.5px;font-weight:500}.badge.special{background:#ffb36b13;color:#ffc17e}
+.decision{z-index:1;min-height:37px;width:162px;color:var(--state);background:var(--wash);border-color:color-mix(in srgb,var(--state) 25%,transparent);font-weight:550;padding:0 10px;gap:7px;font-size:13.5px}
+.decision:hover{border-color:var(--state)}.decision .ico:last-child{margin-left:auto}.arrow{width:17px;color:#8b9bb1}
+.card .memo{color:var(--warm);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;background:var(--panel);border-radius:var(--rad);padding:48px 22px}.empty p{color:var(--mute);margin:8px 0 20px}
+footer{padding:26px 0 42px;text-align:center;color:var(--mute);font-size:13px}footer span{padding:0 9px}
+dialog{width:min(670px,95vw);max-width:95vw;max-height:88dvh;border:1px solid #394757;border-radius:17px;color:var(--ink);background:#161e28;padding:0;box-shadow:0 20px 90px #0008;overscroll-behavior:contain}
+dialog::backdrop{background:#070b12bc;backdrop-filter:blur(4px)}
+.head{position:sticky;top:0;z-index:3;background:#161e28;border-bottom:1px solid var(--line);padding:16px 22px;gap:12px}
+.head button{padding:9px;color:#c1cedf;border-radius:8px;background:#232d3a;align-self:flex-start}.head button:hover{background:#384757;color:white}
+.head h2{flex:1;font-size:21px;letter-spacing:-.4px;line-height:1.35;overflow-wrap:anywhere}
+.inside{padding:22px 26px 26px;color:#c0ccda;overflow-wrap:anywhere}
+.inside p+p,.inside p+.actions,.inside .actions+p{margin-top:11px}
+.inside strong,.inside h3,.inside summary{color:#f2f6fc;font-weight:600}.inside h3{margin:22px 0 7px;font-size:16px}
+.inside h3:first-child{margin-top:0}.inside code{color:#c6d6ee;font-size:13px;font-family:Consolas,monospace}
+.inside details{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}.inside summary{cursor:pointer;font-size:14px}
+.inside details p,.fine{font-size:13px;color:var(--mute);margin-top:9px}.meta{gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.inside .decision{width:181px;min-height:41px;margin:12px 0 0}
+.callout,#warning{background:#ffbc7510;border:1px solid #ffbc7530;padding:13px 15px;border-radius:9px;color:#f6cb9b;font-size:14px;margin:16px 0}
+.rels{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rel{padding:9px 12px;text-align:left;background:#212b38;border-radius:8px;color:#e4edf9;font-size:14px}
+button.rel:hover{background:#2c3949}.rel .ico{width:14px}.rel span:first-child{flex:1}.rel small{font-size:12px;color:var(--state);font-weight:550}
+.rel b{display:block;color:#a6b6ca;font-weight:400;font-size:12px;margin-top:3px}
+textarea{display:block;font-size:14px;resize:vertical;min-height:80px;width:100%;margin:7px 0 0;padding:12px;border:1px solid #37465b;background:#101721;color:var(--ink);border-radius:8px}
+.actions{gap:10px;flex-wrap:wrap;margin-top:16px}.actions .textbutton{padding:6px 0}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border-radius:10px;box-shadow:0 10px 40px #0009;padding:12px 20px;background:#334253;color:white;z-index:5;max-width:95%}
+@media(min-width:1600px){#cats button{min-height:42px;font-size:15px}.card p{font-size:15px}.layout{grid-template-columns:280px 1fr;gap:36px}.caption{padding-block:35px}}
+@media(max-width:1250px){.wrap{width:95%}.layout{grid-template-columns:232px minmax(0,1fr);gap:22px}#cats button{font-size:13.5px;padding:0 8px;gap:8px}#tabs{justify-content:space-between;gap:10px}#tabs button{font-size:14px;gap:5px}.card{padding:15px;gap:12px}.card p{font-size:13.8px}.dlc{padding-left:16px}.top{gap:16px}.arrow{width:14px}.art{width:76%}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#131d28 24%,transparent 62%);z-index:0}}
+@media(max-width:1080px){.dlc{display:none}.layout{display:block}aside{display:none}.mobilecat{display:flex;max-width:22%}.mobilecat span{overflow:hidden;text-overflow:ellipsis}.caption{padding-block:24px}.bar{flex-wrap:wrap}.sticky{padding-top:3px}.hero{margin:18px 0 12px}.caption p{font-size:15px}.art{width:83%}.hero:before{background:linear-gradient(90deg,#131d28 30%,transparent 66%)}}
+@media(max-width:830px){.search{flex:1 0 100%}.control{flex:1;min-width:0;padding:0 10px;font-size:13px;gap:5px}.mobilecat{max-width:none}.bar{gap:8px;margin-top:12px}.top{height:64px}.brand{font-size:19px;gap:6px}.brand svg{width:36px}.art{width:100%;transform:translateX(11%)}.hero:before{background:linear-gradient(90deg,#131d28 36%,transparent 74%)}#tabs .ico{display:none}#tabs button{font-size:13.5px}#tabs small{font-size:11.5px}#save{font-size:12px}.caption p{max-width:310px;font-size:14px}.card{gap:10px;padding:13px}.card .tile{width:34px;height:34px}.tile .ico{width:20px;height:20px}.catname:before{display:none}.titleline{gap:5px 9px}.sticky{position:relative}}
+@media(max-width:700px){.wrap{width:92%}.top{gap:13px}.subtle span,#save{display:none}.top .primary{padding:9px 11px;font-size:13px;min-height:36px}.brand{font-size:17px}.brand svg{width:32px}.hero{margin-top:15px}.caption{padding:19px 17px 102px}.caption p{font-size:13px;max-width:none;color:#dae4ee}.eyebrow{font-size:9.5px;letter-spacing:1.4px}.signal{width:6px;height:6px}h1{font-size:32px;letter-spacing:-1px;margin:7px 0}.art{width:100%;height:auto;min-width:560px;top:auto;bottom:0;transform:translateX(3%)}.hero:before{background:linear-gradient(180deg,#131d28 43%,#131d28ee 52%,transparent 70%)}
+#tabs{flex-wrap:wrap;justify-content:flex-start;gap:6px;padding:0 0 11px}#tabs button{padding:7px 9px;border-radius:8px;font-size:13px;background:#171e28;min-height:36px;flex:auto}#tabs button[aria-pressed=true]:after{inset:0;border:1px solid var(--state);background:var(--wash);height:auto}#tabs small{min-width:17px;padding:1px 5px}
+.bar{margin-top:10px}.control{padding:0 8px;min-height:39px;font-size:12.5px;gap:5px}#filter{flex:0 0 auto;min-width:41px}#filter span,kbd,.control .ico:last-of-type:not(:first-child){display:none}.order{flex:none}.control .ico{width:16px}.search input{font-size:14px}.search{padding-inline:10px}.summary{min-height:44px;font-size:12px;gap:5px;flex-wrap:wrap;padding:6px 0}.summary button{font-size:12px}.summary #deps{gap:4px}#filters{flex-wrap:wrap;padding:12px;gap:9px}#filters label{flex:1 0 40%}#filters label:last-of-type{flex-basis:70%}
+.card{display:grid;grid-template-columns:1fr auto;gap:10px;padding:15px}.body{grid-column:span 2}.modname{font-size:16px;width:100%;justify-content:flex-start}.card .tile{display:none}.decision{width:156px;min-height:38px}.arrow{width:19px}.card p{font-size:14px}.card .memo{max-width:75vw}.inside,.head{padding:16px}.inside{font-size:14px}.head h2{font-size:18px}.inside .actions button{flex:auto}.rel small{max-width:38%}.inside textarea{font-size:16px}}
+@media(max-width:400px){.order .ico:first-child{display:none}.top{gap:8px}.brand{font-size:16px}.brand svg{width:29px}.caption{padding-inline:12px}.search input{font-size:13px}.mobilecat .ico:first-child{display:none}.top .primary{padding:8px}.summary{gap:4px}.summary #deps{font-size:11.5px}}
+@media(max-width:345px){.brand svg{display:none}#tabs button{font-size:12px;padding:6px}.caption p{max-width:230px}.hero:before{background:linear-gradient(180deg,#131d28 42%,#131d28d9 59%,transparent 79%)}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 46 40" width="43" height="38" aria-hidden="true"><g transform="rotate(-27 23 20)"><circle cx="23" cy="20" r="13.8" fill="#ffb16e"/><path d="M1 20q22 12 44 0" fill="none" stroke="#101720" stroke-width="4"/><path d="M10 15C-28 25 77 25 36 15" fill="none" stroke="#ffb16e" stroke-width="2.4" stroke-linecap="round"/><circle cx="42" cy="13" r="1.6" fill="#ffe0bf"/></g></svg><span>RimWorld <b>Dream</b></span></div>
+<span class="dlc">Core &nbsp;·&nbsp; Ideology &nbsp;·&nbsp; Biotech</span>
+<div class="spacer"></div><span id="save" role="status"></span>
+<button class="subtle" id="about" aria-label="О каталоге" title="О составе HSK и правилах отбора"><i data-g="info"></i><span>О каталоге</span></button>
+<button class="primary" id="export"><i data-g="download"></i>Экспорт</button>
+</div></header>
+<main class="wrap">
+<section class="hero"><svg class="art" viewBox="0 0 1000 228" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#151f32"/><stop offset=".43" stop-color="#404360"/><stop offset=".77" stop-color="#c47561"/><stop offset="1" stop-color="#ffbf74"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffdc99"/><stop offset=".45" stop-color="#ff915c" stop-opacity=".85"/><stop offset="1" stop-color="#fb7747" stop-opacity="0"/></radialGradient>
+<linearGradient id="disk" x1="0.9" y1=".1" x2="0.15" y2=".9"><stop stop-color="#ffdf97"/><stop offset=".34" stop-color="#ffb16b"/><stop offset="1" stop-color="#e17459"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#131d28"/><stop offset=".13" stop-color="#131d28" stop-opacity=".97"/><stop offset=".5" stop-color="#131d28" stop-opacity="0"/></linearGradient>
+<clipPath id="world"><circle cx="672" cy="106" r="79"/></clipPath>
+<path id="pine" d="M0 0l-4 17 2-1-6 14 4-2-7 14 5-3-7 15 4-1-7 12h14v10h4V65h13L9 52l5 2-8-15 5 3-7-15 4 3-6-14 3 2Z" fill="#0c141e"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H1000V228H0Z"/><circle cx="3" cy="46" r="0.7" fill="white" opacity="0.95"/><circle cx="788" cy="15" r="1.0" fill="white" opacity="0.65"/><circle cx="736" cy="71" r="1.1" fill="white" opacity="0.80"/><circle cx="612" cy="135" r="0.4" fill="white" opacity="0.70"/><circle cx="681" cy="124" r="1.1" fill="white" opacity="0.30"/><circle cx="557" cy="76" r="1.2" fill="white" opacity="0.89"/><circle cx="313" cy="84" r="0.8" fill="white" opacity="0.40"/><circle cx="1000" cy="133" r="0.7" fill="white" opacity="0.83"/><circle cx="420" cy="112" r="0.4" fill="white" opacity="0.31"/><circle cx="239" cy="92" r="1.0" fill="white" opacity="0.25"/><circle cx="640" cy="64" r="1.3" fill="white" opacity="0.61"/><circle cx="319" cy="36" r="1.2" fill="white" opacity="0.79"/><circle cx="266" cy="92" r="0.8" fill="white" opacity="0.35"/><circle cx="165" cy="13" r="1.1" fill="white" opacity="0.56"/><circle cx="444" cy="87" r="1.3" fill="white" opacity="0.75"/><circle cx="245" cy="27" r="0.9" fill="white" opacity="0.70"/><circle cx="991" cy="34" r="1.1" fill="white" opacity="0.27"/><circle cx="412" cy="92" r="1.1" fill="white" opacity="0.29"/><circle cx="906" cy="95" r="1.0" fill="white" opacity="0.37"/><circle cx="867" cy="109" r="0.9" fill="white" opacity="0.83"/><circle cx="431" cy="2" r="1.3" fill="white" opacity="0.37"/><circle cx="593" cy="11" r="0.5" fill="white" opacity="0.27"/><circle cx="797" cy="30" r="0.8" fill="white" opacity="0.86"/><circle cx="631" cy="67" r="1.0" fill="white" opacity="0.42"/><circle cx="530" cy="79" r="1.3" fill="white" opacity="0.79"/><circle cx="489" cy="66" r="1.0" fill="white" opacity="0.86"/><circle cx="645" cy="52" r="1.2" fill="white" opacity="0.53"/><circle cx="419" cy="130" r="0.6" fill="white" opacity="0.68"/><circle cx="969" cy="4" r="0.7" fill="white" opacity="0.79"/><circle cx="913" cy="109" r="0.4" fill="white" opacity="0.89"/><circle cx="121" cy="136" r="0.5" fill="white" opacity="0.50"/><circle cx="79" cy="26" r="1.0" fill="white" opacity="0.93"/><circle cx="836" cy="11" r="1.0" fill="white" opacity="0.62"/><circle cx="376" cy="71" r="1.0" fill="white" opacity="0.53"/><circle cx="403" cy="45" r="0.6" fill="white" opacity="0.31"/><circle cx="291" cy="39" r="0.9" fill="white" opacity="0.64"/><circle cx="739" cy="40" r="0.6" fill="white" opacity="0.84"/><circle cx="547" cy="27" r="0.4" fill="white" opacity="0.54"/><circle cx="262" cy="127" r="1.0" fill="white" opacity="0.93"/><circle cx="517" cy="31" r="0.5" fill="white" opacity="0.36"/><circle cx="941" cy="93" r="1.3" fill="white" opacity="0.40"/><circle cx="641" cy="18" r="1.2" fill="white" opacity="0.43"/><circle cx="308" cy="121" r="0.6" fill="white" opacity="0.33"/><circle cx="565" cy="115" r="1.0" fill="white" opacity="0.25"/><circle cx="897" cy="93" r="1.0" fill="white" opacity="0.77"/><circle cx="72" cy="86" r="0.7" fill="white" opacity="0.51"/><circle cx="367" cy="101" r="1.2" fill="white" opacity="0.84"/><circle cx="797" cy="115" r="1.1" fill="white" opacity="0.76"/><circle cx="148" cy="82" r="0.8" fill="white" opacity="0.49"/><circle cx="763" cy="39" r="1.1" fill="white" opacity="0.43"/><circle cx="368" cy="46" r="0.6" fill="white" opacity="0.88"/><circle cx="226" cy="69" r="0.9" fill="white" opacity="0.89"/><circle cx="788" cy="36" r="0.6" fill="white" opacity="0.75"/><circle cx="14" cy="92" r="1.3" fill="white" opacity="0.51"/><circle cx="270" cy="133" r="0.5" fill="white" opacity="0.36"/><circle cx="262" cy="122" r="1.1" fill="white" opacity="0.56"/><circle cx="533" cy="50" r="0.7" fill="white" opacity="0.79"/><circle cx="833" cy="103" r="1.0" fill="white" opacity="0.78"/><circle cx="981" cy="28" r="1.2" fill="white" opacity="0.26"/><circle cx="824" cy="36" r="0.8" fill="white" opacity="0.95"/><circle cx="564" cy="126" r="0.7" fill="white" opacity="0.60"/><circle cx="934" cy="45" r="1.0" fill="white" opacity="0.67"/><circle cx="433" cy="18" r="0.6" fill="white" opacity="0.48"/><circle cx="7" cy="105" r="1.0" fill="white" opacity="0.70"/><circle cx="935" cy="30" r="1.3" fill="white" opacity="0.71"/><circle cx="845" cy="107" r="0.8" fill="white" opacity="0.71"/><circle cx="502" cy="13" r="0.6" fill="white" opacity="0.31"/><circle cx="398" cy="113" r="0.5" fill="white" opacity="0.48"/><circle cx="195" cy="134" r="0.9" fill="white" opacity="0.61"/><circle cx="325" cy="133" r="0.8" fill="white" opacity="0.82"/><circle cx="738" cy="34" r="1.2" fill="white" opacity="0.75"/><circle cx="520" cy="56" r="0.6" fill="white" opacity="0.46"/><circle cx="379" cy="46" r="1.0" fill="white" opacity="0.35"/><circle cx="476" cy="61" r="0.9" fill="white" opacity="0.33"/><circle cx="279" cy="3" r="0.4" fill="white" opacity="0.28"/><circle cx="91" cy="49" r="0.5" fill="white" opacity="0.63"/><circle cx="165" cy="46" r="0.5" fill="white" opacity="0.63"/><circle cx="438" cy="5" r="1.3" fill="white" opacity="0.46"/><circle cx="717" cy="69" r="1.0" fill="white" opacity="0.68"/><circle cx="642" cy="89" r="1.3" fill="white" opacity="0.66"/><circle cx="975" cy="114" r="0.5" fill="white" opacity="0.60"/><circle cx="750" cy="29" r="0.9" fill="white" opacity="0.63"/><circle cx="281" cy="80" r="0.5" fill="white" opacity="0.83"/><circle cx="382" cy="80" r="0.8" fill="white" opacity="0.56"/><circle cx="735" cy="49" r="1.0" fill="white" opacity="0.40"/><circle cx="919" cy="82" r="1.1" fill="white" opacity="0.41"/><circle cx="288" cy="40" r="1.1" fill="white" opacity="0.64"/><circle cx="585" cy="93" r="1.2" fill="white" opacity="0.26"/><circle cx="687" cy="16" r="1.2" fill="white" opacity="0.53"/><circle cx="287" cy="130" r="0.5" fill="white" opacity="0.29"/><circle cx="965" cy="85" r="1.1" fill="white" opacity="0.33"/><circle cx="801" cy="27" r="1.3" fill="white" opacity="0.80"/><circle cx="525" cy="69" r="0.6" fill="white" opacity="0.88"/><circle cx="413" cy="39" r="0.7" fill="white" opacity="0.32"/><circle cx="435" cy="104" r="0.8" fill="white" opacity="0.87"/><circle cx="825" cy="123" r="1.1" fill="white" opacity="0.74"/><circle cx="192" cy="83" r="1.2" fill="white" opacity="0.93"/><circle cx="155" cy="103" r="1.0" fill="white" opacity="0.25"/><circle cx="660" cy="53" r="0.7" fill="white" opacity="0.55"/><circle cx="69" cy="1" r="0.5" fill="white" opacity="0.90"/><circle cx="664" cy="10" r="0.5" fill="white" opacity="0.95"/><circle cx="998" cy="15" r="1.3" fill="white" opacity="0.58"/><circle cx="288" cy="44" r="0.9" fill="white" opacity="0.90"/><circle cx="360" cy="134" r="1.1" fill="white" opacity="0.76"/><circle cx="488" cy="14" r="0.8" fill="white" opacity="0.52"/>
+<ellipse cx="693" cy="151" rx="340" ry="180" fill="url(#light)"/>
+<g fill="none" stroke="#ffe0bd" stroke-width="1" transform="rotate(-16 672 106)"><ellipse cx="672" cy="106" rx="210" ry="25" opacity=".8"/><ellipse cx="672" cy="106" rx="236" ry="30" opacity=".4"/></g>
+<circle cx="672" cy="106" r="80" fill="url(#disk)" stroke="#ffdaa1"/>
+<g clip-path="url(#world)" fill="#b64548" opacity=".16" transform="rotate(-16 672 106)">
+<path d="M570 75h101l-12-5h-68ZM565 82h58l32 4h57l-35 5H566ZM638 100h130v8H690ZM610 129h154v50H610Z"/>
+</g>
+<g fill="none" stroke="#fff1d2" transform="rotate(-16 672 106)"><path d="M462 106a210 25 0 0 0 420 0" opacity=".98" stroke-width="2"/><path d="M436 106a236 30 0 0 0 472 0" opacity=".65"/></g>
+<circle cx="818" cy="28" r="10" fill="#f3b77f"/><circle cx="815" cy="30" r="9" fill="#6a5660"/>
+<g stroke="#fff4e0"><path d="M536 27v10m-5-5h10M910 57v7m-3.5-3.5h7M376 62v9m-4.5-4.5h9"/><path opacity=".6" d="M464 16l-52 25"/></g>
+<g fill="#ffd29b" opacity=".44"><path d="M455 118l104-5 16 3 87 2ZM624 131l104-6 40 1 124 5ZM837 80h141l-83-4-10 2Z"/></g>
+<path fill="#92555b" d="M175 110l115-26 83 46 62-27 56 23 39-12 70 35 32-13 37 10 57-31 31 5 40-28 39 15 82-35 128 8v180H160Z"/>
+<path fill="#53465c" d="M205 102l171-29 40 26 33-10 54 42 21-4 92 44 43-6 44-13 41-29 36 4 77-46 17 6 50-32 81 53v127H205Z"/>
+<path fill="#c58674" d="M376 73l40 26 33-10 54 42-49-25-8 9-11-8-42-9ZM745 123l35 4 77-46-11 20-12-1-25 21 9-15-38 25ZM924 55l-50 32 19-4 9-7-3 9Z"/>
+<path fill="#333447" d="M80 136l160-51 93 47 29-8 54 20 34-22 60 41 61 8 40 13 83-17 73 7 76-50 19 1 62-33 35-5 51 24v132H80Z"/>
+<path d="M0 245 L3 197l1 -7 1 7 L-1 197l6 -32 6 32 L7 196l2 -8 2 8 L10 196l2 -13 2 13 L15 196l3 -14 3 14 L19 195l1 -7 1 7 L23 195l1 -7 1 7 L25 195l2 -13 2 13 L29 194l1 -7 1 7 L33 193l2 -13 2 13 L36 193l1 -7 1 7 L43 192l1 -7 1 7 L41 192l5 -28 5 28 L46 191l2 -12 2 12 L54 190l1 -7 1 7 L58 190l1 -7 1 7 L57 189l3 -18 3 18 L65 188l1 -7 1 7 L67 188l1 -7 1 7 L71 187l1 -7 1 7 L74 186l3 -16 3 16 L79 186l1 -7 1 7 L82 185l2 -9 2 9 L86 184l2 -11 2 11 L90 183l2 -12 2 12 L94 183l1 -7 1 7 L91 183l6 -31 6 31 L97 181l6 -29 6 29 L103 181l4 -19 4 19 L108 180l2 -12 2 12 L111 180l1 -7 1 7 L114 180l1 -7 1 7 L118 179l2 -11 2 11 L119 178l4 -20 4 20 L127 178l2 -9 2 9 L125 177l6 -30 6 30 L135 177l2 -13 2 13 L138 176l2 -13 2 13 L141 176l1 -7 1 7 L145 176l3 -17 3 17 L148 176l1 -7 1 7 L151 175l2 -13 2 13 L158 175l1 -7 1 7 L154 175l5 -26 5 26 L165 175l1 -7 1 7 L165 174l5 -27 5 27 L167 174l5 -25 5 25 L174 174l3 -17 3 17 L177 174l3 -16 3 16 L181 174l1 -7 1 7 L184 174l3 -15 3 15 L189 174l2 -10 2 10 L191 174l2 -9 2 9 L196 174l2 -8 2 8 L198 174l3 -17 3 17 L203 174l1 -7 1 7 L208 174l2 -8 2 8 L212 175l2 -12 2 12 L214 175l2 -9 2 9 L219 175l1 -7 1 7 L221 175l2 -9 2 9 L227 175l1 -7 1 7 L230 175l3 -16 3 16 L234 175l1 -7 1 7 L239 175l2 -8 2 8 L241 175l2 -9 2 9 L245 176l3 -16 3 16 L245 176l4 -19 4 19 L250 176l3 -14 3 14 L257 176l1 -7 1 7 L259 176l1 -7 1 7 L260 176l3 -14 3 14 L267 176l1 -7 1 7 L269 176l4 -19 4 19 L273 176l4 -23 4 23 L275 176l4 -22 4 22 L283 176l2 -11 2 11 L285 176l2 -9 2 9 L289 176l1 -7 1 7 L293 176l1 -7 1 7 L298 176l1 -7 1 7 L301 176l1 -7 1 7 L304 175l1 -7 1 7 L306 175l3 -18 3 18 L311 175l1 -4 1 4 L317 175l1 -4 1 4 L320 175l1 -4 1 4 L323 175l2 -13 2 13 L326 175l1 -6 1 6 L330 175l3 -14 3 14 L332 175l1 -6 1 6 L337 175l2 -8 2 8 L339 175l2 -9 2 9 L344 175l2 -8 2 8 L350 174l1 -5 1 5 L350 174l3 -15 3 15 L356 174l1 -4 1 4 L359 174l3 -14 3 14 L363 174l1 -4 1 4 L368 175l1 -4 1 4 L373 175l1 -5 1 5 L375 175l2 -12 2 12 L377 175l2 -13 2 13 L381 175l2 -12 2 12 L386 175l1 -7 1 7 L388 175l1 -4 1 4 L393 176l1 -4 1 4 L396 176l1 -7 1 7 L403 177l1 -4 1 4 L405 177l2 -8 2 8 L406 177l2 -12 2 12 L412 177l1 -5 1 5 L413 178l2 -10 2 10 L417 178l2 -11 2 11 L424 179l1 -5 1 5 L425 179l1 -4 1 4 L429 180l2 -13 2 13 L433 180l1 -4 1 4 L438 181l1 -5 1 5 L442 182l1 -4 1 4 L445 183l3 -16 3 16 L447 183l3 -15 3 15 L451 184l3 -18 3 18 L456 185l2 -9 2 9 L460 185l2 -10 2 10 L464 186l1 -4 1 4 L467 187l2 -10 2 10 L471 187l2 -13 2 13 L473 188l2 -13 2 13 L477 189l3 -18 3 18 L481 189l1 -4 1 4 L487 190l1 -5 1 5 L490 191l2 -9 2 9 L494 191l1 -7 1 7 L496 192l2 -10 2 10 L499 192l1 -6 1 6 L503 193l1 -5 1 5 L508 193l1 -4 1 4 L514 194l1 -4 1 4 L515 195l2 -10 2 10 L518 195l1 -5 1 5 L524 195l1 -4 1 4 L528 196l1 -5 1 5 L531 196l1 -4 1 4 L532 196l2 -13 2 13 L536 197l2 -10 2 10 L541 197l1 -4 1 4 L547 197l1 -4 1 4 L547 197l3 -15 3 15 L554 197l1 -4 1 4 L557 197l1 -6 1 6 L560 197l1 -6 1 6 L565 197l1 -5 1 5 L569 197l1 -6 1 6 L573 197l1 -5 1 5 L573 197l2 -10 2 10 L577 197l1 -4 1 4 L581 196l3 -15 3 15 L587 196l1 -4 1 4 L588 196l1 -4 1 4 L594 196l1 -4 1 4 L595 195l3 -15 3 15 L602 195l1 -4 1 4 L606 194l1 -4 1 4 L607 194l1 -4 1 4 L611 194l3 -17 3 17 L615 193l1 -4 1 4 L620 193l1 -4 1 4 L621 193l1 -4 1 4 L626 192l1 -5 1 5 L631 191l1 -5 1 5 L634 191l1 -5 1 5 L638 190l1 -4 1 4 L641 190l1 -4 1 4 L647 189l1 -4 1 4 L648 189l3 -16 3 16 L652 188l3 -15 3 15 L658 188l1 -5 1 5 L659 188l1 -5 1 5 L664 187l2 -12 2 12 L668 187l2 -12 2 12 L670 186l3 -17 3 17 L674 186l2 -9 2 9 L678 186l1 -4 1 4 L683 185l1 -4 1 4 L686 185l1 -6 1 6 L689 185l1 -7 1 7 L693 184l3 -16 3 16 L698 184l1 -4 1 4 L700 184l2 -10 2 10 L703 184l2 -12 2 12 L705 183l3 -16 3 16 L710 183l1 -4 1 4 L717 183l1 -5 1 5 L718 183l1 -5 1 5 L723 183l1 -5 1 5 L728 183l1 -4 1 4 L732 182l1 -4 1 4 L735 182l1 -7 1 7 L739 182l1 -4 1 4 L740 182l2 -8 2 8 L745 182l2 -8 2 8 L749 182l1 -4 1 4 L751 182l1 -4 1 4 L756 182l3 -14 3 14 L759 182l1 -6 1 6 L763 182l1 -4 1 4 L767 182l1 -5 1 5 L771 182l1 -6 1 6 L774 181l2 -12 2 12 L778 181l2 -11 2 11 L783 181l1 -4 1 4 L787 181l1 -4 1 4 L788 181l3 -16 3 16 L795 181l1 -5 1 5 L796 181l3 -14 3 14 L799 180l2 -13 2 13 L806 180l1 -6 1 6 L810 180l1 -5 1 5 L810 180l1 -4 1 4 L816 179l2 -11 2 11 L819 179l2 -12 2 12 L822 179l1 -4 1 4 L827 178l1 -4 1 4 L830 178l1 -4 1 4 L834 178l1 -4 1 4 L838 177l1 -7 1 7 L839 177l2 -13 2 13 L844 177l1 -7 1 7 L848 176l1 -4 1 4 L852 175l1 -4 1 4 L852 174l4 -19 4 19 L859 172l1 -7 1 7 L865 170l1 -7 1 7 L866 169l2 -8 2 8 L870 167l2 -8 2 8 L871 166l5 -26 5 26 L878 164l2 -9 2 9 L883 162l2 -13 2 13 L886 161l1 -7 1 7 L887 161l2 -8 2 8 L891 159l2 -8 2 8 L896 158l1 -7 1 7 L900 156l1 -7 1 7 L900 155l4 -22 4 22 L906 153l2 -8 2 8 L909 152l3 -15 3 15 L914 151l1 -7 1 7 L917 150l2 -13 2 13 L919 148l6 -31 6 31 L924 147l3 -18 3 18 L929 146l2 -9 2 9 L932 145l3 -17 3 17 L937 144l1 -7 1 7 L941 143l1 -7 1 7 L947 141l1 -7 1 7 L949 140l3 -15 3 15 L949 139l6 -29 6 29 L956 139l1 -7 1 7 L959 138l3 -15 3 15 L964 137l2 -8 2 8 L968 136l2 -9 2 9 L968 136l5 -25 5 25 L977 135l1 -7 1 7 L978 135l1 -7 1 7 L980 134l3 -14 3 14 L986 133l1 -7 1 7 L985 133l5 -27 5 27 L994 132l2 -9 2 9 L998 132l1 -7 1 7 L1000 245Z" fill="#252938"/>
+<g fill="#171e2c"><path d="M728 175v-19h16v-7h34v-17h11v-13h26v27h24v7h12v24Z"/><path d="M783 119l-5-5 48-5-7 10Z M795 106h11v6h-11Z"/><path stroke="#171e2c" stroke-width="2" d="M802 107V62m9 52V81m-36 64v-28m54 28v-22m-24-14 27 38M802 76l-15 36M793 89h16M794 95h15"/><path d="M746 117q19 1 28 22-21 0-28-22m10 13h5v20h-5z"/></g>
+<g fill="#ffb363"><path d="M788 116h14v2h-14zm17 0h8v2h-8zm-6 12h3v7h-3zm-51 24h9v3h-9zm12 0h5v3h-5zm57-3h10v3h-10zm-43-13h7v4h-7z"/><circle cx="802" cy="62" r="2" fill="#ffebe4"/><circle cx="811" cy="81" r="1.5"/></g>
+<circle cx="802" cy="62" r="10" fill="url(#light)"/><path d="M735 160l42-4 74 9 40 45-223-7Z" fill="#171e2c"/>
+<path d="M0 245 L-1 206l2 -12 2 12 L4 207l3 -18 3 18 L5 208l10 -51 10 51 L14 208l2 -12 2 12 L21 208l2 -12 2 12 L27 209l2 -12 2 12 L24 209l9 -46 9 46 L29 209l8 -44 8 44 L37 209l3 -16 3 16 L48 210l2 -12 2 12 L46 210l4 -20 4 20 L53 210l2 -13 2 13 L57 210l8 -42 8 42 L60 210l6 -30 6 30 L65 210l10 -50 10 50 L71 210l4 -23 4 23 L78 210l7 -38 7 38 L77 210l10 -53 10 53 L89 210l5 -27 5 27 L96 210l2 -12 2 12 L94 210l6 -31 6 31 L102 209l4 -22 4 22 L109 209l4 -20 4 20 L113 209l3 -17 3 17 L120 210l5 -28 5 28 L120 210l8 -40 8 40 L128 210l6 -29 6 29 L133 210l3 -14 3 14 L137 210l3 -18 3 18 L146 210l3 -16 3 16 L150 210l2 -12 2 12 L154 211l5 -24 5 24 L158 211l2 -12 2 12 L163 211l3 -17 3 17 L164 211l7 -35 7 35 L178 212l2 -12 2 12 L179 212l3 -16 3 16 L179 212l7 -35 7 35 L190 213l2 -12 2 12 L196 213l3 -17 3 17 L195 213l9 -47 9 47 L204 213l2 -12 2 12 L211 214l2 -12 2 12 L212 214l4 -22 4 22 L215 214l7 -39 7 39 L225 214l3 -18 3 18 L229 214l3 -18 3 18 L235 214l3 -15 3 15 L242 214l2 -12 2 12 L246 214l2 -12 2 12 L249 213l3 -14 3 14 L254 213l2 -12 2 12 L262 212l3 -14 3 14 L264 212l3 -14 3 14 L266 212l7 -37 7 37 L273 211l2 -12 2 12 L279 210l5 -24 5 24 L284 210l2 -13 2 13 L289 209l2 -12 2 12 L295 208l2 -12 2 12 L298 207l4 -20 4 20 L304 205l3 -14 3 14 L309 204l3 -15 3 15 L315 203l4 -22 4 22 L318 202l5 -26 5 26 L326 201l2 -8 2 8 L331 199l3 -17 3 17 L337 198l2 -9 2 9 L340 197l1 -7 1 7 L348 195l2 -8 2 8 L348 194l6 -30 6 30 L353 193l4 -20 4 20 L358 193l3 -16 3 16 L363 192l2 -9 2 9 L372 190l1 -7 1 7 L376 189l3 -16 3 16 L377 188l5 -27 5 27 L382 188l3 -16 3 16 L390 187l2 -9 2 9 L395 186l4 -22 4 22 L403 185l1 -7 1 7 L407 185l1 -7 1 7 L412 184l3 -16 3 16 L414 184l1 -7 1 7 L422 184l1 -7 1 7 L428 184l2 -12 2 12 L431 184l1 -7 1 7 L436 184l3 -14 3 14 L440 184l4 -21 4 21 L442 184l5 -27 5 27 L451 185l2 -9 2 9 L457 185l2 -8 2 8 L462 185l1 -7 1 7 L464 186l4 -23 4 23 L471 186l2 -10 2 10 L475 187l4 -20 4 20 L479 187l2 -12 2 12 L488 188l1 -7 1 7 L493 189l1 -6 1 6 L494 189l2 -9 2 9 L499 190l2 -11 2 11 L508 191l2 -9 2 9 L509 191l1 -7 1 7 L511 192l5 -26 5 26 L520 193l3 -14 3 14 L528 194l1 -7 1 7 L529 194l1 -7 1 7 L535 195l2 -10 2 10 L536 195l6 -29 6 29 L545 196l1 -7 1 7 L545 196l6 -29 6 29 L555 197l1 -7 1 7 L558 197l2 -9 2 9 L567 197l1 -6 1 6 L570 198l1 -6 1 6 L573 198l2 -9 2 9 L581 198l1 -7 1 7 L585 198l1 -6 1 6 L591 198l1 -6 1 6 L593 199l2 -12 2 12 L596 199l5 -27 5 27 L606 199l1 -7 1 7 L611 199l3 -15 3 15 L618 199l1 -7 1 7 L622 199l2 -12 2 12 L620 199l5 -26 5 26 L631 200l2 -8 2 8 L634 200l2 -13 2 13 L643 200l1 -7 1 7 L648 200l1 -7 1 7 L650 201l2 -8 2 8 L653 201l5 -26 5 26 L659 201l4 -23 4 23 L665 202l2 -11 2 11 L670 202l1 -7 1 7 L677 203l2 -10 2 10 L681 203l1 -6 1 6 L684 204l2 -13 2 13 L688 204l3 -17 3 17 L691 205l5 -24 5 24 L703 206l1 -7 1 7 L706 207l1 -7 1 7 L710 208l2 -13 2 13 L716 209l2 -9 2 9 L720 209l2 -9 2 9 L722 210l6 -29 6 29 L733 211l1 -7 1 7 L736 212l2 -8 2 8 L738 213l4 -22 4 22 L749 214l1 -7 1 7 L754 215l1 -7 1 7 L758 215l1 -7 1 7 L763 216l2 -11 2 11 L766 217l2 -11 2 11 L774 217l1 -7 1 7 L779 218l1 -7 1 7 L781 218l1 -7 1 7 L786 219l2 -8 2 8 L793 219l2 -8 2 8 L796 219l2 -9 2 9 L799 219l3 -15 3 15 L809 219l1 -7 1 7 L814 219l1 -6 1 6 L815 219l1 -7 1 7 L818 219l4 -22 4 22 L825 219l2 -8 2 8 L831 218l1 -7 1 7 L832 218l5 -25 5 25 L843 217l2 -11 2 11 L846 216l2 -9 2 9 L851 214l3 -17 3 17 L856 212l2 -12 2 12 L860 210l2 -12 2 12 L865 208l2 -12 2 12 L868 205l5 -28 5 28 L875 201l5 -24 5 24 L879 201l2 -12 2 12 L885 197l4 -22 4 22 L887 196l4 -19 4 19 L893 192l4 -21 4 21 L899 189l5 -24 5 24 L905 187l2 -12 2 12 L908 185l3 -15 3 15 L913 183l2 -12 2 12 L918 180l3 -15 3 15 L924 177l3 -14 3 14 L929 175l3 -18 3 18 L929 173l6 -29 6 29 L940 169l3 -18 3 18 L946 167l2 -12 2 12 L949 166l2 -12 2 12 L955 163l2 -13 2 13 L958 161l3 -15 3 15 L967 158l2 -12 2 12 L963 157l8 -40 8 40 L973 154l6 -34 6 34 L978 154l2 -13 2 13 L976 152l9 -48 9 48 L983 150l8 -42 8 42 L994 149l2 -12 2 12 L1000 245Z" fill="#171e2c"/>
+<path d="M0 245 L-4 233l5 -25 5 25 L2 231l10 -54 10 54 L4 230l15 -79 15 79 L24 228l5 -26 5 26 L32 226l5 -24 5 24 L34 225l6 -32 6 32 L42 224l4 -20 4 20 L49 222l3 -18 3 18 L51 221l8 -42 8 42 L64 218l4 -19 4 19 L77 215l4 -19 4 19 L74 214l14 -74 14 74 L80 212l16 -82 16 82 L97 211l4 -21 4 21 L103 210l3 -18 3 18 L98 209l14 -75 14 75 L114 208l9 -47 9 47 L123 207l4 -19 4 19 L136 206l4 -19 4 19 L139 206l6 -31 6 31 L146 206l3 -18 3 18 L145 206l11 -57 11 57 L161 207l6 -30 6 30 L171 208l5 -26 5 26 L172 208l8 -41 8 41 L184 209l4 -19 4 19 L193 211l4 -19 4 19 L203 212l3 -18 3 18 L204 212l4 -21 4 21 L212 214l4 -23 4 23 L213 215l10 -53 10 53 L226 217l6 -33 6 33 L241 219l3 -18 3 18 L243 219l3 -18 3 18 L251 221l3 -18 3 18 L249 222l13 -70 13 70 L265 223l5 -27 5 27 L264 224l12 -64 12 64 L283 225l5 -25 5 25 L292 226l3 -18 3 18 L284 226l13 -68 13 68 L303 227l4 -23 4 23 L312 227l2 -10 2 10 L324 227l2 -11 2 11 L326 228l2 -12 2 12 L335 228l2 -11 2 11 L342 228l4 -20 4 20 L349 228l2 -10 2 10 L354 229l6 -32 6 32 L367 229l3 -15 3 15 L371 229l4 -21 4 21 L376 229l4 -21 4 21 L385 230l4 -20 4 20 L396 231l2 -10 2 10 L396 231l7 -39 7 39 L403 232l7 -36 7 36 L410 232l6 -31 6 31 L423 234l4 -22 4 22 L429 234l2 -12 2 12 L436 235l2 -11 2 11 L445 236l2 -11 2 11 L452 238l2 -13 2 13 L457 239l5 -25 5 25 L470 240l2 -10 2 10 L474 241l6 -32 6 32 L478 241l4 -23 4 23 L489 243l7 -38 7 38 L496 243l2 -12 2 12 L504 244l5 -25 5 25 L515 244l3 -16 3 16 L521 244l2 -10 2 10 L526 244l7 -35 7 35 L528 244l6 -29 6 29 L540 244l3 -15 3 15 L553 243l2 -10 2 10 L558 242l2 -11 2 11 L561 242l2 -10 2 10 L572 239l5 -27 5 27 L574 238l9 -45 9 45 L582 237l4 -19 4 19 L592 234l6 -31 6 31 L601 233l2 -11 2 11 L613 230l2 -10 2 10 L615 229l4 -21 4 21 L625 227l2 -12 2 12 L629 225l4 -20 4 20 L634 224l3 -14 3 14 L643 222l2 -10 2 10 L651 219l8 -43 8 43 L664 218l2 -12 2 12 L668 217l2 -10 2 10 L673 216l2 -11 2 11 L675 215l7 -36 7 36 L692 214l2 -12 2 12 L700 213l4 -20 4 20 L703 213l3 -17 3 17 L716 212l2 -12 2 12 L720 212l4 -19 4 19 L731 212l2 -13 2 13 L730 212l5 -26 5 26 L744 212l2 -10 2 10 L752 213l2 -10 2 10 L757 213l5 -27 5 27 L760 213l3 -15 3 15 L772 214l2 -10 2 10 L775 215l8 -42 8 42 L785 215l2 -10 2 10 L791 216l5 -28 5 28 L803 216l2 -13 2 13 L807 216l6 -33 6 33 L814 216l2 -10 2 10 L826 217l2 -12 2 12 L827 217l4 -20 4 20 L839 217l2 -11 2 11 L842 217l9 -47 9 47 L851 216l2 -13 2 13 L858 212l7 -37 7 37 L861 211l7 -35 7 35 L877 208l4 -19 4 19 L884 206l3 -18 3 18 L888 204l6 -30 6 30 L892 202l9 -45 9 45 L901 201l4 -23 4 23 L910 198l7 -35 7 35 L917 196l7 -39 7 39 L925 195l5 -24 5 24 L923 194l11 -59 11 59 L936 191l11 -56 11 56 L949 190l3 -18 3 18 L953 190l4 -19 4 19 L964 189l3 -18 3 18 L964 188l11 -60 11 60 L976 187l5 -27 5 27 L987 186l5 -28 5 28 L993 186l4 -21 4 21 L1000 245Z" fill="#0c141e"/>
+<use href="#pine" transform="translate(951 78) scale(1.8)"/><use href="#pine" transform="translate(912 124) scale(1.15)"/><use href="#pine" transform="translate(975 105) scale(1.65)"/><use href="#pine" transform="translate(348 117) scale(1.38)"/>
+<path fill="url(#fade)" d="M0 0H1000V228H0Z"/></svg>
+<div class="caption"><div class="eyebrow"><span class="signal"></span>Hardcore SK <b>/</b> RimWorld 1.7</div>
+<h1>Каталог модов</h1>
+<p>Выберите из 178 активных модов HSK.<br>Совместимость с Dream пока не проверена.</p></div></section>
+<div id="warning" role="alert" hidden></div>
+<div class="layout">
+<aside aria-label="Категории">
+<div class="asidehead"><h2>Категории</h2></div>
+<nav id="cats" aria-label="По игровому смыслу"></nav>
+<button id="profile" class="profile"></button>
+</aside>
+<section id="mainlist" aria-label="Моды HSK">
+<div class="sticky">
+<div id="tabs" role="group" aria-label="Статус отбора"></div>
+<div class="bar">
+<label class="search"><i data-g="search"></i><input id="q" type="search" placeholder="Поиск по названию и описанию" autocomplete="off" aria-label="Поиск модов"><kbd>/</kbd></label>
+<label class="control mobilecat"><i data-g="grid"></i><span id="cName"></span><i data-g="down"></i><select id="category" aria-label="Категория"></select></label>
+<label class="control order"><i data-g="sort"></i><span id="sName"></span><i data-g="down"></i><select id="sort" aria-label="Сортировка"><option value="seed">Кандидаты сначала</option><option value="name">По названию</option><option value="load">По загрузке HSK</option><option value="group">По категориям</option></select></label>
+<button id="filter" class="control" aria-expanded="false" aria-controls="filters"><i data-g="filter"></i><span>Фильтры</span><em id="fn"></em></button>
+</div>
+<div id="filters" hidden>
+<label>Профиль HSK<select id="activity"></select></label>
+<label>Тип мода<select id="role"><option value="">Все типы</option><option value="regular">Игровые и интерфейс</option><option value="service">Служебные</option></select></label>
+<label>Особенности<select id="feature"><option value="">Любые</option><option value="seed">Исходные кандидаты</option><option value="core">Требуют Core SK</option><option value="ce">Требуют CE</option><option value="dlc">Требуют Ideology</option><option value="bio">Условия Biotech</option><option value="unresolved">Зависимости вне базы</option><option value="old">Нет 1.7 в About.xml</option><option value="comment">С заметками</option></select></label>
+<button class="reset textbutton">Сбросить</button>
+</div>
+<div class="summary"><span id="count" aria-live="polite"></span><button id="clear" class="reset textbutton" hidden>Сбросить</button><button id="deps" class="textbutton"></button></div>
+</div>
+<div id="cards"></div>
+<footer>Локальный каталог HSK <span>·</span> <button class="textbutton" id="up">Наверх <i data-g="up"></i></button></footer>
+</section>
+</div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="panel"></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+<noscript>Для поиска и отбора модов включите JavaScript в браузере.</noscript>
+<script type="application/json" id="inventory">{"date":"2026-12-28","version":"1.7.5041 rev1065","game":[[2,"ludeon.rimworld"],[3,"ludeon.rimworld.ideology"]],"data":[{"id":"brrainz.harmony","folder":"Harmony","name":"Harmony","author":"Andreas Pardeike","pos":1,"dep":[],"versions":["1.2","1.3","1.4","1.5","1.6","1.7"],"loadBefore":["ludeon.rimworld"],"cat":13,"desc":"Общая библиотека для модов, меняющих поведение игры через код. На неё опираются CE, Work Tab и десятки других пакетов.","service":true},
+{"id":"ccl.patchoperation.highlander","folder":"PatchOperationHighlander","name":"PatchOperationHighlander","author":"notfood","pos":4,"dep":[],"versions":["1.6"],"loadBefore":["unlimitedhugs.hugslib"],"cat":13,"desc":"Даёт авторам модов дополнительные операции для правки игровых определений через XML.","service":true},
+{"id":"UnlimitedHugs.HugsLib","folder":"HugsLib","name":"HugsLib","author":"UnlimitedHugs","pos":5,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology"],"cat":13,"desc":"Объединяет общие функции и настройки модов. Нужна, в частности, для Allow Tool и расширенных комплектов CE.","service":true},
+{"id":"UnlimitedHugs.AllowTool","folder":"Allow Tools","name":"Allow Tool","author":"UnlimitedHugs","pos":6,"dep":["unlimitedhugs.hugslib"],"versions":["1.6"],"cat":1,"desc":"Позволяет срочно унести вещи, выбрать похожие объекты и разом разрешить или запретить предметы на карте.","aliases":"аллоу тул разрешить запретить инструменты","seed":1,"note":"В HSK отдельные исправления команды охоты находятся в HSK Custom Compatibility. Для Dream их нужно оценить отдельно."},
+{"id":"adaptive.storage.framework","folder":"Adaptive Storage Framework","name":"Adaptive Storage Framework","author":"Soul, Phaneron, Bradson","pos":7,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"loadBefore":["oskarpotocki.vanillafactionsexpanded.core"],"cat":13,"desc":"Предоставляет основу для нестандартных хранилищ и отображения вещей на полках.","service":true},
+{"id":"imranfish.xmlextensions","folder":"XmlExtensions","name":"XML Extensions","author":"Imranfish","pos":8,"dep":["brrainz.harmony"],"versions":["1.2","1.3","1.4","1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld"],"cat":13,"desc":"Расширяет возможности XML-патчей и позволяет создавать меню настроек для модов.","service":true},
+{"id":"SmashPhil.VehicleFramework","folder":"Vehicle-Framework","name":"Vehicle Framework","author":"Smash Phil","pos":9,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6","1.7"],"conditions":[["1.7/Compatibility/Ideology","IfModActive","Ludeon.RimWorld.Ideology"],["1.7/Compatibility/Biotech","IfModActive","Ludeon.RimWorld.Biotech"]],"forceLoadAfter":["ludeon.rimworld","ludeon.rimworld.ideology"],"cat":11,"desc":"Даёт транспорту механику движения, экипажи, отдельные детали и участие в караванах.","aliases":"VF","note":"Для совместной игры с Vehicles CE Overhaul проверьте, что Vehicle Framework загружается раньше Combat Extended.","service":true},
+{"id":"OskarPotocki.VanillaFactionsExpanded.Core","folder":"VanillaExpandedFramework","name":"Vanilla Expanded Framework","author":"Oskar Potocki, XeoNovaDan, Orion, Kikohi, Taranchuk, Sarg Bjornson, Erdelf","pos":10,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology"],"cat":13,"desc":"Общие механики серии Vanilla Expanded. В этой сборке ими пользуются моды транспорта и аванпостов.","aliases":"VEF","service":true},
+{"id":"CETeam.CombatExtended","folder":"CombatExtended","name":"Combat Extended","author":"CE Team","pos":11,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology"],"loadBefore":["co.uk.epicguru.whatsthatmod"],"cat":3,"desc":"Меняет баллистику, пробитие брони и переносимый вес. Для отряда приходится подбирать оружие, патроны и защиту.","aliases":"CE СЕ комбат экстендед","seed":2,"note":"В исходной сборке CE связан с материалами, оружием и боеприпасами HSK. Установленный пакет сам по себе не воспроизводит все эти настройки."},
+{"id":"Owlchemist.ToggleableOverlays","folder":"Toggleable Overlays","name":"Toggleable Overlays","author":"Owlchemist","pos":12,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":0,"desc":"Позволяет скрыть лишние подписи, числа в стопках и значки на карте."},
+{"id":"erdelf.HumanoidAlienRaces","folder":"AlienRaces","name":"Humanoid Alien Races","author":"erdelf","pos":13,"dep":[],"versions":["1.7"],"conditions":[["1.7/Mods/Ideology","IfModActive","Ludeon.RimWorld.Ideology"]],"loadAfter":["imranfish.xmlextensions"],"cat":13,"desc":"Добавляет поддержку гуманоидных рас со своим обликом, строением тела и ограничениями.","aliases":"HAR","service":true},
+{"id":"sbz.NeatStorageFridge","folder":"[sbz] Fridge","name":"[sbz] Fridge","author":"seobongzu","pos":14,"dep":["adaptive.storage.framework"],"versions":["1.6"],"cat":5,"desc":"Добавляет семь вариантов холодильников. Продукты можно хранить рядом с кухней или столовой."},
+{"id":"ColossalFossil.AnimalsAreFunContinued","folder":"Animals Are Fun","name":"Animals are fun!","author":"ColossalFossil","pos":15,"dep":[],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"cat":8,"desc":"Поселенцы могут гулять и играть с питомцами, отдыхая и развивая навык обращения с животными."},
+{"id":"Mlie.FlickableStorage","folder":"FlickableStorage","name":"Flickable Storage","author":"Mlie","pos":16,"dep":["brrainz.harmony"],"versions":["1.1","1.2","1.3","1.4","1.5","1.6"],"cat":2,"desc":"Позволяет временно отключать доставку вещей в конкретное хранилище, сохраняя его настройки."},
+{"id":"Oblitus.MyLittlePlanet","folder":"My Little Planet","name":"My Little Planet","author":"Oblitus","pos":17,"dep":[],"versions":["1.6"],"older":"1.3","previous":["brrainz.harmony"],"cat":9,"desc":"Позволяет выбрать размер планеты при создании мира, в том числе сделать её компактнее."},
+{"id":"noquiem.coordread","folder":"Coordinate Readout","name":"Coordinate Readout","author":"Noquiem","pos":18,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":0,"desc":"Показывает координаты клетки под курсором. Помогает точно найти место на карте."},
+{"id":"jamaicancastle.RF.fertilefields","folder":"Core_SK_FertileFields","name":"Core SK - Fertile Fields","author":"Rainbeau Flambe and Jamaican Castle","pos":19,"dep":[],"versions":["1.6"],"loadBefore":["skyarkhangel.hsk"],"cat":8,"desc":"Позволяет снимать плодородный слой, улучшать почву и менять покрытие земли под будущие поля.","note":"Компонент HSK, основанный на Fertile Fields. Ядро Core SK явно требует этот пакет.","sk":true},
+{"id":"notfood.MendAndRecycle","folder":"Core_SK_MendAndRecycle","name":"Core SK - MendAndRecycle","author":"NotFood","pos":20,"dep":[],"versions":["1.6"],"loadBefore":["skyarkhangel.hsk"],"cat":4,"desc":"Даёт возможность чинить изношенные вещи и перерабатывать ненужные предметы в материалы.","note":"Компонент HSK, основанный на MendAndRecycle. Входит в список обязательных зависимостей Core SK.","sk":true},
+{"id":"SolarWeb.Stratum","folder":"Core_SK_Stratum","name":"Stratum","author":"SolarWeb Studios","pos":21,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ceteam.combatextended"],"cat":5,"desc":"Добавляет крыши из разных материалов. От конструкции зависит, как крыша выдерживает повреждения.","sk":true},
+{"id":"skyarkhangel.RimThemesLite","folder":"RimThemesLite","name":"RimThemesLite","author":"Skyarkhangel","pos":22,"dep":[],"versions":["1.7"],"loadAfter":["brrainz.harmony","ludeon.rimworld","ludeon.rimworld.ideology"],"cat":12,"desc":"Меняет оформление интерфейса. В облегчённой версии исключены смена фонов и музыки.","note":"Облегчённый вариант оформления RimThemes. Выбор фонов и музыки в этот вариант не входит."},
+{"id":"skyarkhangel.HSK","folder":"Core_SK","name":"Core SK","author":"Skyarkhangel","pos":23,"dep":["brrainz.harmony","unlimitedhugs.hugslib","ceteam.combatextended","erdelf.humanoidalienraces","sbz.neatstoragefridge","jamaicancastle.rf.fertilefields","notfood.mendandrecycle","ogliss.thewhitecrayon.quarry","solarweb.stratum"],"versions":["1.6"],"loadAfter":["skyarkhangel.rimthemeslite","ludeon.rimworld","ludeon.rimworld.ideology"],"cat":13,"desc":"Ядро Hardcore SK. Связывает исследования, ресурсы, многоступенчатое производство, экономику и боевое снаряжение.","aliases":"ядро хск","note":"Переход с отдельной функции на всё ядро HSK сильно меняет правила игры. Перед добавлением стоит решить, нужна ли Dream экономика HSK целиком.","sk":true},
+{"id":"skyarkhangel.HSK.Core","folder":"Core_SK_CoreModule","name":"Core SK - Core Module","author":"Skyarkhangel, ManifoldParadox","pos":24,"dep":["skyarkhangel.hsk"],"versions":["1.6"],"loadAfter":["brrainz.harmony","ludeon.rimworld","ludeon.rimworld.ideology","unlimitedhugs.hugslib","erdelf.humanoidalienraces","ceteam.combatextended"],"cat":13,"desc":"Подстраивает объекты, рецепты и правила базовой RimWorld под систему материалов и баланс Core SK.","service":true,"sk":true},
+{"id":"skyarkhangel.HSK.DLC","folder":"Core_SK_DLCModule","name":"Core SK - DLC Module","author":"Skyarkhangel, TheLoneTec","pos":25,"dep":["skyarkhangel.hsk"],"versions":["1.6"],"conditions":[["Ideology","IfModActive","Ludeon.RimWorld.Ideology"],["Biotech","IfModActive","Ludeon.Rimworld.Biotech"],["BiotechDisabled","IfModNotActive","Ludeon.Rimworld.Biotech"]],"loadAfter":["brrainz.harmony","ludeon.rimworld","ludeon.rimworld.ideology","unlimitedhugs.hugslib","erdelf.humanoidalienraces","ceteam.combatextended"],"cat":13,"desc":"Связывает механики официальных дополнений с Hardcore SK. Выбирает разные наборы правок в зависимости от включённых DLC.","note":"В Dream с Biotech будет выбран другой набор патчей. Папку BiotechDisabled в этом случае не используют.","service":true,"sk":true},
+{"id":"hsk.inspiration","folder":"Inspiration","name":"Inspiration","author":"Nitrodev, Manifold Paradox","pos":26,"dep":[],"versions":["1.7"],"loadAfter":["brrainz.harmony","ludeon.rimworld","ludeon.rimworld.ideology"],"cat":6,"desc":"Связывает вдохновение поселенцев с освоением навыков и помогает им быстрее учиться."},
+{"id":"battlemage64.PeopleCanChange","folder":"People Can Change","name":"HSK Trait Growth","author":"battlemage64","pos":27,"dep":["skyarkhangel.hsk","erdelf.humanoidalienraces"],"versions":["1.6","1.7"],"cat":6,"desc":"Позволяет чертам характера меняться в течение жизни. Влияют настроение, пережитые трудности и привычки поселенца.","sk":true},
+{"id":"doug.conn","folder":"CyberneticOrganism_SK","name":"Cybernetic Organism and Neural Network","author":"Doug, Kikohi, Trunken","pos":28,"dep":["brrainz.harmony","skyarkhangel.hsk"],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"cat":7,"desc":"Добавляет кибернетические импланты для боя, физического труда и улучшения умственных способностей.","aliases":"CONN","sk":true},
+{"id":"ChJees.Androids","folder":"Androids","name":"Androids","author":"ChJees","pos":29,"dep":["brrainz.harmony","erdelf.humanoidalienraces"],"versions":["1.5","1.6"],"cat":6,"desc":"Позволяет создавать человекоподобных андроидов и печатать рабочих дроидов. Машинам нужны энергия и ремонт.","note":"В LoadFolders.xml ветка Biotech указана для 1.6 и 1.4. Отдельной ветки для 1.7 нет. Работу андроидов с Biotech нужно проверить."},
+{"id":"DimonSever000.ModIndicator.Specific","folder":"HSK Autosort and Mod Assistant","name":"HSK Autosort and Mod Assistant","author":"DimonSever000","pos":30,"dep":["brrainz.harmony"],"versions":["1.6"],"loadBefore":["mlie.wikirim","taranchuk.performanceoptimizer"],"cat":14,"desc":"Помогает упорядочить моды для Hardcore SK и даёт подсказки при настройке списка загрузки.","service":true,"sk":true},
+{"id":"multilangcolorfultraits.pirateby","folder":"MultiLang Colorful Traits","name":"MultiLang Colorful Traits","author":"PirateBY","pos":31,"dep":[],"versions":["1.7"],"cat":0,"desc":"Выделяет черты характера разными цветами, чтобы их было легче различить в карточке персонажа."},
+{"id":"Ogliss.TheWhiteCrayon.Quarry","folder":"Quarry","name":"Quarry","author":"The White Crayon (Updated for 1.1 by Ogliss)","pos":32,"dep":[],"versions":["1.7"],"loadAfter":["skyarkhangel.hsk"],"cat":4,"desc":"Позволяет добывать камень и другие ресурсы в карьере, в том числе на равнинных картах."},
+{"id":"Dubwise.Rimefeller","folder":"Rimefeller_SK","name":"Rimefeller","author":"Dubwise","pos":33,"dep":["adaptive.storage.framework"],"versions":["1.6"],"loadAfter":["skyarkhangel.hsk"],"cat":4,"desc":"Добавляет бурение нефтяных скважин, переработку нефти в топливо и выпуск пластика.","note":"Автор отмечает эту копию как версию HSK. Набор рецептов и их стоимость в другой сборке могут отличаться.","sk":true},
+{"id":"Dubwise.Rimatomics","folder":"Rimatomics_SK","name":"Rimatomics","author":"Dubwise","pos":34,"dep":[],"versions":["1.7"],"cat":5,"desc":"Открывает атомную энергетику, управление реакторами и высокотехнологичное вооружение.","sk":true},
+{"id":"NachoToast.RimatomicsPlusPlus","folder":"Rimatomics_SK++","name":"Rimatomics++","author":"NachoToast","pos":35,"dep":["brrainz.harmony","dubwise.rimatomics"],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"cat":5,"desc":"Добавляет новые здания и улучшения для атомной отрасли на поздних этапах развития колонии.","sk":true},
+{"id":"zacharyfoster.minerals","folder":"Minerals","name":"Minerals","author":"Zachary Foster","pos":36,"dep":["falconne.bwm","skyarkhangel.survivaltoolslite"],"versions":["1.6"],"loadAfter":["skyarkhangel.hsk","skyarkhangel.hsk.core"],"cat":8,"desc":"Добавляет природные минералы и месторождения, которые встречаются на карте и дают сырьё."},
+{"id":"hsk.extensions.storage","folder":"HSK-Storage-Extensions","name":"Core SK - Storage Extensions","author":"GhostData","pos":37,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":2,"desc":"Меняет правила размещения предметов в хранилищах Hardcore SK и расширяет возможности складской мебели.","sk":true},
+{"id":"TheLoneTec.AssortedTweaks","folder":"AssortedTweaks","name":"AssortedTweaks","author":"TheLoneTec","pos":38,"dep":["brrainz.harmony","erdelf.humanoidalienraces","skyarkhangel.hsk","fluffy.worktab"],"versions":["1.4","1.5","1.6"],"cat":1,"desc":"Позволяет настроить радиус поиска ингредиентов для новых заданий на станках и правила использования мяса.","note":"Набор настроек адаптирован для HSK и требует Core SK.","sk":true},
+{"id":"arpomo6.hmc.biomes","folder":"HMC Biomes","name":"HMC Biomes","author":"arpomo6","pos":39,"dep":[],"versions":["1.5","1.6"],"loadAfter":["brrainz.harmony","ludeon.rimworld","unlimitedhugs.hugslib","ceteam.combatextended","skyarkhangel.hsk"],"cat":8,"desc":"Добавляет биомы, в том числе саванну и леса секвой, а также бамбук, железное дерево и гречиху.","sk":true},
+{"id":"automatic.autolinks","folder":"AutoLinks","name":"Auto links","author":"AUTOMATIC","pos":40,"dep":[],"versions":["1.7"],"cat":0,"desc":"Превращает упоминания объектов в описаниях в ссылки на соответствующие игровые справки."},
+{"id":"antaioz.modmedicinepatch","folder":"Mod Medicine Patch","name":"Mod Medicine Patch","author":"Antaios","pos":41,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":7,"desc":"Расширяет выбор лекарств на вкладке лечения, чтобы можно было назначать препараты из модов.","service":true},
+{"id":"fed1sPlay.PawnTargetFix","folder":"Pawn Target Fix","name":"Pawn Target Fix","author":"fed1sPlay","pos":42,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":3,"desc":"Меняет автоматический выбор цели при стрельбе с учётом расстояния и шанса попадания."},
+{"id":"GHXX.TechAdvancing","folder":"TechAdvancing","name":"Tech Advancing","author":"GHXX","pos":43,"dep":[],"versions":["1.7"],"cat":4,"desc":"Позволяет колонии повышать технологический уровень по мере исследований. От него зависят затраты на изучение новых технологий."},
+{"id":"Dubwise.DubsBadHygiene","folder":"Dubs-Bad-Hygiene","name":"Dubs Bad Hygiene","author":"Dubwise","pos":44,"dep":[],"versions":["1.6"],"cat":7,"desc":"Добавляет гигиену, туалеты, водопровод, отопление и утилизацию отходов. Колонии нужна отдельная санитарная инфраструктура.","aliases":"гигиена DBH","note":"В установленной HSK баланс санитарии и исследований зависит также от локальных правок сборки.","sk":true},
+{"id":"Dubwise.DubsMintMenus","folder":"Dubs Mint Menus","name":"Dubs Mint Menus","author":"Dubwise","pos":45,"dep":[],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6","1.7"],"cat":0,"desc":"Перестраивает меню заданий на станках, лечения, посевов и строительства, чтобы быстрее находить нужные пункты."},
+{"id":"dubwise.dubsmintminimap","folder":"Dubs Mint Minimap","name":"Dubs Mint Minimap","author":"Dubwise","pos":46,"dep":[],"versions":["1.6"],"cat":0,"desc":"Показывает мини-карту поселения с объектами и перемещением персонажей."},
+{"id":"ChippedChap.BlueprintTotalsTooltip","folder":"Blueprint Totals Tooltip","name":"Blueprint Totals Tooltip","author":"ChippedChap","pos":47,"dep":["brrainz.harmony","unlimitedhugs.hugslib"],"versions":["1.6"],"cat":5,"desc":"Суммирует стоимость выбранных чертежей в материалах. Можно заранее оценить запас ресурсов для стройки."},
+{"id":"void.charactereditor","folder":"Character Editor","name":"Character Editor","author":"void","pos":48,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology","unlimitedhugs.hugslib"],"cat":6,"desc":"Позволяет редактировать внешность, черты, навыки и другие параметры персонажей."},
+{"id":"Jaxe.Bubbles","folder":"Bubbles","name":"Interaction Bubbles","author":"Jaxe","pos":49,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":6,"desc":"Показывает реплики и взаимодействия персонажей прямо над ними во время разговора."},
+{"id":"falconne.BWM","folder":"Better Workbench Management","name":"Better Workbench Management","author":"Falconne","pos":50,"dep":["unlimitedhugs.hugslib"],"versions":["1.6"],"cat":1,"desc":"Позволяет точнее задать, какие вещи засчитывать в заданиях «делать до X», с учётом материала, качества и состояния."},
+{"id":"skyarkhangel.degradation","folder":"Degradation_SK","name":"Weapon degradation","author":"skyarkhangel","pos":51,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ceteam.combatextended","skyarkhangel.hsk"],"cat":3,"desc":"Оружие изнашивается при использовании. Состояние вооружения нужно учитывать при оснащении бойцов.","note":"По описанию автора это специальная сборка для HSK с Combat Extended.","sk":true},
+{"id":"skyarkhangel.SurvivalToolsLite","folder":"SurvivalToolsLite","name":"Survival Tools Lite","author":"skyarkhangel","pos":52,"dep":["brrainz.harmony","unlimitedhugs.hugslib","ceteam.combatextended","skyarkhangel.hsk"],"versions":["1.7"],"conditions":[["Ideology","IfModActive","ludeon.rimworld.ideology"]],"cat":1,"desc":"Вводит рабочие инструменты. Без подходящего инструмента поселенец выполняет соответствующую работу медленнее.","note":"Это вариант HSK под Combat Extended. Оба пакета указаны в зависимостях.","sk":true},
+{"id":"UnlimitedHugs.DefensivePositions","folder":"Defensive Positions","name":"Defensive Positions","author":"UnlimitedHugs","pos":53,"dep":["unlimitedhugs.hugslib"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":3,"desc":"Запоминает боевые позиции поселенцев и по команде отправляет каждого на своё место."},
+{"id":"Mersid.BackupPowerUpdated","folder":"BackUpPower","name":"Backup Power (Updated)","author":"Fluffy, Mersid","pos":54,"dep":[],"versions":["1.4","1.5","1.6"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology"],"cat":5,"desc":"Автоматически подключает резервные генераторы, когда основной сети не хватает энергии."},
+{"id":"ratys.rtfuse","folder":"RT_Fuse","name":"RT_Fuse_SK","author":"Ratys","pos":55,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":5,"desc":"Позволяет установить предохранители, чтобы безопасно разряжать батареи и уменьшать взрывы при коротких замыканиях.","note":"Предохранители безопасно разряжают батареи, снижая риск взрыва.","sk":true},
+{"id":"ratys.rtsolarflareshield","folder":"RT_SolarFlareShield","name":"RT_SolarFlareShield_SK","author":"Ratys","pos":56,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"cat":5,"desc":"Позволяет защитить электрооборудование от солнечной вспышки. При работе защиты нужно отводить тепло.","sk":true},
+{"id":"skyarkhangel.caa","folder":"HMC craftable all armors","name":"HMC craftable all armors","author":"Skyarkhangel","pos":57,"dep":["skyarkhangel.hsk"],"versions":["1.3","1.4","1.5","1.6"],"loadAfter":["skyarkhangel.hsk.core"],"cat":3,"desc":"Открывает изготовление дополнительных видов брони, чтобы их можно было производить в колонии.","sk":true},
+{"id":"Haplo.Miscellaneous.TrainingNoTask","folder":"Misc. Training","name":"Misc. Training (no Task)","author":"Haplo","pos":58,"dep":[],"versions":["1.3","1.4","1.5","1.6"],"cat":3,"desc":"Добавляет мишени и манекены для тренировки стрельбы и ближнего боя.","note":"В этом варианте нет отдельной работы для тренировок."},
+{"id":"Haplo.Miscellaneous.BeesNHoney","folder":"Misc Bees and Honey","name":"Misc. Bees'n'Honey","author":"Haplo","pos":59,"dep":[],"versions":["1.6"],"cat":8,"desc":"Позволяет разводить пчёл и получать мёд на собственной пасеке."},
+{"id":"name.krypt.rimworld.rwlayout.alpha2","folder":"RWLayout","name":"RWLayout","author":"Krypt","pos":60,"dep":["brrainz.harmony"],"versions":["1.7"],"cat":13,"desc":"Библиотека для построения окон и размещения элементов интерфейса в других модах.","service":true},
+{"id":"Mehni.Numbers","folder":"Numbers","name":"Numbers","author":"Mehni","pos":61,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":0,"desc":"Сводит характеристики колонистов и заключённых в одну таблицу. Столбцы можно настроить под задачи колонии.","aliases":"намберс","seed":5},
+{"id":"Scherub.PlanningExtended","folder":"Planning Extended","name":"Planning Extended","author":"Scherub","pos":62,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology"],"cat":5,"desc":"Позволяет размечать будущие постройки цветными линиями и фигурами прямо на карте."},
+{"id":"Nals.DynamicPortraits","folder":"Dynamic Portraits","name":"[NL] Dynamic Portraits","author":"Nals","pos":63,"dep":[],"versions":["1.2","1.3","1.4","1.5","1.6"],"cat":0,"desc":"Показывает настроение, усталость и голод на портретах поселенцев, а также предмет, с которым они работают."},
+{"id":"Nals.CustomPortraits","folder":"Custom Portraits","name":"[NL] Custom Portraits","author":"Nals","pos":64,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6","1.7"],"cat":12,"desc":"Позволяет настроить размер лиц на портретах в верхней панели колонии."},
+{"id":"Owlchemist.DoorClearance","folder":"Door Clearance","name":"Door Clearance","author":"Owlchemist","pos":65,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6"],"cat":2,"desc":"Помогает избежать заблокированных дверей, когда поселенцы бросают вещи на пороге."},
+{"id":"avilmask.NonUnoPinata","folder":"Non uno Pinata (don't drop items)","name":"Non uno Pinata (don't drop items)","author":"avilmask","pos":66,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":3,"desc":"Не даёт снаряжению разлетаться по земле при падении или гибели персонажа и упрощает разбор вещей погибших."},
+{"id":"Orion.Hospitality","folder":"Hospitality","name":"Hospitality (Continued)","author":"Zaljerem","pos":67,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"loadAfter":["ludeon.rimworld","oskarpotocki.vanillafactionsexpanded.core"],"cat":6,"desc":"Позволяет принимать гостей, выделять им спальные места и привлекать к работе в поселении."},
+{"id":"moretraitslots.kv.rw","folder":"MoreTraitSlots","name":"[KV] More Trait Slots [1.4]","author":"Rainbeau Flambe (original), Kiame Vivacity, Taranchuk","pos":68,"dep":[],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":6,"desc":"Настраивает минимальное и максимальное число черт характера у новых персонажей."},
+{"id":"Owlchemist.Moonlight","folder":"MoonLight SK","name":"Moonlight","author":"Owlchemist","pos":69,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":12,"desc":"Меняет освещённость ночью по лунному циклу. В разные ночи видимость на открытом воздухе отличается."},
+{"id":"XeoNovaDan.RimworldFavourites","folder":"Favourites","name":"Favourites!","author":"Sergius777 (original by XeoNovaDan)","pos":70,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":2,"desc":"Позволяет отмечать любимые предметы, чтобы случайно не продать их и не отправить на переплавку."},
+{"id":"NimeBeer.florareskin","folder":"HMC Flora Reskin","name":"Flora reskin [Reupload]","author":"cattleya","pos":71,"dep":[],"versions":["1.6"],"cat":12,"desc":"Обновляет внешний вид растений на карте.","sk":true},
+{"id":"Rooboid.Paintings.Ex","folder":"Roos Painting Expansion","name":"Roo's Painting Expansion","author":"Rooboid","pos":72,"dep":[],"versions":["1.3","1.4","1.5","1.6"],"cat":12,"desc":"Расширяет выбор картин для украшения комнат и общественных помещений."},
+{"id":"Owlchemist.ScatteredFlames","folder":"Scattered Flames","name":"Scattered Flames","author":"Owlchemist","pos":73,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":12,"desc":"Делает огонь менее однообразным. Языки пламени смещаются в пределах клетки, появляются дым и частицы."},
+{"id":"qwerty19106.researchtreesk","folder":"ResearchTree_SK","name":"Research Tree SK","author":"qwerty19106","pos":74,"dep":["brrainz.harmony","skyarkhangel.hsk","ghxx.techadvancing"],"versions":["1.7"],"cat":4,"desc":"Располагает технологии HSK на дереве, отделяет исследования сторонних модов и позволяет менять очередь перетаскиванием.","aliases":"research tree ресерч три","seed":7,"note":"Возможное соответствие запросу «Research Tree». Автор существенно переработал дерево Fluffy под HSK. Версия SK требует Core SK и Tech Advancing. Для Dream без ядра HSK нужно отдельно подобрать вариант дерева.","sk":true,"possible":true},
+{"id":"Owlchemist.ToggleableReadouts","folder":"Toggable Readouts","name":"Toggleable Readouts","author":"Owlchemist","pos":75,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":0,"desc":"Позволяет выбрать, какие ресурсы показывать в списке запасов на экране."},
+{"id":"com.bymarcin.ArchitectIcons","folder":"Architect Icons","name":"Architect Icons","author":"marcin212","pos":76,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":0,"desc":"Добавляет значки к разделам меню строительства, чтобы быстрее различать категории."},
+{"id":"brrainz.cameraplus","folder":"Camera+","name":"Camera+","author":"Andreas Pardeike","pos":77,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":0,"desc":"Расширяет диапазон приближения и отдаления камеры на карте поселения."},
+{"id":"Fluffy.FollowMe","folder":"Follow Me","name":"Follow Me","author":"Fluffy","pos":78,"dep":[],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"older":"1.4","previous":["brrainz.harmony"],"cat":0,"desc":"Камера следует за выбранным персонажем или объектом во время его движения."},
+{"id":"AmCh.NeedBarOverflow","folder":"Need Bar Overflow","name":"Need Bar Overflow","author":"AmCh","pos":79,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"cat":7,"desc":"Позволяет насыщению превышать 100 %. Небольшие персонажи и питомцы получают всю питательность порции."},
+{"id":"avilmask.CommonSense","folder":"Common Sense","name":"Common Sense","author":"avilmask","pos":80,"dep":["brrainz.harmony"],"versions":["1.7"],"loadAfter":["unlimitedhugs.hugslib","dubwise.dubsbadhygiene"],"cat":1,"desc":"Меняет повседневные решения поселенцев. Например, они могут прибраться перед работой или выбрать отдых на улице."},
+{"id":"Mehni.PickUpAndHaul","folder":"PickUpAndHaul","name":"Pick Up And Haul","author":"Mehni","pos":81,"dep":[],"versions":["1.6"],"older":"1.6","previous":["brrainz.harmony"],"loadAfter":["brrainz.harmony"],"cat":2,"desc":"Поселенцы собирают сразу несколько вещей в инвентарь и за один рейс относят их на склад.","aliases":"PUAH пикап","seed":6,"note":"В HSK переноска связана с местными правилами складов. Проверьте взаимодействие с грузоподъёмностью CE и лимитами хранилищ в Dream."},
+{"id":"likeafox.haulexplicitly","folder":"Haul Explicitly Reborn","name":"Haul Explicitly Reborn","author":"likeafox, Keahuy","pos":82,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":2,"desc":"Даёт прямой приказ перенести выбранные предметы в конкретное место хранения."},
+{"id":"dame.ignorance","folder":"Ignorance is Bliss","name":"Ignorance Is Bliss","author":"Dametri, GwinnBleidd","pos":83,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6"],"loadAfter":["ludeon.rimworld"],"cat":10,"desc":"Ограничивает выбор нападающих фракций с учётом разницы в технологическом уровне между ними и колонией."},
+{"id":"CaptainMuscles.CategorizedBills","folder":"Categorized Crafting Bills","name":"Categorized Crafting Bills","author":"Captain Muscles (Nathan Harbour)","pos":84,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"cat":1,"desc":"Разбивает длинные списки рецептов на категории при добавлении заданий на станок."},
+{"id":"avius.locks","folder":"Locks","name":"Locks","author":"Avius, Hazzer","pos":85,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":5,"desc":"Позволяет запирать двери и определять, кому можно проходить через них."},
+{"id":"Syrus.HMSChoice","folder":"Healer Mech Serum Choice","name":"Healer Mech Serum Choice","author":"Syrus","pos":86,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":7,"desc":"Позволяет указать, какое заболевание или повреждение должна вылечить целительная сыворотка."},
+{"id":"sensiblebedownership.1trickPwnyta","folder":"Sensible Bed Ownership","name":"Sensible Bed Ownership","author":"1trickPwnyta","pos":87,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"cat":6,"desc":"Хранит привязку к кроватям отдельно для разных карт. После поездки поселенец может вернуться к своей кровати."},
+{"id":"Mlie.XNDRenameEverything","folder":"Rename Everything!","name":"Rename Everything!","author":"XeoNovaDan","pos":88,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":0,"desc":"Позволяет давать собственные имена игровым объектам, которые обычно нельзя переименовать."},
+{"id":"pirateby.vanillaoptimizations","folder":"RW-TradeOptimizer","name":"VanillaOptimizations","author":"PirateBY","pos":89,"dep":["brrainz.harmony"],"versions":["1.2","1.3","1.4","1.5","1.6"],"cat":14,"desc":"Ускоряет работу с торговым окном и копирование настроек хранилищ.","service":true},
+{"id":"glucocorticoid.hskmoreinfo","folder":"GCC_HSK_More_Info","name":"HSK More Info","author":"Glucocorticoid","pos":90,"dep":["brrainz.harmony","ceteam.combatextended","skyarkhangel.hsk"],"versions":["1.7"],"cat":0,"desc":"Даёт дополнительные сведения о вещах, зданиях и жителях, а также инструменты для режима разработчика.","sk":true},
+{"id":"hmc.w.a.mr","folder":"HMC mechanoids retexture","name":"HMC mechanoids retexture","author":"WatcherXI arpomo6","pos":91,"dep":[],"versions":["1.4","1.5","1.6"],"loadAfter":["brrainz.harmony","skyarkhangel.rimthemeslite","ludeon.rimworld","ludeon.rimworld.ideology","unlimitedhugs.hugslib","erdelf.humanoidalienraces","ceteam.combatextended","skyarkhangel.hsk"],"cat":12,"desc":"Перерисовывает базовых механоидов в более тёмных тонах.","sk":true},
+{"id":"skyarkhangel.darkestnight","folder":"DarkestNight_SK","name":"Darkest night SK","author":"Skyarkhangel","pos":92,"dep":["brrainz.harmony"],"versions":["1.6"],"loadAfter":["ludeon.rimworld","ceteam.combatextended"],"cat":10,"desc":"Добавляет событие с опасной темнотой, во время которого поселению особенно нужен свет.","sk":true},
+{"id":"SR.ModRimworld.RaidExtension","folder":"Raid Extension","name":"Raid Extension","author":"llunak, Shadowrabbit","pos":93,"dep":[],"versions":["1.2","1.3","1.4","1.5","1.6"],"older":"1.6","previous":["brrainz.harmony"],"loadAfter":["ludeon.rimworld"],"cat":10,"desc":"Добавляет четыре враждебных происшествия. Противники могут взаимодействовать с колонией и за пределами обычного налёта."},
+{"id":"SR.ModRimworld.FactionalWarContinued","folder":"Factional War","name":"Factional War","author":"llunak, Shadowrabbit","pos":94,"dep":[],"versions":["1.2","1.3","1.4","1.5","1.6"],"older":"1.6","previous":["brrainz.harmony"],"loadAfter":["ludeon.rimworld"],"cat":10,"desc":"Столкновения чужих фракций могут развернуться прямо на карте колонии."},
+{"id":"DimonSever000.Events.Specific","folder":"Cybranian - Events","name":"Cybranian - Events Lite","author":"DimonSever000","pos":95,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":10,"desc":"Расширяет набор случайных происшествий, из которых рассказчик выбирает события для колонии."},
+{"id":"DimonSever000.DiseasesPlus.Specific","folder":"Cybranian - Diseases+","name":"Cybranian - Diseases+","author":"DimonSever000","pos":96,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":7,"desc":"Добавляет заболевания и медицинские операции, расширяя круг задач для врачей колонии."},
+{"id":"DimonSever000.BackstoriesPlus.Specific","folder":"Cybranian - Backstories+","name":"Cybranian - Backstories+","author":"DimonSever000","pos":97,"dep":[],"versions":["1.1","1.2","1.3","1.4","1.5","1.6"],"loadAfter":["ludeon.rimworld"],"cat":6,"desc":"Расширяет набор биографий, с которыми в мире появляются персонажи."},
+{"id":"DimonSever000.ElderhoodBackstory","folder":"Cybranian - Elderhood Backstory","name":"Cybranian - Elderhood Backstory","author":"DimonSever000","pos":98,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology","unlimitedhugs.hugslib"],"cat":6,"desc":"Добавляет пожилым персонажам третий этап биографии, отражающий опыт поздних лет."},
+{"id":"DimonSever000.IdeologyVirtues","folder":"Cybranian - Ideology Virtues","name":"Cybranian - Ideology Virtues","author":"DimonSever000","pos":99,"dep":["brrainz.harmony","ludeon.rimworld.ideology"],"versions":["1.5","1.6"],"loadAfter":["ludeon.rimworld","unlimitedhugs.hugslib"],"cat":6,"desc":"Позволяет идеологии относиться к чертам характера как к добродетелям или порокам."},
+{"id":"DimonSever000.FactionInterface.Specific","folder":"Faction Interface","name":"Cybranian - Faction Interface","author":"DimonSever000","pos":100,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":0,"desc":"Упрощает просмотр отношений между фракциями на экране дипломатии."},
+{"id":"DimonSever000.SocialInterface.Specific","folder":"Social Interface","name":"Cybranian - Social Interface","author":"DimonSever000","pos":101,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":0,"desc":"Помогает просматривать социальные связи и отношения между персонажами колонии."},
+{"id":"pirateby.ce.extendedloadout","folder":"RW-CombatExtended_ExtendedLoadout","name":"Combat Extended - Extended Loadout","author":"PirateBY","pos":102,"dep":["unlimitedhugs.hugslib","ceteam.combatextended"],"versions":["1.6"],"cat":3,"desc":"Добавляет столбцы комплектов CE в «Назначения». Можно задать допустимое качество и остаток прочности вещей.","aliases":"CE СЕ Extended Loadout CE Extended Loadout комплекты","seed":4,"note":"В отличие от CE Quick Loadout, расширяет сами комплекты. Требуется установленной версии Simple Sidearms SK."},
+{"id":"Nonnonstop.ResizeArchitectInfo","folder":"Resize Architect Info","name":"Resize Architect Info","author":"Nonnonstop","pos":103,"dep":["brrainz.harmony"],"versions":["1.7"],"cat":0,"desc":"Позволяет менять размер информационной панели в меню строительства."},
+{"id":"Nonnonstop.ResizeCharacterInfo","folder":"Resize Character Info","name":"Resize Character Info","author":"Nonnonstop","pos":104,"dep":["brrainz.harmony"],"versions":["1.7"],"cat":0,"desc":"Позволяет растягивать окно сведений о персонаже для длинных списков характеристик."},
+{"id":"Nonnonstop.ResizeFilterTab","folder":"Resize Filter Tab","name":"Resize Filter Tab","author":"Nonnonstop","pos":105,"dep":["brrainz.harmony"],"versions":["1.7"],"loadAfter":["ludeon.rimworld"],"cat":0,"desc":"Позволяет менять размер панели фильтров, чтобы видеть больше категорий и предметов."},
+{"id":"skyarkhangel.asarirace","folder":"AsariRace","name":"AsariRace","author":"skyarkhangel","pos":106,"dep":["erdelf.humanoidalienraces","brrainz.harmony","skyarkhangel.hsk"],"versions":["1.6"],"loadAfter":["ludeon.rimworld","multilangcolorfultraits.pirateby"],"cat":6,"desc":"Добавляет гуманоидную расу азари на основе Humanoid Alien Races.","note":"В LoadFolders.xml патч Biotech указан для 1.6. Поддержка сочетания Biotech и 1.7 по этому файлу не установлена.","sk":true},
+{"id":"CrashM.ColorCodedMoodBar.11","folder":"Color Coded Mood Bar","name":"CM Color Coded Mood Bar [1.1+]","author":"CrashM","pos":107,"dep":["brrainz.harmony"],"versions":["1.1","1.2","1.3","1.4","1.5","1.6","1.7"],"cat":0,"desc":"Окрашивает индикаторы настроения колонистов. По цвету проще заметить, кто близок к срыву."},
+{"id":"Sandy.RPGStyleInventory.avilmask.Revamped","folder":"RPG Inventory","name":"RPG Style Inventory Revamped","author":"Sandy","pos":108,"dep":[],"versions":["1.6"],"loadAfter":["ceteam.combatextended"],"cat":0,"desc":"Отображает экипировку персонажа по ячейкам на схеме тела и упрощает просмотр инвентаря."},
+{"id":"Fluffy.WorkTab","folder":"Work Tab","name":"Work Tab","author":"Fluffy,Jia","pos":109,"dep":["brrainz.harmony"],"versions":["1.7"],"cat":1,"desc":"Позволяет назначать приоритеты отдельным операциям внутри профессии и менять их по часам, например выделить час на уборку.","aliases":"ворк таб","seed":8,"note":"Установлен порт для Hardcore SK 1.7 на основе Work Tab от Fluffy и варианта Jia. У других версий с тем же идентификатором могут отличаться расписание и сохранение приоритетов.","sk":true},
+{"id":"zeracronius.dynamictradeinterface","folder":"Dynamic Trade Interface","name":"Dynamic Trade Interface","author":"Zeracronius","pos":110,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6"],"cat":0,"desc":"Позволяет подстроить окно торговли под себя, чтобы удобнее сравнивать предложения и выбирать товары."},
+{"id":"telardo.DragSelect","folder":"DragSelect","name":"DragSelect","author":"telardo","pos":111,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"cat":0,"desc":"Позволяет выделять сразу несколько строк движением мыши в окнах торговли, караванов и назначений."},
+{"id":"Andromeda.UsefulMarks","folder":"Useful Marks","name":"Useful Marks","author":"Andromeda","pos":112,"dep":["brrainz.harmony"],"versions":["1.5","1.6","1.7"],"cat":0,"desc":"Позволяет помечать поселенцев ярлыками, чтобы легче различать их по роли в колонии."},
+{"id":"Mlie.EnterHere","folder":"Enter Here","name":"Enter Here","author":"Mlie","pos":113,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6","1.7"],"cat":9,"desc":"Позволяет указать точку на краю карты, через которую постараются войти гости и караваны."},
+{"id":"Mlie.CustomPrisonerInteractions","folder":"Custom Prisoner Interactions","name":"Custom Prisoner Interactions","author":"Mlie","pos":114,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"loadAfter":["ludeon.rimworld.ideology"],"cat":6,"desc":"Позволяет совмещать несколько указаний для надзирателя, например обратить заключённого и затем освободить."},
+{"id":"MemeGoddess.MedicalTab","folder":"Medical Tab","name":"Medical Tab","author":"Meme Goddess","pos":115,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":7,"desc":"Сводит состояние здоровья и назначенное лечение разных персонажей в одну таблицу."},
+{"id":"Fluffy.AnimalTab","folder":"Animal Tab","name":"Animal Tab","author":"Fluffy","pos":116,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":8,"desc":"Расширяет вкладку животных, упрощая сравнение питомцев и управление стадом."},
+{"id":"avilmask.AnimalControls","folder":"Animal Controls","name":"Animal Controls","author":"avilmask","pos":117,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":8,"desc":"Добавляет средства управления поголовьем домашних животных."},
+{"id":"Oblitus.AnimalsLogic","folder":"Animal Logic","name":"Animals Logic","author":"Oblitus","pos":118,"dep":["brrainz.harmony","ceteam.combatextended"],"versions":["1.6"],"cat":8,"desc":"Настраивает переноску и потерю дрессировки у животных. Отмечает обученных животных при торговле и сообщает о проблемах со здоровьем."},
+{"id":"Aelanna.BetterPyromania","folder":"Better Pyromania","name":"Better Pyromania","author":"Aelanna","pos":119,"dep":[],"versions":["1.3","1.4","1.5","1.6"],"cat":6,"desc":"Меняет поведение персонажей с чертой «Пироман»."},
+{"id":"Alfie.BetterRelationshipValueContinued","folder":"Better Relationship Value (Continued)","name":"Better Relationship Value (Continued)","author":"Alfie Brrok","pos":120,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"cat":6,"desc":"Меняет расчёт доброй воли фракций. Отношения сильнее зависят от того, как их поддерживали прежде."},
+{"id":"GrimoireOfAlice.ColonistsAreNotZergling","folder":"Colonists Are not Zerglings","name":"Colonists Are Not Zergling","author":"LazyCat","pos":121,"dep":[],"versions":["1.5","1.6"],"loadAfter":["ludeon.rimworld"],"cat":10,"desc":"Ограничивает число требуемых для заданий поселенцев и размеры запрашиваемых монументов."},
+{"id":"Mlie.CleaningPriority","folder":"Cleaning Priority (Continued)","name":"Cleaning Priority (Continued)","author":"Mlie","pos":122,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":1,"desc":"Позволяет указать, какие зоны колонии следует убирать в первую очередь."},
+{"id":"Andromeda.PackableContainers","folder":"Packable Containers","name":"Packable Containers","author":"Andromeda","pos":123,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6"],"cat":2,"desc":"Позволяет упаковать и перенести контейнер вместе с содержимым без предварительной разгрузки."},
+{"id":"Revolus.WhatsMissing","folder":"RW-WhatsMissing","name":"What's Missing?","author":"Revolus","pos":124,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":4,"desc":"Показывает, каких ингредиентов не хватает для выполнения рецепта."},
+{"id":"co.uk.epicguru.whatsthatmod","folder":"What's that mod","name":"What's That Mod","author":"Epicguru (James B)","pos":125,"dep":[],"versions":["1.6"],"cat":14,"desc":"Показывает, какой мод добавил конкретный объект. Помогает разобраться в большой сборке.","service":true},
+{"id":"name.krypt.rimworld.moddiff","folder":"Mod Diff","name":"ModDiff","author":"Krypt","pos":126,"dep":["brrainz.harmony"],"versions":["1.1","1.2","1.3","1.4","1.5","1.6"],"loadAfter":["name.krypt.rimworld.rwlayout.alpha2"],"cat":14,"desc":"Сравнивает список модов из сохранения с текущей сборкой и показывает расхождения перед загрузкой.","service":true},
+{"id":"Kopp.ChooseYourMedicine","folder":"Choose Your Medicine","name":"Choose Your Medicine","author":"Kopp","pos":127,"dep":["brrainz.harmony"],"versions":["1.3","1.4","1.5","1.6"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology","antaioz.modmedicinepatch"],"cat":7,"desc":"Позволяет выбирать лекарства для лечения и беречь лучшие препараты для серьёзных случаев."},
+{"id":"m00nl1ght.MapPreview","folder":"Map Preview","name":"Map Preview","author":"m00nl1ght","pos":128,"dep":[],"versions":["1.3","1.4","1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology","brrainz.harmony"],"cat":9,"desc":"Показывает предварительный вид карты выбранной клетки мира до высадки."},
+{"id":"m00nl1ght.GeologicalLandforms","folder":"Geological Landforms","name":"Geological Landforms","author":"m00nl1ght","pos":129,"dep":[],"versions":["1.3","1.4","1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology","brrainz.harmony"],"cat":9,"desc":"Добавляет 44 формы рельефа, которые могут встречаться в разных биомах и менять план будущего поселения."},
+{"id":"Alias.SetUpCamp","folder":"SetUpCamp","name":"Set Up Camp","author":"Alias, Syrchalis, Nandonalt","pos":130,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"cat":9,"desc":"Расширяет настройки временных лагерей каравана при остановках в пути."},
+{"id":"PureMJ.MjRimMods.WhileYouAreNearby","folder":"While You Are Nearby","name":"While You Are Nearby","author":"pureMJ","pos":131,"dep":["brrainz.harmony"],"versions":["1.6"],"cat":1,"desc":"Поселенцы чаще выбирают работу поблизости и меньше ходят через всю карту ради одиночных задач."},
+{"id":"zal.wmbp","folder":"World Beautification Project","name":"World Map Beautification Project","author":"Zaljerem","pos":132,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"cat":12,"desc":"Обновляет внешний вид биомов и рельефа на глобальной карте."},
+{"id":"Doug.NoJobAuthors","folder":"NoJobAuthors","name":"No Job Authors","author":"Doug","pos":133,"dep":[],"versions":["1.1","1.2","1.3","1.4","1.5","1.6"],"older":"1.6","previous":["brrainz.harmony"],"cat":1,"desc":"Позволяет другому мастеру закончить начатое изделие, если создатель недоступен.","note":"Игровое назначение уточнено по коду установленного мода. В About.xml нет содержательного описания."},
+{"id":"glucocorticoid.energytab","folder":"GCC_EnergyTab_SK","name":"Energy Tab","author":"Fluffy","pos":134,"dep":[],"versions":["1.6"],"cat":5,"desc":"Сводит сведения о генераторах и потребителях энергии на отдельную вкладку.","sk":true},
+{"id":"weilbyte.snapout","folder":"Snap Out!","name":"Snap Out!","author":"Weilbyte","pos":135,"dep":[],"versions":["1.1","1.0","1.2","1.3","1.4","1.5","1.6"],"cat":6,"desc":"Даёт поселенцам возможность успокоить собрата во время психического срыва."},
+{"id":"Memegoddess.TDSBugFixes","folder":"TDS Bug Fixes","name":"TDS Bug Fixes - Continued","author":"Uuugggg","pos":136,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6"],"cat":14,"desc":"Исправляет ряд ошибок базовой игры. Служит общим набором исправлений для сборки.","service":true},
+{"id":"Memegoddess.TDFindLib","folder":"TD Find Lib","name":"TD Find Lib - Continued","author":"Uuugggg","pos":137,"dep":["memegoddess.tdsbugfixes"],"versions":["1.4","1.5","1.6","1.7"],"loadAfter":["erdelf.humanoidalienraces"],"cat":13,"desc":"Даёт другим модам механизм сложного поиска по свойствам объектов на карте. Используется в Ctrl F.","service":true},
+{"id":"Memegoddess.CtrlF","folder":"Ctrl F","name":"Ctrl F - Continued","author":"Uuugggg","pos":138,"dep":["memegoddess.tdfindlib"],"versions":["1.4","1.5","1.6","1.7"],"cat":0,"desc":"Ищет предметы, строения и персонажей на карте по сочетанию нескольких условий."},
+{"id":"notfood.SeedsPlease","folder":"SeedsPlease","name":"SeedsPlease","author":"notfood","pos":139,"dep":["brrainz.harmony","ccl.patchoperation.highlander"],"versions":["1.6"],"cat":8,"desc":"Для посева нужны семена. Приходится планировать запасы посадочного материала к следующему сезону."},
+{"id":"Mlie.AreaUnlocker","folder":"Area Unlocker","name":"Area Unlocker","author":"Fluffy","pos":140,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"cat":1,"desc":"Снимает ограничение на число разрешённых зон и позволяет менять их порядок в списке."},
+{"id":"glucocorticoid.timebombs","folder":"GCC_TimeBombs","name":"Time Bombs","author":"Glucocorticoid","pos":141,"dep":["ceteam.combatextended"],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"cat":3,"desc":"Добавляет в игру подрыв по таймеру или радиосигналу для взрывоопасных предметов."},
+{"id":"m00nl1ght.UnofficialUpdates.PrepareLanding","folder":"Prepare Landing","name":"Prepare Landing (Continued)","author":"m00nl1ght","pos":142,"dep":["brrainz.harmony"],"versions":["1.5","1.6"],"loadAfter":["unlimitedhugs.hugslib"],"cat":9,"desc":"Фильтрует клетки планеты по заданным условиям, чтобы выбрать подходящее место для высадки."},
+{"id":"Andromeda.NicePlantsMenu","folder":"Nice Plants Menu","name":"Nice Plants Menu","author":"Andromeda","pos":143,"dep":["brrainz.harmony"],"versions":["1.7"],"cat":8,"desc":"Упрощает выбор культуры для посева. Показывает сведения о семенах и ожидаемом урожае."},
+{"id":"PeteTimesSix.SimpleSidearms","folder":"Simple Sidearms SK","name":"Simple sidearms","author":"PeteTimesSix,TheLoneTec","pos":144,"dep":["brrainz.harmony","unlimitedhugs.hugslib","pirateby.ce.extendedloadout"],"versions":["1.6"],"cat":3,"desc":"Позволяет бойцу носить запасное оружие и переключаться на него, например при переходе от стрельбы к ближнему бою.","display":"Simple Sidearms SK","aliases":"simple sidearms sk сайдармс CE","seed":9,"note":"В About.xml мод называется Simple sidearms. В папке Simple Sidearms SK лежит вариант HSK, который требует Extended Loadout. Это дополнительное условие нужно учитывать при выборе версии.","sk":true},
+{"id":"maxzicode.dws.zitools","folder":"ZiTools Object Seeker","name":"ZiTools objects seeker (Unofficial)","author":"MaxZiCode;dws","pos":145,"dep":["brrainz.harmony"],"versions":["1.7"],"cat":0,"desc":"Помогает просматривать объекты на карте, находить нужные и переходить к ним."},
+{"id":"name.krypt.rimworld.unifiedxmlexport","folder":"Unified XML Export","name":"Unified Xml Export","author":"Krypt","pos":146,"dep":["brrainz.harmony","name.krypt.rimworld.rwlayout.alpha2"],"versions":["1.1","1.2","1.3","1.4","1.5","1.6"],"cat":14,"desc":"Выгружает объединённые XML-определения игры после применения патчей. Полезен для проверки взаимодействия модов.","service":true},
+{"id":"pogo.ai","folder":"Smarter Raid AI","name":"Smarter Raider AI","author":"pogoman","pos":147,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld","ceteam.combatextended"],"cat":10,"desc":"Меняет поведение нападающих и позволяет настраивать время их реакции."},
+{"id":"NinaGoblin.NoOneLeftBehind","folder":"No one left behind","name":"No One Left Behind (1.6)","author":"Nina.Goblin","pos":148,"dep":[],"versions":["1.6"],"loadAfter":["ludeon.rimworld"],"cat":10,"desc":"Противники пытаются забрать раненых товарищей, когда уходят с карты."},
+{"id":"Mlie.EnemySelfPreservation","folder":"Enemy Self Preservation","name":"Enemy Self Preservation (Continued)","author":"Murmur","pos":149,"dep":["brrainz.harmony"],"versions":["1.1","1.2","1.3","1.4","1.5","1.6"],"cat":10,"desc":"Противники могут отступить из боя из-за сильной боли."},
+{"id":"Dra.StyleChangeAnytime","folder":"Change Style Anytime","name":"Style Change Anytime","author":"Sokyran, Hush","pos":150,"dep":["brrainz.harmony"],"versions":["1.4","1.5","1.6"],"older":"1.5","previous":["ludeon.rimworld.ideology"],"loadAfter":["ludeon.rimworld","ludeon.rimworld.ideology"],"cat":12,"desc":"Позволяет вручную выбирать вариант внешнего вида зданий, предметов и растений, в том числе в заданиях на производство.","note":"В старых метаданных указана Ideology. Для версии 1.7 отдельной записи о такой зависимости нет."},
+{"id":"hsk.extendedresearchrequirements","folder":"Extended Research Requirements","name":"Extended Research Requirements","author":"Hardcore SK","pos":151,"dep":["brrainz.harmony","skyarkhangel.hsk"],"versions":["1.7"],"loadAfter":["qwerty19106.researchtreesk"],"cat":4,"desc":"Даёт возможность требовать для исследований расходуемые предметы и задавать дополнительные условия открытия технологий.","sk":true},
+{"id":"savestoragesettings.kv.rw.fishtmp","folder":"Save Settings","name":"[KV] Save Storage, Outfit, Crafting, Drug, & Operation Settings [1.5/1.6]","author":"Kiame Vivacity, Taranchuk, Fishpear","pos":152,"dep":["brrainz.harmony"],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":0,"desc":"Сохраняет шаблоны складов, одежды, заданий на станках, приёма препаратов и операций для повторного применения.","display":"[KV] Save Settings"},
+{"id":"hsk.module.mods","folder":"Core_SK_ModsModule","name":"Core SK - Mods Module","author":"HSK Team","pos":153,"dep":["skyarkhangel.hsk"],"versions":["1.6"],"conditions":[["Classic","IfModNotActive","Ludeon.Rimworld.Biotech"]],"loadAfter":["haplo.miscellaneous.beesnhoney","savestoragesettings.kv.rw.fishtmp"],"loadBefore":["taranchuk.performanceoptimizer","vr.missilegirl"],"cat":13,"desc":"Согласует сторонние моды с материалами, рецептами и правилами HSK. Часть исправлений предназначена для игры без Biotech.","note":"Папка Classic загружается только без Biotech. Для Dream этот набор правок автоматически не включится.","service":true,"sk":true},
+{"id":"Mlie.WikiRim","folder":"WikiRim","name":"[O21] WikiRim (Continued)","author":"Neronix17","pos":154,"dep":[],"versions":["1.0","1.1","1.2","1.3","1.4","1.5","1.6"],"cat":0,"desc":"Добавляет внутриигровую энциклопедию для просмотра справочной информации об объектах."},
+{"id":"JangoDsoul.SimpleStorage","folder":"Simple-Storage-HSK","name":"[JDS] Simple Storage HSK","author":"JangoD'soul, Elldar","pos":155,"dep":["skyarkhangel.hsk"],"versions":["1.4","1.5","1.6","1.7"],"cat":2,"desc":"Добавляет складскую мебель с требованиями к материалам и исследованиям Hardcore SK.","sk":true},
+{"id":"Elldar.tweaks","folder":"Elldar Patches","name":"Elldar's Patches Compilation","author":"Elldar","pos":156,"dep":[],"versions":["1.2","1.3","1.4","1.5","1.6","1.7"],"conditions":[["Ideology","IfModActive","Ludeon.RimWorld.Ideology"]],"cat":13,"desc":"Перестраивает разделы меню строительства, технологии и терраформирование под HSK. Учитывает Ideology.","service":true,"sk":true},
+{"id":"linya.hskfoodtracker","folder":"HSKFoodTracker","name":"HSK Food Tracker","author":"linyaDev","pos":157,"dep":["brrainz.harmony"],"versions":["1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld"],"cat":7,"desc":"Оценивает, на сколько дней хватит продовольствия, с учётом порчи продуктов.","sk":true},
+{"id":"linya.hskdiettracker","folder":"HSKDietTracker","name":"HSK Diet Tracker","author":"linyaDev","pos":158,"dep":["brrainz.harmony"],"versions":["1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld"],"cat":7,"desc":"Поселенцы запоминают блюда и ингредиенты. Разнообразие питания влияет на настроение с учётом биома и развития колонии.","sk":true},
+{"id":"linya.hskfaith","folder":"HSKFaith","name":"HMC Beliefs","author":"linyaDev","pos":159,"dep":["brrainz.harmony","ludeon.rimworld.ideology"],"versions":["1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld","linya.hskdiettracker"],"cat":6,"desc":"Вводит потребность в вере, которую укрепляют ритуалы. Дополняет убеждения и ведёт журнал религиозных событий.","note":"Локальная версия сохраняет награды за ритуалы в существующих мирах.","sk":true},
+{"id":"linya.cequickloadout","folder":"CEQuickLoadout","name":"CE Quick Loadout","author":"linyaDev","pos":160,"dep":["brrainz.harmony","ceteam.combatextended"],"versions":["1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld"],"cat":3,"desc":"Ускоряет настройку комплектов и экипировки в Combat Extended. Учитывает расширенные комплекты HSK и рабочие инструменты.","aliases":"СЕ быстрые комплекты","seed":3,"note":"Ускоряет работу с комплектами CE. Поддержка Extended Loadout и Survival Tools Lite не делает их обязательными по About.xml.","sk":true},
+{"id":"linya.hskwealthdelta","folder":"HSKWealthDelta","name":"HSK Wealth Delta","author":"linyaDev","pos":161,"dep":["brrainz.harmony"],"versions":["1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld"],"cat":4,"desc":"Показывает общую стоимость колонии и её изменение со временем на перемещаемой панели.","sk":true},
+{"id":"linya.hskmorebalance.quests","folder":"HSKMoreBalanceQuests","name":"HSK More Balance: Quests and Events","author":"linyaDev","pos":162,"dep":["brrainz.harmony"],"versions":["1.6","1.7"],"loadAfter":["ludeon.rimworld","dame.ignorance","orion.hospitality","sr.modrimworld.raidextension"],"cat":10,"desc":"Связывает доступность заданий и событий с уровнем развития колонии, чтобы награды и угрозы соответствовали этапу игры.","sk":true},
+{"id":"linya.hskmorebalance.core","folder":"HSKMoreBalanceEconomy","name":"HSK More Balance: Economy and Resources","author":"linyaDev","pos":163,"dep":["brrainz.harmony","skyarkhangel.hsk","linya.hskmorebalance.quests"],"versions":["1.6","1.7"],"loadAfter":["ludeon.rimworld","notfood.mendandrecycle","notfood.seedsplease","hsk.module.mods"],"cat":4,"desc":"Согласует цены, добычу ресурсов и производство с экономикой HSK.","note":"Баланс цен учитывает доступность нефти и других возобновляемых источников сырья в HSK.","sk":true},
+{"id":"hmc.pacas.evenmorecontent","folder":"Pacas Even More Content","name":"Pacas Even More Content","author":"Pacas","pos":164,"dep":["imranfish.xmlextensions","ratys.rtfuse","ludeon.rimworld.ideology"],"versions":["1.4","1.5","1.6","1.7"],"loadAfter":["ludeon.rimworld","erdelf.humanoidalienraces","ceteam.combatextended","skyarkhangel.hsk","dubwise.rimefeller","notfood.seedsplease","skyarkhangel.survivaltoolslite","brrainz.harmony"],"cat":4,"desc":"Расширяет производство и строительство. Добавляет особое оружие, усиленные мосты и новые устройства для переработки нефти."},
+{"id":"OskarPotocki.VanillaVehiclesExpanded","folder":"VanillaVehiclesExpanded","name":"Vanilla Vehicles Expanded","author":"Oskar Potocki, xrushha, Smash Phil, Taranchuk, Reann Shepard, Sarg","pos":165,"dep":["brrainz.harmony","smashphil.vehicleframework","oskarpotocki.vanillafactionsexpanded.core"],"versions":["1.5","1.6","1.7"],"conditions":[["1.7/Mods/Ideology","IfModActive","Ludeon.RimWorld.Ideology"],["1.7/Mods/Biotech","IfModActive","Ludeon.RimWorld.Biotech"]],"loadAfter":["ludeon.rimworld"],"cat":11,"desc":"Добавляет наземные машины, суда и летательные аппараты для поездок, перевозок и боевых вылазок.","aliases":"VVE"},
+{"id":"blakil.vehiclesceoverhaul","folder":"Vehicles_CE_Overhaul","name":"Vehicles CE Overhaul","author":"Blakil","pos":166,"dep":["brrainz.harmony","smashphil.vehicleframework","ceteam.combatextended"],"versions":["1.5","1.6","1.7"],"loadAfter":["oskarpotocki.vanillafactionsexpanded.core","skyarkhangel.hsk","oskarpotocki.vanillavehiclesexpanded"],"cat":11,"desc":"Согласует броню, попадания и турели машин с боевой системой CE. Поддерживает участие техники в налётах."},
+{"id":"blakil.hsk.vehiclesbridge","folder":"HSK_Vehicles_Bridge","name":"HSK Vehicles Bridge","author":"Blakil","pos":167,"dep":["blakil.vehiclesceoverhaul","skyarkhangel.hsk","smashphil.vehicleframework","oskarpotocki.vanillavehiclesexpanded"],"versions":["1.5","1.6","1.7"],"loadAfter":["ceteam.combatextended","oskarpotocki.vanillafactionsexpanded.core"],"cat":11,"desc":"Встраивает машины в исследования и производство HSK. Для техники и вооружения нужны местные материалы, детали и боеприпасы.","note":"Связывает две модификации транспорта с Core SK. Перед переносом в другой набор потребуется проверить состав деталей и типы патронов.","service":true,"sk":true},
+{"id":"kebabebak.hsk.kebab.limits","folder":"HSK-kebab-limits","name":"HSK kebab limits","author":"kebabebak","pos":168,"dep":["brrainz.harmony"],"versions":["1.7"],"loadAfter":["dubwise.dubsmintmenus"],"cat":2,"desc":"Позволяет ограничить количество предметов в отдельных хранилищах, чтобы запасы распределялись между складами.","sk":true},
+{"id":"Taranchuk.PerformanceOptimizer","folder":"Performance Optimizer","name":"Performance Optimizer","author":"Taranchuk","pos":169,"dep":[],"versions":["1.6","1.7"],"cat":14,"desc":"Ускоряет повторяющиеся вычисления игры. Отдельные оптимизации можно включать и отключать в настройках.","service":true},
+{"id":"vr.missilegirl","folder":"MissileGirl","name":"Missile Girl - Performance Mod","author":"ViralReaction","pos":170,"dep":["brrainz.harmony"],"versions":["1.6","1.7"],"loadAfter":["ludeon.rimworld","unlimitedhugs.hugslib","ceteam.combatextended"],"cat":14,"desc":"Кэширует данные при загрузке игры. Первый запуск после изменения списка модов может занять больше времени.","service":true},
+{"id":"linya.hsktpsbooster","folder":"HSKTPSBooster","name":"HSK TPS Booster","author":"linyaDev","pos":171,"dep":["brrainz.harmony","taranchuk.performanceoptimizer","vr.missilegirl"],"versions":["1.6","1.7"],"loadAfter":["ludeon.rimworld"],"cat":14,"desc":"Добавляет настройки производительности HSK, режим работы с картой и средства записи отчётов о замедлении игры.","service":true,"sk":true},
+{"id":"kebabebak.hsk.kebab.tweaks","folder":"HSK-kebab-tweaks","name":"HSK kebab tweaks","author":"kebabebak","pos":172,"dep":["brrainz.harmony"],"versions":["1.7"],"loadAfter":["skyarkhangel.hsk","fluffy.worktab","likeafox.haulexplicitly","notfood.mendandrecycle","savestoragesettings.kv.rw.fishtmp","unlimitedhugs.allowtool","ceteam.combatextended","pirateby.ce.extendedloadout","dimonsever000.backstoriesplus.specific","ludeon.rimworld.ideology","notfood.seedsplease","mehni.numbers","name.krypt.rimworld.rwlayout.alpha2","antaioz.modmedicinepatch","fluffy.animaltab","orion.hospitality","avilmask.commonsense","dubwise.dubsbadhygiene","taranchuk.performanceoptimizer","puremj.mjrimmods.whileyouarenearby","m00nl1ght.mappreview","skyarkhangel.rimthemeslite","name.krypt.rimworld.unifiedxmlexport","mlie.enemyselfpreservation","mlie.wikirim","dubwise.rimatomics","zacharyfoster.minerals","chjees.androids","solarweb.stratum","glucocorticoid.energytab","owlchemist.toggleablereadouts","unlimitedhugs.hugslib","dimonsever000.diseasesplus.specific","sr.modrimworld.factionalwarcontinued","jamaicancastle.rf.fertilefields","qwerty19106.researchtreesk","sr.modrimworld.raidextension","avius.locks","revolus.whatsmissing","andromeda.usefulmarks","adaptive.storage.framework","erdelf.humanoidalienraces","avilmask.animalcontrols","colossalfossil.animalsarefuncontinued","oblitus.animalslogic","name.krypt.rimworld.moddiff","m00nl1ght.unofficialupdates.preparelanding","mlie.xndrenameeverything"],"cat":14,"desc":"Объединяет отключаемые правки интерфейса и уведомлений, а также небольшие исправления для HSK.","sk":true},
+{"id":"hskclassic.laststand","folder":"HSK Last Stand","name":"HSK Classic – Последний рубеж / Last Stand","author":"HSK Classic","pos":173,"dep":["skyarkhangel.hsk"],"versions":["1.7"],"loadAfter":["skyarkhangel.hsk.core","skyarkhangel.hsk.dlc","hsk.module.mods"],"cat":9,"desc":"Добавляет стартовые сценарии «Последний рубеж» и «Седьмая миска» с подготовленными условиями начала партии.","note":"Сценарии написаны для Classic без DLC. Наличие пакета в активном профиле не подтверждает, что сценарии подойдут для Biotech.","sk":true},
+{"id":"sonsalt.hsk.tacticalai","folder":"HSK Tactical AI","name":"HSK Tactical AI","author":"Sonsalt","pos":174,"dep":["brrainz.harmony","skyarkhangel.hsk"],"versions":["1.6","1.7"],"loadAfter":["ceteam.combatextended","pogo.ai","mlie.enemyselfpreservation"],"cat":10,"desc":"Меняет тактику противников с учётом опасных участков карты. Затрагивает осады и засады на караваны.","sk":true},
+{"id":"vanillaexpanded.outposts","folder":"VanillaOutpostsExpanded","name":"Vanilla Outposts Expanded","author":"legodude17, Oskar Potocki","pos":175,"dep":["brrainz.harmony","oskarpotocki.vanillafactionsexpanded.core"],"versions":["1.6","1.7","1.5"],"cat":9,"desc":"Позволяет основывать удалённые аванпосты, назначать туда людей и получать поставки ресурсов.","aliases":"VOE"},
+{"id":"sonsalt.hsk.outposts","folder":"HSK Outposts","name":"HSK Outposts","author":"Sonsalt","pos":176,"dep":["skyarkhangel.hsk","oskarpotocki.vanillafactionsexpanded.core","vanillaexpanded.outposts"],"versions":["1.6","1.7"],"cat":9,"desc":"Меняет стоимость, требования к навыкам и продукцию аванпостов под HSK. Вместо готовой стали они поставляют руду.","note":"Это отдельная адаптация Vanilla Outposts Expanded. Она меняет стоимость строительства и результаты производства для экономики HSK.","sk":true},
+{"id":"carbineaction.ancienturbanruins.hsk","folder":"HSK-AncientUrbanRuins","name":"Ancient Urban Ruins (HSK Patched)","author":"MO - HSK conversion by CarbineAction","pos":177,"dep":["brrainz.harmony"],"versions":["1.5","1.6","1.7"],"loadAfter":["ceteam.combatextended","m00nl1ght.geologicallandforms","skyarkhangel.hsk"],"cat":9,"desc":"Открывает экспедиции в заброшенные города. Вариант HSK переводит производство найденных видов зданий и оружия на местные сплавы.","aliases":"AUR","note":"Версия MO переработана для HSK. Рецепты зданий и оружия опираются на местные сплавы, хотя в списке обязательных пакетов указан только Harmony.","sk":true},
+{"id":"hskclassic.madskills","folder":"MadSkills","name":"Mad Skills (HSK)","author":"Ratysz / Ratys, HSK local adaptation","pos":178,"dep":["brrainz.harmony","skyarkhangel.hsk"],"versions":["1.7"],"loadAfter":["taranchuk.performanceoptimizer"],"cat":6,"desc":"Настраивает потерю опыта, сохранение уровней и дневной предел обучения. В версии HSK потеря опыта со временем по умолчанию отключена.","note":"Локальный вариант Mad Skills 2.8.0. Сохранение опыта включено по умолчанию, дневные пределы обучения настраиваются отдельно.","sk":true},
+{"id":"hsk.custom.integration17","folder":"HSK_Custom_Compatibility","name":"HSK Custom Compatibility","author":"HSK local","pos":179,"dep":["brrainz.harmony","skyarkhangel.hsk","smashphil.vehicleframework","ceteam.combatextended","oskarpotocki.vanillafactionsexpanded.core","blakil.vehiclesceoverhaul"],"versions":["1.7"],"loadAfter":["sonsalt.hsk.tacticalai","vanillaexpanded.outposts","sonsalt.hsk.outposts","carbineaction.ancienturbanruins.hsk","blakil.hsk.vehiclesbridge","hsk.module.mods"],"cat":13,"desc":"Согласует местные изменения транспорта, налётов, аванпостов и складов. Содержит исправления для загрузки существующих колоний.","note":"Этот набор исправлений рассчитан на конкретный профиль HSK. Его состав зависит от установленных модов и сохранений.","service":true,"sk":true},
+{"id":"hsk.logistics","folder":"HSK_Logistics","name":"HSK Logistics","author":"HSK Local","pos":180,"dep":["brrainz.harmony","skyarkhangel.hsk","adaptive.storage.framework","notfood.seedsplease","jangodsoul.simplestorage","kebabebak.hsk.kebab.limits","hsk.custom.integration17"],"versions":["1.7"],"loadAfter":["mehni.pickupandhaul"],"cat":2,"desc":"Добавляет заявки на доставку, объединение неполных стопок и статистику складов. Помогает распределять запасы по поселению.","note":"Локальная система завязана на ядро HSK, складскую мебель, лимиты, семена и HSK Custom Compatibility.","sk":true}],"categories":[["Интерфейс и обзор","screen","#8ac4fa"],["Работа и приказы","checklist","#64d8ba"],["Склады и переноска","box","#eeb779"],["Бой и снаряжение","crosshair","#f59177"],["Развитие и экономика","chart","#c9a2ff"],["Стройка и энергия","bolt","#f1cd7b"],["Люди и общество","people","#ef9fbb"],["Здоровье и потребности","heart","#fb9397"],["Природа и хозяйство","leaf","#a4da87"],["Мир и экспедиции","globe","#87c9e7"],["События и угрозы","alert","#e6a079"],["Транспорт","truck","#86ccbc"],["Графика и атмосфера","moon","#bab3ff"],["Основа и патчи","layers","#9bb9d3"],["Сервис и скорость","tools","#a8bfce"]]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('inventory').textContent), mods=db.data, cats=db.categories;
+const icons={"screen":"M3 4h18v13H3z M8 21h8m-4-4v4M7 13v-2m5 2V8m5 5v-3","checklist":"M9 5h11M9 12h11M9 19h11M3 5l1 1 2-3M3 12l1 1 2-3M3 19l1 1 2-3","box":"M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5","crosshair":"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 1v5m0 12v5M1 12h5m12 0h5M11 12h2","chart":"M3 3v18h18M7 16v-3m5 3V9m5 7v-5M6 9l5-4 5 2 5-5","bolt":"M14 2 4 14h7l-1 8 10-13h-7z","people":"M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 20v-1a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v1m0-16c4 1 4 6 0 8m1 3q3 1 3 5","heart":"M3 12C-2 5 7 0 12 6c5-6 14-1 9 6l-9 9zM3 12h5l2-3 3 6 2-3h6","leaf":"M21 3C18 6 5 1 4 13a7 7 0 0 0 7 7c10 0 10-11 10-17ZM3 22 15 10","globe":"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20","alert":"M10 4q2-3 4 0l8 14q1 3-2 3H4q-3 0-2-3ZM12 9v4m0 4v.1","truck":"M2 17V5h13v12h-5m5-9h4l3 5v4h-1m-6 0h1M2 17h2m5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m12 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0","moon":"M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12ZM17 3v6m-3-3h6","layers":"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5","tools":"M14 5a5 5 0 0 0-1 6L3 19a2 2 0 0 0 3 3l8-10a6 6 0 0 0 8-7l-4 4-3-3 4-4q-3-1-5 3","grid":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","check":"M4 13l5 5L20 6","question":"M8 8a4 4 0 1 1 6 3.5q-2 1-2 3.5m0 4v.2","skip":"M6 6l12 12M6 18 18 6","none":"M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0","all":"M3 5h18M3 12h18M3 19h18","download":"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5","info":"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.1","search":"M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5","sort":"M7 4v16l-4-4M7 20l4-4M12 5h9M12 9h6M12 13h3","filter":"M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0","right":"M9 5l7 7-7 7","down":"M5 9l7 7 7-7","back":"M19 12H5m7-7-7 7 7 7","up":"M5 15l7-7 7 7","save":"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6","link":"M9 14l6-6m-4-1 3-3a5 5 0 0 1 7 7l-3 3M6 10l-3 3a5 5 0 0 0 7 7l3-3","note":"M5 3h14v12l-6 6H5zM13 21v-6h6M9 8h6M9 11h4","plus":"M4 12h16M12 4v16","star":"M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z","target":"M4 20v-5m0 0V4l8-1 8 3-2 5 2 4-8-3-8 3"};
+const svg=g=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[g]+'"/></svg>';
+document.querySelectorAll('[data-g]').forEach(n=>n.outerHTML=svg(n.dataset.g));
+const escapeMap={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>escapeMap[c]);
+const names={all:'Все',in:'В базу',maybe:'Под вопросом',out:'Пропустить',new:'Не разобрано'};
+const glyph={all:'all',in:'check',maybe:'question',out:'skip',new:'none'};
+const keys=Object.keys(names).slice(1);
+const title=m=>m.display||m.name;
+const key=m=>m.id.toLowerCase();
+const byID=new Map(mods.map(m=>[key(m),m]));
+const core='skyarkhangel.hsk',ce='ceteam.combatextended',ideology='ludeon.rimworld.ideology';
+const official={'ludeon.rimworld':'Core',[ideology]:'Ideology','ludeon.rimworld.biotech':'Biotech'};
+const label=k=>official[k]||(byID.has(k)?title(byID.get(k)):k);
+const usedBy=k=>mods.filter(m=>m.dep.includes(k));
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9+]+/g,' ').trim();
+function matchTerm(text,q){
+  if(['ce','се','sk','har','vf','vef','vve','voe','aur','hsk','хск'].includes(q)){
+    return (' '+text+' ').includes(' '+(q==='се'?'ce':q==='хск'?'hsk':q)+' ');
+  }
+  if(text.includes(q))return true;
+  if(!/^[а-я]{6,}$/.test(q))return false;
+  const stem=q.replace(/(ого|ему|ыми|ами|ями|ому|ую|ие|их|ые|ый|ий|ая|ой|ов|ев|ам|ах|ям|ях|ей|ом|ое|ы|и|а|я|у|е)$/,'');
+  return stem.length>=4&&(' '+text).includes(' '+stem);
+}
+const searchIndex=mods.map((m,i)=>{
+  m.i=i;
+  return norm([m.name,m.display,m.folder,m.id,m.author,m.desc,m.aliases,cats[m.cat][0],m.dep.includes(ce)?'ce':'',m.sk?'HSK ХСК':'',m.service?'служебный':'',...m.dep.filter(k=>official[k]).map(label)].join(' '));
+});
+const active=mods.filter(m=>m.pos).length;
+const fmtDate=db.date.split('-').reverse().join('.');
+const storageKey='dream-hsk-catalog/1';
+const initial=()=>({format:storageKey,status:Object.fromEntries(mods.map(m=>[key(m),m.seed?(m.seed===9?'maybe':'in'):'new'])),notes:{},ideas:''});
+function parseState(s){
+  const obj=JSON.parse(s), preset=initial();
+  if(!obj||obj.format!==storageKey||typeof obj.status!=='object'||!obj.status||typeof obj.notes!=='object'||!obj.notes||typeof obj.ideas!=='string'||obj.ideas.length>10000)throw Error();
+  let matched=0;
+  for(const m of mods){
+    const k=key(m);
+    if(Object.hasOwn(obj.status,k)){
+      if(!keys.includes(obj.status[k]))throw Error();
+      preset.status[k]=obj.status[k];matched++;
+    }
+    if(Object.hasOwn(obj.notes,k)){
+      if(typeof obj.notes[k]!=='string'||obj.notes[k].length>1500)throw Error();
+      preset.notes[k]=obj.notes[k];
+    }
+  }
+  if(matched!==mods.length)throw Error();
+  preset.ideas=obj.ideas;
+  return preset;
+}
+let state=initial(),tab='all',category=-1,stack=[],pending=null,timer;
+const statusOf=m=>state.status[key(m)],memo=m=>state.notes[key(m)]||'';
+function saveUI(ok){
+  $('save').innerHTML=svg(ok?'save':'alert')+(ok?'Сохранено локально':'Только в этой вкладке');
+  $('warning').hidden=ok;
+  $('warning').textContent='Локальное сохранение в браузере недоступно. До закрытия страницы скачайте копию выбора в разделе «Экспорт».';
+}
+function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify(state));saveUI(true)}
+  catch(e){saveUI(false)}
+}
+try{
+  const prev=localStorage.getItem(storageKey);
+  if(prev!==null)state=parseState(prev);
+  persist();
+}catch(e){saveUI(false)}
+window.addEventListener('storage',e=>{
+  if(e.key!==storageKey||!e.newValue)return;
+  try{state=parseState(e.newValue);render();if($('modal').open)show(stack.at(-1),false)}catch(err){saveUI(false)}
+});
+function toast(text){
+  clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=text;
+  timer=setTimeout(()=>$('toast').hidden=true,3300);
+}
+function options(pairs,sel){
+  return pairs.map(([v,name])=>'<option value="'+esc(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+esc(name)+'</option>').join('');
+}
+const categories=[[-1,'Все категории'],...cats.map(([s],i)=>[i,s])];
+$('category').innerHTML=options(categories,-1);
+$('activity').innerHTML=options([['','Все моды · '+mods.length],['active','Активны · '+active],['idle','Неактивны · '+(mods.length-active)]],'');
+$('profile').innerHTML=svg('save')+'<span><strong>Профиль HSK</strong>Активны '+active+' из '+mods.length+'<br>Core и Ideology</span>';
+function missing(){
+  const miss=new Set();
+  for(const m of mods)if(statusOf(m)==='in')for(const k of m.dep){
+    if(!official[k]&&(!byID.has(k)||statusOf(byID.get(k))!=='in'))miss.add(k);
+  }
+  return [...miss].sort((a,b)=>label(a).localeCompare(label(b),'ru'));
+}
+const ranking={seed:(a,b)=>(a.seed||100)-(b.seed||100)||a.i-b.i,
+  name:(a,b)=>title(a).localeCompare(title(b),'ru',{numeric:true,ignorePunctuation:true}),load:(a,b)=>a.i-b.i,
+  group:(a,b)=>a.cat-b.cat||ranking.name(a,b)};
+function decision(m){
+  const s=statusOf(m);
+  return '<label class="decision" data-s="'+s+'">'+svg(glyph[s])+names[s]+'<select aria-label="Решение для '+esc(title(m))+'" data-change="'+m.i+'">'+options(keys.map(k=>[k,names[k]]),s)+'</select>'+svg('down')+'</label>';
+}
+const badge=(txt,warm=false)=>'<span class="badge'+(warm?' special':'')+'">'+esc(txt)+'</span>';
+function card(m){
+  const [cat,g,c]=cats[m.cat];
+  const info=(m.possible?badge('Вариант SK · требует Core SK',true):m.id.toLowerCase()==='fluffy.worktab'?badge('Порт HSK',true):'')+(m.service?badge('Служебный'):'')+(!m.pos?badge('Неактивен',true):'');
+  return '<article class="card" style="--tint:'+c+'"><div class="tile" title="'+esc(cat)+'">'+svg(g)+'</div><div class="body"><div class="titleline"><button class="modname" data-view="'+m.i+'" aria-label="Подробнее о моде '+esc(title(m))+'">'+esc(title(m))+'</button><span class="catname">'+cat+'</span>'+info+'</div><p>'+esc(m.desc)+'</p>'+(memo(m).trim()?'<p class="memo">'+svg('note')+' '+esc(memo(m))+'</p>':'')+'</div>'+decision(m)+'<span class="arrow">'+svg('right')+'</span></article>';
+}
+function render(){
+  const query=norm($('q').value).split(' ').filter(Boolean);
+  const repeats=[...new Set(query.filter((q,i)=>query.indexOf(q)<i))];
+  const a=$('activity').value,r=$('role').value,f=$('feature').value;
+  const absent=missing(),pred={
+    seed:m=>m.seed,core:m=>m.dep.includes(core),ce:m=>m.dep.includes(ce),dlc:m=>m.dep.includes(ideology),
+    bio:m=>m.conditions?.some(t=>t[2].toLowerCase().includes('biotech'))||m.folder==='Androids'||m.folder==='AsariRace',
+    unresolved:m=>absent.includes(key(m)),old:m=>!m.versions.includes('1.7'),comment:m=>memo(m).trim()
+  };
+  const subset=mods.filter(m=>(!a||!!m.pos===(a==='active'))&&(!r||!!m.service===(r==='service'))&&(!f||pred[f](m))&&query.every(q=>matchTerm(searchIndex[m.i],q)||matchTerm(norm(memo(m)),q))&&repeats.every(q=>(searchIndex[m.i]+" "+norm(memo(m))).split(q).length>query.filter(t=>t===q).length));
+  const inTab=m=>tab==='all'||statusOf(m)===tab,inCat=m=>category===-1||category===m.cat;
+  const base=subset.filter(inCat),byTab=subset.filter(inTab),list=base.filter(inTab).sort(ranking[$('sort').value]);
+  $('cats').innerHTML=categories.map(([i,s])=>'<button data-cat="'+i+'" style="--tint:'+(cats[i]?.[2]||'#aec2d8')+'" aria-pressed="'+(i===category)+'">'+svg(i<0?'grid':cats[i][1])+s+'<small>'+(i<0?byTab.length:byTab.filter(m=>i===m.cat).length)+'</small></button>').join('');
+  $('tabs').innerHTML=Object.keys(names).map(k=>'<button data-tab="'+k+'" data-s="'+k+'" aria-pressed="'+(k===tab)+'">'+(k==='all'?'':svg(glyph[k]))+names[k]+'<small>'+(k==='all'?base.length:base.filter(m=>statusOf(m)===k).length)+'</small></button>').join('');
+  $('category').value=category;$('cName').textContent=category<0?'Категории':cats[category][0];
+  $('sName').textContent=$('sort').selectedOptions[0].textContent;
+  const filters=[a,r,f].filter(Boolean).length;
+  $('fn').textContent=filters||'';$('filter').classList.toggle('chosen',!!filters);
+  $('clear').hidden=!(category>=0||tab!=='all'||filters||$('q').value);
+  $('count').textContent='Показано '+list.length+' из '+mods.length;
+  $('deps').innerHTML=svg('link')+(absent.length?'Вне базы · '+absent.length+' '+plural(absent.length,'зависимость','зависимости','зависимостей'):'Все зависимости в базе');
+  $('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty"><h3>'+(a==='idle'&&active===mods.length?'Неактивных модов в HSK нет':'Моды не найдены')+'</h3><p>Попробуйте другой запрос или снимите фильтры.</p><button class="secondary reset">Сбросить фильтры</button></div>';
+}
+function plural(n,a,b,c){return n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c}
+function refresh(){
+  render();if($('mainlist').getBoundingClientRect().top<-10)$('mainlist').scrollIntoView();
+}
+function resetFilters(){
+  tab='all';category=-1;
+  for(const id of ['q','activity','role','feature'])$(id).value='';
+  refresh();
+}
+function toggleFilters(open){
+  $('filters').hidden=!open;$('filter').setAttribute('aria-expanded',String(open));
+}
+$('filter').setAttribute('aria-label','Дополнительные фильтры');
+$('filter').onclick=()=>toggleFilters($('filters').hidden);
+$('q').oninput=refresh;
+for(const id of ['category','sort','activity','role','feature'])$(id).onchange=()=>{category=Number($('category').value);refresh()};
+$('up').onclick=()=>window.scrollTo(0,0);
+$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=+b.dataset.cat;refresh();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;refresh();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+document.addEventListener('keydown',e=>{
+  if($('modal').open||e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='/'){e.preventDefault();$('q').focus()}
+});
+function relations(ids,showNeed=false){
+  return '<div class="rels">'+ids.map(k=>{
+    if(!byID.has(k))return '<div class="rel"><span>'+esc(label(k))+'</span><small>'+(official[k]?'В составе Dream':'Нет в каталоге')+'</small></div>';
+    const m=byID.get(k),s=statusOf(m);
+    const reason=showNeed?'<b>Для '+esc(usedBy(k).filter(x=>statusOf(x)==='in').map(title).join(', '))+'</b>':'';
+    return '<button class="rel" data-view="'+m.i+'"><span>'+esc(title(m))+reason+'</span><small data-s="'+s+'">'+names[s]+'</small>'+svg('right')+'</button>';
+  }).join('')+'</div>';
+}
+const noteInput=m=>'<h3><label for="comment">Заметка для PM</label></h3><textarea id="comment" data-note="'+m.i+'" placeholder="Что сохранить, изменить или проверить в Dream" maxlength="1500">'+esc(memo(m))+'</textarea>';
+function details(m){
+  const reverse=usedBy(key(m)).map(key);
+  const old=m.older?'<p>В разделе зависимостей по версиям последняя запись относится к '+esc(m.older)+' и упоминает '+esc(m.previous.map(label).join(', '))+'. Эти сведения не включены в требования 1.7.</p>':'';
+  const cond=m.conditions?'<h3>Условия для DLC в LoadFolders.xml</h3>'+m.conditions.map(([path,rule,id])=>'<p class="fine"><code>'+esc(path)+'</code> загружается '+(rule==='IfModActive'?'при включённом ':'при выключенном ')+esc(label(id.toLowerCase()))+'.</p>').join(''):'';
+  const order=[['loadAfter','После'],['forceLoadAfter','Строго после'],['loadBefore','До']].filter(([p])=>m[p]?.length).map(([p,s])=>'<p>'+s+' '+esc(m[p].map(label).join(', '))+'.</p>').join('');
+  return '<div class="meta">'+badge(cats[m.cat][0])+badge(m.service?'Служебный':'Игровой мод')+badge(m.pos?'Активен в HSK · № '+m.pos:'Неактивен в HSK')+(m.seed?badge('Исходный кандидат',true):'')+'</div><p>'+esc(m.desc)+'</p>'+decision(m)+(m.note?'<div class="callout">'+esc(m.note)+'</div>':'')+
+    '<h3>Прямые зависимости'+(m.dep.length?' · '+m.dep.length:'')+'</h3>'+(m.dep.length?relations(m.dep):'<p>В общих требованиях и в разделе 1.7 ничего не указано.</p>')+
+    '<div class="fine">'+old+'<p>По данным About.xml. Дополнительные связи в коде и патчах могут не входить в этот список.</p></div>'+cond+
+    (reverse.length?'<details><summary>Нужен другим модам · '+reverse.length+'</summary>'+relations(reverse)+'</details>':'')+
+    noteInput(m)+'<details><summary>Файлы и порядок загрузки</summary><p>Название в About.xml — '+esc(m.name)+'</p><p>Автор — '+esc(m.author)+'</p><p>packageId — <code>'+esc(m.id)+'</code></p><p>Источник — <code>G:\\Games\\HSK\\Mods\\'+esc(m.folder)+'\\About\\About.xml</code></p><p>Заявленные версии — '+esc(m.versions.join(', '))+'. '+(m.versions.includes('1.7')?'':'Версия 1.7 не указана. ')+'Список версий сам по себе не подтверждает совместимость.</p>'+
+    (order?'<h3>Порядок относительно других активных пакетов</h3><p>Дополнительные указания без повторения прямых зависимостей. Они не требуют установки перечисленных пакетов.</p>'+order:'')+'</details>';
+}
+function about(){
+  return '<p>Здесь собраны все моды из установленной Hardcore SK. Выбор меняет только этот каталог. Игра и файлы модов остаются без изменений.</p>'+
+    '<h3>Два состава</h3><p><strong>HSK</strong> · RimWorld '+esc(db.version)+'. Снимок от '+fmtDate+'. В профиле '+(active+db.game.length)+' записей, включая Core и Ideology. В каталоге '+mods.length+' модов, из них активны '+active+', неактивны '+(mods.length-active)+'.</p>'+
+    '<p><strong>RimWorld Dream</strong> · Планируются Core, Ideology и Biotech. Здесь Biotech отсутствует. Официальные пакеты не входят в отбор модов.</p>'+
+    '<div class="callout">Совместимость с Dream не проверялась. Папка Classic в Core SK – Mods Module отключается с Biotech. У Androids и AsariRace условия Biotech записаны для старых версий.</div>'+
+    '<h3>Как выбирать</h3><p>Восемь первоначальных пожеланий отмечены «В базу», Simple Sidearms SK оставлен под вопросом. Все решения предварительные. Research Tree SK — возможное соответствие оригиналу со значительной переработкой. Work Tab — порт HSK.</p>'+
+    '<p>Нажмите на карточку, чтобы увидеть файлы, записать пожелание или перейти к связанным модам. Счётчики учитывают остальные фильтры. Клавиша / переводит курсор в поиск.</p>'+
+    '<p>Служебные пакеты включают библиотеки, инструменты диагностики, оптимизацию и патчи. Таких пакетов '+mods.filter(m=>m.service).length+'. Категории и разделение по роли составлены вручную.</p>'+
+    '<h3>Источники и границы проверки</h3><p>Состав и позиции взяты из <code>G:\\Games\\HSK\\IdeologyData\\Config\\ModsConfig.xml</code>. Папки сопоставлены по packageId из <code>G:\\Games\\HSK\\Mods</code>. Учтены корневые About.xml установленных модов, локальные описания, код и отчёты HSK.</p>'+
+    '<p>Прямые связи взяты из modDependencies и разделов для 1.7. Подсказки порядка загрузки и старые записи показываются отдельно. Фильтр Biotech ищет явные условия в LoadFolders.xml, включая старые записи у Androids и AsariRace. В '+mods.filter(m=>!m.versions.includes('1.7')).length+' карточках About.xml не заявляет 1.7. Это не результат теста.</p>'+
+    '<h3>Хранение выбора</h3><p>Отметки и заметки сохраняются в этом браузере для локальной страницы. После переноса файла или очистки данных они могут стать недоступны. Сделайте копию JSON через экспорт.</p>'+
+    '<div class="actions"><button class="secondary" data-view="export">Экспорт и перенос</button><button class="textbutton" data-view="reset">Вернуть исходный отбор</button></div>';
+}
+function dependencies(){
+  const miss=missing();
+  return '<p>Здесь собраны прямые требования модов с отметкой «В базу», которые пока не выбраны. Нажмите на название, чтобы решить, добавлять ли пакет.</p>'+
+    (miss.length?relations(miss,true):'<div class="callout">Сейчас нет прямых требований вне отбора.</div>')+
+    '<p class="fine">Core, Ideology и Biotech входят в план Dream. Новые зависимости появятся по мере расширения базы. Порядок загрузки и скрытые требования в коде здесь не учитываются.</p>'+
+    (miss.length?'<div class="actions"><button class="secondary" id="showMissing">Показать в каталоге</button></div>':'');
+}
+const totals=()=>keys.map(s=>names[s]+' — '+mods.filter(m=>statusOf(m)===s).length).join(' · ');
+function exportsPanel(){
+  return '<p>'+esc(totals())+'</p><h3><label for="ideas">Дополнения к списку</label></h3>'+
+    '<p class="fine">Сюда можно вписать моды, которых нет в HSK, и общие пожелания для Dream. Они не изменят число установленных модов.</p>'+
+    '<textarea id="ideas" maxlength="10000" placeholder="Например, подобрать отдельное дерево исследований без Core SK">'+esc(state.ideas)+'</textarea>'+
+    '<h3>Для передачи PM</h3><p>Текстовый список содержит все '+mods.length+' модов по решениям, описания, заметки и зависимости вне базы. Фильтры на него не влияют.</p>'+
+    '<div class="actions"><button class="primary" id="outText">'+svg('download')+'Скачать список .txt</button></div>'+
+    '<h3>Резервная копия</h3><p>Перенесите решения и заметки в другой браузер или восстановите их в этом каталоге.</p><div class="actions"><button class="secondary" id="outJSON">Скачать JSON</button><button class="secondary" id="import">Загрузить JSON</button></div><p id="fileError" role="alert"></p>';
+}
+function show(view,push=true){
+  if(push)stack.push(view);
+  const m=typeof view==='number'?mods[view]:null;
+  const titles={about:'О каталоге',export:'Экспорт выбора',deps:'Зависимости вне базы',restore:'Загрузить выбор из файла?',reset:'Вернуть исходный отбор?'};
+  const content=m?details(m):view==='about'?about():view==='deps'?dependencies():view==='export'?exportsPanel():
+    '<p>'+(view==='restore'?'Выбор и заметки из файла заменят текущие данные каталога.':'Останутся восемь кандидатов в базу и один под вопросом. Текущие решения, заметки и дополнения будут удалены.')+'</p><div class="actions"><button class="secondary" data-back>Отмена</button><button class="primary" data-apply="'+view+'">'+(view==='restore'?'Загрузить':'Вернуть')+'</button></div>';
+  $('panel').innerHTML='<div class="head">'+(stack.length>1?'<button data-back aria-label="Назад">'+svg('back')+'</button>':'')+'<h2 id="modalTitle">'+esc(m?title(m):titles[view])+'</h2><button id="close" aria-label="Закрыть">'+svg('skip')+'</button></div><div class="inside">'+content+'</div>';
+  if(!$('modal').open)$('modal').showModal();
+  $('modal').scrollTop=0;$('close').focus({preventScroll:true});
+}
+function back(){
+  stack.pop();
+  if(stack.length)show(stack.at(-1),false);else $('modal').close();
+}
+$('modal').onclose=()=>{stack=[];pending=null};
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()};
+$('about').onclick=$('profile').onclick=()=>show('about');
+$('deps').onclick=()=>show('deps');
+$('export').onclick=()=>show('export');
+function report(){
+  const miss=missing(),lines=[
+    'RimWorld Dream · Отбор модов из Hardcore SK',
+    'Сформировано '+new Date().toLocaleDateString('ru-RU')+' по снимку от '+fmtDate,
+    'Источник — HSK '+db.version+' · Core и Ideology · '+active+' из '+mods.length+' модов активны.',
+    'Цель — Core, Ideology и Biotech. Совместимость с Dream не проверялась.',
+    'Это предварительный отбор. Позиции отражают порядок загрузки HSK с учётом официальных пакетов.',
+    '',totals(),'',
+    'Пожелания и дополнительные моды',state.ideas.trim()||'Нет дополнений.','',
+    'Прямые зависимости вне базы · '+miss.length,
+    'Учтены требования About.xml. Дополнительные связи в коде и патчах могут не входить в список.'
+  ];
+  for(const k of miss){
+    lines.push('• '+label(k)+' ['+k+'] — '+(byID.has(k)?names[statusOf(byID.get(k))]:'Нет в каталоге')+'. Для '+usedBy(k).filter(m=>statusOf(m)==='in').map(title).join(', ')+'.');
+  }
+  for(const s of keys){
+    const group=mods.filter(m=>statusOf(m)===s);
+    lines.push('','──── '+names[s].toUpperCase()+' · '+group.length+' ────');
+    for(const m of group){
+      lines.push('','№ '+(m.pos||'—')+' · '+title(m)+' ['+m.id+']',
+        '  '+cats[m.cat][0]+(m.service?' · Служебный':'')+' · '+(m.pos?'Активен':'Неактивен')+' · Mods\\'+m.folder,
+        '  '+m.desc);
+      if(m.dep.length)lines.push('  Требует '+m.dep.map(label).join(', ')+'.');
+      if(m.older)lines.push('  Для '+m.older+' указан пакет '+m.previous.map(label).join(', ')+'. Требования 1.7 не уточнены.');
+      if(m.note)lines.push('  '+m.note);
+      if(m.conditions)for(const [path,rule,id] of m.conditions)lines.push('  '+path+' — '+(rule==='IfModActive'?'с ':'без ')+label(id.toLowerCase())+'.');
+      if(memo(m).trim())lines.push('  Заметка для PM — '+memo(m).trim().replace(/\n/g,'\n  '));
+    }
+  }
+  return lines.join('\n').replace(/\r?\n/g,'\r\n');
+}
+function download(isText){
+  const payload=isText?'\uFEFF'+report():JSON.stringify(state,null,2);
+  const a=document.createElement('a');
+  a.download='RimWorld-Dream-'+new Date().toLocaleDateString('sv-SE')+(isText?'.txt':'.json');
+  const url=URL.createObjectURL(new Blob([payload],{type:isText?'text/plain;charset=utf-8':'application/json'}));
+  a.href=url;$('panel').append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+$('file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  try{
+    if(file.size>2500000)throw Error();
+    const candidate=parseState((await file.text()).replace(/^\uFEFF/,''));
+    if(!$('modal').open||stack.at(-1)!=='export')return;
+    pending=candidate;show('restore');
+  }catch(err){
+    if($('fileError'))$('fileError').textContent='Не удалось прочитать копию этого каталога. Текущий выбор сохранён.';
+  }
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.classList.contains('reset'))return resetFilters();
+  if(b.hasAttribute('data-view')){
+    const v=b.dataset.view;return show(/^\d+$/.test(v)?Number(v):v);
+  }
+  if(b.hasAttribute('data-back'))return back();
+  if(b.dataset.apply){
+    state=b.dataset.apply==='restore'?pending:initial();persist();$('modal').close();resetFilters();
+    toast(b.dataset.apply==='restore'?'Выбор восстановлен':'Возвращён исходный отбор');return;
+  }
+  switch(b.id){
+    case 'close':$('modal').close();break;
+    case 'outText':download(true);break;
+    case 'outJSON':download(false);break;
+    case 'import':$('file').click();break;
+    case 'showMissing':$('modal').close();resetFilters();$('feature').value='unresolved';toggleFilters(true);refresh();$('mainlist').scrollIntoView();break;
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;if(!el.hasAttribute('data-change'))return;
+  const m=mods[+el.dataset.change];state.status[key(m)]=el.value;persist();
+  const inside=$('modal').open;render();
+  if(inside)el.closest('label').outerHTML=decision(m);
+  const dest=(inside?$('panel'):$('cards')).querySelector('[data-change="'+m.i+'"]');
+  if(dest)dest.focus({preventScroll:true});
+  else if(!inside)toast(title(m)+' · '+names[statusOf(m)]);
+});
+$('panel').addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='comment'){state.notes[key(mods[+el.dataset.note])]=el.value;persist()}
+  if(el.id==='ideas'){state.ideas=el.value;persist()}
+});
+$('panel').addEventListener('change',e=>{if(e.target.id==='comment')render()});
+$('modal').addEventListener('close',render);
+render();
+
+</script>
+</body></html>

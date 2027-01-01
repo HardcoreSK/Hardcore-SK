@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Keep the original stages, sizes and dessicated graphics. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="Antis"]/lifeStages/li/*[self::bodyGraphicData or self::femaleGraphicData]/texPath</xpath>
+    <value>
+      <texPath>Things/Pawn/HSKSwarm/Antis/Antis</texPath>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="Venetis"]/lifeStages/li/*[self::bodyGraphicData or self::femaleGraphicData]/texPath</xpath>
+    <value>
+      <texPath>Things/Pawn/HSKSwarm/Venetis/Venetis</texPath>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="Gnawler"]/lifeStages/li/*[self::bodyGraphicData or self::femaleGraphicData]/texPath</xpath>
+    <value>
+      <texPath>Things/Pawn/HSKSwarm/Gnawler/Gnawler</texPath>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Antis" or defName="Venetis" or defName="Gnawler"]/race/lifeStageAges/li[def="EusocialInsectAdultShearable"]/soundWounded</xpath>
+    <value>
+      <soundWounded>HSKSwarm_Hurt</soundWounded>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Antis" or defName="Venetis" or defName="Gnawler"]/race/lifeStageAges/li[def="EusocialInsectAdultShearable"]/soundDeath</xpath>
+    <value>
+      <soundDeath>HSKSwarm_Death</soundDeath>
+    </value>
+  </Operation>
+
+  <!-- Leave Core_SK's assault group (commonality 100) and pawn cost curve intact. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="Insectoid"]/pawnGroupMakers[li/kindDef="Combat"]</xpath>
+    <value>
+      <!-- Hunting party -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>75</commonality>
+        <disallowedStrategies>
+          <li>ImmediateAttackSappers</li>
+        </disallowedStrategies>
+        <options>
+          <Antis>55</Antis>
+          <Venetis>25</Venetis>
+          <Gnawler>15</Gnawler>
+          <HSKSwarm_Weaver>12</HSKSwarm_Weaver>
+          <HSKSwarm_Herald>12</HSKSwarm_Herald>
+          <HSKSwarm_Bat>25</HSKSwarm_Bat>
+          <HSKSwarm_Reaper>16</HSKSwarm_Reaper>
+        </options>
+      </li>
+      <!-- Breach party -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>75</commonality>
+        <disallowedStrategies>
+          <li>ImmediateAttackSappers</li>
+        </disallowedStrategies>
+        <options>
+          <Antis>55</Antis>
+          <Venetis>15</Venetis>
+          <Gnawler>35</Gnawler>
+          <HSKSwarm_Spitter>24</HSKSwarm_Spitter>
+          <HSKSwarm_Weaver>8</HSKSwarm_Weaver>
+          <HSKSwarm_Herald>14</HSKSwarm_Herald>
+          <HSKSwarm_Burrower>24</HSKSwarm_Burrower>
+        </options>
+      </li>
+    </value>
+  </Operation>
+</Patch>

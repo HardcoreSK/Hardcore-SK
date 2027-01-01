@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- solarweb.stratum. Сохраняем композиты из прежней цепочки, фотоэлемент и стоимость люка. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods><li>Stratum</li></mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[ResearchProjectDef/defName="Oil_Industry_C6" and ResearchProjectDef/defName="SolarPanels"]/ThingDef[defName="SolarWeb-Stratum-SolarSkylight_Buildable"]/researchPrerequisites[li="SolarPanels" and count(li[.="AdvancedFabrication" or .="Oil_Industry_C6"])=1]</xpath>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="SolarWeb-Stratum-SolarSkylight_Buildable"]/researchPrerequisites/li[.="AdvancedFabrication" or .="Oil_Industry_C6"]</xpath>
+          <value><li>Oil_Industry_C6</li></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

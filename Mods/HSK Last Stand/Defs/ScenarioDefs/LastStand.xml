@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ScenarioDef ParentName="ScenarioBase">
+		<defName>HSKLS_LastStand</defName>
+		<label>Last Stand</label>
+		<description>The military transport Last Stand broke apart on approach. Five escape pods reached the ground. The rest of the ship came down over the ridge.\n\nViktor “Berkut” Sokolov commands the squad. Alexey “Buran” Morozov is his breacher and mechanic. Elena “Sova” Lebedeva is a field surgeon, Dmitry “Krot” Gromov a combat engineer, and Anna “Iskra” Volkova a radio researcher.\n\nThe distress signal is coming from the surface. It carries your own call sign.</description>
+		<scenario>
+			<summary>Five survivors of a military transport crash, a few days of food and wreckage over the ridge.</summary>
+			<parts>
+				<li Class="ScenPart_GameStartDialog">
+					<def>GameStartDialog</def>
+					<text>“Berkut, this is Iskra. All five accounted for. The beacon is dead, but I can still hear us on the emergency channel.”\n\nViktor looked up. A strip of burning metal vanished behind the hills.\n\n“Record it. Sova, check for injuries. Buran and Krot, find the cargo. I want a roof over us by nightfall.”</text>
+					<closeSound>GameStartSting</closeSound>
+				</li>
+				<li Class="HskLastStand.ScenPart_LastStand">
+					<def>HSKLS_Crew</def>
+					<pawnCount>5</pawnCount>
+					<pawnChoiceCount>5</pawnChoiceCount>
+				</li>
+				<li Class="ScenPart_PlayerPawnsArriveMethod">
+					<def>PlayerPawnsArriveMethod</def>
+					<method>DropPods</method>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>MealSurvivalPack</thingDef>
+					<count>50</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>MedicineIndustrial</thingDef>
+					<count>10</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>DeployableTentBig</thingDef>
+					<stuff>Cloth</stuff>
+					<count>2</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>BagBed</thingDef>
+					<stuff>Cloth</stuff>
+					<count>5</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>MeleeWeapon_Knife</thingDef>
+					<stuff>Steel</stuff>
+					<count>2</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>Ammo_556x45mmNATO_FMJ</thingDef>
+					<count>180</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>Ammo_9x19mmPara_FMJ</thingDef>
+					<count>240</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ComponentIndustrial</thingDef>
+					<count>6</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>Steel</thingDef>
+					<count>45</count>
+				</li>
+				<li Class="ScenPart_ScatterThingsAnywhere">
+					<def>ScatterThingsAnywhere</def>
+					<thingDef>ShipChunk</thingDef>
+					<visible>false</visible>
+					<allowRoofed>false</allowRoofed>
+					<count>12</count>
+				</li>
+				<li Class="ScenPart_ScatterThingsAnywhere">
+					<def>ScatterThingsAnywhere</def>
+					<thingDef>ShipMechChunk</thingDef>
+					<visible>false</visible>
+					<allowRoofed>false</allowRoofed>
+					<count>3</count>
+				</li>
+			</parts>
+		</scenario>
+	</ScenarioDef>
+</Defs>

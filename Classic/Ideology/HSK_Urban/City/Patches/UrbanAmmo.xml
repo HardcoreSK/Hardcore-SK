@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- City already requires AUR. Its CE recipes and the HSK More Balance cases
+       are optional in other profiles. Keep CE in charge of assigning AmmoBench. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_277Fury_FMJ" and ../ThingDef[defName="CartridgeCase_Rifle"] and ../ThingDef[defName="CartridgeCase_Sniper"]]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- Only replace economic fields of these 19 recipes. Preserve the CE
+             recipe, defName, language keys, ammo sets and projectile definitions.
+             Before AmmoCraftNerf, one case item represents a batch of cases. -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/RecipeDef[
+            defName="MakeAmmo_300AACBlackout_FMJ" or defName="MakeAmmo_300AACBlackout_AP" or
+            defName="MakeAmmo_300AACBlackout_HP" or defName="MakeAmmo_300AACBlackout_Incendiary" or
+            defName="MakeAmmo_300AACBlackout_HE" or defName="MakeAmmo_300AACBlackout_Sabot" or
+            defName="MakeAmmo_65x50mmSRArisaka_FMJ" or defName="MakeAmmo_65x50mmSRArisaka_AP" or
+            defName="MakeAmmo_65x50mmSRArisaka_HP" or defName="MakeAmmo_65x50mmSRArisaka_Incendiary" or
+            defName="MakeAmmo_65x50mmSRArisaka_HE" or defName="MakeAmmo_65x50mmSRArisaka_Sabot" or
+            defName="MakeAmmo_277Fury_FMJ" or defName="MakeAmmo_277Fury_AP" or
+            defName="MakeAmmo_277Fury_HP" or defName="MakeAmmo_277Fury_Incendiary" or
+            defName="MakeAmmo_277Fury_HE" or defName="MakeAmmo_277Fury_Sabot" or
+            defName="MakeAmmo_556x45mmNATO_SSAAP"
+          ]/*[self::ingredients or self::fixedIngredientFilter or self::products or self::skillRequirements or self::researchPrerequisite or self::researchPrerequisites or self::targetCountAdjustment or self::workAmount]</xpath>
+        </li>
+
+        <!-- .300 AAC Blackout follows the 7.62x39 case family and batch size. -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_300AACBlackout_FMJ"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>4</Crafting></skillRequirements>
+            <researchPrerequisite>Rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>10</count></li>
+              <li><filter><categories><li>HeavyBar</li></categories></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>HeavyBar</li></categories>
+              <thingDefs><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_300AACBlackout_FMJ>80</Ammo_300AACBlackout_FMJ></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_300AACBlackout_FMJ"]</xpath>
+          <value><statBases><MarketValue>1.70</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_300AACBlackout_AP"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>5</Crafting></skillRequirements>
+            <researchPrerequisite>Rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>10</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_300AACBlackout_AP>80</Ammo_300AACBlackout_AP></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_300AACBlackout_AP"]</xpath>
+          <value><statBases><MarketValue>2.00</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_300AACBlackout_HP"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>6</Crafting></skillRequirements>
+            <researchPrerequisite>Rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>HeavyBar</li></categories><thingDefs><li>Plastic</li></thingDefs></filter><count>5</count></li>
+              <li><filter><categories><li>HeavyBar</li></categories></filter><count>7</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>HeavyBar</li></categories>
+              <thingDefs><li>Plastic</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_300AACBlackout_HP>80</Ammo_300AACBlackout_HP></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_300AACBlackout_HP"]</xpath>
+          <value><statBases><MarketValue>1.87</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_300AACBlackout_Incendiary"]</xpath>
+          <value>
+            <workAmount>3000</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>7</Crafting></skillRequirements>
+            <researchPrerequisite>Range_C2</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>10</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>Prometheum</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>Prometheum</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_300AACBlackout_Incendiary>80</Ammo_300AACBlackout_Incendiary></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_300AACBlackout_Incendiary"]</xpath>
+          <value><statBases><MarketValue>2.45</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_300AACBlackout_HE"]</xpath>
+          <value>
+            <workAmount>3500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>8</Crafting></skillRequirements>
+            <researchPrerequisite>Range_C2</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>10</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>FSX</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>FSX</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_300AACBlackout_HE>80</Ammo_300AACBlackout_HE></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_300AACBlackout_HE"]</xpath>
+          <value><statBases><MarketValue>2.60</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_300AACBlackout_Sabot"]</xpath>
+          <value>
+            <workAmount>3500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>9</Crafting></skillRequirements>
+            <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>10</count></li>
+              <li><filter><thingDefs><li>DepletedUranium</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li></categories>
+              <thingDefs><li>DepletedUranium</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_300AACBlackout_Sabot>80</Ammo_300AACBlackout_Sabot></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_300AACBlackout_Sabot"]/statBases</xpath>
+          <value><MarketValue>2.75</MarketValue></value>
+        </li>
+
+        <!-- 6.5x50mm SR Arisaka follows the .303 British case family and batch size. -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_65x50mmSRArisaka_FMJ"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>4</Crafting></skillRequirements>
+            <researchPrerequisite>Rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>11</count></li>
+              <li><filter><categories><li>HeavyBar</li></categories></filter><count>3</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>HeavyBar</li></categories>
+              <thingDefs><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_65x50mmSRArisaka_FMJ>80</Ammo_65x50mmSRArisaka_FMJ></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_65x50mmSRArisaka_FMJ"]</xpath>
+          <value><statBases><MarketValue>2.25</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_65x50mmSRArisaka_AP"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>5</Crafting></skillRequirements>
+            <researchPrerequisite>Rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>11</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_65x50mmSRArisaka_AP>80</Ammo_65x50mmSRArisaka_AP></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_65x50mmSRArisaka_AP"]</xpath>
+          <value><statBases><MarketValue>2.80</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_65x50mmSRArisaka_HP"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>6</Crafting></skillRequirements>
+            <researchPrerequisite>Rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>HeavyBar</li></categories><thingDefs><li>Plastic</li></thingDefs></filter><count>5</count></li>
+              <li><filter><categories><li>HeavyBar</li></categories></filter><count>8</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>HeavyBar</li></categories>
+              <thingDefs><li>Plastic</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_65x50mmSRArisaka_HP>80</Ammo_65x50mmSRArisaka_HP></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_65x50mmSRArisaka_HP"]</xpath>
+          <value><statBases><MarketValue>2.53</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_65x50mmSRArisaka_Incendiary"]</xpath>
+          <value>
+            <workAmount>3000</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>7</Crafting></skillRequirements>
+            <researchPrerequisite>Range_C2</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>11</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>Prometheum</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>Prometheum</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_65x50mmSRArisaka_Incendiary>80</Ammo_65x50mmSRArisaka_Incendiary></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_65x50mmSRArisaka_Incendiary"]</xpath>
+          <value><statBases><MarketValue>3.20</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_65x50mmSRArisaka_HE"]</xpath>
+          <value>
+            <workAmount>3500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>8</Crafting></skillRequirements>
+            <researchPrerequisite>Range_C2</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>11</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>FSX</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>FSX</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_65x50mmSRArisaka_HE>80</Ammo_65x50mmSRArisaka_HE></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_65x50mmSRArisaka_HE"]</xpath>
+          <value><statBases><MarketValue>3.40</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_65x50mmSRArisaka_Sabot"]</xpath>
+          <value>
+            <workAmount>3500</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>9</Crafting></skillRequirements>
+            <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>11</count></li>
+              <li><filter><thingDefs><li>DepletedUranium</li></thingDefs></filter><count>3</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li></categories>
+              <thingDefs><li>DepletedUranium</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_65x50mmSRArisaka_Sabot>80</Ammo_65x50mmSRArisaka_Sabot></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_65x50mmSRArisaka_Sabot"]/statBases</xpath>
+          <value><MarketValue>3.60</MarketValue></value>
+        </li>
+
+        <!-- .277 Fury follows the 7.62x51 NATO case family and batch size. -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_277Fury_FMJ"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>120</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>5</Crafting></skillRequirements>
+            <researchPrerequisite>Sniper_rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>14</count></li>
+              <li><filter><categories><li>HeavyBar</li></categories></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Sniper</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>HeavyBar</li></categories>
+              <thingDefs><li>Powder</li><li>CartridgeCase_Sniper</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_277Fury_FMJ>120</Ammo_277Fury_FMJ></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_277Fury_FMJ"]</xpath>
+          <value><statBases><MarketValue>2.45</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_277Fury_AP"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>120</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>6</Crafting></skillRequirements>
+            <researchPrerequisite>Sniper_rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>14</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Sniper</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>Powder</li><li>CartridgeCase_Sniper</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_277Fury_AP>120</Ammo_277Fury_AP></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_277Fury_AP"]</xpath>
+          <value><statBases><MarketValue>2.90</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_277Fury_HP"]</xpath>
+          <value>
+            <workAmount>2500</workAmount>
+            <targetCountAdjustment>120</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>7</Crafting></skillRequirements>
+            <researchPrerequisite>Sniper_rifles_C1</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>HeavyBar</li></categories><thingDefs><li>Plastic</li></thingDefs></filter><count>6</count></li>
+              <li><filter><categories><li>HeavyBar</li></categories></filter><count>11</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Sniper</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>HeavyBar</li></categories>
+              <thingDefs><li>Plastic</li><li>Powder</li><li>CartridgeCase_Sniper</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_277Fury_HP>120</Ammo_277Fury_HP></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_277Fury_HP"]</xpath>
+          <value><statBases><MarketValue>2.68</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_277Fury_Incendiary"]</xpath>
+          <value>
+            <workAmount>3000</workAmount>
+            <targetCountAdjustment>120</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>8</Crafting></skillRequirements>
+            <researchPrerequisites><li>Range_C2</li><li>Sniper_rifles_C1</li></researchPrerequisites>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>14</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Prometheum</li></thingDefs></filter><count>5</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Sniper</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>Prometheum</li><li>Powder</li><li>CartridgeCase_Sniper</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_277Fury_Incendiary>120</Ammo_277Fury_Incendiary></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_277Fury_Incendiary"]</xpath>
+          <value><statBases><MarketValue>3.30</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_277Fury_HE"]</xpath>
+          <value>
+            <workAmount>3500</workAmount>
+            <targetCountAdjustment>120</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>9</Crafting></skillRequirements>
+            <researchPrerequisites><li>Range_C2</li><li>Sniper_rifles_C1</li></researchPrerequisites>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>14</count></li>
+              <li><filter><categories><li>USLDHBar</li></categories><thingDefs><li>SteelBar</li><li>AlnicoAlloy</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>FSX</li></thingDefs></filter><count>5</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Sniper</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li><li>USLDHBar</li></categories>
+              <thingDefs><li>FSX</li><li>Powder</li><li>CartridgeCase_Sniper</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_277Fury_HE>120</Ammo_277Fury_HE></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_277Fury_HE"]</xpath>
+          <value><statBases><MarketValue>3.50</MarketValue></statBases></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_277Fury_Sabot"]</xpath>
+          <value>
+            <workAmount>3500</workAmount>
+            <targetCountAdjustment>120</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>10</Crafting></skillRequirements>
+            <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+            <ingredients>
+              <li><filter><categories><li>SLDBar</li><li>USLDBar</li></categories></filter><count>14</count></li>
+              <li><filter><thingDefs><li>DepletedUranium</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>4</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Sniper</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <categories><li>SLDBar</li><li>USLDBar</li></categories>
+              <thingDefs><li>DepletedUranium</li><li>Powder</li><li>CartridgeCase_Sniper</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_277Fury_Sabot>120</Ammo_277Fury_Sabot></products>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Ammo_277Fury_Sabot"]/statBases</xpath>
+          <value><MarketValue>3.75</MarketValue></value>
+        </li>
+
+        <!-- 5.56x45 NATO SSAAP follows the 5.56x45 NATO case family and batch size. -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="MakeAmmo_556x45mmNATO_SSAAP"]</xpath>
+          <value>
+            <workAmount>4000</workAmount>
+            <targetCountAdjustment>80</targetCountAdjustment>
+            <skillRequirements Inherit="False"><Crafting>10</Crafting></skillRequirements>
+            <researchPrerequisite>Sniper_rifles_D1</researchPrerequisite>
+            <ingredients>
+              <li><filter><thingDefs><li>SteelBar</li></thingDefs></filter><count>8</count></li>
+              <li><filter><thingDefs><li>Tungsten</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>Powder</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>CartridgeCase_Rifle</li></thingDefs></filter><count>1</count></li>
+            </ingredients>
+            <fixedIngredientFilter>
+              <thingDefs><li>SteelBar</li><li>Tungsten</li><li>Powder</li><li>CartridgeCase_Rifle</li></thingDefs>
+            </fixedIngredientFilter>
+            <products><Ammo_556x45mmNATO_SSAAP>80</Ammo_556x45mmNATO_SSAAP></products>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="Ammo_556x45mmNATO_SSAAP"]/statBases/MarketValue</xpath>
+          <value><MarketValue>2.95</MarketValue></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

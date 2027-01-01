@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Match the mass and uninstall work of HSK's heavy production benches.
+       Leave any future built-in relocation support to HSK. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ElectricCrematorium" and not(minifiedDef)]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="ElectricCrematorium"]</xpath>
+      <value>
+        <minifiedDef>MinifiedThing</minifiedDef>
+        <thingCategories>
+          <li>BuildingsProduction</li>
+        </thingCategories>
+        <statBases Merge="true">
+          <Mass>500</Mass>
+        </statBases>
+        <building Merge="true">
+          <uninstallWork>1450</uninstallWork>
+        </building>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Keep HSK smoke when installed, including on pre-existing crematoria. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ElectricCrematorium"]/comps/li[@Class="SK.CompProperties_SmokeWorktable"]/compClass[.="SK.CompSmokeWorktable"]</xpath>
+    <value>
+      <compClass>HSK.CustomCompatibility.CrematoriumSmoke</compClass>
+    </value>
+  </Operation>
+</Patch>

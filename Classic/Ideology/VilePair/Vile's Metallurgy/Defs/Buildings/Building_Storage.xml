@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!-- Legacy duplicate Def retained for reference. Core_SK owns Pot; current Metallurgy differences are applied by Patches/Core_SK_Overlap.xml.
+	<ThingDef ParentName="AdaptiveStorageMinifiableBase">
+		<defName>Pot</defName>
+		<label>metal pot</label>
+		<description>A big pot made of metal; used to preserve food. Slows rotting process almost as well as glazed ceramics. Reduces spoilage by 40%. Not cheap to construct.</description>
+		<graphicData>
+			<texPath>Things/Building/Furniture/Containers/Pot</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			[original note:<color>(141,86,65)</color>]
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<size>(1,1)</size>
+		<pathCost>40</pathCost>
+		<stuffCategories>
+			<li>Metallic</li>
+			<li>Precious</li>
+		</stuffCategories>
+		<costStuffCount>30</costStuffCount>
+		<costList>
+			<ComponentMedieval>4</ComponentMedieval>
+		</costList>
+		<statBases>
+			<MarketValue>150</MarketValue>
+			<MaxHitPoints>50</MaxHitPoints>
+			<WorkToBuild>400</WorkToBuild>
+			<Beauty>0</Beauty>
+			<Bulk>4</Bulk>
+			<Mass>2</Mass>
+		</statBases>
+		<building>
+			<maxItemsInCell>5</maxItemsInCell>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<fixedStorageSettings>
+				<filter>
+					<categories>
+						<li>Foods</li>
+					</categories>
+				</filter>
+			</fixedStorageSettings>
+		</building>
+		<tickerType>Rare</tickerType>
+		<comps>
+			<li Class="SK.CompProperties_RotModified">
+				<rotmodifier>0.6</rotmodifier>
+			</li>
+		</comps>
+		<researchPrerequisites>
+			<li>Craft_B1</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>2</constructionSkillPrerequisite>
+	</ThingDef>
+	-->
+	
+	<!-- CLAY POTS -->
+	
+	<ThingDef Name="Building_ClayPot" ParentName="AdaptiveStorageMinifiableBase" Abstract="true">
+		
+		<graphicData>
+			<texPath>Things/Pottery/Pot_unglazed</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<size>(1,1)</size>
+		<pathCost>40</pathCost>
+		<statBases>
+			<MarketValue>100</MarketValue>
+			<MaxHitPoints>85</MaxHitPoints>
+			<WorkToBuild>100</WorkToBuild>
+			<Beauty>2</Beauty>
+			<Bulk>4</Bulk>
+			<Mass>2</Mass>
+		</statBases>
+		<building>
+			<maxItemsInCell>5</maxItemsInCell>
+			<preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+			<ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+			<fixedStorageSettings>
+				<filter>
+					<categories>
+						<li>Foods</li>
+					</categories>
+				</filter>
+			</fixedStorageSettings>
+		</building>
+		<tickerType>Rare</tickerType>
+		
+		<constructionSkillPrerequisite>1</constructionSkillPrerequisite>
+		
+	</ThingDef>
+	
+		<ThingDef ParentName="Building_ClayPot">
+		<defName>Building_ClayPotUnglazed</defName>
+		<label>clay pot</label>
+		<description>A fired, but unglazed clay pot. Used for food storage, but it's porous and doesn't seal as well as glazed pots. Reduces spoilage by 35%.</description>
+		<statBases>
+			<MarketValue>100</MarketValue>
+			<MaxHitPoints>65</MaxHitPoints>
+			<Beauty>1</Beauty>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Pottery/Pot_unglazed</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<costList>
+			<ClayPot>1</ClayPot>
+		</costList>
+		<comps>
+			<li Class="SK.CompProperties_RotModified">
+				<rotmodifier>0.65</rotmodifier>
+			</li>
+		</comps>	
+		<researchPrerequisites>
+			<li>Ceramics_A1</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	
+	<ThingDef ParentName="Building_ClayPot">
+		<defName>Building_ClayPotAsh</defName>
+		<comps><li Class="SK.CompProperties_RotModified"><rotmodifier>0.55</rotmodifier></li></comps>
+		<label>Ash-glazed pot</label>
+		<description>A glazed clay pot. Beautiful and seals well for food storage. Reduces spoilage by 45%.</description>
+		<statBases>
+			<MarketValue>150</MarketValue>
+			<Beauty>10</Beauty>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Pottery/Pot_Ash</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<costList>
+			<ClayPotAsh>1</ClayPotAsh>
+		</costList>
+		<researchPrerequisites>
+			<li>Ceramics_B1</li>
+		</researchPrerequisites>
+	</ThingDef>
+	<ThingDef ParentName="Building_ClayPot">
+		<defName>Building_ClayPotPainted</defName>
+		<comps><li Class="SK.CompProperties_RotModified"><rotmodifier>0.55</rotmodifier></li></comps>
+		<label>Painted clay pot</label>
+		<description>A glazed clay pot. Beautiful and seals well for food storage. Reduces spoilage by 45%.</description>
+		<statBases>
+			<MarketValue>150</MarketValue>
+			<Beauty>10</Beauty>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Pottery/Pot_RedFigure</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<costList>
+			<ClayPotPainted>1</ClayPotPainted>
+		</costList>
+		<researchPrerequisites>
+			<li>Ceramics_B1</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="Building_ClayPot">
+		<defName>Building_ClayPotSalt</defName>
+		<comps><li Class="SK.CompProperties_RotModified"><rotmodifier>0.55</rotmodifier></li></comps>
+		<label>salt-glazed clay pot</label>
+		<description>A glazed clay pot. Beautiful and seals well for food storage. Reduces spoilage by 45%.</description>
+		<statBases>
+			<MarketValue>175</MarketValue>
+			<Beauty>12</Beauty>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Pottery/Pot_Salt</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<costList>
+			<ClayPotSalt>1</ClayPotSalt>
+		</costList>
+		<researchPrerequisites>
+			<li>Ceramics_B1</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="Building_ClayPot">
+		<defName>Building_ClayPotLead</defName>
+		<comps><li Class="SK.CompProperties_RotModified"><rotmodifier>0.55</rotmodifier></li></comps>
+		<label>lead-glazed clay pot</label>
+		<description>A glazed clay pot. Beautiful and seals well for food storage. Reduces spoilage by 45%.</description>
+		<statBases>
+			<MarketValue>200</MarketValue>
+			<Beauty>18</Beauty>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Pottery/Pot_Lead</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<costList>
+			<ClayPotLead>1</ClayPotLead>
+		</costList>
+		<researchPrerequisites>
+			<li>Ceramics_B1</li>
+		</researchPrerequisites>
+	</ThingDef>
+	
+	<ThingDef ParentName="Building_ClayPot">
+		<defName>Building_ClayPotTin</defName>
+		<comps><li Class="SK.CompProperties_RotModified"><rotmodifier>0.55</rotmodifier></li></comps>
+		<label>tin-glazed clay pot</label>
+		<description>A glazed clay pot. Beautiful and seals well for food storage. Reduces spoilage by 45%.</description>
+		<statBases>
+			<MarketValue>275</MarketValue>
+			<Beauty>24</Beauty>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Pottery/Pot_Tin</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
+			<shadowData>
+				<volume>(0.7, 0.3, 0.7)</volume>
+			</shadowData>
+		</graphicData>
+		<costList>
+			<ClayPotTin>1</ClayPotTin>
+		</costList>
+		<researchPrerequisites>
+			<li>Ceramics_B1</li>
+		</researchPrerequisites>
+	</ThingDef>
+
+	<!-- Legacy duplicate Def retained for reference. Core_SK owns PotASF; current Metallurgy differences are applied by Patches/Core_SK_Overlap.xml.
+	<AdaptiveStorage.GraphicsDef>
+		<defName>PotASF</defName>
+		<targetDef>Pot</targetDef>
+		<graphics><li><graphicData><texPath>Things/Building/Furniture/Containers/Pot</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData></li></graphics>
+		<showContainedItems>true</showContainedItems>
+	</AdaptiveStorage.GraphicsDef>
+	-->
+		<AdaptiveStorage.GraphicsDef>
+		<defName>Building_ClayPotUnglazedASF</defName>
+		<targetDef>Building_ClayPotUnglazed</targetDef>
+		<graphics>
+			<li>
+				<graphicData>
+					<texPath>Things/Pottery/Pot_unglazed</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+			</li>
+			<li>
+				<graphicData>
+					<texPath>Things/Pottery/Pot_unglazed_full</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawRotated>false</drawRotated>
+				</graphicData>
+				<minimumStackCount>5</minimumStackCount>
+				<showContainedItems>false</showContainedItems>
+			</li>
+		</graphics>
+		<showContainedItems>true</showContainedItems>
+		<itemGraphics>
+			<columns><c0><rows><r0>
+				<stackBehaviour>Circle</stackBehaviour>
+				<stackOffset>(0,0,0.5)</stackOffset>
+				<drawOffset>(0,0,0.05)</drawOffset>
+				<stackOffsetFactor>0.2</stackOffsetFactor>
+				<drawScale>0.3</drawScale>
+				<maxDrawSize>(0.3,0.3)</maxDrawSize>
+			</r0></rows></c0></columns>
+		</itemGraphics>
+	</AdaptiveStorage.GraphicsDef>
+	<AdaptiveStorage.GraphicsDef>
+		<defName>Building_ClayPotAshASF</defName>
+		<targetDef>Building_ClayPotAsh</targetDef>
+		<graphics>
+			<li><graphicData><texPath>Things/Pottery/Pot_Ash</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData></li>
+			<li>
+				<graphicData><texPath>Things/Pottery/Pot_Ash_full</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData>
+				<minimumStackCount>5</minimumStackCount>
+				<showContainedItems>false</showContainedItems>
+			</li>
+		</graphics>
+		<showContainedItems>true</showContainedItems>
+		<itemGraphics>
+			<columns><c0><rows><r0>
+				<stackBehaviour>Circle</stackBehaviour>
+				<stackOffset>(0,0,0.5)</stackOffset>
+				<drawOffset>(0,0,0.05)</drawOffset>
+				<stackOffsetFactor>0.2</stackOffsetFactor>
+				<drawScale>0.3</drawScale>
+				<maxDrawSize>(0.3,0.3)</maxDrawSize>
+			</r0></rows></c0></columns>
+		</itemGraphics>
+	</AdaptiveStorage.GraphicsDef>
+	<AdaptiveStorage.GraphicsDef>
+		<defName>Building_ClayPotPaintedASF</defName>
+		<targetDef>Building_ClayPotPainted</targetDef>
+		<graphics>
+			<li><graphicData><texPath>Things/Pottery/Pot_RedFigure</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData></li>
+			<li>
+				<graphicData><texPath>Things/Pottery/Pot_RedFigure_full</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData>
+				<minimumStackCount>5</minimumStackCount>
+				<showContainedItems>false</showContainedItems>
+			</li>
+		</graphics>
+		<showContainedItems>true</showContainedItems>
+		<itemGraphics>
+			<columns><c0><rows><r0>
+				<stackBehaviour>Circle</stackBehaviour>
+				<stackOffset>(0,0,0.5)</stackOffset>
+				<drawOffset>(0,0,0.05)</drawOffset>
+				<stackOffsetFactor>0.2</stackOffsetFactor>
+				<drawScale>0.3</drawScale>
+				<maxDrawSize>(0.3,0.3)</maxDrawSize>
+			</r0></rows></c0></columns>
+		</itemGraphics>
+	</AdaptiveStorage.GraphicsDef>
+	<AdaptiveStorage.GraphicsDef>
+		<defName>Building_ClayPotSaltASF</defName>
+		<targetDef>Building_ClayPotSalt</targetDef>
+		<graphics>
+			<li><graphicData><texPath>Things/Pottery/Pot_Salt</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData></li>
+			<li>
+				<graphicData><texPath>Things/Pottery/Pot_Salt_full</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData>
+				<minimumStackCount>5</minimumStackCount>
+				<showContainedItems>false</showContainedItems>
+			</li>
+		</graphics>
+		<showContainedItems>true</showContainedItems>
+		<itemGraphics>
+			<columns><c0><rows><r0>
+				<stackBehaviour>Circle</stackBehaviour>
+				<stackOffset>(0,0,0.5)</stackOffset>
+				<drawOffset>(0,0,0.05)</drawOffset>
+				<stackOffsetFactor>0.2</stackOffsetFactor>
+				<drawScale>0.3</drawScale>
+				<maxDrawSize>(0.3,0.3)</maxDrawSize>
+			</r0></rows></c0></columns>
+		</itemGraphics>
+	</AdaptiveStorage.GraphicsDef>
+	<AdaptiveStorage.GraphicsDef>
+		<defName>Building_ClayPotLeadASF</defName>
+		<targetDef>Building_ClayPotLead</targetDef>
+		<graphics>
+			<li><graphicData><texPath>Things/Pottery/Pot_Lead</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData></li>
+			<li>
+				<graphicData><texPath>Things/Pottery/Pot_Lead_full</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData>
+				<minimumStackCount>5</minimumStackCount>
+				<showContainedItems>false</showContainedItems>
+			</li>
+		</graphics>
+		<showContainedItems>true</showContainedItems>
+		<itemGraphics>
+			<columns><c0><rows><r0>
+				<stackBehaviour>Circle</stackBehaviour>
+				<stackOffset>(0,0,0.5)</stackOffset>
+				<drawOffset>(0,0,0.05)</drawOffset>
+				<stackOffsetFactor>0.2</stackOffsetFactor>
+				<drawScale>0.3</drawScale>
+				<maxDrawSize>(0.3,0.3)</maxDrawSize>
+			</r0></rows></c0></columns>
+		</itemGraphics>
+	</AdaptiveStorage.GraphicsDef>
+	<AdaptiveStorage.GraphicsDef>
+		<defName>Building_ClayPotTinASF</defName>
+		<targetDef>Building_ClayPotTin</targetDef>
+		<graphics>
+			<li><graphicData><texPath>Things/Pottery/Pot_Tin</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData></li>
+			<li>
+				<graphicData><texPath>Things/Pottery/Pot_Tin_full</texPath><graphicClass>Graphic_Single</graphicClass><drawRotated>false</drawRotated></graphicData>
+				<minimumStackCount>5</minimumStackCount>
+				<showContainedItems>false</showContainedItems>
+			</li>
+		</graphics>
+		<showContainedItems>true</showContainedItems>
+		<itemGraphics>
+			<columns><c0><rows><r0>
+				<stackBehaviour>Circle</stackBehaviour>
+				<stackOffset>(0,0,0.5)</stackOffset>
+				<drawOffset>(0,0,0.05)</drawOffset>
+				<stackOffsetFactor>0.2</stackOffsetFactor>
+				<drawScale>0.3</drawScale>
+				<maxDrawSize>(0.3,0.3)</maxDrawSize>
+			</r0></rows></c0></columns>
+		</itemGraphics>
+	</AdaptiveStorage.GraphicsDef>
+	
+	
+</Defs>

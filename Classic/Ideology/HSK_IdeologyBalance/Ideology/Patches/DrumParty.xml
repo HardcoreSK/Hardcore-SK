@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RitualObligationTargetFilterDef[defName="RitualSpotOrCampfireParty"]/thingDefs</xpath>
+    <value><li>LightBall</li></value>
+  </Operation>
+
+  <!-- Один фактор качества для выбранного центра. Костёр и дискошар
+       рядом с местом ритуала дополнительных очков не дают. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RitualOutcomeEffectDef[defName="CelebrationPartyDanceDrum"]/comps/li[@Class="RitualOutcomeComp_RitualTargetDefs" and defs/li="Campfire"]/defs</xpath>
+    <value><li>LightBall</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RitualOutcomeEffectDef[defName="CelebrationPartyDanceDrum"]/comps/li[@Class="RitualOutcomeComp_RitualTargetDefs" and defs/li="Campfire"]</xpath>
+    <value><autoPoweredNeedsToBeOn>true</autoPoweredNeedsToBeOn></value>
+  </Operation>
+
+  <!-- У дискошара та же отсрочка при сбое питания, что и на танцевальной
+       вечеринке. Для музыки по-прежнему нужны барабаны. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RitualBehaviorDef[defName="CelebrationPartyDanceDrum"]/stages/li[defaultDuty="PartyDance"]/failTriggers</xpath>
+    <value>
+      <li Class="StageFailTrigger_TargetThingMissing">
+        <onlyIfTargetIsOfDef>LightBall</onlyIfTargetIsOfDef>
+        <desc>Lightball is missing.</desc>
+      </li>
+      <li Class="StageFailTrigger_TargetUnpowered">
+        <onlyIfTargetIsOfDef>LightBall</onlyIfTargetIsOfDef>
+        <allowanceTicks>1000</allowanceTicks>
+        <desc>Lightball is not powered.</desc>
+      </li>
+      <li Class="StageFailTrigger_NoThingPresent">
+        <onlyIfTargetIsOfDef>LightBall</onlyIfTargetIsOfDef>
+        <thingDef>Drum</thingDef>
+        <desc>No drums.</desc>
+      </li>
+    </value>
+  </Operation>
+</Patch>

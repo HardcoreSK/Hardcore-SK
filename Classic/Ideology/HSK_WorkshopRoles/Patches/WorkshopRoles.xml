@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- TableMachining is the HSK stone cutter. Override inherited user lists at the
+       defining node, including recipeMaker recipes created after XML patching. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MeleeWeapon_BreachAxe" or defName="MeleeWeapon_Mace" or defName="MeleeWeapon_Spear" or defName="MeleeWeapon_Ikwa"]/recipeMaker[not(recipeUsers)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MeleeWeapon_BreachAxe" or defName="MeleeWeapon_Mace" or defName="MeleeWeapon_Spear" or defName="MeleeWeapon_Ikwa"]/recipeMaker[not(recipeUsers)]</xpath>
+      <value><recipeUsers Inherit="False"><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_ShieldBelt"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_ShieldBelt"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableElectronics</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="CE_Apparel_RadioPack"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="CE_Apparel_RadioPack"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableElectronics</li><li>HyperTailoringBench</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Gun_BinocularsRadio"]/recipeMaker[not(recipeUsers)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Gun_BinocularsRadio"]/recipeMaker[not(recipeUsers)]</xpath>
+      <value><recipeUsers Inherit="False"><li>WeaponCraftingWorkTable</li><li>AdvWeaponCraftingWorkTable</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ChjAndroidBattery" or defName="PEMC_Tool_SolderingIron"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="ChjAndroidBattery" or defName="PEMC_Tool_SolderingIron"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableElectronics</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ChjAndroid_ChemfuelGenerator"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="ChjAndroid_ChemfuelGenerator"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableElectronics</li><li>AdvToolBench</li><li>RobAssem</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_Pan"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_Pan"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>AdvToolBench</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_Chainsaw" or defName="PEMC_Tool_Jackhammer" or defName="PEMC_Tool_Agriculture" or defName="PEMC_Tool_LeafBlower" or defName="PEMC_Tool_AngleGrinder" or defName="PEMC_Tool_ToolBox" or defName="PEMC_Tool_Scalpel"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_Chainsaw" or defName="PEMC_Tool_Jackhammer" or defName="PEMC_Tool_Agriculture" or defName="PEMC_Tool_LeafBlower" or defName="PEMC_Tool_AngleGrinder" or defName="PEMC_Tool_ToolBox" or defName="PEMC_Tool_Scalpel"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>ElectricSmithy</li><li>AdvToolBench</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_DuckTape"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_DuckTape"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableChemlab</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_FirefoampopPack"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_FirefoampopPack"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>FabricationBench</li><li>AdvToolBench</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="Make_BatteryGeneratorAssemblyKit"]/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="Make_BatteryGeneratorAssemblyKit"]/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>FabricationBench</li><li>AdvToolBench</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeLubricant" or defName="MakeCompaste"]/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeLubricant" or defName="MakeCompaste"]/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableChemlab</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="VCEO_MakeAPSCharge"]/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="VCEO_MakeAPSCharge"]/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableHeavyAmmunition</li><li>AdvWeaponCraftingWorkTable</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeHerbmedicine" or defName="MakeHerbmedicineMix"]/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeHerbmedicine" or defName="MakeHerbmedicineMix"]/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>meditable</li><li>DrugLab</li><li>TablePrimitiveProsthetic</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="AM_LEGO"]/recipeMaker/recipeUsers</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[@Name="AM_LEGO"]/recipeMaker/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>TableSculpting</li></recipeUsers></value>
+    </match>
+  </Operation>
+  <!-- The ten VVE_CarParts recipes only. HSKV_VehicleParts keep their own stations. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="VVE_GarageBench"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[starts-with(defName,"HSKV_Make_VVE_") and products[
+        VVE_EngineBlock or VVE_CarAlternator or VVE_CarExhaust or VVE_CarSuspension or VVE_CarWheel or
+        VVE_CarBattery or VVE_CarFuelTank or VVE_CarTransmission or VVE_CarRadiator or VVE_CarWiring
+      ]]/recipeUsers</xpath>
+      <value><recipeUsers Inherit="False"><li>VVE_GarageBench</li></recipeUsers></value>
+    </match>
+  </Operation>
+
+  <!-- Older alternative protective suit recipes used to bypass clothing research. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[(defName="MakeCPS" or defName="MakeCPH") and not(researchPrerequisite)]</xpath>
+    <value><researchPrerequisite>Apparel_C5</researchPrerequisite></value>
+  </Operation>
+</Patch>

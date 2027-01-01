@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Pacas is optional. Preserve each tool's component count and other materials. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_Shovel" or defName="PEMC_Tool_Trowel"]/costList/ComponentIndustrial</xpath>
+    <match Class="PatchOperationSetName">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_Shovel" or defName="PEMC_Tool_Trowel"]/costList/ComponentIndustrial</xpath>
+      <name>ComponentMedieval</name>
+    </match>
+  </Operation>
+</Patch>

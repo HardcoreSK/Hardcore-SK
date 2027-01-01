@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Lootbox.SpawnSetup picks one maker when the container is first filled. Keep the existing maker IDs. -->
+
+  <!-- Street and shelter cases use the low tier. The two crates share the same 2x1 footprint and hit points. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[starts-with(defName,"AM_Street_") or starts-with(defName,"AM_CommercialStreet_") or starts-with(defName,"AM_Shelter_") or starts-with(defName,"AM_Start_")]/thingDatas/li[def="AM_WeaponCase"]/def</xpath>
+    <value>
+      <def>AM_WeaponCaseLow</def>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef[starts-with(defName,"AM_Street_") or starts-with(defName,"AM_CommercialStreet_") or starts-with(defName,"AM_Shelter_") or starts-with(defName,"AM_Start_")]/thingDatas/li[def="AM_Injection_StorageRacks"]/def</xpath>
+    <value>
+      <def>AM_MedicalSupplies_StorageRacks</def>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_OldWeaponCase"]/modExtensions/li/loots</xpath>
+    <value>
+      <loots>
+        <li>AM_VanillaWeapons</li>
+        <li>AM_OrdinaryWeapons</li>
+        <li>AM_FlakMaterial</li>
+      </loots>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_LargeBackpack"]/modExtensions/li/loots</xpath>
+    <value>
+      <loots>
+        <li>AM_FlakMaterial</li>
+        <li>AM_FlakApparel</li>
+        <li>AM_OrdinaryWeapons</li>
+      </loots>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_SICC_SalvagePoint"]/modExtensions/li/loots</xpath>
+    <value>
+      <loots>
+        <li>AM_MedicalSupplies</li>
+        <li>AM_MISC</li>
+      </loots>
+    </value>
+  </Operation>
+
+  <!-- CE gets one magazine from the weapon’s own ammo set. Its first link is FMJ or buckshot for every firearm below. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_OrdinaryWeapons" or defName="AM_VanillaWeapons"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>70</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Weapon_Parts</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>25</weight>
+          <thingSetMaker Class="BreadMoCEThingSetMaker.ThingSetMaker_CountWithAmmo">
+            <magCount>1</magCount>
+            <random>false</random>
+            <canGenerateAdvanced>false</canGenerateAdvanced>
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Gun_Revolver</li>
+                <li>RF_Gun_VektorCP</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>5</weight>
+          <thingSetMaker Class="BreadMoCEThingSetMaker.ThingSetMaker_CountWithAmmo">
+            <magCount>1</magCount>
+            <random>false</random>
+            <canGenerateAdvanced>false</canGenerateAdvanced>
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Gun_PumpShotgun</li>
+                <li>Gun_BoltActionRifle</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+
+  <!-- Dedicated weapons crates in guarded locations. Avoid loose launcher, grenade and heavy-calibre ammo pools. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_AdvancedWeapons"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>55</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Weapon_Parts</li>
+              </thingDefs></filter>
+              <countRange>1~2</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>25</weight>
+          <thingSetMaker Class="BreadMoCEThingSetMaker.ThingSetMaker_CountWithAmmo">
+            <magCount>1</magCount>
+            <random>false</random>
+            <canGenerateAdvanced>false</canGenerateAdvanced>
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Gun_PumpShotgun</li>
+                <li>Gun_BoltActionRifle</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>15</weight>
+          <thingSetMaker Class="BreadMoCEThingSetMaker.ThingSetMaker_CountWithAmmo">
+            <magCount>1</magCount>
+            <random>false</random>
+            <canGenerateAdvanced>false</canGenerateAdvanced>
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Gun_MachinePistol</li>
+                <li>Gun_HeavySMG</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>5</weight>
+          <thingSetMaker Class="BreadMoCEThingSetMaker.ThingSetMaker_CountWithAmmo">
+            <magCount>1</magCount>
+            <random>false</random>
+            <canGenerateAdvanced>false</canGenerateAdvanced>
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Gun_AssaultRifle</li>
+                <li>Gun_SniperRifle</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+
+  <!-- Protective gear replaces psychic lances, powered frames and advanced optics in salvage. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_FlakApparel"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>75</weight>
+          <thingSetMaker Class="ThingSetMaker_Count">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Apparel_Respirator</li>
+                <li>Hat_GasMask</li>
+                <li>Apparel_SimpleHelmet</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>20</weight>
+          <thingSetMaker Class="ThingSetMaker_Count">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>CE_Apparel_TacVest</li>
+                <li>CE_Apparel_Backpack</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>5</weight>
+          <thingSetMaker Class="ThingSetMaker_Count">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Apparel_FlakVest</li>
+                <li>Apparel_FlakJacket</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_FlakMaterial"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>70</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Cloth</li>
+                <li>Steel</li>
+              </thingDefs></filter>
+              <countRange>2~5</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>25</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Weapon_Parts</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>5</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_HeavyCompositePlate</li>
+                <li>AM_UHMWPEPlate</li>
+                <li>AM_ComponentWeapon</li>
+                <li>AM_227FURYComponents</li>
+                <li>AM_338PrecisionComponents</li>
+                <li>AM_PKPMagazineComponents</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+
+  <!-- HSK bandages and field medicine are the normal find. Preserve one rare intact injector in specialist racks. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_MedicalSupplies"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>65</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Bandagekit</li>
+              </thingDefs></filter>
+              <countRange>1~2</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>30</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>HerbMedicine</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>5</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>MedicineIndustrial</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_Injector"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>80</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>HerbMedicine</li>
+                <li>Penoxycyline</li>
+              </thingDefs></filter>
+              <countRange>1~2</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>19</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>MedicineIndustrial</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_MetalbloodInjector</li>
+                <li>AM_AnalgesicRegenerationInjector</li>
+                <li>AM_CellRegenerationInjector</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+
+  <!-- A supermarket floor can have over 150 containers eligible to roll AM_LEGO. One kit per successful roll. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_LEGO"]/root/options/li[thingSetMaker/fixedParams/filter/thingDefs/li[starts-with(.,"AM_LEGO_")]]/weight</xpath>
+    <value>
+      <weight>1</weight>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_LEGO"]/root/options/li[thingSetMaker/fixedParams/filter/thingDefs/li="AM_EmptyBox"]/weight</xpath>
+    <value>
+      <weight>99</weight>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_LEGO"]/root/options/li/thingSetMaker/fixedParams/countRange</xpath>
+    <value>
+      <countRange>1</countRange>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_LEGO"]//thingDefs/li[.="AM_EmptyBox"]</xpath>
+    <value>
+      <li>Cloth</li>
+    </value>
+  </Operation>
+
+  <!-- General shelving yields repair supplies. Computers sometimes contain working parts, never finished spacer components. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_Materials"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>70</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Steel</li>
+                <li>Cloth</li>
+              </thingDefs></filter>
+              <countRange>2~4</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>25</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>ComponentMedieval</li>
+              </thingDefs></filter>
+              <countRange>1~2</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>5</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>ComponentIndustrial</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_ComputerAccessories" or defName="AM_ElectronicProduct"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>70</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>CopperBar</li>
+                <li>Steel</li>
+              </thingDefs></filter>
+              <countRange>1~2</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>25</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>ComponentIndustrial</li>
+                <li>AM_ElectricalTape</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>4</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_HDD</li>
+                <li>AM_SSD</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_CPU</li>
+                <li>AM_GPU</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+
+  <!-- Keep clues obtainable while limiting repeat sales of luxury goods and confidential maps. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_MISC"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>80</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_CreditCard</li>
+                <li>AM_TapeMeasure</li>
+                <li>AM_ElectricalTape</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>17</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_KeyCard</li>
+                <li>AM_DilapidatedMap</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>3</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_WayBill</li>
+                <li>AM_IntelMap</li>
+                <li>AM_ConfidentialIntelMapA</li>
+                <li>AM_ConfidentialIntelMapB</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_Collectible"]/root/options</xpath>
+    <value>
+      <options>
+        <li>
+          <weight>85</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>Silver</li>
+                <li>Jade</li>
+              </thingDefs></filter>
+              <countRange>2~6</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>15</weight>
+          <thingSetMaker Class="ThingSetMaker_Count">
+            <fixedParams>
+              <filter><thingDefs>
+                <li>AM_BrassLionStatue</li>
+                <li>AM_GoldenRoosterStatue</li>
+                <li>AM_GoldenEgg</li>
+              </thingDefs></filter>
+              <countRange>1</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_Beverages"]//thingDefs/li[.="GoJuice"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingSetMakerDef[defName="AM_Food"]//fixedParams[filter/thingDefs/li="Pemmican"]/countRange</xpath>
+    <value>
+      <countRange>5~12</countRange>
+    </value>
+  </Operation>
+
+  <!-- Map templates bypass loot tables. Only alter future spawns, including grouped allPositions entries. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_AK101A"]/quality</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_ADAR" or def="AM_Hunter" or def="AM_AVT" or def="AM_AK101A" or def="AM_STM" or def="AM_MPX" or def="AM_M4A" or def="AM_FNHG" or def="AM_MK17A" or def="Gun_LMG" or def="Gun_AssaultRifle" or def="Gun_PumpShotgun" or def="Gun_Revolver"]/hitPoint</xpath>
+    <value>
+      <hitPoint>45</hitPoint>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_ADAR" or def="AM_Hunter" or def="AM_AVT" or def="AM_AK101A" or def="AM_STM" or def="AM_MPX" or def="AM_M4A" or def="AM_FNHG" or def="AM_MK17A" or def="Gun_LMG" or def="Gun_AssaultRifle" or def="Gun_PumpShotgun" or def="Gun_Revolver"]/def</xpath>
+    <value>
+      <def>Weapon_Parts</def>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_HeavyCompositePlate" or def="AM_ComponentWeapon" or def="AM_227FURYComponents" or def="AM_PKPMagazineComponents"]/hitPoint</xpath>
+    <value>
+      <hitPoint>45</hitPoint>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_HeavyCompositePlate" or def="AM_ComponentWeapon" or def="AM_227FURYComponents" or def="AM_PKPMagazineComponents"]/count</xpath>
+    <value>
+      <count>1</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_HeavyCompositePlate" or def="AM_ComponentWeapon" or def="AM_227FURYComponents" or def="AM_PKPMagazineComponents"]/def</xpath>
+    <value>
+      <def>Weapon_Parts</def>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_Salewa" or def="AM_Grizzly" or def="AM_AncientGrizzly" or def="AM_AluminumSplint" or def="AM_PelvicHammock" or def="AM_HemostaticAgent" or def="AM_EssentialBalm" or def="AM_FirstAidKit" or def="AM_AI2A"]/hitPoint</xpath>
+    <value>
+      <hitPoint>65</hitPoint>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_Salewa" or def="AM_Grizzly" or def="AM_AncientGrizzly" or def="AM_AluminumSplint" or def="AM_PelvicHammock" or def="AM_HemostaticAgent" or def="AM_EssentialBalm" or def="AM_FirstAidKit" or def="AM_AI2A"]/count</xpath>
+    <value>
+      <count>1</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_Salewa" or def="AM_Grizzly" or def="AM_AncientGrizzly" or def="AM_AluminumSplint" or def="AM_PelvicHammock" or def="AM_HemostaticAgent" or def="AM_EssentialBalm" or def="AM_FirstAidKit" or def="AM_AI2A"]/def</xpath>
+    <value>
+      <def>Bandagekit</def>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_SurgicalBag" or def="AM_BigSurgicalBag" or def="AM_Ibuprofen" or def="AM_Antibiotic" or def="AM_AnalgesicRegenerationInjector" or def="AM_CellRegenerationInjector" or def="AM_MetalbloodInjector"]/hitPoint</xpath>
+    <value>
+      <hitPoint>45</hitPoint>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_SurgicalBag" or def="AM_BigSurgicalBag" or def="AM_Ibuprofen" or def="AM_Antibiotic" or def="AM_AnalgesicRegenerationInjector" or def="AM_CellRegenerationInjector" or def="AM_MetalbloodInjector"]/count</xpath>
+    <value>
+      <count>1</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="AM_SurgicalBag" or def="AM_BigSurgicalBag" or def="AM_Ibuprofen" or def="AM_Antibiotic" or def="AM_AnalgesicRegenerationInjector" or def="AM_CellRegenerationInjector" or def="AM_MetalbloodInjector"]/def</xpath>
+    <value>
+      <def>HerbMedicine</def>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[def="MedicineIndustrial" or def="Penoxycyline"]/count</xpath>
+    <value>
+      <count>1</count>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[starts-with(def,"AM_LEGO_")]/hitPoint</xpath>
+    <value>
+      <hitPoint>5</hitPoint>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/AncientMarket_Libraray.CustomMapDataDef/thingDatas/li[starts-with(def,"AM_LEGO_")]/def</xpath>
+    <value>
+      <def>AM_EmptyBox</def>
+    </value>
+  </Operation>
+</Patch>

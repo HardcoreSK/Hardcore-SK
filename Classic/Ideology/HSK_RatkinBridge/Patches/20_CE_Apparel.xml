@@ -1,0 +1,1032 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Plate"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Plate"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Plate"]/statBases</xpath>
+    <value>
+      <Mass>8</Mass>
+      <Bulk>8</Bulk>
+      <WornBulk>3</WornBulk>
+      <ArmorRating_Sharp>6.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>8.4</ArmorRating_Blunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_PlateHelmA"]</xpath>
+    <value>
+      <statBases>
+        <Mass>2.5</Mass>
+        <Bulk>4</Bulk>
+        <WornBulk>1</WornBulk>
+        <ArmorRating_Sharp>6.4</ArmorRating_Sharp>
+        <ArmorRating_Blunt>7.8</ArmorRating_Blunt>
+      </statBases>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_PlateHelmB"]</xpath>
+    <value>
+      <statBases>
+        <Mass>2.5</Mass>
+        <Bulk>4</Bulk>
+        <WornBulk>1</WornBulk>
+        <ArmorRating_Sharp>6.4</ArmorRating_Sharp>
+        <ArmorRating_Blunt>7.8</ArmorRating_Blunt>
+      </statBases>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_PlateHelmC"]</xpath>
+    <value>
+      <statBases>
+        <Mass>2.5</Mass>
+        <Bulk>4</Bulk>
+        <WornBulk>1</WornBulk>
+        <ArmorRating_Sharp>6.4</ArmorRating_Sharp>
+        <ArmorRating_Blunt>7.8</ArmorRating_Blunt>
+      </statBases>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ApronSkirtChildren"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ApronSkirtChildren"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ApronSkirtChildren"]/statBases</xpath>
+    <value>
+      <Mass>0.13</Mass>
+      <ArmorRating_Sharp>0.9</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitChildren"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitChildren"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitChildren"]/statBases</xpath>
+    <value>
+      <Bulk>40</Bulk>
+      <WornBulk>6</WornBulk>
+      <ArmorRating_Sharp>3.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>6.0</ArmorRating_Blunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenWinterRobe"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenWinterRobe"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenWinterRobe"]/statBases</xpath>
+    <value>
+      <Mass>1.95</Mass>
+      <Bulk>3.9</Bulk>
+      <WornBulk>2.6</WornBulk>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.04</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenSummerDress"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenSummerDress"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenSummerDress"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.9</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.15</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenCardigan"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenCardigan"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_ChildrenCardigan"]/statBases</xpath>
+    <value>
+      <Mass>1.3</Mass>
+      <Bulk>2.6</Bulk>
+      <WornBulk>0.65</WornBulk>
+      <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SantaRobe"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_SantaRobe"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_SantaRobe"]/statBases</xpath>
+    <value>
+      <Mass>3</Mass>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.25</ArmorRating_Heat>
+      <Bulk>4.8</Bulk>
+      <WornBulk>1.05</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SantaHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_SantaHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_SantaHat"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.15</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SantaSack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_SantaSack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_SantaSack"]/statBases</xpath>
+    <value>
+      <Mass>0.5</Mass>
+      <Bulk>6</Bulk>
+      <WornBulk>2</WornBulk>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SantaSack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_SantaSack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_SantaSack"]/equippedStatOffsets</xpath>
+    <value>
+      <CarryWeight>20</CarryWeight>
+      <CarryBulk>25</CarryBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_WhiteCoat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_WhiteCoat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_WhiteCoat"]/statBases</xpath>
+    <value>
+      <Mass>3</Mass>
+      <ArmorRating_Sharp>4.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>8.0</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.60</ArmorRating_Heat>
+      <Bulk>4.8</Bulk>
+      <WornBulk>1.05</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Sack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Sack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Sack"]/statBases</xpath>
+    <value>
+      <Mass>0.5</Mass>
+      <Bulk>5</Bulk>
+      <WornBulk>2</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Sack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Sack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Sack"]/equippedStatOffsets</xpath>
+    <value>
+      <CarryWeight>12</CarryWeight>
+      <CarryBulk>15</CarryBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_RoyalRobe"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_RoyalRobe"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_RoyalRobe"]/statBases</xpath>
+    <value>
+      <Mass>3</Mass>
+      <ArmorRating_Sharp>1.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>2.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.08</ArmorRating_Heat>
+      <Bulk>4.8</Bulk>
+      <WornBulk>1.05</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_RoyalCrown"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_RoyalCrown"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_RoyalCrown"]/statBases</xpath>
+    <value>
+      <Mass>0.6</Mass>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.1</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.11</ArmorRating_Heat>
+      <Bulk>0.96</Bulk>
+      <WornBulk>0.21</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_WoodenShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_WoodenShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_WoodenShield"]/statBases</xpath>
+    <value>
+      <Bulk>5</Bulk>
+      <WornBulk>2</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_HeavyShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_HeavyShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_HeavyShield"]/statBases</xpath>
+    <value>
+      <Bulk>7</Bulk>
+      <WornBulk>3</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_TowerShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_TowerShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_TowerShield"]/statBases</xpath>
+    <value>
+      <Bulk>11</Bulk>
+      <WornBulk>5</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_EnergyShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_EnergyShield"]/statBases/*[self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_EnergyShield"]/statBases</xpath>
+    <value>
+      <Bulk>4</Bulk>
+      <WornBulk>1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitHelmet"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitHelmet"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitHelmet"]/statBases</xpath>
+    <value>
+      <Bulk>4</Bulk>
+      <WornBulk>1</WornBulk>
+      <ArmorRating_Sharp>3.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>6.0</ArmorRating_Blunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_Vacsuit"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_Vacsuit"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_Vacsuit"]/statBases</xpath>
+    <value>
+      <Bulk>80</Bulk>
+      <WornBulk>12</WornBulk>
+      <ArmorRating_Sharp>3.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>6.0</ArmorRating_Blunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmor"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmor"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmor"]/statBases</xpath>
+    <value>
+      <Bulk>70</Bulk>
+      <WornBulk>15</WornBulk>
+      <ArmorRating_Sharp>17</ArmorRating_Sharp>
+      <ArmorRating_Blunt>28</ArmorRating_Blunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmorHelmet"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmorHelmet"]/statBases/*[self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmorHelmet"]/statBases</xpath>
+    <value>
+      <Bulk>5</Bulk>
+      <WornBulk>1</WornBulk>
+      <ArmorRating_Sharp>17</ArmorRating_Sharp>
+      <ArmorRating_Blunt>28</ArmorRating_Blunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_Banner"]</xpath>
+    <value>
+      <statBases>
+        <Bulk>6</Bulk>
+        <WornBulk>3</WornBulk>
+      </statBases>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_CrossBack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_CrossBack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_CrossBack"]/statBases</xpath>
+    <value>
+      <Mass>0.3</Mass>
+      <Bulk>2</Bulk>
+      <WornBulk>1</WornBulk>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_CrossBack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_CrossBack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_CrossBack"]/equippedStatOffsets</xpath>
+    <value>
+      <CarryWeight>10</CarryWeight>
+      <CarryBulk>15</CarryBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Backpack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Backpack"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Backpack"]/statBases</xpath>
+    <value>
+      <Mass>0.3</Mass>
+      <Bulk>3</Bulk>
+      <WornBulk>1</WornBulk>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.95</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.07</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Backpack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Backpack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Backpack"]/equippedStatOffsets</xpath>
+    <value>
+      <CarryWeight>20</CarryWeight>
+      <CarryBulk>25</CarryBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_OutdoorBackpack"]/statBases/*[self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Mass or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_OutdoorBackpack"]/statBases/*[self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Mass or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_OutdoorBackpack"]/statBases</xpath>
+    <value>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.09</ArmorRating_Heat>
+      <Mass>0.5</Mass>
+      <Bulk>4</Bulk>
+      <WornBulk>1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_OutdoorBackpack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_OutdoorBackpack"]/equippedStatOffsets/*[self::CarryWeight or self::CarryBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_OutdoorBackpack"]/equippedStatOffsets</xpath>
+    <value>
+      <CarryWeight>25</CarryWeight>
+      <CarryBulk>30</CarryBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ApronSkirt"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ApronSkirt"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ApronSkirt"]/statBases</xpath>
+    <value>
+      <Mass>0.2</Mass>
+      <ArmorRating_Sharp>0.9</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+      <Bulk>0.32</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SummerDress"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_SummerDress"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_SummerDress"]/statBases</xpath>
+    <value>
+      <Mass>0.15</Mass>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.9</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.15</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_StrawHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_StrawHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_StrawHat"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.08</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Muffler"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Muffler"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Muffler"]/statBases</xpath>
+    <value>
+      <Mass>0.2</Mass>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.09</ArmorRating_Heat>
+      <Bulk>0.32</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Cardigan"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Cardigan"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Cardigan"]/statBases</xpath>
+    <value>
+      <Mass>2</Mass>
+      <Bulk>4</Bulk>
+      <WornBulk>1</WornBulk>
+      <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_WoolenHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_WoolenHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_WoolenHat"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.03</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_WorkerWear"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_WorkerWear"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_WorkerWear"]/statBases</xpath>
+    <value>
+      <Mass>0.25</Mass>
+      <ArmorRating_Sharp>0.95</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.06</ArmorRating_Heat>
+      <Bulk>0.4</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Coif"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Coif"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Coif"]/statBases</xpath>
+    <value>
+      <Mass>0.15</Mass>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.03</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ResearchGown"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ResearchGown"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ResearchGown"]/statBases</xpath>
+    <value>
+      <Mass>1.20</Mass>
+      <ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <Bulk>1.92</Bulk>
+      <WornBulk>0.42</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ResearchGlasses"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ResearchGlasses"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ResearchGlasses"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ExplorerWear"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ExplorerWear"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ExplorerWear"]/statBases</xpath>
+    <value>
+      <Mass>1.5</Mass>
+      <ArmorRating_Sharp>1.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>2.0</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+      <Bulk>2.4</Bulk>
+      <WornBulk>0.52</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ExplorerHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ExplorerHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ExplorerHat"]/statBases</xpath>
+    <value>
+      <Mass>0.35</Mass>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.08</ArmorRating_Heat>
+      <Bulk>0.56</Bulk>
+      <WornBulk>0.12</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ChefSuit"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ChefSuit"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ChefSuit"]/statBases</xpath>
+    <value>
+      <Mass>1</Mass>
+      <ArmorRating_Sharp>0.88</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.44</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.11</ArmorRating_Heat>
+      <Bulk>1.6</Bulk>
+      <WornBulk>0.35</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_ChefHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_ChefHat"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_ChefHat"]/statBases</xpath>
+    <value>
+      <Mass>0.25</Mass>
+      <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.09</ArmorRating_Heat>
+      <Bulk>0.4</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_GaurdenUniform"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_GaurdenUniform"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_GaurdenUniform"]/statBases</xpath>
+    <value>
+      <Mass>2.5</Mass>
+      <ArmorRating_Sharp>3.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>6.0</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.08</ArmorRating_Heat>
+      <Bulk>4.0</Bulk>
+      <WornBulk>0.88</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_WinterRobe"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_WinterRobe"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_WinterRobe"]/statBases</xpath>
+    <value>
+      <Mass>3</Mass>
+      <Bulk>6</Bulk>
+      <WornBulk>4</WornBulk>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.04</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_OrderUniform"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_OrderUniform"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_OrderUniform"]/statBases</xpath>
+    <value>
+      <Mass>3</Mass>
+      <Bulk>18</Bulk>
+      <WornBulk>4.5</WornBulk>
+      <ArmorRating_Sharp>7.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>9.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.16</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_BulletProofHelmet"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_BulletProofHelmet"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_BulletProofHelmet"]/statBases</xpath>
+    <value>
+      <Mass>1</Mass>
+      <Bulk>4</Bulk>
+      <WornBulk>1</WornBulk>
+      <ArmorRating_Sharp>7.6</ArmorRating_Sharp>
+      <ArmorRating_Blunt>13.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_FlatColorCoat"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_FlatColorCoat"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_FlatColorCoat"]/statBases</xpath>
+    <value>
+      <Mass>0.35</Mass>
+      <Bulk>5</Bulk>
+      <WornBulk>1</WornBulk>
+      <ArmorRating_Sharp>1.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.0</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.15</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_FrillOnepiece"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_FrillOnepiece"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_FrillOnepiece"]/statBases</xpath>
+    <value>
+      <Mass>0.35</Mass>
+      <ArmorRating_Sharp>0.9</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.1</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.20</ArmorRating_Heat>
+      <Bulk>0.56</Bulk>
+      <WornBulk>0.12</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_HairCorsage"]/statBases/*[self::Mass or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_HairCorsage"]/statBases/*[self::Mass or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_HairCorsage"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_RibbonHairBand"]/statBases/*[self::Mass or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_RibbonHairBand"]/statBases/*[self::Mass or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_RibbonHairBand"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SistersDerss"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_SistersDerss"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_SistersDerss"]/statBases</xpath>
+    <value>
+      <Mass>0.35</Mass>
+      <ArmorRating_Sharp>2.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>4.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.3</ArmorRating_Heat>
+      <Bulk>0.56</Bulk>
+      <WornBulk>0.12</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SistersVeil"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_SistersVeil"]/statBases/*[self::Mass or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_SistersVeil"]/statBases</xpath>
+    <value>
+      <Mass>0.1</Mass>
+      <ArmorRating_Sharp>1.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>3.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.24</ArmorRating_Heat>
+      <Bulk>0.25</Bulk>
+      <WornBulk>0.1</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_BattleSuit"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_BattleSuit"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_BattleSuit"]/statBases</xpath>
+    <value>
+      <Mass>5</Mass>
+      <Bulk>60</Bulk>
+      <WornBulk>15</WornBulk>
+      <ArmorRating_Sharp>10.9</ArmorRating_Sharp>
+      <ArmorRating_Blunt>18.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.5</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Mask"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_Mask"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_Mask"]/statBases</xpath>
+    <value>
+      <Mass>2</Mass>
+      <Bulk>6</Bulk>
+      <WornBulk>2</WornBulk>
+      <ArmorRating_Sharp>11.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>19.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_MaskB"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_MaskB"]/statBases/*[self::Mass or self::Bulk or self::WornBulk or self::ArmorRating_Sharp or self::ArmorRating_Blunt or self::ArmorRating_Heat]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_MaskB"]/statBases</xpath>
+    <value>
+      <Mass>2</Mass>
+      <Bulk>6</Bulk>
+      <WornBulk>2</WornBulk>
+      <ArmorRating_Sharp>11.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>19.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_HeadBand"]/statBases/*[self::Mass or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="RK_HeadBand"]/statBases/*[self::Mass or self::ArmorRating_Heat or self::Bulk or self::WornBulk]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_HeadBand"]/statBases</xpath>
+    <value>
+      <Mass>1</Mass>
+      <ArmorRating_Heat>0.8</ArmorRating_Heat>
+      <Bulk>1.6</Bulk>
+      <WornBulk>0.35</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitChildren"]/apparel/layers/li[.="BackPack"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_VacsuitChildren"]/apparel/layers/li[.="BackPack"]</xpath>
+      <value>
+        <li>Backpack</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_SantaSack"]/apparel/layers/li[.="BackPack"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="RK_SantaSack"]/apparel/layers/li[.="BackPack"]</xpath>
+      <value>
+        <li>Backpack</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Sack"]/apparel/layers/li[.="BackPack"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="RK_Sack"]/apparel/layers/li[.="BackPack"]</xpath>
+      <value>
+        <li>Backpack</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_Vacsuit"]/apparel/layers/li[.="BackPack"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_Vacsuit"]/apparel/layers/li[.="BackPack"]</xpath>
+      <value>
+        <li>Backpack</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmor"]/apparel/layers/li[.="BackPack"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="RK_Apparel_SpaceArmor"]/apparel/layers/li[.="BackPack"]</xpath>
+      <value>
+        <li>Backpack</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="RK_ApparelAttr_BackpackBase"]/apparel/layers/li[.="BackPack"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[@Name="RK_ApparelAttr_BackpackBase"]/apparel/layers/li[.="BackPack"]</xpath>
+      <value>
+        <li>Backpack</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RK_BattleSuit"]/apparel/layers/li[.="BackPack"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="RK_BattleSuit"]/apparel/layers/li[.="BackPack"]</xpath>
+      <value>
+        <li>Backpack</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[starts-with(@Name,"RK_ApparelAttr_ShieldDeflect_")]/comps/li[@Class="NewRatkin.CompProperties_ShieldDeflect"]</xpath>
+    <value>
+      <compClass>NewRatkin.CombatExtended.CompShieldDeflectCE</compClass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RK_EnergyShield"]/comps/li[@Class="NewRatkin.CompProperties_ShieldDeflectEnergy"]</xpath>
+    <value>
+      <compClass>NewRatkin.CombatExtended.CompShieldDeflectEnergyCE</compClass>
+    </value>
+  </Operation>
+</Patch>

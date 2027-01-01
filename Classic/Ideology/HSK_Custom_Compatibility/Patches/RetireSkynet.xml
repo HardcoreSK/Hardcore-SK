@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Androids supplies its own repair items and coolant when Skynet is inactive. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods><li>Skynet</li></mods>
+    <nomatch Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationRemove">
+          <!-- Core_SK.dll binds HumanoidTerminator through DefOf even without Skynet.
+               Keep the inert anatomy definitions. No active race uses this body. -->
+          <xpath>Defs/ThingDef[defName="Armor_SkynetCloak"] | Defs/HairDef/styleTags/li[.="Terminator"] | Defs/Trait.ColorDef[defName="clrMod_Skynet_Unique"]</xpath>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="Gun_DoomsdayRocket"]/description</xpath>
+          <value><description>A single-use heavy rocket launcher designed to strike a wide area.</description></value>
+        </li>
+      </operations>
+    </nomatch>
+  </Operation>
+</Patch>

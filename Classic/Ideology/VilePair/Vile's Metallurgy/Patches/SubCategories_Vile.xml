@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Patch>
+
+<!-- 	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Conversion"]/defNames/li[text()="Kiln"]</xpath>
+	</Operation> -->
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Facilities"]/defNames</xpath>
+		<value>
+			<li>WaterWheel</li>
+			<li>SteamEngine</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Conversion"]/defNames</xpath>
+		<value>
+			<li>SilagePile</li>
+			<li>TableMending</li>
+			<li>HandMendingWorkbench</li>
+			<li>ElectricCrematorium</li>
+			<li>Saltpeter_pit</li>
+			<li>BiofuelRefinery</li>
+		</value>
+	</Operation>
+
+	<!-- === SMITHY / FORGING === -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Smithy"]/label</xpath>
+		<value>
+			<label>Forging</label>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Smithy"]/defNames</xpath>
+		<value>
+			<li>Finery</li>
+		</value>
+	</Operation>
+
+
+	<!-- === SMELTING / FURNACES === -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Furnaces"]/label</xpath>
+		<value>
+			<label>Smelting</label>
+		</value>
+	</Operation>
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_Furnaces"]</xpath>
+		<value>
+			<defNames Merge="True">
+				<li>FirePit</li>
+				<li>Bloomery</li>
+				<li>TableFurnace</li>
+				<li>ElectricSmelter</li>
+				<li>EAF</li>
+			</defNames>
+		</value>
+	</Operation>
+
+
+</Patch>

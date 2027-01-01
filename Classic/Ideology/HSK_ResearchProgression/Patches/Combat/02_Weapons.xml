@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Духовая трубка получает общий допуск своих дротиков. Остальные поля остаются у родителя. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Bow_A1"]]/ThingDef[defName="blowgun" and @ParentName="RangedWeaponNeolithicBase" and not(recipeMaker)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Bow_A1"]]/ThingDef[defName="blowgun" and @ParentName="RangedWeaponNeolithicBase" and not(recipeMaker)]</xpath>
+      <value><recipeMaker><researchPrerequisite>Bow_A1</researchPrerequisite></recipeMaker></value>
+    </match>
+  </Operation>
+  <!-- Две операции на месте ремесла. Для зажигательной смеси нужны стекло и горючее. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeStickBomb")]/researchPrerequisite[text()="RecurveBow"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeStickBomb")]/researchPrerequisite[text()="RecurveBow"]</xpath>
+      <value><researchPrerequisite>Grenade_C1</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Glass_B1"]][ResearchProjectDef[defName="BiofuelRefining"]]/RecipeDef[defName="MakeMolotov" and not(researchPrerequisites)]/researchPrerequisite[text()="Bow_B2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Glass_B1"]][ResearchProjectDef[defName="BiofuelRefining"]]/RecipeDef[defName="MakeMolotov" and not(researchPrerequisites)]/researchPrerequisite[text()="Bow_B2"]</xpath>
+      <value><researchPrerequisites><li>Glass_B1</li><li>BiofuelRefining</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <!-- Сохраняются исходные допуски лучника, арбалетчика и осадных орудий. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="RecurveBow"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_Arrow_Explosive")][not(researchPrerequisites)]/researchPrerequisite[text()="RecurveBow"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="RecurveBow"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_Arrow_Explosive")][not(researchPrerequisites)]/researchPrerequisite[text()="RecurveBow"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>RecurveBow</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Bow_B2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_Bolt_Explosive")][not(researchPrerequisites)]/researchPrerequisite[text()="Bow_B2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Bow_B2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_Bolt_Explosive")][not(researchPrerequisites)]/researchPrerequisite[text()="Bow_B2"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Bow_B2</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Ballista_B1"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_BalistaBolt_Explosive" or defName="MakeAmmo_ExplosiveBall")][not(researchPrerequisites)]/researchPrerequisite[text()="Ballista_B1"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Ballista_B1"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="MakeAmmo_BalistaBolt_Explosive" or defName="MakeAmmo_ExplosiveBall")][not(researchPrerequisites)]/researchPrerequisite[text()="Ballista_B1"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Ballista_B1</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <!-- Ручные огнемёты используют продукцию химической лаборатории. У Hellcat основной патрон винтовочный. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="HeavyTurrets"]][ResearchProjectDef[defName="Chemistry_C2"]]/RecipeDef[(defName="BuildFlamethrowerRM")][not(researchPrerequisites)]/researchPrerequisite[text()="HeavyTurrets"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="HeavyTurrets"]][ResearchProjectDef[defName="Chemistry_C2"]]/RecipeDef[(defName="BuildFlamethrowerRM")][not(researchPrerequisites)]/researchPrerequisite[text()="HeavyTurrets"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>HeavyTurrets</li><li>Chemistry_C2</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"]]/RecipeDef[(defName="BuildIncinerator")]/researchPrerequisites[li="BioferriteIgnition" and not(li="Chemistry_C2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"]]/RecipeDef[(defName="BuildIncinerator")]/researchPrerequisites[li="BioferriteIgnition" and not(li="Chemistry_C2")]</xpath>
+      <value><li>Chemistry_C2</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"]]/RecipeDef[(defName="MakeAmmo_Flamethrower_Prometheum" or defName="MakeAmmo_Flamethrower_Napalm")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"]]/RecipeDef[(defName="MakeAmmo_Flamethrower_Prometheum" or defName="MakeAmmo_Flamethrower_Napalm")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+      <value><researchPrerequisite>Chemistry_C2</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <!-- Заготовки поздних турелей на HeavyArmsBench. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Autoturrets_E1"]][ResearchProjectDef[defName="Turrets_31"]]/RecipeDef[(defName="BuildSentryBlasterTurret_Crate" or defName="BuildLaserTurret_Crate")][not(researchPrerequisites)]/researchPrerequisite[text()="Autoturrets_E1"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Autoturrets_E1"]][ResearchProjectDef[defName="Turrets_31"]]/RecipeDef[(defName="BuildSentryBlasterTurret_Crate" or defName="BuildLaserTurret_Crate")][not(researchPrerequisites)]/researchPrerequisite[text()="Autoturrets_E1"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Autoturrets_E1</li><li>Turrets_31</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <!-- Шесть генерируемых заказов. Собственные допуски сохраняются. Станок требует чертежа ChargedShot. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Bow_Archotech"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="Bow_Archotech")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="Bow_Archotech"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Bow_Archotech"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="Bow_Archotech")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="Bow_Archotech"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Bow_Archotech</li><li>ChargedShot</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="SMG_Archotech"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="Gun_ArchotechSMG")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="SMG_Archotech"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="SMG_Archotech"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="Gun_ArchotechSMG")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="SMG_Archotech"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>SMG_Archotech</li><li>ChargedShot</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Melee_Archotech"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="MeleeWeapon_Archotech1H" or defName="MeleeWeapon_Archotech2H")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="Melee_Archotech"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Melee_Archotech"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="MeleeWeapon_Archotech1H" or defName="MeleeWeapon_Archotech2H")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="Melee_Archotech"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Melee_Archotech</li><li>ChargedShot</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Melee_D1"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="MeleeWeapon_PoweredShortsword" or defName="MeleeWeapon_WraithBlade")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="Melee_D1"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Melee_D1"]][ResearchProjectDef[defName="ChargedShot"]]/ThingDef[(defName="MeleeWeapon_PoweredShortsword" or defName="MeleeWeapon_WraithBlade")]/recipeMaker[not(researchPrerequisites)]/researchPrerequisite[text()="Melee_D1"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Melee_D1</li><li>ChargedShot</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+</Patch>

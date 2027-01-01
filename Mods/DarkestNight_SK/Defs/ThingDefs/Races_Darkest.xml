@@ -62,7 +62,7 @@
 			<intelligence>ToolUser</intelligence>
 			<thinkTreeMain>Void</thinkTreeMain>
 			<body>QuadrupedAnimalWithHooves</body>
-			<renderTree>Animal</renderTree>
+			<renderTree>HSK_Void</renderTree>
 			<needsRest>false</needsRest>
 			<makesFootprints>false</makesFootprints>
 			<hasGenders>false</hasGenders>
@@ -97,4 +97,55 @@
 		</modExtensions>
 	</ThingDef>
 
+	<!-- The lateral Void texture faces left. Reverse the body mesh on both
+	     lateral facings only. Keep the standard animal overlays independent. -->
+	<PawnRenderTreeDef>
+		<defName>HSK_Void</defName>
+		<root Class="PawnRenderNodeProperties_Parent">
+			<debugLabel>Root</debugLabel>
+			<tagDef>Root</tagDef>
+			<children>
+				<li>
+					<debugLabel>Body</debugLabel>
+					<tagDef>Body</tagDef>
+					<nodeClass>PawnRenderNode_AnimalPart_Body</nodeClass>
+					<workerClass>PawnRenderNodeWorker_AnimalBody</workerClass>
+					<useRottenColor>true</useRottenColor>
+					<drawData>
+						<dataEast><flip>true</flip></dataEast>
+						<dataWest><flip>true</flip></dataWest>
+					</drawData>
+					<children>
+						<li>
+							<debugLabel>Wounds</debugLabel>
+							<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+							<workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+							<overlayLayer>Body</overlayLayer>
+							<useGraphic>false</useGraphic>
+							<baseLayer>3</baseLayer>
+						</li>
+						<li>
+							<debugLabel>Pack</debugLabel>
+							<nodeClass>PawnRenderNode_AnimalPack</nodeClass>
+							<workerClass>PawnRenderNodeWorker_AnimalPack</workerClass>
+							<rotDrawMode>Fresh, Rotting</rotDrawMode>
+							<baseLayer>5</baseLayer>
+						</li>
+						<li>
+							<debugLabel>Firefoam</debugLabel>
+							<nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+							<workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+							<overlayLayer>Body</overlayLayer>
+							<useGraphic>false</useGraphic>
+							<baseLayer>10</baseLayer>
+						</li>
+					</children>
+				</li>
+				<li Class="PawnRenderNodeProperties_Carried">
+					<debugLabel>Carried thing</debugLabel>
+					<workerClass>PawnRenderNodeWorker_Carried</workerClass>
+				</li>
+			</children>
+		</root>
+	</PawnRenderTreeDef>
 </Defs>

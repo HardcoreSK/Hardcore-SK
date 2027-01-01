@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/CultureDef[defName="Knighthood"]/pawnNameMaker</xpath>
+		<value>
+			<pawnNameMaker>NamerPersonCorunan</pawnNameMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/CultureDef[defName="Knighthood"]/pawnNameMakerFemale</xpath>
+	</Operation>
+
+</Patch>

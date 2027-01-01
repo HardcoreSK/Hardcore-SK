@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Core explicitly clears minifiedDef and thingCategories on this worktable. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="BiofuelRefinery" and not(normalize-space(minifiedDef))]</xpath>
+    <match Class="SK.PatchOperationReplaceExtended">
+      <xpath>Defs/ThingDef[defName="BiofuelRefinery"]</xpath>
+      <value>
+        <minifiedDef>MinifiedThing</minifiedDef>
+        <thingCategories Inherit="false">
+          <li>BuildingsProduction</li>
+        </thingCategories>
+        <statBases Merge="true">
+          <Mass>500</Mass>
+        </statBases>
+        <building Merge="true">
+          <uninstallWork>1450</uninstallWork>
+        </building>
+      </value>
+    </match>
+  </Operation>
+</Patch>

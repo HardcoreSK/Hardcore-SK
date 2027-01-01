@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/WorldObjectDef[defName="Outpost_Drilling"]/modExtensions/li/ResultOptions/li/Thing[text()="Chemfuel"]</xpath>
+    <value>
+      <Thing>OilBarrel</Thing>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/WorldObjectDef[defName="Outpost_Drilling"]/modExtensions/li/ResultOptions/li/AmountsPerSkills/Mining</xpath>
+    <value>
+      <Mining>3</Mining>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/WorldObjectDef[defName="Outpost_Trading"]/modExtensions/li/ResultOptions/li[Thing="Silver"]/AmountsPerSkills/Social</xpath>
+    <value>
+      <Social>5</Social>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/WorldObjectDef[defName="Outpost_Artillery"]/modExtensions/li/Range</xpath>
+    <value>
+      <Range>10</Range>
+    </value>
+  </Operation>
+</Patch>

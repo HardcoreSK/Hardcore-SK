@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <RecipeDef>
+    <defName>HSK_RB_Emergency</defName>
+    <label>Выделить планетариум на костре (1 доза)</label>
+    <description>Обуглить древесину, пропустить через золу воздух и выпарить осадок. Для одной дозы нужны 45 единиц древесины, отдельное топливо и около полутора часов работы при обычной скорости. Угольный фильтр экономит время и древесину.</description>
+    <jobString>Выпаривает планетариум.</jobString>
+    <workAmount>3600</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <skillRequirements>
+      <Cooking>2</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>Campfire</li>
+      <li>OpenHearth</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WoodLog</li>
+            <li>Bamboo</li>
+            <li>RedWoodLog</li>
+            <li>IronWoodLogHMC</li>
+          </thingDefs>
+        </filter>
+        <count>45</count>
+      </li>
+    </ingredients>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>Bamboo</li>
+        <li>RedWoodLog</li>
+        <li>IronWoodLogHMC</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <RefinedPlanetarium>1</RefinedPlanetarium>
+    </products>
+  </RecipeDef>
+  <TraderKindDef>
+    <defName>HSK_RB_SpiceCaravan</defName>
+    <label>караван лунных аптекарей</label>
+    <commonality>1.2</commonality>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>420~720</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>RefinedPlanetarium</thingDef>
+        <countRange>6~12</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineHerbal</thingDef>
+        <countRange>8~16</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Charcoal</thingDef>
+        <countRange>30~60</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>RawTea</thingDef>
+        <countRange>12~24</countRange>
+      </li>
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>Drugs</tag>
+      </li>
+      <li Class="StockGenerator_BuyTradeTag">
+        <tag>Art</tag>
+      </li>
+      <li Class="StockGenerator_BuyExpensiveSimple" />
+    </stockGenerators>
+  </TraderKindDef>
+</Defs>

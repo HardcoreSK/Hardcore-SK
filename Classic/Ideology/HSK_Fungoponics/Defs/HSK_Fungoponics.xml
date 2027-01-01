@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="UniversalFermenterBase" Class="UniversalFermenterSK.ThingDef_UF">
+    <defName>HSK_FungoponicRack</defName>
+    <label>fungoponic rack</label>
+    <description>A compact rack for one batch of mushrooms. Prepare matching mycelium from spores and compost in a compost barrel, then add a growing bill here. The covered trays work in light or darkness. Growth pauses in extreme temperatures. Haulers collect the harvest.</description>
+    <thingClass>HskLocal.FungoponicRack</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/HSKFungi/Rack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <shadowData><volume>(0.81,0.52,0.78)</volume></shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>18</Mass>
+      <MaxHitPoints>125</MaxHitPoints>
+      <Flammability>0.85</Flammability>
+      <Cleanliness>-3</Cleanliness>
+    </statBases>
+    <costList>
+      <WoodPlank>35</WoodPlank>
+      <ComponentMedieval>2</ComponentMedieval>
+    </costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>Fungiponics_B1</li></researchPrerequisites>
+    <designationCategory>Production</designationCategory>
+    <tickerType>Rare</tickerType>
+    <comps><li Class="CompProperties_Forbiddable"/></comps>
+    <showProductIcon>true</showProductIcon>
+    <productIconSize>(0.52,0.52)</productIconSize>
+    <barOffset>(0,0.33)</barOffset>
+    <slotsCount>1</slotsCount>
+  </ThingDef>
+
+  <ThingDef Name="HSK_MyceliumBase" ParentName="ResourceBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/HSKFungi/Mycelium</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <Mass>1.2</Mass>
+      <MarketValue>7</MarketValue>
+      <DeteriorationRate>4</DeteriorationRate>
+      <Flammability>0.35</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <generateAllowChance>0</generateAllowChance>
+  </ThingDef>
+
+  <RecipeDef Name="HSK_MycProcess" ParentName="GlitterpediaModExtBase" Abstract="True">
+    <researchPrerequisite>Fungiponics_B1</researchPrerequisite>
+    <temperatureSafe><min>0</min><max>40</max></temperatureSafe>
+    <temperatureIdeal><min>10</min><max>30</max></temperatureIdeal>
+    <usesTemperature>true</usesTemperature>
+    <speedBelowSafe>0</speedBelowSafe>
+    <speedAboveSafe>0</speedAboveSafe>
+    <ruinedPerDegreePerHour>0</ruinedPerDegreePerHour>
+    <incompleteProductsCanBeRetrieved>false</incompleteProductsCanBeRetrieved>
+    <autoExtract>false</autoExtract>
+  </RecipeDef>
+  <RecipeDef Name="HSK_MycPrepare" ParentName="HSK_MycProcess" Abstract="True">
+    <recipeUsers><li>CompostBarrel</li></recipeUsers>
+    <processDays>1</processDays>
+    <slotsRequired>3</slotsRequired>
+  </RecipeDef>
+  <RecipeDef Name="HSK_MycGrow" ParentName="HSK_MycProcess" Abstract="True">
+    <recipeUsers><li>HSK_FungoponicRack</li></recipeUsers>
+    <slotsRequired>1</slotsRequired>
+  </RecipeDef>
+
+  <ThingDef ParentName="HSK_MyceliumBase">
+    <defName>HSK_SpawnButton</defName>
+    <label>mycelium (button mushrooms)</label>
+    <description>One batch of button mushrooms mycelium prepared at a compost barrel. Load it into a fungoponic rack.</description>
+    <graphicData><color>(255,235,191)</color></graphicData>
+  </ThingDef>
+  <RecipeDef ParentName="HSK_MycPrepare" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycPrepareButton</defName>
+    <label>prepare mycelium (button mushrooms)</label>
+    <description>Prepare one batch of button mushrooms mycelium for a fungoponic rack. Requires three barrel slots for one day at full speed.</description>
+    <skillRequirements><Plants>4</Plants></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Seedmushroom</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Compost</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Seedmushroom</li><li>Compost</li></thingDefs></fixedIngredientFilter>
+    <products><HSK_SpawnButton>1</HSK_SpawnButton></products>
+  </RecipeDef>
+  <RecipeDef ParentName="HSK_MycGrow" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycGrowButton</defName>
+    <label>grow button mushrooms</label>
+    <description>Load one batch of matching mycelium. Yields 10 units after 5.1 days at full speed.</description>
+    <ingredients>
+      <li><filter><thingDefs><li>HSK_SpawnButton</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>HSK_SpawnButton</li></thingDefs></fixedIngredientFilter>
+    <products><Rawmushroom>10</Rawmushroom></products>
+    <processDays>5.1</processDays>
+  </RecipeDef>
+
+  <ThingDef ParentName="HSK_MyceliumBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>HSK_SpawnNutri</defName>
+    <label>mycelium (nutrifungus)</label>
+    <description>One batch of nutrifungus mycelium prepared at a compost barrel. Load it into a fungoponic rack.</description>
+    <graphicData><color>(251,187,154)</color></graphicData>
+  </ThingDef>
+  <RecipeDef ParentName="HSK_MycPrepare" Class="UniversalFermenterSK.RecipeDef_UF" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>HSK_MycPrepareNutri</defName>
+    <label>prepare mycelium (nutrifungus)</label>
+    <description>Prepare one batch of nutrifungus mycelium for a fungoponic rack. Requires three barrel slots for one day at full speed.</description>
+    <skillRequirements><Plants>4</Plants></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Seed_Nutrifungus</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Compost</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Seed_Nutrifungus</li><li>Compost</li></thingDefs></fixedIngredientFilter>
+    <products><HSK_SpawnNutri>1</HSK_SpawnNutri></products>
+  </RecipeDef>
+  <RecipeDef ParentName="HSK_MycGrow" Class="UniversalFermenterSK.RecipeDef_UF" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>HSK_MycGrowNutri</defName>
+    <label>grow nutrifungus</label>
+    <description>Load one batch of matching mycelium. Yields 9 units after 6 days at full speed.</description>
+    <ingredients>
+      <li><filter><thingDefs><li>HSK_SpawnNutri</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>HSK_SpawnNutri</li></thingDefs></fixedIngredientFilter>
+    <products><RawFungus>9</RawFungus></products>
+    <processDays>6</processDays>
+  </RecipeDef>
+
+  <ThingDef ParentName="HSK_MyceliumBase">
+    <defName>HSK_SpawnGlow</defName>
+    <label>mycelium (glowstool)</label>
+    <description>One batch of glowstool mycelium prepared at a compost barrel. Load it into a fungoponic rack.</description>
+    <graphicData><color>(150,224,255)</color></graphicData>
+  </ThingDef>
+  <RecipeDef ParentName="HSK_MycPrepare" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycPrepareGlow</defName>
+    <label>prepare mycelium (glowstool)</label>
+    <description>Prepare one batch of glowstool mycelium for a fungoponic rack. Requires three barrel slots for one day at full speed.</description>
+    <skillRequirements><Plants>4</Plants></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Seed_glowbulb</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Compost</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Seed_glowbulb</li><li>Compost</li></thingDefs></fixedIngredientFilter>
+    <products><HSK_SpawnGlow>1</HSK_SpawnGlow></products>
+  </RecipeDef>
+  <RecipeDef ParentName="HSK_MycGrow" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycGrowGlow</defName>
+    <label>grow glowstool</label>
+    <description>Load one batch of matching mycelium. Yields 5 units after 12 days at full speed.</description>
+    <ingredients>
+      <li><filter><thingDefs><li>HSK_SpawnGlow</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>HSK_SpawnGlow</li></thingDefs></fixedIngredientFilter>
+    <products><RawGlowbulb>5</RawGlowbulb></products>
+    <processDays>12</processDays>
+  </RecipeDef>
+
+  <ThingDef ParentName="HSK_MyceliumBase">
+    <defName>HSK_SpawnGleam</defName>
+    <label>mycelium (agarilux)</label>
+    <description>One batch of agarilux mycelium prepared at a compost barrel. Load it into a fungoponic rack.</description>
+    <graphicData><color>(255,146,101)</color></graphicData>
+  </ThingDef>
+  <RecipeDef ParentName="HSK_MycPrepare" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycPrepareGleam</defName>
+    <label>prepare mycelium (agarilux)</label>
+    <description>Prepare one batch of agarilux mycelium for a fungoponic rack. Requires three barrel slots for one day at full speed.</description>
+    <skillRequirements><Plants>8</Plants></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Seed_Agarilux</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Compost</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Seed_Agarilux</li><li>Compost</li></thingDefs></fixedIngredientFilter>
+    <products><HSK_SpawnGleam>1</HSK_SpawnGleam></products>
+  </RecipeDef>
+  <RecipeDef ParentName="HSK_MycGrow" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycGrowGleam</defName>
+    <label>grow agarilux</label>
+    <description>Load one batch of matching mycelium. Yields 4 units after 9 days at full speed.</description>
+    <ingredients>
+      <li><filter><thingDefs><li>HSK_SpawnGleam</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>HSK_SpawnGleam</li></thingDefs></fixedIngredientFilter>
+    <products><GleamcapStem>4</GleamcapStem></products>
+    <processDays>9</processDays>
+  </RecipeDef>
+
+  <ThingDef ParentName="HSK_MyceliumBase">
+    <defName>HSK_SpawnShimmer</defName>
+    <label>mycelium (bryolux)</label>
+    <description>One batch of bryolux mycelium prepared at a compost barrel. Load it into a fungoponic rack.</description>
+    <graphicData><color>(205,166,255)</color></graphicData>
+  </ThingDef>
+  <RecipeDef ParentName="HSK_MycPrepare" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycPrepareShimmer</defName>
+    <label>prepare mycelium (bryolux)</label>
+    <description>Prepare one batch of bryolux mycelium for a fungoponic rack. Requires three barrel slots for one day at full speed.</description>
+    <skillRequirements><Plants>7</Plants></skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Seed_shimmershroom</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Compost</li></thingDefs></filter><count>3</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Seed_shimmershroom</li><li>Compost</li></thingDefs></fixedIngredientFilter>
+    <products><HSK_SpawnShimmer>1</HSK_SpawnShimmer></products>
+  </RecipeDef>
+  <RecipeDef ParentName="HSK_MycGrow" Class="UniversalFermenterSK.RecipeDef_UF">
+    <defName>HSK_MycGrowShimmer</defName>
+    <label>grow bryolux</label>
+    <description>Load one batch of matching mycelium. Yields 5 units after 18 days at full speed.</description>
+    <ingredients>
+      <li><filter><thingDefs><li>HSK_SpawnShimmer</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>HSK_SpawnShimmer</li></thingDefs></fixedIngredientFilter>
+    <products><RawShimmershroom>5</RawShimmershroom></products>
+    <processDays>18</processDays>
+  </RecipeDef>
+</Defs>

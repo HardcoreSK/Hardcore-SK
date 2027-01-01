@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Электроника нужна только для электрических партий. Ручные рецепты остаются у ранних станков. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeBambooPlanks_Electric" or defName="MakeBronze_Electric" or defName="MakeCharcoal_Electric" or
+        defName="MakeCopperBars_Electric" or defName="MakeGoldBars_Electric" or defName="MakeKindling_Electric" or
+        defName="MakeLeadBars_Electric" or defName="MakeMetalCan" or defName="MakeRedWoodPlanks_Electric" or
+        defName="MakeSilicon_Electric" or defName="MakeSilverBars_Electric" or defName="MakeSteelBars_Electric" or
+        defName="MakeTinBars_Electric" or defName="MakeWoodPlanks_Electric"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metals_C1" and /Defs/ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeBambooPlanks_Electric" or defName="MakeBronze_Electric" or defName="MakeCharcoal_Electric" or
+        defName="MakeCopperBars_Electric" or defName="MakeGoldBars_Electric" or defName="MakeKindling_Electric" or
+        defName="MakeLeadBars_Electric" or defName="MakeMetalCan" or defName="MakeRedWoodPlanks_Electric" or
+        defName="MakeSilicon_Electric" or defName="MakeSilverBars_Electric" or defName="MakeSteelBars_Electric" or
+        defName="MakeTinBars_Electric" or defName="MakeWoodPlanks_Electric"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Metals_C1" and /Defs/ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+      <value><researchPrerequisites><li>Metals_C1</li><li>MicroelectronicsBasics</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeBambooPlanks_Electric" or defName="MakeBronze_Electric" or defName="MakeCharcoal_Electric" or
+        defName="MakeCopperBars_Electric" or defName="MakeGoldBars_Electric" or defName="MakeKindling_Electric" or
+        defName="MakeLeadBars_Electric" or defName="MakeMetalCan" or defName="MakeRedWoodPlanks_Electric" or
+        defName="MakeSilicon_Electric" or defName="MakeSilverBars_Electric" or defName="MakeSteelBars_Electric" or
+        defName="MakeTinBars_Electric" or defName="MakeWoodPlanks_Electric"]/researchPrerequisites
+      [(li="Metals_C1" or ../researchPrerequisite="Metals_C1") and not(li="MicroelectronicsBasics") and /Defs/ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeBambooPlanks_Electric" or defName="MakeBronze_Electric" or defName="MakeCharcoal_Electric" or
+        defName="MakeCopperBars_Electric" or defName="MakeGoldBars_Electric" or defName="MakeKindling_Electric" or
+        defName="MakeLeadBars_Electric" or defName="MakeMetalCan" or defName="MakeRedWoodPlanks_Electric" or
+        defName="MakeSilicon_Electric" or defName="MakeSilverBars_Electric" or defName="MakeSteelBars_Electric" or
+        defName="MakeTinBars_Electric" or defName="MakeWoodPlanks_Electric"]/researchPrerequisites
+      [(li="Metals_C1" or ../researchPrerequisite="Metals_C1") and not(li="MicroelectronicsBasics") and /Defs/ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+      <value><li>MicroelectronicsBasics</li></value>
+    </match>
+  </Operation>
+</Patch>

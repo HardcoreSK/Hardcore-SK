@@ -1,0 +1,328 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Rabbie" and @ParentName="RB_PawnBase"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="RB_PawnBase" or @Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Rabbie" and @ParentName="RB_PawnBase"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="RB_PawnBase" or @Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+      <value>
+        <li Class="CombatExtended.RacePropertiesExtensionCE">
+          <bodyShape>Humanoid</bodyShape>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+      <value>
+        <li Class="CombatExtended.RacePropertiesExtensionCE">
+          <bodyShape>Humanoid</bodyShape>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps/li[@Class="CombatExtended.CompProperties_Suppressable" or compClass="CombatExtended.CompProperties_Suppressable"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_Suppressable" or compClass="CombatExtended.CompProperties_Suppressable"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps/li[@Class="CombatExtended.CompProperties_Suppressable" or compClass="CombatExtended.CompProperties_Suppressable"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_Suppressable" or compClass="CombatExtended.CompProperties_Suppressable"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_Suppressable" />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+      <value>
+        <li>
+          <compClass>CombatExtended.CompAmmoGiver</compClass>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Kurin_Race" and @ParentName="BasePawn"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_ArmorDurability">
+          <Durability>500</Durability>
+          <Regenerates>true</Regenerates>
+          <RegenInterval>600</RegenInterval>
+          <RegenValue>5</RegenValue>
+          <MinArmorPct>0.75</MinArmorPct>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anty" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anty" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anty" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anty" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+      <value>
+        <li>
+          <compClass>CombatExtended.CompAmmoGiver</compClass>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anty" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Anty" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_ArmorDurability">
+          <Durability>500</Durability>
+          <Regenerates>true</Regenerates>
+          <RegenInterval>600</RegenInterval>
+          <RegenValue>5</RegenValue>
+          <MinArmorPct>0.75</MinArmorPct>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_TriJaw" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_TriJaw" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_TriJaw" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_TriJaw" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+      <value>
+        <li>
+          <compClass>CombatExtended.CompAmmoGiver</compClass>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_TriJaw" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_TriJaw" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_ArmorDurability">
+          <Durability>500</Durability>
+          <Regenerates>true</Regenerates>
+          <RegenInterval>600</RegenInterval>
+          <RegenValue>5</RegenValue>
+          <MinArmorPct>0.75</MinArmorPct>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_dreadnought" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_dreadnought" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_dreadnought" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_dreadnought" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+      <value>
+        <li>
+          <compClass>CombatExtended.CompAmmoGiver</compClass>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_dreadnought" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_dreadnought" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_ArmorDurability">
+          <Durability>500</Durability>
+          <Regenerates>true</Regenerates>
+          <RegenInterval>600</RegenInterval>
+          <RegenValue>5</RegenValue>
+          <MinArmorPct>0.75</MinArmorPct>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Hiveguard" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Hiveguard" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Hiveguard" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Hiveguard" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+      <value>
+        <li>
+          <compClass>CombatExtended.CompAmmoGiver</compClass>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Hiveguard" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Hiveguard" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_ArmorDurability">
+          <Durability>500</Durability>
+          <Regenerates>true</Regenerates>
+          <RegenInterval>600</RegenInterval>
+          <RegenValue>5</RegenValue>
+          <MinArmorPct>0.75</MinArmorPct>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Lacerator" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Lacerator" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Lacerator" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Lacerator" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+      <value>
+        <li>
+          <compClass>CombatExtended.CompAmmoGiver</compClass>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Lacerator" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Lacerator" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_ArmorDurability">
+          <Durability>500</Durability>
+          <Regenerates>true</Regenerates>
+          <RegenInterval>600</RegenInterval>
+          <RegenValue>5</RegenValue>
+          <MinArmorPct>0.75</MinArmorPct>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Oppressor" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Oppressor" and @ParentName="AT_PawnBase"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Oppressor" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Oppressor" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompAmmoGiver" or compClass="CombatExtended.CompAmmoGiver"]))]/comps</xpath>
+      <value>
+        <li>
+          <compClass>CombatExtended.CompAmmoGiver</compClass>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Oppressor" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AT_Oppressor" and @ParentName="AT_PawnBase"][not(comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="AT_PawnBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_ArmorDurability" or compClass="CombatExtended.CompProperties_ArmorDurability"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_ArmorDurability">
+          <Durability>500</Durability>
+          <Regenerates>true</Regenerates>
+          <RegenInterval>600</RegenInterval>
+          <RegenValue>5</RegenValue>
+          <MinArmorPct>0.75</MinArmorPct>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+      <value>
+        <li Class="CombatExtended.RacePropertiesExtensionCE">
+          <bodyShape>QuadrupedLow</bodyShape>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(comps)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(comps)]</xpath>
+      <value>
+        <comps />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(comps/li[@Class="CombatExtended.CompProperties_Inventory" or compClass="CombatExtended.CompProperties_Inventory"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_Inventory" or compClass="CombatExtended.CompProperties_Inventory"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(comps/li[@Class="CombatExtended.CompProperties_Inventory" or compClass="CombatExtended.CompProperties_Inventory"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_Inventory" or compClass="CombatExtended.CompProperties_Inventory"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_Inventory" />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(comps/li[@Class="CombatExtended.CompProperties_TacticalManager" or compClass="CombatExtended.CompProperties_TacticalManager"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_TacticalManager" or compClass="CombatExtended.CompProperties_TacticalManager"]))]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Anty_prototype_Wild" and @ParentName="ProtyBase"][not(comps/li[@Class="CombatExtended.CompProperties_TacticalManager" or compClass="CombatExtended.CompProperties_TacticalManager"]) and (comps[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/comps/li[@Class="CombatExtended.CompProperties_TacticalManager" or compClass="CombatExtended.CompProperties_TacticalManager"]))]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_TacticalManager" />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Anty_swarmy" and @ParentName="ProtyBase"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Anty_swarmy" and @ParentName="ProtyBase"][not(modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]) and (modExtensions[translate(@Inherit,"FALSE","false")="false"] or not(../*[@Name="ProtyBase" or @Name="AnimalThingBase" or @Name="BasePawn"]/modExtensions/li[@Class="CombatExtended.RacePropertiesExtensionCE"]))]</xpath>
+      <value>
+        <li Class="CombatExtended.RacePropertiesExtensionCE">
+          <bodyShape>QuadrupedLow</bodyShape>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

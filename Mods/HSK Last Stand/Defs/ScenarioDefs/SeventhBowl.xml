@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ScenarioDef ParentName="ScenarioBase">
+		<defName>HSKLS_SeventhBowl</defName>
+		<label>The Schism</label>
+		<description>The old chief died in early summer without naming an heir.\n\nFor weeks, two clans argued over who would lead the tribe. Then someone was killed outside the granary. By dusk two messengers had gone from door to door. Each ordered everyone who could bear arms to swear allegiance to his chief at dawn.\n\nThat night Kerem lifted the bar from the far gate. Yara, Tai, Sana, Mira and Lis were waiting outside. They led the two camels away by their halters. The bells had come off that afternoon.\n\nKerem, 22, builder and fighter.\nYara, 20, craftswoman and miner.\nTai, 21, hunter and herder.\nSana, 19, grower and archer.\nMira, 22, healer and herbalist.\nLis, 18, cook and trader.\n\nAll six are healthy and well fed. They wear tribalwear and carry weapons, with tools and arrows in their packs. They can plant potatoes immediately. Healroot seeds must wait until they have researched how to grow them.</description>
+		<scenario>
+			<summary>After a killing divides their tribe, six people slip away with two camels to make a home of their own.</summary>
+			<playerFaction>
+				<def>PlayerFaction</def>
+				<factionDef>PlayerTribe</factionDef>
+			</playerFaction>
+			<parts>
+				<li Class="ScenPart_GameStartDialog">
+					<def>GameStartDialog</def>
+					<text>In thirteen days on the trail they hadn’t met a soul. The portions of pemmican grew smaller each day. Drum and Date had taken to lying down under their packs long before the evening halt.\n\nA soft chime woke Lis that morning. Tai was fastening a bell around Date’s neck.\n\n“They’ll hear us a mile away.”\n“I know.”\n\nTai handed him the other bell. Lis turned the leather strap over in his fingers and went looking for Drum.\n\nNobody loaded the camels that day. By dusk Kerem had marked out the corners of their first house.</text>
+					<closeSound>GameStartSting</closeSound>
+				</li>
+				<li Class="HskLastStand.ScenPart_LastStand">
+					<def>HSKLS_Founders</def>
+					<pawnCount>6</pawnCount>
+					<pawnChoiceCount>6</pawnChoiceCount>
+				</li>
+				<li Class="ScenPart_PlayerPawnsArriveMethod">
+					<def>PlayerPawnsArriveMethod</def>
+					<method>Standing</method>
+				</li>
+				<li Class="HskLastStand.ScenPart_FoundersCaravan">
+					<def>HSKLS_Caravan</def>
+				</li>
+			</parts>
+		</scenario>
+	</ScenarioDef>
+</Defs>

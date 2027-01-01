@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Pair the hidden ritual with its visible parent during generation.
+       1.7.5041 otherwise repairs this relationship on the first reload. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PreceptDef[defName="Funeral" and not(alsoAdds) and ../PreceptDef[defName="FuneralNoCorpse" and takeNameFrom="Funeral"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PreceptDef[defName="Funeral"]</xpath>
+      <value>
+        <alsoAdds>FuneralNoCorpse</alsoAdds>
+      </value>
+    </match>
+  </Operation>
+</Patch>

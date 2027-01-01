@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/MainButtonDef[defName="Quests" and tabWindowClass="MainTabWindow_Quests"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/MainButtonDef[defName="Quests"]/tabWindowClass</xpath>
+      <value><tabWindowClass>HskEvents.EventsTab</tabWindowClass></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/MainButtonDef[defName="Quests" and tabWindowClass="HskEvents.EventsTab" and not(workerClass)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/MainButtonDef[defName="Quests"]</xpath>
+      <value><workerClass>HskEvents.EventsButton</workerClass></value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Из двух столов первый требует пеммикан, второй уже включает его. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MinceLimbs" or defName="MinceOrgans"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Food_0" and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MinceLimbs" or defName="MinceOrgans"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Food_0" and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+      <value><researchPrerequisites><li>Food_0</li><li>Pemmican</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MinceLimbs" or defName="MinceOrgans"]/researchPrerequisites
+      [(li="Food_0" or ../researchPrerequisite="Food_0") and not(li="Pemmican") and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MinceLimbs" or defName="MinceOrgans"]/researchPrerequisites
+      [(li="Food_0" or ../researchPrerequisite="Food_0") and not(li="Pemmican") and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+      <value><li>Pemmican</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookCatFood" or defName="MakeSilage"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Animal_A2" and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookCatFood" or defName="MakeSilage"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Animal_A2" and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+      <value><researchPrerequisites><li>Animal_A2</li><li>Pemmican</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookCatFood" or defName="MakeSilage"]/researchPrerequisites
+      [(li="Animal_A2" or ../researchPrerequisite="Animal_A2") and not(li="Pemmican") and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookCatFood" or defName="MakeSilage"]/researchPrerequisites
+      [(li="Animal_A2" or ../researchPrerequisite="Animal_A2") and not(li="Pemmican") and /Defs/ResearchProjectDef[defName="Pemmican"]]</xpath>
+      <value><li>Pemmican</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeFruitYogurt_Bulk"][not(researchPrerequisites)]
+      /researchPrerequisite[.="PackagedSurvivalMeal" and /Defs/ResearchProjectDef[defName="Food_B2"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeFruitYogurt_Bulk"][not(researchPrerequisites)]
+      /researchPrerequisite[.="PackagedSurvivalMeal" and /Defs/ResearchProjectDef[defName="Food_B2"]]</xpath>
+      <value><researchPrerequisites><li>PackagedSurvivalMeal</li><li>Food_B2</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeFruitYogurt_Bulk"]/researchPrerequisites
+      [(li="PackagedSurvivalMeal" or ../researchPrerequisite="PackagedSurvivalMeal") and not(li="Food_B2") and /Defs/ResearchProjectDef[defName="Food_B2"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeFruitYogurt_Bulk"]/researchPrerequisites
+      [(li="PackagedSurvivalMeal" or ../researchPrerequisite="PackagedSurvivalMeal") and not(li="Food_B2") and /Defs/ResearchProjectDef[defName="Food_B2"]]</xpath>
+      <value><li>Food_B2</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="GrindingCoffeeBeans"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Pemmican" and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="GrindingCoffeeBeans"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Pemmican" and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+      <value><researchPrerequisites><li>Pemmican</li><li>Bakery_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="GrindingCoffeeBeans"]/researchPrerequisites
+      [(li="Pemmican" or ../researchPrerequisite="Pemmican") and not(li="Bakery_B1") and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="GrindingCoffeeBeans"]/researchPrerequisites
+      [(li="Pemmican" or ../researchPrerequisite="Pemmican") and not(li="Bakery_B1") and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+      <value><li>Bakery_B1</li></value>
+    </match>
+  </Operation>
+</Patch>

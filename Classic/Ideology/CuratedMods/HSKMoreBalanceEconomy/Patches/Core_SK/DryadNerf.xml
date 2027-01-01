@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Нерф ресурсов дриад -->
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Dryad_Woodmaker" or defName="Dryad_Berrymaker" or defName="Dryad_Medicinemaker"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName="Dryad_Woodmaker"]/comps/li[@Class="CompProperties_Spawner"]/spawnCount</xpath>
+					<value><spawnCount>8</spawnCount></value>
+				</li>
+
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName="Dryad_Berrymaker"]/comps/li[@Class="CompProperties_Spawner"]/spawnCount</xpath>
+					<value><spawnCount>5</spawnCount></value>
+				</li>
+
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName="Dryad_Medicinemaker"]/comps/li[@Class="CompProperties_Spawner"]/spawnCount</xpath>
+					<value><spawnCount>2</spawnCount></value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+</Patch>

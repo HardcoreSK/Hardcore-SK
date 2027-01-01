@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>HSK_SolarCell</defName>
+    <label>photovoltaic cell</label>
+    <description>A small silicon cell for generating electricity in solar roofing. Made in batches of eight at the electronics bench.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/IntegratedCircuits</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(100,185,255)</color>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>80</stackLimit>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>32</MarketValue>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+      <Mass>0.11</Mass>
+      <Bulk>0.11</Bulk>
+    </statBases>
+    <thingCategories>
+      <li>ElectronicsCat</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>HSK_MakeSolarCells</defName>
+    <label>make photovoltaic cells ×8</label>
+    <description>Make eight photovoltaic cells from silicon and one electronic component for use in solar shingles, skylights and hull plating.</description>
+    <jobString>Assembling photovoltaic cells.</jobString>
+    <workAmount>700</workAmount>
+    <workSpeedStat>ElectronicCraftingSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <recipeUsers>
+      <li>TableElectronics</li>
+    </recipeUsers>
+    <researchPrerequisite>SolarPanels</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>ElectronicComponents</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silicon</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ElectronicComponents</li>
+        <li>Silicon</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <HSK_SolarCell>8</HSK_SolarCell>
+    </products>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>0.8</workSkillLearnFactor>
+  </RecipeDef>
+</Defs>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Keep wooden tribal components and their bills. Cold forging is an additional route. -->
+	<RecipeDef>
+		<defName>Vile_ComponentFasteners</defName>
+		<label>Make fasteners from metal</label>
+		<description>Makes simple fasteners (nails, rivets, etc) by pulling wire through a draw plate, cutting, and cold hammering them into shape. Produces 10.</description>
+		<jobString>Making fasteners.</jobString>
+		<workAmount>1000</workAmount>
+		<workSpeedStat>SmithingSpeed</workSpeedStat>
+		<effectWorking>MakeWoodPlanks_Electric</effectWorking>
+		<soundWorking>Recipe_Smith</soundWorking>
+		<recipeUsers>
+			<li>CraftingSpot</li>
+			<li>FabricationBench</li>
+			<li>AdvToolBench</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>SLDBar</li>
+					</categories>
+					<thingDefs>
+						<li>CopperBar</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>SLDBar</li>
+			</categories>
+			<thingDefs>
+				<li>CopperBar</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<ComponentMedieval>10</ComponentMedieval>
+		</products>
+		<skillRequirements>
+			<Crafting>1</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<workSkillLearnFactor>0.8</workSkillLearnFactor>
+	</RecipeDef>
+</Defs>

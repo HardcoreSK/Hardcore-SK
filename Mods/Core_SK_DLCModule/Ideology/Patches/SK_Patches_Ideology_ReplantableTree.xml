@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Patch>
 
-    <Operation Class="PatchOperationRemove">
+    <Operation Class="PatchOperationConditional">
         <xpath>Defs/ThingDef[defName="Plant_TreeAnima"]/minifiedDef</xpath>
+        <match Class="PatchOperationRemove">
+            <xpath>Defs/ThingDef[defName="Plant_TreeAnima"]/minifiedDef</xpath>
+        </match>
     </Operation>
 
 </Patch>

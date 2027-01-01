@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Both ingredient filters are derived from the product before Make_* is generated.
+       Only add Fabric to listed garments that currently accept leather alone. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_TribalA" or defName="Bottoms_Loincloth" or defName="Vile_ThatchedHat" or defName="Apparello_NorbalMuffshoes" or defName="PEMC_Apparel_StrawHat" or defName="MedievalTimes_Cloak"]/stuffCategories[li="Leathery" and not(li="Fabric")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Apparel_TribalA" or defName="Bottoms_Loincloth" or defName="Vile_ThatchedHat" or defName="Apparello_NorbalMuffshoes" or defName="PEMC_Apparel_StrawHat" or defName="MedievalTimes_Cloak"]/stuffCategories[li="Leathery" and not(li="Fabric")]</xpath>
+      <value>
+        <li>Fabric</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

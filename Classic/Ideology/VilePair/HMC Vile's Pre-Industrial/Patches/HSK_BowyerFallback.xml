@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="HSK_BowyerTable"]</xpath>
+    <nomatch Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="Vile_HeavyArbalest" or defName="Vile_RepeatingCrossbow"]/recipeMaker/recipeUsers[li="HSK_BowyerTable"] | Defs/RecipeDef[defName="MakeAmmo_Bolt_Broadhead" or defName="MakeAmmo_Bolt_Bodkin" or defName="MakeAmmo_Bolt_Light_Venom"]/recipeUsers[li="HSK_BowyerTable"]</xpath>
+    </nomatch>
+  </Operation>
+</Patch>

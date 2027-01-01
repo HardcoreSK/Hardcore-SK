@@ -13,8 +13,8 @@
   <AutothrotIDCount>Для нескольких ядер установлено значение {0}, каждое ядро должно иметь уникальный идентификатор для включения автодросселя.</AutothrotIDCount>
   <AutothrotOn>Автоматический дроссель включен для {0}</AutothrotOn>
   <AutothrotOff>Автоматический дроссель отключен для {0}</AutothrotOff>
-  <AutothrotRange>Избыток сетки должен быть в пределах +/- 5000 Вт для включения</AutothrotRange>
-  <AutothrotTip>Включите автоматический дроссель\n\nИзменить уровень магнитного потока для соответствия сетевой нагрузке, избыток сети в электросети, к которой подключена эта консоль, должен быть в пределах +/- 5000 Вт для включения</AutothrotTip>
+  <AutothrotRange>Для включения избыток мощности в сети должен отклоняться от рабочего диапазона от {0} до {1} не более чем на 5000 Вт.</AutothrotRange>
+  <AutothrotTip>Включить автоматическое регулирование.\n\nАвтоматика меняет поток нейтронов, чтобы поддерживать избыток мощности между {0} и {1} в каждой сети, подключённой к реактору через трансформаторы.</AutothrotTip>
   <CoreIdMismatch>Идентификаторы реактора и консоли не совпадают, для каждого ядра требуется собственная консоль с уникальным идентификатором для автоматического регулирования</CoreIdMismatch>
   <FuelLifeRange>Срок службы топлива: {0}</FuelLifeRange>
   <PoolLoading>Загрузка</PoolLoading>
@@ -81,7 +81,7 @@
   <RadiationTip>Радиация\n\nЯдро будет испускать губительное излучение, если оно будет повреждено, чем больше повреждения, тем интенсивность излучения увеличивается.\n\nИзрасходованные топливные стержни и отходы от их утилизации являются источником излучения.</RadiationTip>
   <CoreNotBuilt>Не построено</CoreNotBuilt>
   <Dragtoincreasefluxlevel>Измените, чтобы увеличить уровень потока, для увеличения мощности.</Dragtoincreasefluxlevel>
-  <MOX>MOX</MOX>
+  <MOX>МОКС</MOX>
   <Used>Используется</Used>
   <AbortTest>ПРЕРВАТЬ</AbortTest>
   <reactorSCRAM>СТОП</reactorSCRAM>
@@ -93,7 +93,7 @@
   <ShuttingDown>Отключение</ShuttingDown>
   <Active>Активный</Active>
   <ReactorBreakdown>ID: {0}\nСтатус: {1}\nМакс энергия: {2}Вт\nКоэффициент конверсии: {3}\n\n{4}</ReactorBreakdown>
-  <SlotBreakdown>Срок службы: {0}\nМакс энергия: {1}Вт\nВыработка: {2}Вт\nИспользовано: {3}\nСоотношение: {4}\nВозможность обработки: {5}</SlotBreakdown>
+  <SlotBreakdown>Расчётный срок службы — {0}\nМаксимальная мощность — {1} Вт\nТекущая мощность — {2} Вт\nРесурс топлива — {3}\nВыход плутония — {4}</SlotBreakdown>
   <cycleScreensDesc>Мониторинг всех реакторов в этой сети</cycleScreensDesc>
   <cycleScreens>Мониторинг всех</cycleScreens>
   <AutoScram>Авто-стоп</AutoScram>
@@ -120,7 +120,7 @@
   <ATOMattackPods>десантом</ATOMattackPods>
   <ATOMdetection>Угроза обнаружена!</ATOMdetection>
   <ATOMdetectionDesc>Система определения цели и связи обнаружила возможную угрозу, по оценкам, {0} будет атаковать {1} примерно в {2}</ATOMdetectionDesc>
-  <ScadLivesMatter>SCAD HP: {0}</ScadLivesMatter>
+  <ScadLivesMatter>Прочность SCAD — {0}</ScadLivesMatter>
   <Detonating>Детонация...</Detonating>
   <KillCounter>Убито: {0}</KillCounter>
   <energyWepLoadedShell>Загружено: {0}</energyWepLoadedShell>
@@ -163,11 +163,11 @@
 
   <!--REACTOR BUILDINGS-->
   <ReactorUptime>Время работы: {0}</ReactorUptime>
-  <PuCreated>Pu: {0}</PuCreated>
+  <PuCreated>Плутоний — {0}</PuCreated>
   <fuelCracked>Трещина!</fuelCracked>
   <Managefuel>Управлять</Managefuel>
   <RoofedTower>Башня перекрыта крышей</RoofedTower>
-  <TurbineRPM>RPM: {0} ({1})</TurbineRPM>
+  <TurbineRPM>Об/мин — {0} ({1})</TurbineRPM>
   <TradeShipWait>Торговое судно Rimatomics готово в {0}</TradeShipWait>
   <critsetid>Установить ID</critsetid>
   <critCoolingCapShare>Доля мощности охлаждения: {0} с {1} турбинами</critCoolingCapShare>

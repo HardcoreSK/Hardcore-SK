@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- In HSK Steel is structural steel and SteelBar is invar. The main lift
+       pays for the shaft, reinforced lining, drive and control equipment. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_Entrance_LargeElevator"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>180</Steel>
+        <ReinforcedConcrete>120</ReinforcedConcrete>
+        <Wire>100</Wire>
+        <ComponentIndustrial>20</ComponentIndustrial>
+        <Mechanism>10</Mechanism>
+        <AdvMechanism>3</AdvMechanism>
+        <ComponentSpacer>4</ComponentSpacer>
+        <ElectronicComponents>5</ElectronicComponents>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- Filling the shaft replaces the entrance with a deconstructible wreck.
+       Only part of the frame and wiring survives, never 340 units of invar. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_BlockedLargeElevator"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>90</Steel>
+        <Wire>40</Wire>
+        <ComponentIndustrial>5</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- A and C are powered senders. The receiving platforms have no drive.
+       The two visual variants of each endpoint cost the same. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_MaterialElevatorA" or defName="AM_MaterialElevatorC"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>120</Steel>
+        <ReinforcedConcrete>64</ReinforcedConcrete>
+        <Wire>80</Wire>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <Mechanism>6</Mechanism>
+        <AdvMechanism>2</AdvMechanism>
+        <ComponentSpacer>2</ComponentSpacer>
+        <ElectronicComponents>4</ElectronicComponents>
+      </costList>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_MaterialElevatorB" or defName="AM_MaterialElevatorD"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>100</Steel>
+        <ReinforcedConcrete>48</ReinforcedConcrete>
+        <Wire>40</Wire>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <Mechanism>4</Mechanism>
+        <ComponentSpacer>1</ComponentSpacer>
+        <ElectronicComponents>2</ElectronicComponents>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- Keep invar for precision parts and both control chips for the distributor. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="AM_ElectricalBox"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>40</Steel>
+        <SteelBar>20</SteelBar>
+        <Wire>60</Wire>
+        <ComponentIndustrial>4</ComponentIndustrial>
+        <ElectronicComponents>6</ElectronicComponents>
+        <Microchips>2</Microchips>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- Keep the six implicit recipe IDs for old saves and translations, but
+       detach every workbench. WorkshopRoles only replaces an existing node.
+       The models have no construction category. Existing art can be moved. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="AM_LEGO"]/recipeMaker/recipeUsers</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[@Name="AM_LEGO"]/thingSetMakerTags</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[@Name="AM_LEGO" or @Name="AM_HighValueItem_LEGO"]</xpath>
+    <value>
+      <tradeability>Sellable</tradeability>
+    </value>
+  </Operation>
+</Patch>

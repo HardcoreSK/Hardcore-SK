@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- В 1.7 наследуется Human, компонент старости уже есть у родителя. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Ratkin" and @ParentName="Human"]/comps/li[@Class="ElderhoodBackstory.CompProperties_ElderhoodBackstory"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Ratkin"]/comps/li[@Class="ElderhoodBackstory.CompProperties_ElderhoodBackstory"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Ratkin_Apparel_B2"]/prerequisites</xpath>
+    <value><li>Apparel_B3</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Ratkin_Apparel_C1"]/prerequisites</xpath>
+    <value><li>Ratkin_Apparel_B2</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ResearchProjectDef[defName="Ratkin_Armor_D1"]/prerequisites</xpath>
+    <value><li>Ratkin_Armor_B1</li></value>
+  </Operation>
+  <!-- ResearchTreeSK уже ставит такое же пустое расширение на родительский проект. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[starts-with(defName,"Ratkin_Apparel_") or starts-with(defName,"Ratkin_Armor_") or defName="RK_Research_SeparationMechanics"]/modExtensions/li[@Class="ResearchTreeSK.ResearchTreeSKModExtension" and not(*)]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ResearchProjectDef[starts-with(defName,"Ratkin_Apparel_") or starts-with(defName,"Ratkin_Armor_") or defName="RK_Research_SeparationMechanics"]/modExtensions/li[@Class="ResearchTreeSK.ResearchTreeSKModExtension" and not(*)]</xpath>
+    </match>
+  </Operation>
+</Patch>

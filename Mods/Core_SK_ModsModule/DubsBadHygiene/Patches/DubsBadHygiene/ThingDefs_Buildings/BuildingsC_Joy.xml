@@ -60,6 +60,26 @@
 	</Operation>
 
 	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="DBHPoolTile"]</xpath>
+		<value>
+			<description>Pool sections share water through adjoining edges. Swimming requires at least nine connected sections. Connect a water pipe to any section to fill the pool.</description>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costList>
+				<ComponentIndustrial>1</ComponentIndustrial>
+			</costList>
+			<designationCategory>Hygiene</designationCategory>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">ModernFixtures</li>
+			</researchPrerequisites>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
 		<xpath>Defs/ThingDef[defName="DBHSwimmingPool"]</xpath>
 		<value>
 			<designationCategory>Hygiene</designationCategory>

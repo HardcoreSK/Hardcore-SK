@@ -1,0 +1,19 @@
+<Defs>
+  <SeedsPlease.SeedDef ParentName="SeedBase">
+    <defName>Seed_Kiiro_Schizonepeta</defName>
+    <label>семена шизонепеты</label>
+    <description>Посевной материал кошачьей мяты. Первые семена продают кочевники кииро. Для следующего посева оставьте часть урожая.</description>
+    <sources><li>Kiiro_Schizonepeta</li></sources>
+    <statBases><MarketValue>7</MarketValue></statBases>
+  </SeedsPlease.SeedDef>
+  <RecipeDef ParentName="ExtractSeed">
+    <defName>HSKF_ExtractCatmint</defName>
+    <label>отобрать семена шизонепеты</label>
+    <description>Перебрать урожай кошачьей мяты и собрать семена для следующего посева.</description>
+    <jobString>Отбирает семена шизонепеты.</jobString>
+    <researchPrerequisite>Kiiro_SchizonepetaPlanting</researchPrerequisite>
+    <ingredients><li><filter><thingDefs><li>Kiiro_SchizonepetaLeaf</li></thingDefs></filter><count>4</count></li></ingredients>
+    <fixedIngredientFilter><thingDefs><li>Kiiro_SchizonepetaLeaf</li></thingDefs></fixedIngredientFilter>
+    <products><Seed_Kiiro_Schizonepeta>3</Seed_Kiiro_Schizonepeta></products>
+  </RecipeDef>
+</Defs>

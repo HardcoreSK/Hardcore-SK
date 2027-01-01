@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Ogre17 omits the original global raid and meal patches. -->
+  <!-- HAR controls which species may receive the more severe space thought. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace"]/alienRace/thoughtSettings</xpath>
+    <value><restrictedThoughts><li>FP_OGRE_NeedRoomSize</li></restrictedThoughts></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="FP_OgreRace"]/alienRace/thoughtSettings/cannotReceiveThoughts</xpath>
+    <value><li>NeedRoomSize</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThoughtDef[defName="FP_OGRE_NeedRoomSize"]</xpath>
+    <value><nullifyingPrecepts><li MayRequire="Ludeon.RimWorld.Ideology,oskarpotocki.vanillavehiclesexpanded">VVE_SmallSpaces_Horrible</li></nullifyingPrecepts></value>
+  </Operation>
+</Patch>
