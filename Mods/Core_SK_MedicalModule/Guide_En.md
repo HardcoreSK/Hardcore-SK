@@ -284,6 +284,7 @@ For 15 conditions, the game also checks the number of full days since the game b
 
 - **Disease progression** — 80–110%, step 5%. Scales severity gain before immunity for 18 infections. Try 95% for a small colony with one surgeon.
 - **Time until first outbreaks** - 50–200%, step 10%. Scales the minimum delays for outbreaks and the age-related conditions listed above. Days round to the nearest whole number, with halves rounded up. At 150%, flu becomes possible after 38 days, age-related stroke after 120 and plague after 135. Repeat intervals, contact transmission and complications are unchanged.
+  - The Sickly trait uses the same minimum days as the storyteller. If no eligible disease has a positive weight in the biome, the roll is skipped. Roll frequency and disease weights stay the same.
 - **Outbreak size** — 50–150%, step 10%. Scales the initial fraction of people or animals affected. At 50%, a 20–50% range becomes 10–25%. Eligible targets and event limits still apply. Contact transmission is unchanged.
 - **Contagion** — Mod settings → Communicable Diseases → Germ Drop Rate. Controls how often infected pawns shed germs. The chance of infection per contact stays the same.
 - **Complication frequency** — 0–200%, step 10%, default 100%. Divide the mean interval by the multiplier. A 10-day interval becomes 20 days at 50% or 5 days at 200%. At 0%, listed complications stop occurring. Existing complications remain.
