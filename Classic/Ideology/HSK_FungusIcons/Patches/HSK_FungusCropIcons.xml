@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Nice Plants Menu draws plant.uiIcon directly, ignoring uiIconScale.
+       Keep the map graphics and the existing champignon icon unchanged.
+       Gleamcap, Shimmershroom and Glowbulb icons use the A sprites from
+       HMC Flora Reskin (Flora reskin by cattleya, Workshop 2431123295).
+       Added transparent padding only. These three icons remain under
+       CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/ -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Agarilux"]</xpath>
+    <value><uiIconPath>UI/HSK_FungusCrops/Gleamcap</uiIconPath></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Bryolux"]</xpath>
+    <value><uiIconPath>UI/HSK_FungusCrops/Shimmershroom</uiIconPath></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Glowstool"]</xpath>
+    <value><uiIconPath>UI/HSK_FungusCrops/Glowbulb</uiIconPath></value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Plant_Nutrifungus"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Plant_Nutrifungus"]</xpath>
+      <value><uiIconPath>UI/HSK_FungusCrops/Nutrifungus</uiIconPath></value>
+    </match>
+  </Operation>
+
+  <!-- RawFungus is a shared Core harvest. Only this item gets the new sack. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="RawFungus"]/graphicData/texPath</xpath>
+    <value><texPath>Things/Food/Raw/HSK_NutrifungusSack</texPath></value>
+  </Operation>
+</Patch>
