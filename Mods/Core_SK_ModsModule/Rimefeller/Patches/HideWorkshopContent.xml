@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ResearchProjectDef[defName="ArtificialFloors" or defName="CE_FsxProduction" or defName="ChemfuelRefining" or defName="DeepOilWells" or defName="HyperweaveProduction" or defName="Napalm" or defName="NeutroamineProduction" or defName="OilDrilling" or defName="PlasteelProduction" or defName="SynthamideCompositeProduction" or defName="SynthamideProduction" or defName="SynthreadProduction" or defName="SynthyleneAdvComponents" or defName="SynthyleneComponents" or defName="SynthyleneProduction"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ResearchTabDef[defName="Rimefeller"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/RecipeDef[defName="Make_ComponentIndustrialPlastic" or defName="Make_ComponentIndustrialPlasticX5" or defName="Make_ComponentSpacerSynthylene" or defName="Make_Napalm" or defName="Make_PlasteelComposite" or defName="Make_SynthamideComposite"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="CombatExtendedFsxRefiner" or defName="SynthamideRefiner" or defName="SynthyleneRefiner" or defName="OilPipelineHidden" or defName="Synthylene" or defName="Synthamide" or defName="Shell_Napalm" or defName="Bullet_Shell_Napalm" or @Name="SynthyleneBase"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Napalm" and @ParentName="ResourceBasedFella"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/StuffCategoryDef[(defName="Plastic" and not(noun)) or defName="Composite"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingCategoryDef[defName="Synthylene" or defName="FiberComposite"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/TerrainDef[defName="LinoTile_Blue" or defName="LinoTile_Dark" or defName="LinoTile_Gold" or defName="LinoTile_Green" or defName="LinoTile_Red" or defName="LinoTile_White" or defName="Wood_ParquetHerring" or defName="Wood_ParquetVersailles"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/WorkGiverDef[defName="FillAutoclave" or defName="EmptyAutoclave"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="Autoclave"]/researchPrerequisites</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="Autoclave"]</xpath>
+		<value>
+			<designationCategory IsNull="True" />
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="UncuredPlasteel" or defName="UncuredComposite" or @Name="FiberCompositeBase"]</xpath>
+		<value>
+			<tradeability>None</tradeability>
+			<thingCategories>
+				<li>ResourcesRaw</li>
+			</thingCategories>
+		</value>
+	</Operation>
+
+</Patch>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/TerrainDef[@Name="DBHMosaicBase"]</xpath>
+		<value>
+			<statBases Merge="true">
+				<Beauty>2</Beauty>
+			</statBases>
+			<researchPrerequisites>
+				<li>Stone_floor_B3</li>
+			</researchPrerequisites>
+			<isPaintable>true</isPaintable>
+			<designationCategory>Floors</designationCategory>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/TerrainDef[defName="DBHMosaicGranite"]</xpath>
+		<value>
+			<label>granite flagstone</label>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/TerrainDef[defName="DBHMosaicLimestone"]</xpath>
+		<value>
+			<label>limestone flagstone</label>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/TerrainDef[defName="DBHMosaicMarble"]</xpath>
+		<value>
+			<label>marble flagstone</label>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/TerrainDef[defName="DBHMosaicSandstone"]</xpath>
+		<value>
+			<label>sandstone flagstone</label>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/TerrainDef[defName="DBHMosaicSlate"]</xpath>
+		<value>
+			<label>slate flagstone</label>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/TerrainDef[defName="DBHMosaicTile"]</xpath>
+		<value>
+			<researchPrerequisites Inherit="False">
+				<li>Stone_floor_B3</li>
+			</researchPrerequisites>
+			<description>Ceramic tiles in a mosaic pattern, stylish in bathrooms or kitchens.</description>
+			<statBases Merge="true">
+				<Beauty>3</Beauty>
+			</statBases>
+			<costList>
+				<Ceramics>4</Ceramics>
+			</costList>
+			<designationCategory>Floors</designationCategory>
+		</value>
+	</Operation>
+
+</Patch>

@@ -3,7 +3,7 @@
 	<WorkGiverDef>
 		<defName>ChJAndroidPrinter</defName>
 		<label>fill android printers</label>
-		<giverClass>Androids.WorkGiver_AndroidPrinter</giverClass>
+		<giverClass>Androids.WorkGiver_PawnCrafter</giverClass>
 		<workType>Hauling</workType>
 		<verb>fill</verb>
 		<gerund>filling</gerund>
@@ -12,5 +12,11 @@
 			<li>Manipulation</li>
 		</requiredCapacities>
 		<prioritizeSustains>true</prioritizeSustains>
+		<modExtensions>
+			<li Class="Androids.PawnCrafterWorkgiverProperties">
+				<defToScan>ChJAndroidPrinter</defToScan>
+				<fillJob>ChJFillAndroidPrinter</fillJob>
+			</li>
+		</modExtensions>
 	</WorkGiverDef>
 </Defs>

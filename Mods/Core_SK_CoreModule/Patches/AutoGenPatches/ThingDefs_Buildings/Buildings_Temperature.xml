@@ -19,7 +19,7 @@
                 <li>SK.ITab_Fuel</li>
                 <li>ITab_Bills</li>
             </inspectorTabs>
-            <comps>
+            <comps DeepReplace="true">
                 <li>
                     <compClass>CompGatherSpot</compClass>
                 </li>
@@ -30,6 +30,7 @@
                 <li Class="SK.CompProperties_HeatPusherAdvanced">
                     <compClass>SK.CompHeatPusherAdvanced</compClass>
                     <heatPerSecond>18</heatPerSecond>
+                    <maxHeatPerSecond>30</maxHeatPerSecond>
                     <heatPushMaxTemperature>30</heatPushMaxTemperature>
                 </li>
                 <li Class="SK.CompFueled_Properties">
@@ -190,7 +191,7 @@
                 <canPlaceOverWall>true</canPlaceOverWall>
                 <isEdifice>false</isEdifice>
             </building>
-            <comps>
+            <comps DeepReplace="true">
                 <li Class="SK.CompProperties_RestrictedPlacement">
                     <compClass>SK.CompRestrictedPlacement</compClass>
                     <thingDefs>

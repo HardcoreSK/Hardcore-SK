@@ -430,12 +430,20 @@
 		</butcherProducts>
 		<modExtensions>
 			<li Class="Androids.MechanicalPawnProperties">
-				<!-- If true the pawn will not lose any skill due to decay. -->
 				<noSkillLoss>true</noSkillLoss>
-				<!-- Can this Droid be social? -->
 				<canSocialize>false</canSocialize>
-				<!-- Do the colony care if they die? -->
 				<colonyCaresIfDead>false</colonyCaresIfDead>
+				<disabledNeeds>
+					<li>Food</li>
+					<li>Rest</li>
+					<li>Joy</li>
+					<li>Beauty</li>
+					<li>Comfort</li>
+					<li>RoomSize</li>
+					<li>Outdoors</li>
+					<li MayRequire="Dubwise.DubsBadHygiene">Bladder</li>
+					<li MayRequire="Dubwise.DubsBadHygiene">Hygiene</li>
+				</disabledNeeds>
 			</li>
 			<li Class="Androids.DroidSpawnProperties">
 				<defaultSkillLevel>6</defaultSkillLevel>
@@ -877,12 +885,21 @@
 		</butcherProducts>
 		<modExtensions>
 			<li Class="Androids.MechanicalPawnProperties">
-				<!-- If true the pawn will not lose any skill due to decay. -->
 				<noSkillLoss>true</noSkillLoss>
-				<!-- Can this Droid be social? -->
 				<canSocialize>false</canSocialize>
-				<!-- Do the colony care if they die? -->
 				<colonyCaresIfDead>false</colonyCaresIfDead>
+				<whitelistBelts>true</whitelistBelts>
+				<disabledNeeds>
+					<li>Food</li>
+					<li>Rest</li>
+					<li>Joy</li>
+					<li>Beauty</li>
+					<li>Comfort</li>
+					<li>RoomSize</li>
+					<li>Outdoors</li>
+					<li MayRequire="Dubwise.DubsBadHygiene">Bladder</li>
+					<li MayRequire="Dubwise.DubsBadHygiene">Hygiene</li>
+				</disabledNeeds>
 			</li>
 			<li Class="Androids.DroidSpawnProperties">
 				<defaultSkillLevel>0</defaultSkillLevel>

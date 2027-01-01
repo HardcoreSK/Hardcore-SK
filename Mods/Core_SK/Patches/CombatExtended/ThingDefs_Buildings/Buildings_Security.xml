@@ -168,13 +168,11 @@
 			<costList>
 				<SentryBlasterTurret_Crate>1</SentryBlasterTurret_Crate>
 			</costList>
-			<comps>
+			<comps DeepReplace="true">
 				<li Class="SK.CompProperties_IdlePower">
 					<compClass>CompPowerTrader</compClass>
 					<basePowerConsumption>1200</basePowerConsumption>
 				</li>
-				<li Class="CompProperties_Flickable" />
-				<li Class="CompProperties_Breakdownable" />
 			</comps>
 			<minifiedDef>MinifiedTurret_Blaster</minifiedDef>
 			<researchPrerequisites>
@@ -249,7 +247,8 @@
 			<costList>
 				<LaserTurret_Crate>1</LaserTurret_Crate>
 			</costList>
-			<comps>
+			<comps DeepReplace="true">
+				<li Class="CompProperties_Forbiddable" />
 				<li Class="SK.CompProperties_IdlePower">
 					<compClass>CompPowerTrader</compClass>
 					<basePowerConsumption>1500</basePowerConsumption>

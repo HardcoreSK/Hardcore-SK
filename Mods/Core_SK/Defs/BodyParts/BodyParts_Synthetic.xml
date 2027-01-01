@@ -22,10 +22,10 @@
 		</thingSetMakerTags>
 		<recipeMaker>
 			<workSpeedStat>TailoringSpeed</workSpeedStat>
-			<workSkillLearnPerTick>0.8</workSkillLearnPerTick>	  
+			<workSkillLearnPerTick>0.8</workSkillLearnPerTick>
 			<workSkill>Crafting</workSkill>
 			<workAmount>7500</workAmount>
-			<effectWorking>Smith</effectWorking>		
+			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Tailor</soundWorking>
 			<unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
 			<skillRequirements>
@@ -103,7 +103,7 @@
 						<offset>0.05</offset>
 					</li>
 				</capMods>
-			</li>	 
+			</li>
 		</stages>
 		<spawnThingOnRemoved>BionicLung</spawnThingOnRemoved>
 	</HediffDef>
@@ -317,7 +317,7 @@
 						<offset>0.09</offset>
 					</li>
 				</capMods>
-			</li>	 
+			</li>
 		</stages>
 		<spawnThingOnRemoved>BionicLiver</spawnThingOnRemoved>
 	</HediffDef>
@@ -410,7 +410,7 @@
 		<descriptionHyperlinks>
 			<ThingDef>BionicKidney</ThingDef>
 		</descriptionHyperlinks>
-		<addedPartProps>			
+		<addedPartProps>
 			<solid>true</solid>
 			<partEfficiency>1.15</partEfficiency>
 		</addedPartProps>
@@ -422,7 +422,7 @@
 						<offset>0.08</offset>
 					</li>
 				</capMods>
-			</li>	 
+			</li>
 		</stages>
 		<spawnThingOnRemoved>BionicKidney</spawnThingOnRemoved>
 	</HediffDef>
@@ -533,7 +533,7 @@
 						<offset>0.04</offset>
 					</li>
 				</capMods>
-			</li>	 
+			</li>
 		</stages>
 		<spawnThingOnRemoved>BionicHeart</spawnThingOnRemoved>
 	</HediffDef>
@@ -899,7 +899,7 @@
 			</categories>
 		</fixedIngredientFilter>
 		<appliedOnFixedBodyParts>
-			<li>Shoulder</li> 
+			<li>Shoulder</li>
 		</appliedOnFixedBodyParts>
 		<addsHediff>MuscleStimulatorArms</addsHediff>
 		<researchPrerequisite>Prosthesis_install_D2</researchPrerequisite>
@@ -946,13 +946,35 @@
 			</categories>
 		</fixedIngredientFilter>
 		<appliedOnFixedBodyParts>
-			<li>Leg</li> 
+			<li>Leg</li>
 		</appliedOnFixedBodyParts>
 		<addsHediff>MuscleStimulatorLegs</addsHediff>
 		<researchPrerequisite>Prosthesis_install_D2</researchPrerequisite>
 		<skillRequirements>
 			<Medicine>13</Medicine>
 		</skillRequirements>
+	</RecipeDef>
+
+	<RecipeDef ParentName="SK_SurgeryRemoveImplantBase">
+		<defName>RemoveMuscleStimulatorArms</defName>
+		<label>remove muscle stimulator</label>
+		<description>Remove a muscle stimulator from the arm.</description>
+		<descriptionHyperlinks>
+			<ThingDef>MuscleStimulator</ThingDef>
+		</descriptionHyperlinks>
+		<jobString>Removing muscle stimulator.</jobString>
+		<removesHediff>MuscleStimulatorArms</removesHediff>
+	</RecipeDef>
+
+	<RecipeDef ParentName="SK_SurgeryRemoveImplantBase">
+		<defName>RemoveMuscleStimulatorLegs</defName>
+		<label>remove muscle stimulator</label>
+		<description>Remove a muscle stimulator from the leg.</description>
+		<descriptionHyperlinks>
+			<ThingDef>MuscleStimulator</ThingDef>
+		</descriptionHyperlinks>
+		<jobString>Removing muscle stimulator.</jobString>
+		<removesHediff>MuscleStimulatorLegs</removesHediff>
 	</RecipeDef>
 
 </Defs>

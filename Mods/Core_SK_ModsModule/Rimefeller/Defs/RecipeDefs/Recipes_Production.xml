@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<RecipeDef>
+		<defName>MakePipe</defName>
+		<label>Make drill pipe</label>
+		<description>Oil production requires pipes for oil rigs. Produces 10.</description>
+		<jobString>Making pipe.</jobString>
+		<workAmount>4000</workAmount>
+		<workSpeedStat>SmithingSpeed</workSpeedStat>
+		<effectWorking>Smith</effectWorking>
+		<soundWorking>Recipe_Smith</soundWorking>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>SLDBar</li>
+						<li>USLDBar</li>
+					</categories>
+				</filter>
+				<count>50</count>
+			</li>
+		</ingredients>
+		<products>
+			<Pipe>10</Pipe>
+		</products>
+		<fixedIngredientFilter>
+			<categories>
+				<li>SLDBar</li>
+				<li>USLDBar</li>
+			</categories>
+		</fixedIngredientFilter>
+		<skillRequirements>
+			<Crafting>5</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<workSkillLearnFactor>0.8</workSkillLearnFactor>
+		<recipeUsers>
+			<li>FabricationBench</li>
+			<li>AdvToolBench</li>
+		</recipeUsers>
+		<researchPrerequisite>Oil_Industry_C1</researchPrerequisite>
+	</RecipeDef>
+
+</Defs>

@@ -72,12 +72,16 @@
 			<li Class="SK.CompProperties_HeatPusherAdvanced">
 				<compClass>SK.CompHeatPusherAdvanced</compClass>
 				<heatPerSecond>25</heatPerSecond>
+				<maxHeatPerSecond>27</maxHeatPerSecond>
 				<heatPushMaxTemperature>27</heatPushMaxTemperature>
 			</li>
 			<li Class="SK.CompFueled_Properties">
 				<operatingTemp>500</operatingTemp>
-				<fireDrawOffset>(0.52,0.1,-0.55)</fireDrawOffset>
-				<smokeDrawOffset>(0.5,-0.1,1.5)</smokeDrawOffset>
+				<fireDrawOffsetNorth>(0.52,0.1,-0.55)</fireDrawOffsetNorth>
+				<smokeDrawOffsetNorth>(-0.95,0,1.33)</smokeDrawOffsetNorth>
+				<smokeDrawOffsetEast>(0.1,0,1.33)</smokeDrawOffsetEast>
+				<smokeDrawOffsetSouth>(1.05,0,1.33)</smokeDrawOffsetSouth>
+				<smokeDrawOffsetWest>(-0.1,0,1.33)</smokeDrawOffsetWest>
 				<fuelDrawOffset>(0,0.1,-0.8)</fuelDrawOffset>
 				<fuelCapacity>40</fuelCapacity>
 				<burnFuelMultiplier>0.6</burnFuelMultiplier>
@@ -169,6 +173,7 @@
 			<li Class="SK.CompProperties_HeatPusherAdvanced">
 				<compClass>SK.CompHeatPusherAdvanced</compClass>
 				<heatPerSecond>20</heatPerSecond>
+				<maxHeatPerSecond>25</maxHeatPerSecond>
 				<heatPushMaxTemperature>25</heatPushMaxTemperature>
 			</li>
 			<li Class="CompProperties_Glower">
@@ -179,7 +184,10 @@
 				<operatingTemp>500</operatingTemp>
 				<drawfirefuel>false</drawfirefuel>
 				<fireDrawOffset>(0,0.1,-0.65)</fireDrawOffset>
-				<smokeDrawOffset>(0.5,-0.1,1.5)</smokeDrawOffset>
+				<smokeDrawOffsetNorth>(0,0,1.3)</smokeDrawOffsetNorth>
+				<smokeDrawOffsetEast>(0.72,0,1.3)</smokeDrawOffsetEast>
+				<smokeDrawOffsetSouth>(0,0,0.8)</smokeDrawOffsetSouth>
+				<smokeDrawOffsetWest>(-0.72,0,1.3)</smokeDrawOffsetWest>
 				<fuelDrawOffset>(0,0.1,-0.8)</fuelDrawOffset>
 				<fuelCapacity>30</fuelCapacity>
 				<burnFuelMultiplier>0.6</burnFuelMultiplier>
@@ -208,10 +216,10 @@
 		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
 	</ThingDef>
 
-	<ThingDef Class="SK.ThingDef_AnimatedWorktable" ParentName="SK_WorkTable">
+	<ThingDef ParentName="SK_WorkTable">
 		<defName>EAF</defName>
 		<label>electric arc furnace</label>
-		<thingClass>SK.Building_AnimatedWorktable</thingClass>
+		<thingClass>SK.Building_WorkTable_HeatPushAdvanced</thingClass>
 		<description>An electric arc furnace for advanced metal alloy smelting. Efficient, but requires a lot of power.</description>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
@@ -229,11 +237,6 @@
 				<cornerBR>Damage/Corner</cornerBR>
 			</damageData>
 		</graphicData>
-
-		<FramePath>Things/Building/Production/EAF/EAF_anim</FramePath>
-		<AnimationType>standart</AnimationType>
-		<FrameCount>6</FrameCount>
-		<multispeed>5</multispeed>
 
 		<stuffCategories>
 			<li>RuggedMetallic</li>
@@ -276,6 +279,16 @@
 		</recipes>
 		<tickerType>Normal</tickerType>
 		<comps>
+			<li Class="SK.CompProperties_AnimatedGraphic">
+				<onlyWhenInteracting>true</onlyWhenInteracting>
+				<layers>
+					<li>
+						<framePath>Things/Building/Production/EAF/EAF_anim</framePath>
+						<frameCount>6</frameCount>
+						<ticksPerFrame>5</ticksPerFrame>
+					</li>
+				</layers>
+			</li>
 			<li Class="SK.CompProperties_IdlePower">
 				<shortCircuitInRain>false</shortCircuitInRain>
 				<basePowerConsumption>2500</basePowerConsumption>

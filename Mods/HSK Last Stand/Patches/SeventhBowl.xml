@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The standalone Classic profiles do not load HSK Custom Compatibility.
+	     Retain their original two knives if the stone knife is unavailable. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="HSK_PrimitiveKnife"]</xpath>
+		<nomatch Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ScenPartDef[defName="HSKLS_Founders"]/modExtensions/li/members/li[nameKey="HSKLS_Tai"]/kit/tool</xpath>
+					<value>
+						<tool>MeleeWeapon_Knife</tool>
+						<toolStuff>Bronze</toolStuff>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ScenPartDef[defName="HSKLS_Founders"]/modExtensions/li/members/li[nameKey="HSKLS_Lis"]/gear</xpath>
+					<value><gear>MeleeWeapon_Knife</gear></value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ScenPartDef[defName="HSKLS_Founders"]/modExtensions/li/members/li[nameKey="HSKLS_Lis"]/kit</xpath>
+					<value><weaponStuff>Bronze</weaponStuff></value>
+				</li>
+			</operations>
+		</nomatch>
+	</Operation>
+</Patch>

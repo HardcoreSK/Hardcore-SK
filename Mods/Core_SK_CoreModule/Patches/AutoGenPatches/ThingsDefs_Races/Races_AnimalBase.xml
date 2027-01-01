@@ -22,12 +22,23 @@
 			<li>Animal</li>
 		  </hediffGiverSets>
 		</race>
-		<comps Inherit="false">
+		<comps DeepReplace="true" Inherit="false">
 			<li>
 				<compClass>CompAttachBase</compClass>
 			</li>
 			<li Class="CombatExtended.CompProperties_Inventory" />
 			<li Class="CombatExtended.CompProperties_TacticalManager" />
+			<li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+				<baseEscapeIntervalMtbDays>120</baseEscapeIntervalMtbDays>
+				<getsColdContainmentBonus>true</getsColdContainmentBonus>
+			</li>
+			<li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+				<frequencyTicks>120000</frequencyTicks>
+				<knowledgeCategory MayRequire="Ludeon.RimWorld.Anomaly">Basic</knowledgeCategory>
+				<anomalyKnowledge>1</anomalyKnowledge>
+				<requiresImprisonment>true</requiresImprisonment>
+				<minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+			</li>
 		</comps>
 		<recipes Merge="true">
 		  <li>InjectMedicine</li>

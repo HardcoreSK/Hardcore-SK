@@ -11,7 +11,7 @@
     Hopper
     Brewery
     -->
-    
+
     <!--Butcher-->
 
     <ThingDef ParentName="SK_WorkTable">
@@ -93,7 +93,7 @@
     </ThingDef>
 
     <!--Stoves-->
-    
+
     <ThingDef ParentName="SK_WorkTableFueled">
         <defName>OpenHearth</defName>
         <label>open hearth</label>
@@ -158,6 +158,7 @@
             <li Class="SK.CompProperties_HeatPusherAdvanced">
                 <compClass>SK.CompHeatPusherAdvanced</compClass>
                 <heatPerSecond>12</heatPerSecond>
+                <maxHeatPerSecond>35</maxHeatPerSecond>
                 <heatPushMaxTemperature>35</heatPushMaxTemperature>
             </li>
             <li Class="SK.CompFueled_Properties">
@@ -296,6 +297,7 @@
             <li Class="SK.CompProperties_HeatPusherAdvanced">
                 <compClass>SK.CompHeatPusherAdvanced</compClass>
                 <heatPerSecond>14</heatPerSecond>
+                <maxHeatPerSecond>18</maxHeatPerSecond>
                 <heatPushMaxTemperature>18</heatPushMaxTemperature>
             </li>
             <li Class="CompProperties_Glower">
@@ -425,7 +427,7 @@
         </researchPrerequisites>
         <constructionSkillPrerequisite>11</constructionSkillPrerequisite>
     </ThingDef>
-    
+
     <!--Processing-->
 
     <ThingDef ParentName="SK_WorkTable">
@@ -655,7 +657,7 @@
         </researchPrerequisites>
         <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
     </ThingDef>
-    
+
     <ThingDef ParentName="UniversalFermenterBase" Class="UniversalFermenterSK.ThingDef_UF">
         <defName>SK_Windmill</defName>
         <label>windmill</label>
@@ -717,8 +719,18 @@
         <barScale>(1.0, 1.0)</barScale>
         <slotsCount>4</slotsCount>
         <comps>
-            <li Class="SK.CompProperties_WindMill">
-                <windMillFanTexPath>Things/Building/ProductionFood/Windmill/Windmill_Wing</windMillFanTexPath>
+            <li Class="SK.CompProperties_AnimatedGraphic">
+                <layers>
+                    <li>
+                        <framePath>Things/Building/ProductionFood/Windmill/Windmill_Wing</framePath>
+                        <frameCount>1</frameCount>
+                        <alwaysRunning>true</alwaysRunning>
+                        <spinSpeed>-1</spinSpeed>
+                        <maxWindSpeed>3</maxWindSpeed>
+                        <drawSize>(4, 4)</drawSize>
+                        <drawOffset>(0.02, 0.5, 0.58)</drawOffset>
+                    </li>
+                </layers>
             </li>
             <li Class="CompProperties_Flickable"/>
             <li Class="CompProperties_Breakdownable"/>
@@ -727,7 +739,7 @@
             <li>PlaceWorker_NotUnderRoof</li>
         </placeWorkers>
     </ThingDef>
-    
+
     <!--Culinary-->
 
     <ThingDef ParentName="SK_WorkTableFueled">
@@ -791,6 +803,7 @@
             <li Class="SK.CompProperties_HeatPusherAdvanced">
                 <compClass>SK.CompHeatPusherAdvanced</compClass>
                 <heatPerSecond>18</heatPerSecond>
+                <maxHeatPerSecond>24</maxHeatPerSecond>
                 <heatPushMaxTemperature>24</heatPushMaxTemperature>
             </li>
             <li Class="CompProperties_Glower">
@@ -799,7 +812,7 @@
             </li>
             <li Class="SK.CompFueled_Properties">
                 <operatingTemp>400</operatingTemp>
-                <fireDrawOffset>(0,0.1,0)</fireDrawOffset>
+                <fireDrawOffsetNorth>(0,0.1,0)</fireDrawOffsetNorth>
                 <fireDrawScale>0.7</fireDrawScale>
                 <smokeDrawOffset>(0,0,0.1)</smokeDrawOffset>
                 <fuelDrawOffset>(0,0,0.01)</fuelDrawOffset>
@@ -1073,7 +1086,7 @@
     </ThingDef>
 
     <!--Special-->
-    
+
     <ThingDef ParentName="SK_WorkTable">
         <defName>soylenttable</defName>
         <label>soylent machine</label>
@@ -1154,7 +1167,7 @@
     </ThingDef>
 
     <!-- Brewery -->
-    
+
     <ThingDef ParentName="SK_WorkTable">
         <defName>ElectricBrewery</defName>
         <label>electric brewery</label>
@@ -1292,7 +1305,7 @@
     </ThingDef>
 
     <!-- Drying -->
-    
+
     <ThingDef ParentName="UniversalFermenterBase" Class="UniversalFermenterSK.ThingDef_UF">
         <defName>JerkyRack</defName>
         <label>Jerky Drying Rack</label>
@@ -1408,7 +1421,7 @@
         <barScale>(1.0, 1.0)</barScale>
         <slotsCount>10</slotsCount>
     </ThingDef>
-    
+
     <ThingDef ParentName="UniversalFermenterBase" Class="UniversalFermenterSK.ThingDef_UF">
         <defName>ElectricDryingRack</defName>
         <label>electric drying rack</label>
@@ -1469,7 +1482,7 @@
         <rotatable>true</rotatable>
         <designationCategory>Production</designationCategory>
         <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
-        
+
         <!-- ThingDef_UF fields -->
         <showProductIcon>true</showProductIcon>
         <barOffset>(0.0, -0.35)</barOffset>
@@ -1597,9 +1610,9 @@
         <barScale>(1.0, 1.0)</barScale>
         <slotsCount>60</slotsCount>
     </ThingDef>
-    
+
     <!-- PONICS -->
-    
+
     <ThingDef ParentName="BuildingBase">
         <defName>FungiponicsBasin</defName>
         <label>fungiponics basin</label>
@@ -1650,7 +1663,7 @@
     </ThingDef>
 
     <!-- Other? -->
-    
+
     <ThingDef ParentName="BuildingBase">
         <defName>VG_SaltMine</defName>
         <label>salt mine</label>

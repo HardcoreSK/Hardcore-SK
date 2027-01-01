@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="BiosolidsComposter"]/constructEffect</xpath>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="BiosolidsComposter"]</xpath>
+		<value>
+			<costList>
+				<Mechanism>1</Mechanism>
+				<ComponentMedieval>4</ComponentMedieval>
+			</costList>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<stuffCategories>
+				<li>Metallic</li>
+				<li>Stony</li>
+				<li>Ceramic</li>
+				<li>Bricks</li>
+			</stuffCategories>
+			<costStuffCount>100</costStuffCount>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="FireSprinkler"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<costList>
+				<ComponentIndustrial>2</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Firefoam</li>
+			</researchPrerequisites>
+			<costStuffCount>15</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+	<Operation Class="SK.PatchOperationReplaceExtended">
+		<xpath>Defs/ThingDef[defName="IrrigationSprinkler"]</xpath>
+		<value>
+			<building Merge="true">
+				<paintable>true</paintable>
+			</building>
+			<costList>
+				<ComponentIndustrial>2</ComponentIndustrial>
+				<Mechanism>1</Mechanism>
+			</costList>
+			<researchPrerequisites>
+				<li MayRequire="dbhlitemode">Cultivation_C1</li>
+			</researchPrerequisites>
+			<costStuffCount>15</costStuffCount>
+			<stuffCategories>
+				<li>Metallic</li>
+			</stuffCategories>
+		</value>
+	</Operation>
+
+</Patch>

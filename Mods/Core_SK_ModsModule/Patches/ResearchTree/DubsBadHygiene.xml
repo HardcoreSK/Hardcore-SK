@@ -154,6 +154,18 @@
                     </ResearchProjectDef>
                 </value>
             </li>			
+            <!-- Without Odyssey, DBH's optional research requirements leave these buildings unlocked. -->
+            <li Class="PatchOperationConditional">
+                <xpath>Defs/ResearchProjectDef[defName="OrbitalTech"]</xpath>
+                <nomatch Class="PatchOperationAdd">
+                    <xpath>Defs/ThingDef[defName="ToiletSpacer" or defName="SewageDumpPort" or
+                        defName="CryogenicExtractionNode" or defName="SpacerWaterRecoverySystem" or
+                        defName="WaterTankSmall"]/researchPrerequisites</xpath>
+                    <value>
+                        <li>Hygiene_31</li>
+                    </value>
+                </nomatch>
+            </li>
             <li Class="PatchOperationAdd">
                 <xpath>Defs/RecipeDef[defName="Make_AshFromFecalSludge"]</xpath>
                 <value>

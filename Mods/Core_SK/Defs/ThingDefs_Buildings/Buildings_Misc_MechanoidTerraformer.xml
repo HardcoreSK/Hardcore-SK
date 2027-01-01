@@ -3,8 +3,8 @@
 
     <ThingDef ParentName="BuildingBase">
         <defName>MechanoidTerraformer</defName>
-        <label>Strange artifact</label>
-        <description>This strange artifact seems to modify the local weather. You should send someone to study it.\nBe careful however, this thing stinks mechanoid technology...</description>
+        <label>strange artifact</label>
+        <description>This strange artifact seems to modify the local weather. You should send someone to study it.\nBe careful, though: this thing smells of mechanoid technology...</description>
         <thingClass>SK.Events.Building_MechanoidTerraformer</thingClass>
         <tickerType>Normal</tickerType>
         <graphicData>
@@ -12,6 +12,7 @@
             <graphicClass>Graphic_Single</graphicClass>
             <drawSize>(3,3)</drawSize>
         </graphicData>
+        <drawerType>MapMeshAndRealTime</drawerType>
         <altitudeLayer>Building</altitudeLayer>
         <passability>Impassable</passability>
         <castEdgeShadows>true</castEdgeShadows>
@@ -27,6 +28,17 @@
                 <transmitsPower>true</transmitsPower>
             </li>
             <li Class="CompProperties_Flickable"/>
+            <li Class="SK.CompProperties_AnimatedGraphic">
+                <layers>
+                    <li>
+                        <framePath>Things/Building/Generator</framePath>
+                        <frameCount>1</frameCount>
+                        <idleFrame>1</idleFrame>
+                        <shaderType>Transparent</shaderType>
+                        <useParentColor>false</useParentColor>
+                    </li>
+                </layers>
+            </li>
         </comps>
         <size>(3,3)</size>
         <rotatable>false</rotatable>
@@ -49,7 +61,7 @@
 
     <ThingDef ParentName="BuildingBase" Name="MechanoidPylonBase">
         <defName>MechanoidPylon</defName>
-        <label>Mechanoid pylon</label>
+        <label>mechanoid pylon</label>
         <description>A mechanoid pylon, used to harness the sky's power. It seems to be protected by a shield powered by the terraformer.</description>
         <graphicData>
             <texPath>Things/Building/MechanoidPylon</texPath>
@@ -88,7 +100,7 @@
     <ThingDef ParentName="MechanoidPylonBase">
         <defName>MechanoidPylonDestructible</defName>
         <useHitPoints>true</useHitPoints>
-        <label>Mechanoid pylon</label>
+        <label>mechanoid pylon</label>
     </ThingDef>
 
 </Defs>

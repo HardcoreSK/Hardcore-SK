@@ -1,0 +1,250 @@
+# Russian language schema for Core, Royalty, Ideology, Biotech and Anomaly + HSK 1.7, before CE and HSK patches.
+# Each section names the affected Def type. The original language archives stay intact.
+
+# CE and HSK replace these Biotech weapons, verbs and furniture components.
+OptionalDef	ThingDef	Flamebow
+OptionalDef	ThingDef	Gun_ToxbombLauncher
+OptionalDef	ThingDef	Gun_NeedleLauncher
+OptionalDef	ThingDef	LightMechanoidGun
+OptionalDef	ThingDef	Gun_Needlegun
+Rename	ThingDef	Gun_ChargeBlasterTurret.verbs.Verb_Shoot.label	Gun_ChargeBlasterTurret.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_MiniFlameblaster.verbs.Verb_SpewFire.label	Gun_MiniFlameblaster.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_MiniShotgun.verbs.Verb_Shoot.label	Gun_MiniShotgun.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_Slugthrower.verbs.Verb_Shoot.label	Gun_Slugthrower.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_Spiner.verbs.Verb_Shoot.label	Gun_Spiner.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_ToxicNeedle.verbs.Verb_Shoot.label	Gun_ToxicNeedle.verbs.Verb_ShootCE.label
+CEProjectile	ThingDef	Weapon_GrenadeTox.verbs.throw_tox_grenade.label
+Removed	ThingDef	Blackboard.comps.CompInspectStringBlackboard.inspectString
+Removed	ThingDef	SchoolDesk.comps.CompStatEntrySchoolDesk.reportText
+Removed	ThingDef	SchoolDesk.comps.CompStatEntrySchoolDesk.statLabel
+# Official 1.7 already supplies comps.CompProximityLetter.letterText.
+Removed	ThingDef	AncientExostriderRemains.letterText
+
+# Ideology's vacstone floors need Odyssey and ripscanner stages need Biotech.
+OptionalDef	TerrainDef	Tile_MorbidVacstone
+OptionalDef	TerrainDef	Tile_SpikecoreVacstone
+OptionalDef	TerrainDef	Tile_TotemicVacstone
+Biotech	ThoughtDef	ExecutedColonist_Know_Abhorrent_Mood.stages.colonist_ripscanned.label
+Biotech	ThoughtDef	ExecutedColonist_Know_Abhorrent_Mood.stages.colonist_ripscanned.description
+Biotech	ThoughtDef	ExecutedGuest_Know_Abhorrent_Mood.stages.someone_was_ripscanned.label
+Biotech	ThoughtDef	ExecutedGuest_Know_Abhorrent_Mood.stages.someone_was_ripscanned.description
+
+# Content supplied by expansions
+RoyaltyOrBiotech	HediffDef	PsychicAmplifier
+OptionalDef	StatDef	EMPResistance
+RoyaltyOrBiotech	StatDef	MeditationFocusGain
+RoyaltyOrBiotech	StatDef	PsychicEntropyMax
+RoyaltyOrBiotech	StatDef	PsychicEntropyMaxOffset
+RoyaltyOrBiotech	StatDef	PsychicEntropyRecoveryRate
+RoyaltyOrBiotech	StatDef	PsychicEntropyRecoveryRateOffset
+RoyaltyOrBiotech	ThingDef	Apparel_Cape
+OptionalDef	ThingDef	Mote_TerrorHalo
+RoyaltyOrBiotech	ThingDef	PsychicAmplifier
+
+# Vanilla items and recipes replaced by HSK or Combat Extended
+OptionalDef	RecipeDef	CookMealFineBulk_Meat
+OptionalDef	RecipeDef	CookMealFineBulk_Veg
+OptionalDef	RecipeDef	CookMealFine_Meat
+OptionalDef	RecipeDef	CookMealFine_Veg
+OptionalDef	RecipeDef	CookMealLavishBulk_Meat
+OptionalDef	RecipeDef	CookMealLavishBulk_Veg
+OptionalDef	RecipeDef	CookMealLavish_Meat
+OptionalDef	RecipeDef	CookMealLavish_Veg
+OptionalDef	RecipeDef	Make_MedicineIndustrial
+OptionalDef	RecipeDef	Make_Pila
+OptionalDef	ResearchProjectDef	FoamTurret
+OptionalDef	ResearchProjectDef	RocketswarmLauncher
+OptionalDef	ThingDef	Bullet_EMPLauncher
+OptionalDef	ThingDef	Bullet_SmokeLauncher
+OptionalDef	ThingDef	Filth_RevenantBlood
+OptionalDef	ThingDef	Gun_AutocannonTurret
+OptionalDef	ThingDef	Gun_EmpLauncher
+OptionalDef	ThingDef	Gun_RocketswarmLauncher
+OptionalDef	ThingDef	Gun_SmokeLauncher
+OptionalDef	ThingDef	Gun_TurretFoam
+OptionalDef	ThingDef	Leather_Bear
+OptionalDef	ThingDef	Leather_Camel
+OptionalDef	ThingDef	Leather_GuineaPig
+OptionalDef	ThingDef	MealFine_Meat
+OptionalDef	ThingDef	MealFine_Veg
+OptionalDef	ThingDef	MealLavish_Meat
+OptionalDef	ThingDef	MealLavish_Veg
+OptionalDef	ThingDef	Meat_Alpaca
+OptionalDef	ThingDef	Meat_Alphabeaver
+OptionalDef	ThingDef	Meat_Boomrat
+OptionalDef	ThingDef	Meat_Chicken
+OptionalDef	ThingDef	Meat_Cougar
+OptionalDef	ThingDef	Meat_Rat
+OptionalDef	ThingDef	Meat_Squirrel
+OptionalDef	ThingDef	Meat_YorkshireTerrier
+OptionalDef	ThingDef	Proj_Rocket
+OptionalDef	ThingDef	Turret_FoamTurret
+OptionalDef	ThingDef	Turret_RocketswarmLauncher
+OptionalDef	WorkGiverDef	DoBillsRefinery
+
+# Incompatible vanilla fields grouped by the HSK change that replaced them.
+Rename	PawnKindDef	Fox_Arctic.lifeStages.arctic_fox_puppy.label	Fox_Arctic.lifeStages.Arctic_fox_puppy.label
+Rename	PawnKindDef	Fox_Arctic.lifeStages.arctic_fox_puppy.labelPlural	Fox_Arctic.lifeStages.Arctic_fox_puppy.labelPlural
+Rename	PawnKindDef	Horse.lifeStages.foal.label	Horse.lifeStages.horse_colt-0.label
+RebuiltTree	PawnRenderTreeDef	Humanlike.root.children.0.children.4.debugLabel
+RebuiltTree	PawnRenderTreeDef	Humanlike.root.children.2.children.6.debugLabel
+Rename	QuestScriptDef	ThreatReward_Raid_Joiner.LetterLabelChasing.value.slateRef	ThreatReward_Raid_Joiner.root.nodes.Delay-0.node.parms.customLetterLabel.value.slateRef
+Rename	QuestScriptDef	ThreatReward_Raid_Joiner.LetterTextChasing.value.slateRef	ThreatReward_Raid_Joiner.root.nodes.Delay-0.node.parms.customLetterText.value.slateRef
+RebuiltTree	StatDef	WorkSpeedGlobal.parts.2.label
+Rename	ThingDef	Artillery_AutoMortar.verbs.Verb_Shoot.label	Artillery_AutoMortar.verbs.Verb_ShootMortarCE.label
+Rename	ThingDef	Artillery_Mortar.verbs.Verb_Shoot.label	Artillery_Mortar.verbs.Verb_ShootMortarCE.label
+ReplacedTool	ThingDef	Beer.tools.bottle.label
+ReplacedTool	ThingDef	Beer.tools.neck.label
+Rename	ThingDef	Bow_Great.verbs.Verb_Shoot.label	Bow_Great.verbs.Verb_ShootCE.label
+Rename	ThingDef	Bow_Recurve.verbs.Verb_Shoot.label	Bow_Recurve.verbs.Verb_ShootCE.label
+Rename	ThingDef	Bow_Short.verbs.Verb_Shoot.label	Bow_Short.verbs.Verb_ShootCE.label
+Rename	ThingDef	Cassowary.tools.beak.label	Cassowary.tools.1.label
+ReplacedUseEffect	ThingDef	CommsConsole.comps.CompUsable.useLabel
+ReplacedTool	ThingDef	Cow.tools.left_hoof.label
+ReplacedTool	ThingDef	Cow.tools.left_hoof.labelNoLocation
+ReplacedTool	ThingDef	Cow.tools.right_hoof.label
+ReplacedTool	ThingDef	Cow.tools.right_hoof.labelNoLocation
+Rename	ThingDef	Deer.tools.teeth.label	Deer.tools.2.label
+Rename	ThingDef	ElephantTusk.tools.base.label	ElephantTusk.tools.handle.label
+Rename	ThingDef	Emu.tools.beak.label	Emu.tools.1.label
+Rename	ThingDef	Gun_AssaultRifle.verbs.Verb_Shoot.label	Gun_AssaultRifle.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_Autopistol.verbs.Verb_Shoot.label	Gun_Autopistol.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_BoltActionRifle.verbs.Verb_Shoot.label	Gun_BoltActionRifle.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_ChainShotgun.verbs.Verb_Shoot.label	Gun_ChainShotgun.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_ChargeBlasterHeavy.verbs.Verb_Shoot.label	Gun_ChargeBlasterHeavy.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_ChargeBlasterHeavyTurret.verbs.Verb_Shoot.label	Gun_ChargeBlasterHeavyTurret.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_ChargeLance.verbs.Verb_Shoot.label	Gun_ChargeLance.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_ChargeRifle.verbs.Verb_Shoot.label	Gun_ChargeRifle.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_DoomsdayRocket.verbs.Verb_ShootOneUse.label	Gun_DoomsdayRocket.verbs.Verb_ShootCE.label
+ReplacedTool	ThingDef	Gun_HeavySMG.tools.grip.label
+Rename	ThingDef	Gun_HeavySMG.verbs.Verb_Shoot.label	Gun_HeavySMG.verbs.Verb_ShootCE.label
+ReplacedTool	ThingDef	Gun_IncendiaryLauncher.tools.stock.label
+Rename	ThingDef	Gun_IncendiaryLauncher.verbs.Verb_Shoot.label	Gun_IncendiaryLauncher.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_InfernoCannon.verbs.Verb_Shoot.label	Gun_InfernoCannon.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_InfernoCannonTurret.verbs.Verb_Shoot.label	Gun_InfernoCannonTurret.verbs.Verb_ShootCE.label
+ReplacedTool	ThingDef	Gun_LMG.tools.stock.label
+Rename	ThingDef	Gun_LMG.verbs.Verb_Shoot.label	Gun_LMG.verbs.Verb_ShootCE.label
+ReplacedTool	ThingDef	Gun_MachinePistol.tools.grip.label
+Rename	ThingDef	Gun_MachinePistol.verbs.Verb_Shoot.label	Gun_MachinePistol.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_MiniTurret.verbs.Verb_Shoot.label	Gun_MiniTurret.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_MiniTurretMech.verbs.Verb_Shoot.label	Gun_MiniTurretMech.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_Minigun.tools.barrels.label	Gun_Minigun.tools.barrel.label
+Rename	ThingDef	Gun_Minigun.verbs.Verb_Shoot.label	Gun_Minigun.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_Needle.verbs.Verb_Shoot.label	Gun_Needle.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_PumpShotgun.verbs.Verb_Shoot.label	Gun_PumpShotgun.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_Revolver.verbs.Verb_Shoot.label	Gun_Revolver.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_SniperRifle.verbs.Verb_Shoot.label	Gun_SniperRifle.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_TripleRocket.verbs.Verb_ShootOneUse.label	Gun_TripleRocket.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_TurretSniper.verbs.Verb_Shoot.label	Gun_TurretSniper.verbs.Verb_ShootCE.label
+ReplacedUseEffect	ThingDef	MechSerumHealer.comps.CompUsable.useLabel
+Rename	ThingDef	Megascarab.tools.mandibles.label	Megascarab.tools.0.label
+ReplacedTool	ThingDef	Megaspider.tools.head_claw.label
+ReplacedTool	ThingDef	MeleeWeapon_Club.tools.handle.label
+Rename	ThingDef	MeleeWeapon_Gladius.tools.handle.label	MeleeWeapon_Gladius.tools.pommel.label
+ReplacedTool	ThingDef	MeleeWeapon_Ikwa.tools.edge.label
+Rename	ThingDef	MeleeWeapon_Ikwa.tools.handle.label	MeleeWeapon_Ikwa.tools.shaft.label
+ReplacedTool	ThingDef	MeleeWeapon_Knife.tools.blade.label
+Rename	ThingDef	MeleeWeapon_LongSword.tools.handle.label	MeleeWeapon_LongSword.tools.pommel.label
+ReplacedTool	ThingDef	MeleeWeapon_Mace.tools.handle.label
+Rename	ThingDef	MeleeWeapon_Spear.tools.point.label	MeleeWeapon_Spear.tools.head.label
+Rename	ThingDef	Ostrich.tools.beak.label	Ostrich.tools.1.label
+CEProjectile	ThingDef	Pila.verbs.Verb_Shoot.label
+Rename	ThingDef	Spelopede.tools.head_claw.label	Spelopede.tools.0.label
+Rename	ThingDef	ThrumboHorn.tools.base.label	ThrumboHorn.tools.handle.label
+Rename	ThingDef	Tortoise.tools.beak.label	Tortoise.tools.0.label
+Rename	ThingDef	Turkey.tools.beak.label	Turkey.tools.1.label
+CEAmmo	ThingDef	Turret_Autocannon.comps.CompRefuelable.fuelGizmoLabel
+CEAmmo	ThingDef	Turret_Autocannon.comps.CompRefuelable.fuelLabel
+CEAmmo	ThingDef	Turret_Autocannon.comps.CompRefuelable.outOfFuelMessage
+CEAmmo	ThingDef	Turret_MiniTurret.comps.CompRefuelable.fuelGizmoLabel
+CEAmmo	ThingDef	Turret_MiniTurret.comps.CompRefuelable.fuelLabel
+CEAmmo	ThingDef	Turret_MiniTurret.comps.CompRefuelable.outOfFuelMessage
+CEAmmo	ThingDef	Turret_Mortar.comps.CompRefuelable.fuelGizmoLabel
+CEAmmo	ThingDef	Turret_Mortar.comps.CompRefuelable.fuelLabel
+CEAmmo	ThingDef	Turret_Mortar.comps.CompRefuelable.outOfFuelMessage
+CEAmmo	ThingDef	Turret_Sniper.comps.CompRefuelable.fuelGizmoLabel
+CEAmmo	ThingDef	Turret_Sniper.comps.CompRefuelable.fuelLabel
+CEAmmo	ThingDef	Turret_Sniper.comps.CompRefuelable.outOfFuelMessage
+Rename	ThingDef	Warg.tools.razorfangs.label	Warg.tools.2.label
+CEProjectile	ThingDef	Weapon_GrenadeEMP.verbs.throw_EMP_grenade.label
+CEProjectile	ThingDef	Weapon_GrenadeFrag.verbs.throw_frag_grenade.label
+CEProjectile	ThingDef	Weapon_GrenadeMolotov.verbs.throw_molotov.label
+ReplacedTool	ThingDef	WoodLog.tools.log.label
+Rename	ThingDef	YorkshireTerrier.tools.cute_little_teeth.label	YorkshireTerrier.tools.2.label
+RebuiltTree	ThinkTreeDef	Mechanoid.thinkRoot.subNodes.8.subNodes.0.subNodes.1.subNodes.4.subNodes.1.subNodes.0.reportStringOverride
+Rename	ThoughtDef	EnvironmentCold.stages.absolutely_freezing.description	EnvironmentCold.stages.freezing.description
+Rename	ThoughtDef	EnvironmentCold.stages.absolutely_freezing.label	EnvironmentCold.stages.freezing.label
+HSKStages	ThoughtDef	EnvironmentCold.stages.chilly.description
+HSKStages	ThoughtDef	EnvironmentCold.stages.chilly.label
+Rename	ThoughtDef	EnvironmentCold.stages.numbing_cold.description	EnvironmentCold.stages.very_cold.description
+Rename	ThoughtDef	EnvironmentCold.stages.numbing_cold.label	EnvironmentCold.stages.very_cold.label
+HSKStages	ThoughtDef	EnvironmentDark.stages.darkness.description
+HSKStages	ThoughtDef	EnvironmentDark.stages.darkness.label
+HSKStages	ThoughtDef	EnvironmentHot.stages.blistering_hot.description
+HSKStages	ThoughtDef	EnvironmentHot.stages.blistering_hot.label
+HSKStages	ThoughtDef	EnvironmentHot.stages.sweaty.description
+HSKStages	ThoughtDef	EnvironmentHot.stages.sweaty.label
+HSKStages	ThoughtDef	EnvironmentHot.stages.sweltering_hot.description
+HSKStages	ThoughtDef	EnvironmentHot.stages.sweltering_hot.label
+Biotech	ThoughtDef	KnowColonistExecuted.stages.colonist_ripscanned.description
+Biotech	ThoughtDef	KnowColonistExecuted.stages.colonist_ripscanned.label
+Biotech	ThoughtDef	KnowGuestExecuted.stages.someone_was_ripscanned.description
+Biotech	ThoughtDef	KnowGuestExecuted.stages.someone_was_ripscanned.label
+HSKStages	ThoughtDef	NeedBeauty.stages.gorgeous_environment.description
+HSKStages	ThoughtDef	NeedBeauty.stages.gorgeous_environment.label
+HSKStages	ThoughtDef	NeedBeauty.stages.pretty_environment.description
+HSKStages	ThoughtDef	NeedBeauty.stages.pretty_environment.label
+HSKStages	ThoughtDef	NeedBeauty.stages.unsightly_environment.description
+HSKStages	ThoughtDef	NeedBeauty.stages.unsightly_environment.label
+Rename	ThoughtDef	Rescued.stages.rescued.description	Rescued.stages.I_could_go_home.description
+Rename	ThoughtDef	Rescued.stages.rescued.label	Rescued.stages.I_could_go_home.label
+
+# Royalty. Keep valid DLC entries. These tools and projectiles are replaced by CE.
+OptionalDef	TerrainDef	FineTileVacstone
+OptionalDef	ThingDef	Proj_GrenadePhoenixFire
+OptionalDef	ThingDef	Proj_GrenadierGrenade
+ReplacedTool	ThingDef	Gun_ChargeBlasterHeavyTurret.tools.barrel.label
+ReplacedTool	ThingDef	Gun_InfernoCannonTurret.tools.barrel.label
+Rename	ThingDef	Apparel_ArmorCataphractPhoenix.verbs.launch_incendiary.label	Apparel_ArmorCataphractPhoenix.verbs.launch_30x64mm_incendiary.label
+Rename	ThingDef	Apparel_ArmorMarineGrenadier.verbs.launch_frag_grenade.label	Apparel_ArmorMarineGrenadier.verbs.launch_30x29mm_grenade.label
+
+# Vile's Metallurgy reuses the two Royalty weapon IDs with different graphics and attacks.
+VileRoyalty	ThingDef	MeleeWeapon_Axe.label	MeleeWeapon_Axe.label	боевой посох
+VileRoyalty	ThingDef	MeleeWeapon_Axe.description	MeleeWeapon_Axe.description	Двуручный посох из твёрдой древесины с металлическими наконечниками. Им удобно отражать удары и сбивать противника с ног. Плохо пробивает броню.
+VileRoyalty	ThingDef	MeleeWeapon_Axe.tools.handle.label	MeleeWeapon_Axe.tools.tip.label	наконечник
+VileRoyalty	ThingDef	MeleeWeapon_Axe.tools.edge.label	MeleeWeapon_Axe.tools.head.label	окованный конец
+VileRoyalty	ThingDef	MeleeWeapon_Warhammer.label	MeleeWeapon_Warhammer.label	люцернский молот
+VileRoyalty	ThingDef	MeleeWeapon_Warhammer.description	MeleeWeapon_Warhammer.description	Двуручный молот на длинном древке. Массивный боёк оглушает, а острый клюв пробивает доспехи.
+VileRoyalty	ThingDef	MeleeWeapon_Warhammer.tools.handle.label	MeleeWeapon_Warhammer.tools.pommel.label	навершие
+VileRoyalty	ThingDef	MeleeWeapon_Warhammer.tools.head.label	MeleeWeapon_Warhammer.tools.head.label	боёк
+VileRoyalty	ThingDef	MeleeWeapon_Warhammer.tools.head.label	MeleeWeapon_Warhammer.tools.point.label	остриё
+VileRoyalty	ThingDef	MeleeWeapon_Warhammer.tools.head.label	MeleeWeapon_Warhammer.tools.edge.label	клюв
+
+# Anomaly. HSK moves the security door to its own research tree.
+OptionalDef	ResearchProjectDef	SecurityDoor
+
+# The 1.7 Russian archive still names an unused last child absent from these render trees.
+RebuiltTree	PawnRenderTreeDef	Bulbfreak.root.children.0.children.12.debugLabel
+RebuiltTree	PawnRenderTreeDef	Devourer.root.children.0.children.2.debugLabel
+RebuiltTree	PawnRenderTreeDef	Dreadmeld.root.children.0.children.12.debugLabel
+RebuiltTree	PawnRenderTreeDef	Fingerspike.root.children.0.children.3.debugLabel
+RebuiltTree	PawnRenderTreeDef	Revenant.root.children.0.children.2.debugLabel
+RebuiltTree	PawnRenderTreeDef	Toughspike.root.children.0.children.4.debugLabel
+RebuiltTree	PawnRenderTreeDef	Trispike.root.children.0.children.5.debugLabel
+
+# CE replaces the reloadable burner with an underbarrel and the shooting verbs with Verb_ShootCE.
+Removed	ThingDef	Gun_HellcatRifle.comps.CompEquippableAbilityReloadable.chargeNoun
+Removed	ThingDef	Gun_HellcatRifle.comps.CompEquippableAbilityReloadable.cooldownGerund
+Removed	ThingDef	Gun_Incinerator.comps.CompEquippableAbilityReloadable.chargeNoun
+Removed	ThingDef	Gun_Incinerator.comps.CompEquippableAbilityReloadable.cooldownGerund
+Rename	ThingDef	Gun_TacticalTurret.verbs.Verb_Shoot.label	Gun_TacticalTurret.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_HellcatRifle.verbs.Verb_Shoot.label	Gun_HellcatRifle.verbs.Verb_ShootCE.label
+Rename	ThingDef	Gun_Incinerator.verbs.Verb_ArcSprayIncinerator.label	Gun_Incinerator.verbs.Verb_ShootCE.label
+Rename	ThingDef	NerveSpiker.verbs.Verb_Shoot.label	NerveSpiker.verbs.Verb_ShootCE.label
+Rename	ThingDef	NerveSpiker.tools.limb.label	NerveSpiker.tools.0.label
+
+# CE names the ghoul's two scratch attacks by their linked hands.
+Rename	MutantDef	Ghoul.tools.left_claw.label	Ghoul.tools.left_hand.label
+Rename	MutantDef	Ghoul.tools.left_claw.labelNoLocation	Ghoul.tools.left_hand.labelNoLocation
+Rename	MutantDef	Ghoul.tools.right_claw.label	Ghoul.tools.right_hand.label
+Rename	MutantDef	Ghoul.tools.right_claw.labelNoLocation	Ghoul.tools.right_hand.labelNoLocation

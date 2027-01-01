@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Only replace the witness reaction. Saved memories keep their original
+       defs, and the eater and the butcher use their existing thoughts. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PreceptDef[defName="HAR_EatingAliens_Abhorrent"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs</xpath>
+          <value>
+            <ThoughtDef Name="HSK_OwnRaceMeatWitness" Abstract="True">
+              <thoughtClass>Thought_MemorySocial</thoughtClass>
+              <durationDays>5</durationDays>
+              <stackLimit>100</stackLimit>
+              <stackLimitForSameOtherPawn>3</stackLimitForSameOtherPawn>
+              <nullifyingTraits>
+                <li>Cannibal</li>
+              </nullifyingTraits>
+            </ThoughtDef>
+            <ThoughtDef ParentName="HSK_OwnRaceMeatWitness">
+              <defName>HSK_AteHumanMeat_Know_Abhorrent</defName>
+              <stages>
+                <li>
+                  <label>one of my own kind was eaten</label>
+                  <labelSocial>ate one of my own kind</labelSocial>
+                  <description>The thought of someone eating one of my own kind makes me sick.</description>
+                  <baseMoodEffect>-10</baseMoodEffect>
+                  <baseOpinionOffset>-40</baseOpinionOffset>
+                </li>
+              </stages>
+            </ThoughtDef>
+            <ThoughtDef ParentName="HSK_OwnRaceMeatWitness">
+              <defName>HSK_AteHumanMeat_Know_Horrible</defName>
+              <stages>
+                <li>
+                  <label>one of my own kind was eaten</label>
+                  <labelSocial>ate one of my own kind</labelSocial>
+                  <description>It horrifies me that someone ate one of my own kind.</description>
+                  <baseMoodEffect>-5</baseMoodEffect>
+                  <baseOpinionOffset>-25</baseOpinionOffset>
+                </li>
+              </stages>
+            </ThoughtDef>
+            <ThoughtDef ParentName="HSK_OwnRaceMeatWitness">
+              <defName>HSK_AteHumanMeat_Know_Disapproved</defName>
+              <stages>
+                <li>
+                  <label>one of my own kind was eaten</label>
+                  <labelSocial>ate one of my own kind</labelSocial>
+                  <description>It bothers me that someone ate one of my own kind.</description>
+                  <baseMoodEffect>-2</baseMoodEffect>
+                  <baseOpinionOffset>-10</baseOpinionOffset>
+                </li>
+              </stages>
+            </ThoughtDef>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/PreceptDef[defName="Cannibalism_Abhorrent"]/comps/li[@Class="PreceptComp_KnowsMemoryThought" and eventDef="AteHumanMeat"]/thought</xpath>
+          <value>
+            <thought>HSK_AteHumanMeat_Know_Abhorrent</thought>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/PreceptDef[defName="Cannibalism_Horrible"]/comps/li[@Class="PreceptComp_KnowsMemoryThought" and eventDef="AteHumanMeat"]/thought</xpath>
+          <value>
+            <thought>HSK_AteHumanMeat_Know_Horrible</thought>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/PreceptDef[defName="Cannibalism_Disapproved"]/comps/li[@Class="PreceptComp_KnowsMemoryThought" and eventDef="AteHumanMeat"]/thought</xpath>
+          <value>
+            <thought>HSK_AteHumanMeat_Know_Disapproved</thought>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

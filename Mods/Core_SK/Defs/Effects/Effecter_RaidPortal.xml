@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<EffecterDef>
+		<defName>SK_RaidPortalOpen</defName>
+		<maintainTicks>40</maintainTicks>
+		<children>
+			<li>
+				<subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+				<soundDef>Psycast_Skip_Entry</soundDef>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>PlainFlash</fleckDef>
+				<burstCount>1~1</burstCount>
+				<scale>10~10</scale>
+				<color>(0.55, 0.8, 1)</color>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<positionRadius>2</positionRadius>
+				<fleckDef>ElectricalSpark</fleckDef>
+				<burstCount>10~14</burstCount>
+				<scale>2.5</scale>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+		</children>
+	</EffecterDef>
+
+	<EffecterDef>
+		<defName>SK_RaidPortalArrival</defName>
+		<maintainTicks>40</maintainTicks>
+		<children>
+			<li>
+				<subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+				<soundDef>Psycast_Skip_Entry</soundDef>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<fleckDef>PsycastSkipOuterRingExit</fleckDef>
+				<burstCount>1~1</burstCount>
+				<scale>2.2~2.2</scale>
+				<rotation>0~0</rotation>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+				<positionRadius>2.5</positionRadius>
+				<fleckDef>ElectricalSpark</fleckDef>
+				<burstCount>8~12</burstCount>
+				<scale>2</scale>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+		</children>
+	</EffecterDef>
+
+	<EffecterDef>
+		<defName>SK_RaidPortalCollapse</defName>
+		<maintainTicks>130</maintainTicks>
+		<children>
+			<li>
+				<subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+				<soundDef>Psycast_Skip_Entry</soundDef>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+				<initialDelayTicks>60</initialDelayTicks>
+				<positionRadius>1.5</positionRadius>
+				<fleckDef>ElectricalSpark</fleckDef>
+				<burstCount>6~8</burstCount>
+				<scale>2</scale>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+				<initialDelayTicks>116</initialDelayTicks>
+				<fleckDef>PlainFlash</fleckDef>
+				<burstCount>1~1</burstCount>
+				<scale>8~8</scale>
+				<color>(0.55, 0.8, 1)</color>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+			<li>
+				<subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+				<initialDelayTicks>116</initialDelayTicks>
+				<positionRadius>0.8</positionRadius>
+				<fleckDef>ElectricalSpark</fleckDef>
+				<burstCount>8~12</burstCount>
+				<scale>2.5</scale>
+				<spawnLocType>OnSource</spawnLocType>
+			</li>
+		</children>
+	</EffecterDef>
+
+</Defs>
