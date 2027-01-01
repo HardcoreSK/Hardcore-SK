@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <CombatExtended.AmmoSetDef>
+    <defName>Vile_HeavyBolts</defName>
+    <label>siege crossbow bolts</label>
+    <ammoTypes>
+      <Ammo_Bolt_Metallic>Projectile_MetallicBolt</Ammo_Bolt_Metallic>
+      <Ammo_Bolt_Broadhead>Projectile_BroadheadBolt</Ammo_Bolt_Broadhead>
+      <Ammo_Bolt_Bodkin>Projectile_BodkinBolt</Ammo_Bolt_Bodkin>
+    </ammoTypes>
+  </CombatExtended.AmmoSetDef>
+  <CombatExtended.AmmoCategoryDef>
+    <defName>BroadheadArrow</defName>
+    <label>broadhead arrow</label>
+    <description>An arrow with a wide cutting head for hunting and causing grievous wounds, at the cost of armor penetration.</description>
+    <advanced>true</advanced>
+  </CombatExtended.AmmoCategoryDef>
+  <CombatExtended.AmmoCategoryDef>
+    <defName>BodkinArrow</defName>
+    <label>bodkin arrow</label>
+    <description>An arrow with a narrow metal head for improved armor penetration but reduced stopping power.</description>
+    <advanced>true</advanced>
+  </CombatExtended.AmmoCategoryDef>
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="AmmoBoltBase">
+    <defName>Ammo_Bolt_Broadhead</defName>
+    <label>broadhead quarrel</label>
+    <description>A heavy bolt fired by the arbalest. Has a wide head used for hunting and causing grievous wounds.</description>
+    <graphicData>
+      <texPath>Things/Ammunition/Quarrel/Broadhead</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>0.3</MarketValue>
+    </statBases>
+    <ammoClass>BroadheadArrow</ammoClass>
+    <generateAllowChance>0.15</generateAllowChance>
+  </ThingDef>
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="BaseBoltProjectile">
+    <defName>Projectile_BroadheadBolt</defName>
+    <label>broadhead quarrel</label>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBlunt>6.0</armorPenetrationBlunt>
+      <armorPenetrationSharp>2.8</armorPenetrationSharp>
+      <preExplosionSpawnChance>0.6</preExplosionSpawnChance>
+      <preExplosionSpawnThingDef>Ammo_Bolt_Broadhead</preExplosionSpawnThingDef>
+    </projectile>
+  </ThingDef>
+  <RecipeDef ParentName="AmmoRecipeNeolithicBase">
+    <defName>MakeAmmo_Bolt_Broadhead</defName>
+    <label>make broadhead quarrels x50</label>
+    <description>Craft 50 broadhead quarrels for hunting and causing grievous wounds.</description>
+    <jobString>Making broadhead quarrels.</jobString>
+    <workAmount>850</workAmount>
+    <skillRequirements>
+      <Crafting>0</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Wooden</li>
+          </categories>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>Metallic</li>
+          </categories>
+        </filter>
+        <count>12</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Metallic</li>
+        <li>Wooden</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <Ammo_Bolt_Broadhead>50</Ammo_Bolt_Broadhead>
+    </products>
+    <researchPrerequisite>Bow_B2</researchPrerequisite>
+    <recipeUsers Inherit="False">
+      <li>HSK_BowyerTable</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="AmmoBoltBase">
+    <defName>Ammo_Bolt_Bodkin</defName>
+    <label>bodkin quarrel</label>
+    <description>A heavy bolt fired by the arbalest. Has a narrow head for piercing armor, at the cost of stopping power.</description>
+    <graphicData>
+      <texPath>Things/Ammo/Neolithic/Bolt/Steel</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>0.2</MarketValue>
+    </statBases>
+    <ammoClass>BodkinArrow</ammoClass>
+  </ThingDef>
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="BaseBoltProjectile">
+    <defName>Projectile_BodkinBolt</defName>
+    <label>bodkin quarrel</label>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageAmountBase>17</damageAmountBase>
+      <armorPenetrationBlunt>4.5</armorPenetrationBlunt>
+      <armorPenetrationSharp>4.5</armorPenetrationSharp>
+      <preExplosionSpawnChance>0.6</preExplosionSpawnChance>
+      <preExplosionSpawnThingDef>Ammo_Bolt_Bodkin</preExplosionSpawnThingDef>
+    </projectile>
+  </ThingDef>
+  <RecipeDef ParentName="AmmoRecipeNeolithicBase">
+    <defName>MakeAmmo_Bolt_Bodkin</defName>
+    <label>make bodkin quarrels x50</label>
+    <description>Craft 50 armor-piercing bodkin quarrels.</description>
+    <jobString>Making bodkin quarrels.</jobString>
+    <workAmount>500</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Wooden</li>
+          </categories>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>Metallic</li>
+          </categories>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Wooden</li>
+        <li>Metallic</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <Ammo_Bolt_Bodkin>50</Ammo_Bolt_Bodkin>
+    </products>
+    <researchPrerequisite>Bow_B2</researchPrerequisite>
+    <recipeUsers Inherit="False">
+      <li>HSK_BowyerTable</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="RangedWeaponMedievalBase">
+    <defName>Vile_HeavyArbalest</defName>
+    <label>Arbalest Mk2</label>
+    <description>A crossbow with a metal bow and a special mechanism for drawing back and releasing the string. Very slow-firing but the firepower is superior to any other handheld bow weapon. It also doesn't take a lot of training to learn to fire accurately.</description>
+    <graphicData>
+      <texPath>Things/Weapons/VileBows/ArbalestMk2</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Crossbow_I_hold</soundInteract>
+    <stuffCategories>
+      <li>StrongMetallic</li>
+    </stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    <costList>
+      <ComponentMedieval>12</ComponentMedieval>
+    </costList>
+    <statBases>
+      <SightsEfficiency>1.25</SightsEfficiency>
+      <ShotSpread>0.7</ShotSpread>
+      <SwayFactor>1.15</SwayFactor>
+      <Bulk>5</Bulk>
+      <Mass>4</Mass>
+      <WorkToMake>9000</WorkToMake>
+      <RangedWeapon_Cooldown>1.3</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponTags>
+      <li>CE_Bow</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>ShortShots</li>
+    </weaponClasses>
+    <tradeability>Sellable</tradeability>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Projectile_MetallicBolt</defaultProjectile>
+        <warmupTime>1.25</warmupTime>
+        <range>37</range>
+        <soundCast>Crossbow_S_hold</soundCast>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>1</magazineSize>
+        <reloadTime>2.20</reloadTime>
+        <ammoSet>Vile_HeavyBolts</ammoSet>
+        <throwMote>false</throwMote>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <noSnapshot>True</noSnapshot>
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>Bow_B2</researchPrerequisite>
+      <skillRequirements Inherit="False">
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>HSK_BowyerTable</li>
+      </recipeUsers>
+    </recipeMaker>
+    <thingCategories>
+      <li>CrossbarRanged</li>
+    </thingCategories>
+  </ThingDef>
+</Defs>

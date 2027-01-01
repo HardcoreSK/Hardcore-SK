@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+
+		<!-- Keep Campfire bills, including Biotech baby food. -->	
+	
+		<Operation Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="CoalPowerPlant"]/comps/li[@Class="SK.CompFueled_Properties"]/fuelFilter</xpath>
+				<value>
+				<fuelFilter>
+					<categories>
+						<li>Coal</li>
+					</categories>
+					<thingDefs>
+						<li>Coke</li>
+					</thingDefs>
+				</fuelFilter>
+				</value>
+		</Operation>	
+		<Operation Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="WoodFiredGenerator"]/comps/li[@Class="SK.CompFueled_Properties"]/fuelFilter</xpath>
+				<value>
+				<fuelFilter>
+					<thingDefs>
+						<li>Chemfuel</li>
+						<li>Kindling</li>
+						<li>Charcoal</li>
+						<li>Peat</li>
+					</thingDefs>
+					<categories>
+						<li>Wooden</li>
+					</categories>
+				</fuelFilter>
+				</value>
+		</Operation>	
+	
+
+	
+	
+</Patch>
