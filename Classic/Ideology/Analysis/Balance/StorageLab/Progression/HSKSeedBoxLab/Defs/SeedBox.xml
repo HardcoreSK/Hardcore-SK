@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="JDStorageBase">
+    <defName>HSKLab_SeedBox</defName>
+    <label>seed box</label>
+    <description>A wooden box with dividers for 16 stacks of seeds. Keeps seeds out of the weather. Produce and hay belong elsewhere.</description>
+    <thingClass>AdaptiveStorage.ThingClass</thingClass>
+    <graphicData>
+      <texPath>Things/WoodenCrate/Crate_B</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+      <drawRotated>false</drawRotated>
+      <color>(158,209,127)</color>
+    </graphicData>
+    <uiIconPath>Things/WoodenCrate/Crate_B_UI</uiIconPath>
+    <castEdgeShadows>false</castEdgeShadows>
+    <size>(1,1)</size>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>1</Flammability>
+      <Mass>15</Mass>
+    </statBases>
+    <costList>
+      <WoodPlank>60</WoodPlank>
+      <ComponentMedieval>3</ComponentMedieval>
+    </costList>
+    <building>
+      <defaultStorageSettings Inherit="False">
+        <priority>Normal</priority>
+        <filter>
+          <categories>
+            <li>SeedsCategory</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+      <fixedStorageSettings>
+        <priority>Critical</priority>
+        <filter>
+          <categories>
+            <li>SeedsCategory</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <maxItemsInCell>16</maxItemsInCell>
+    </building>
+    <researchPrerequisites>
+      <li>Storage_B3</li>
+    </researchPrerequisites>
+  </ThingDef>
+  <AdaptiveStorage.GraphicsDef>
+    <defName>HSKLocal_JDS_HSKLab_SeedBox</defName>
+    <targetDef>HSKLab_SeedBox</targetDef>
+  </AdaptiveStorage.GraphicsDef>
+</Defs>

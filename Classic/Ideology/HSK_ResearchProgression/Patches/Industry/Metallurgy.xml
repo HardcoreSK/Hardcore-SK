@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods><li>Vile's Metallurgy</li></mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- Бронза уже входит в железный век. Сохраняем требования пошива и сторонних модов. -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="Armor_IronAge"]/prerequisites[li="Apparel_A1" and li="Metallurgy_B2"]</xpath>
+          <nomatch Class="PatchOperationReplace">
+            <xpath>Defs/ResearchProjectDef[defName="Armor_IronAge" and ../ResearchProjectDef[defName="Metallurgy_B2"]]/prerequisites[li="Apparel_A1"]/li[.="Craft_B1"]</xpath>
+            <value><li>Metallurgy_B2</li></value>
+          </nomatch>
+        </li>
+        <!-- Достаточно знания паровой механизации, устанавливать воздуходувку не требуется. -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="Electricity"]/prerequisites/li[.="SteamEngineTech"]</xpath>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="Electricity" and ../ResearchProjectDef[defName="SteamEngineTech"]/prerequisites/li="Metallurgy_B3"]/prerequisites</xpath>
+            <value><li>SteamEngineTech</li></value>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

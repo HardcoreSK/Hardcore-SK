@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- oskarpotocki.vanillavehiclesexpanded. Промышленное проектирование транспорта. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Vanilla Vehicles Expanded</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[count(ResearchProjectDef[defName="VVE_BasicVehicles"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="VVE_ComplexVehicles"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="VVE_AerialVehicles"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="VVE_CombatVehicles"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1]</xpath>
+        </li>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[ThingDef/defName="SimpleResearchBench" and ThingDef/defName="HiTechResearchBench"]</xpath>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="VVE_BasicVehicles" or defName="VVE_ComplexVehicles" or defName="VVE_AerialVehicles" or defName="VVE_CombatVehicles"][not(requiredResearchBuilding)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="VVE_BasicVehicles" or defName="VVE_ComplexVehicles" or defName="VVE_AerialVehicles" or defName="VVE_CombatVehicles"][not(requiredResearchBuilding)]</xpath>
+            <value>
+              <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="VVE_BasicVehicles" or defName="VVE_ComplexVehicles" or defName="VVE_AerialVehicles" or defName="VVE_CombatVehicles"][requiredResearchBuilding="SimpleResearchBench"][not(modExtensions)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="VVE_BasicVehicles" or defName="VVE_ComplexVehicles" or defName="VVE_AerialVehicles" or defName="VVE_CombatVehicles"][requiredResearchBuilding="SimpleResearchBench"][not(modExtensions)]</xpath>
+            <value>
+              <modExtensions />
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="VVE_BasicVehicles" or defName="VVE_ComplexVehicles" or defName="VVE_AerialVehicles" or defName="VVE_CombatVehicles"][requiredResearchBuilding="SimpleResearchBench"]/modExtensions[not(li[@Class="SK.AdvancedResearchExtension"])]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="VVE_BasicVehicles" or defName="VVE_ComplexVehicles" or defName="VVE_AerialVehicles" or defName="VVE_CombatVehicles"][requiredResearchBuilding="SimpleResearchBench"]/modExtensions[not(li[@Class="SK.AdvancedResearchExtension"])]</xpath>
+            <value>
+              <li Class="SK.AdvancedResearchExtension">
+                <requiredResearchBuildings>
+                  <li>SimpleResearchBench</li>
+                  <li>HiTechResearchBench</li>
+                </requiredResearchBuildings>
+              </li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+  <!-- blakil.hsk.vehiclesbridge. Простой стол или его старший аналог. Капсулы и танк сохраняют свои ограничения. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>HSK Vehicles Bridge</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[count(ResearchProjectDef[defName="HSKV_Ships"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="HSKV_Trucks"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="HSKV_VehicleArmor"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="HSKV_VehicleWeapons"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="HSKV_ArmoredVehicles2"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="HSKV_CompositeArmor"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1 and count(ResearchProjectDef[defName="HSKV_TankGuns"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1]</xpath>
+        </li>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[ThingDef/defName="SimpleResearchBench" and ThingDef/defName="HiTechResearchBench"]</xpath>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="HSKV_Ships" or defName="HSKV_Trucks" or defName="HSKV_VehicleArmor" or defName="HSKV_VehicleWeapons" or defName="HSKV_ArmoredVehicles2" or defName="HSKV_CompositeArmor" or defName="HSKV_TankGuns"][not(requiredResearchBuilding)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="HSKV_Ships" or defName="HSKV_Trucks" or defName="HSKV_VehicleArmor" or defName="HSKV_VehicleWeapons" or defName="HSKV_ArmoredVehicles2" or defName="HSKV_CompositeArmor" or defName="HSKV_TankGuns"][not(requiredResearchBuilding)]</xpath>
+            <value>
+              <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="HSKV_Ships" or defName="HSKV_Trucks" or defName="HSKV_VehicleArmor" or defName="HSKV_VehicleWeapons" or defName="HSKV_ArmoredVehicles2" or defName="HSKV_CompositeArmor" or defName="HSKV_TankGuns"][requiredResearchBuilding="SimpleResearchBench"][not(modExtensions)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="HSKV_Ships" or defName="HSKV_Trucks" or defName="HSKV_VehicleArmor" or defName="HSKV_VehicleWeapons" or defName="HSKV_ArmoredVehicles2" or defName="HSKV_CompositeArmor" or defName="HSKV_TankGuns"][requiredResearchBuilding="SimpleResearchBench"][not(modExtensions)]</xpath>
+            <value>
+              <modExtensions />
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="HSKV_Ships" or defName="HSKV_Trucks" or defName="HSKV_VehicleArmor" or defName="HSKV_VehicleWeapons" or defName="HSKV_ArmoredVehicles2" or defName="HSKV_CompositeArmor" or defName="HSKV_TankGuns"][requiredResearchBuilding="SimpleResearchBench"]/modExtensions[not(li[@Class="SK.AdvancedResearchExtension"])]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="HSKV_Ships" or defName="HSKV_Trucks" or defName="HSKV_VehicleArmor" or defName="HSKV_VehicleWeapons" or defName="HSKV_ArmoredVehicles2" or defName="HSKV_CompositeArmor" or defName="HSKV_TankGuns"][requiredResearchBuilding="SimpleResearchBench"]/modExtensions[not(li[@Class="SK.AdvancedResearchExtension"])]</xpath>
+            <value>
+              <li Class="SK.AdvancedResearchExtension">
+                <requiredResearchBuildings>
+                  <li>SimpleResearchBench</li>
+                  <li>HiTechResearchBench</li>
+                </requiredResearchBuildings>
+              </li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+        <!-- Авиация II требует высокотехнологичного стола уже после изучения компонентов. -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="HSKV_Aviation2"][not(requiredResearchBuilding)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="HSKV_Aviation2"]</xpath>
+            <value>
+              <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs/ResearchProjectDef[defName="HSKV_Aviation2"][requiredResearchBuilding="HiTechResearchBench"]</xpath>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+  <!-- carbineaction.ancienturbanruins.hsk. Разборка снаряжения после электричества. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ancient Urban Ruins (HSK Patched)</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[count(ResearchProjectDef[defName="AM_RecyclingAssembly"][not(requiredResearchBuilding) or requiredResearchBuilding="SimpleResearchBench" or requiredResearchBuilding="HiTechResearchBench"])=1]</xpath>
+        </li>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[ThingDef/defName="SimpleResearchBench" and ThingDef/defName="HiTechResearchBench"]</xpath>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="AM_RecyclingAssembly"][not(requiredResearchBuilding)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="AM_RecyclingAssembly"][not(requiredResearchBuilding)]</xpath>
+            <value>
+              <requiredResearchBuilding>SimpleResearchBench</requiredResearchBuilding>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="AM_RecyclingAssembly"][requiredResearchBuilding="SimpleResearchBench"][not(modExtensions)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="AM_RecyclingAssembly"][requiredResearchBuilding="SimpleResearchBench"][not(modExtensions)]</xpath>
+            <value>
+              <modExtensions />
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ResearchProjectDef[defName="AM_RecyclingAssembly"][requiredResearchBuilding="SimpleResearchBench"]/modExtensions[not(li[@Class="SK.AdvancedResearchExtension"])]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ResearchProjectDef[defName="AM_RecyclingAssembly"][requiredResearchBuilding="SimpleResearchBench"]/modExtensions[not(li[@Class="SK.AdvancedResearchExtension"])]</xpath>
+            <value>
+              <li Class="SK.AdvancedResearchExtension">
+                <requiredResearchBuildings>
+                  <li>SimpleResearchBench</li>
+                  <li>HiTechResearchBench</li>
+                </requiredResearchBuildings>
+              </li>
+            </value>
+          </match>
+          <nomatch Class="PatchOperationTest">
+            <xpath>Defs</xpath>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

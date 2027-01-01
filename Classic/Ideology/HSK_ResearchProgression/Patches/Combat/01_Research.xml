@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Vile. Порох доступен на камнетёсном станке, нарезные стволы требуют железа. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Stonecutting"]]/ResearchProjectDef[(defName="GunPowderTech")]/prerequisites[li="Craft_B1" and not(li="Stonecutting")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Stonecutting"]]/ResearchProjectDef[(defName="GunPowderTech")]/prerequisites[li="Craft_B1" and not(li="Stonecutting")]</xpath>
+      <value><li>Stonecutting</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Metallurgy_B2"]]/ResearchProjectDef[defName="Muskets_B2"]/prerequisites[li="Muskets_B1" and not(li="Metallurgy_B2")]/li[text()="Bow_B2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Metallurgy_B2"]]/ResearchProjectDef[defName="Muskets_B2"]/prerequisites[li="Muskets_B1" and not(li="Metallurgy_B2")]/li[text()="Bow_B2"]</xpath>
+      <value><li>Metallurgy_B2</li></value>
+    </match>
+  </Operation>
+  <!-- Блочные арбалеты и автоматический арбалет раткинов используют тяжёлый болт Greatbow. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Greatbow"]]/ResearchProjectDef[(defName="Bow_C1")]/prerequisites[li="Machining" and not(li="Greatbow")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Greatbow"]]/ResearchProjectDef[(defName="Bow_C1")]/prerequisites[li="Machining" and not(li="Greatbow")]</xpath>
+      <value><li>Greatbow</li></value>
+    </match>
+  </Operation>
+  <!-- У картечницы Vile расходуется пуля Минье, доступная без литья на сборочном столе. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Field_Guns"]][ResearchProjectDef[defName="Muskets_B2"]]/RecipeDef[(defName="BuildGatling_Crate")][not(researchPrerequisites)]/researchPrerequisite[text()="Field_Guns"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Field_Guns"]][ResearchProjectDef[defName="Muskets_B2"]]/RecipeDef[(defName="BuildGatling_Crate")][not(researchPrerequisites)]/researchPrerequisite[text()="Field_Guns"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Field_Guns</li><li>Muskets_B2</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Muskets_B2"]]/ThingDef[(defName="Turret_Gatling")]/researchPrerequisites[li="Field_Guns" and not(li="Muskets_B2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Muskets_B2"]]/ThingDef[(defName="Turret_Gatling")]/researchPrerequisites[li="Field_Guns" and not(li="Muskets_B2")]</xpath>
+      <value><li>Muskets_B2</li></value>
+    </match>
+  </Operation>
+  <!-- Первые потребители продукции верстака тяжёлой амуниции. Гражданские отрасли независимы. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Grenade_C1"]]/ResearchProjectDef[(defName="Grenade_launchers_C1" or defName="Rockets_C1")]/prerequisites[li="HeavyTurrets" and not(li="Grenade_C1")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Grenade_C1"]]/ResearchProjectDef[(defName="Grenade_launchers_C1" or defName="Rockets_C1")]/prerequisites[li="HeavyTurrets" and not(li="Grenade_C1")]</xpath>
+      <value><li>Grenade_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Grenade_C1"]]/ResearchProjectDef[(defName="Heavy_turrets_C3")]/prerequisites[li="Heavy_turrets_C2" and not(li="Grenade_C1")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Grenade_C1"]]/ResearchProjectDef[(defName="Heavy_turrets_C3")]/prerequisites[li="Heavy_turrets_C2" and not(li="Grenade_C1")]</xpath>
+      <value><li>Grenade_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="BuildM79GL")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Range_C2"]][ResearchProjectDef[defName="Grenade_C1"]]/RecipeDef[(defName="BuildM79GL")][not(researchPrerequisites)]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite IsNull="True"/><researchPrerequisites><li>Range_C2</li><li>Grenade_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <!-- Тяжёлая гильза .50 BMG для BFR и 14,5 мм для последующих противотанковых винтовок. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="HeavyTurrets"]]/ResearchProjectDef[(defName="PrecisionRifling")]/prerequisites[li="Sniper_rifles_C1" and not(li="HeavyTurrets")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="HeavyTurrets"]]/ResearchProjectDef[(defName="PrecisionRifling")]/prerequisites[li="Sniper_rifles_C1" and not(li="HeavyTurrets")]</xpath>
+      <value><li>HeavyTurrets</li></value>
+    </match>
+  </Operation>
+  <!-- Транспорт. Станок установок и доступ к снарядам. Базовые машины и гараж остаются независимыми. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Range_C2"]]/ResearchProjectDef[(defName="HSKV_VehicleWeapons")]/prerequisites[li="VVE_CombatVehicles" and not(li="Range_C2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Range_C2"]]/ResearchProjectDef[(defName="HSKV_VehicleWeapons")]/prerequisites[li="VVE_CombatVehicles" and not(li="Range_C2")]</xpath>
+      <value><li>Range_C2</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/ResearchProjectDef[(defName="HSKV_TankGuns")]/prerequisites[li="HSKV_VehicleWeapons" and not(li="Mortars")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Mortars"]]/ResearchProjectDef[(defName="HSKV_TankGuns")]/prerequisites[li="HSKV_VehicleWeapons" and not(li="Mortars")]</xpath>
+      <value><li>Mortars</li></value>
+    </match>
+  </Operation>
+  <!-- Штатный огнемёт Bunsen получает напалм из химической лаборатории. Другие машины не затронуты. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"]]/Vehicles.VehicleBuildDef[(defName="VVE_Bunsen_Blueprint")]/researchPrerequisites[li="HeavyTurrets" and not(li="Chemistry_C2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"]]/Vehicles.VehicleBuildDef[(defName="VVE_Bunsen_Blueprint")]/researchPrerequisites[li="HeavyTurrets" and not(li="Chemistry_C2")]</xpath>
+      <value><li>Chemistry_C2</li></value>
+    </match>
+  </Operation>
+</Patch>

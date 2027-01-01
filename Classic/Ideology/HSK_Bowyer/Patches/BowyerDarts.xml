@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_Dart" or defName="MakeAmmo_Dart_Stone" or defName="MakeAmmo_Dart_Metal"]/recipeUsers[not(li="HSK_BowyerTable")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_Dart" or defName="MakeAmmo_Dart_Stone" or defName="MakeAmmo_Dart_Metal"]/recipeUsers[not(li="HSK_BowyerTable")]</xpath>
+      <value><li>HSK_BowyerTable</li></value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,472 @@
+﻿target	external	node	method	needs
+танк		M/Aluminium	источник	
+танк		M/Anglesite	источник	
+танк		M/Bamboo	источник	
+танк		M/ChunkClaystone	источник	
+танк		M/ChunkSandstone	источник	
+танк		M/Coal	источник	
+танк		M/Copper	источник	
+танк		M/Corpse_Alpaca	источник	
+танк		M/Corpse_Bear_Grizzly	источник	
+танк		M/Gold	источник	
+танк		M/IronWoodLogHMC	источник	
+танк		M/Nickel	источник	
+танк		M/RawCaoutchouc	источник	
+танк		M/Silver	источник	
+танк		M/Tin	источник	
+танк		M/Uranium	источник	
+танк		M/WoodLog	источник	
+танк		P/Craft_0	источник	
+танк		P/Food_0	источник	
+танк		B/TableSawmillHand	постройка	M/Bamboo
+танк		B/TableStonecutterNeolithic	постройка	M/Bamboo
+танк		B/Campfire	постройка	M/WoodLog
+танк		B/ButcherSpot	постройка	P/Food_0
+танк		R/MakeWoodPlanks_Hand	заказ	B/TableSawmillHand,M/WoodLog,P/Craft_0
+танк		R/MakeIronWoodPlanks_Hand_HMC	заказ	B/TableSawmillHand,M/IronWoodLogHMC
+танк		R/Make_StoneBlocksSandstone	заказ	B/TableStonecutterNeolithic,M/ChunkSandstone,P/Craft_0
+танк		R/ExtractSoftClay	заказ	B/TableStonecutterNeolithic,M/ChunkClaystone
+танк		R/CremateCorpse	заказ	B/Campfire,M/Corpse_Alpaca,P/Craft_0
+танк		R/ButcherCorpseFlesh	заказ	B/ButcherSpot,M/Corpse_Alpaca,P/Food_0
+танк		M/WoodPlank	MakeWoodPlanks_Hand	R/MakeWoodPlanks_Hand
+танк		M/IronWoodPlankHMC	MakeIronWoodPlanks_Hand_HMC	R/MakeIronWoodPlanks_Hand_HMC
+танк		M/BlocksSandstone	Make_StoneBlocksSandstone	R/Make_StoneBlocksSandstone
+танк		M/SoftClay	ExtractSoftClay	R/ExtractSoftClay
+танк		M/SandResource	ExtractSoftClay	R/ExtractSoftClay
+танк		M/CrushedStone	ExtractSoftClay	R/ExtractSoftClay
+танк		M/Ash	CremateCorpse	R/CremateCorpse
+танк		M/Leather_Heavy	Bear_Grizzly	M/Corpse_Bear_Grizzly,R/ButcherCorpseFlesh
+танк		R/Make_ComponentMedieval	заказ	B/TableSawmillHand,M/WoodPlank,P/Craft_0
+танк		B/PrimitiveResearchBench	постройка	M/BlocksSandstone
+танк		B/LeatherworkerTable	постройка	M/BlocksSandstone
+танк		B/FirePit	постройка	M/BlocksSandstone
+танк		M/ComponentMedieval	Make_ComponentMedieval	R/Make_ComponentMedieval
+танк		P/Apparel_A1	исследование	B/PrimitiveResearchBench
+танк		P/Bow_A1	исследование	B/PrimitiveResearchBench
+танк		P/Ceramics_A1	исследование	B/PrimitiveResearchBench
+танк		P/Construction_B1	исследование	B/PrimitiveResearchBench
+танк		P/Craft_B1	исследование	B/PrimitiveResearchBench,P/Craft_0
+танк		R/Make_Patchleather	заказ	B/LeatherworkerTable,M/Leather_Heavy,P/Apparel_A1
+танк		P/RecurveBow	исследование	B/PrimitiveResearchBench,P/Bow_A1
+танк		B/Vile_CeramicKiln	постройка	M/BlocksSandstone,P/Ceramics_A1
+танк		P/Construction_B2	исследование	B/PrimitiveResearchBench,P/Construction_B1
+танк		P/Research_table_B1	исследование	B/PrimitiveResearchBench,P/Craft_B1
+танк		B/Kiln	постройка	M/BlocksSandstone,P/Craft_B1
+танк		R/MakeGoldBars_Hand	заказ	B/FirePit,M/Aluminium,M/Gold,P/Craft_B1
+танк		R/MakeSilverBars_Hand	заказ	B/FirePit,M/Aluminium,M/Silver,P/Craft_B1
+танк		R/MakeCopperBars_Hand	заказ	B/FirePit,M/Copper,P/Craft_B1
+танк		R/MakeTinBars_Hand	заказ	B/FirePit,M/Tin,P/Craft_B1
+танк		R/MakeLeadBars_Hand	заказ	B/FirePit,M/Anglesite,P/Craft_B1
+танк		M/Leather_Patch	Make_Patchleather	R/Make_Patchleather
+танк		B/SimpleResearchBench	постройка	M/ComponentMedieval,M/WoodPlank,P/Research_table_B1
+танк		M/GoldBar	MakeGoldBars_Hand	R/MakeGoldBars_Hand
+танк		M/SilverBar	MakeSilverBars_Hand	R/MakeSilverBars_Hand
+танк		M/CopperBar	MakeCopperBars_Hand	R/MakeCopperBars_Hand
+танк		M/TinBar	MakeTinBars_Hand	R/MakeTinBars_Hand
+танк		M/LeadBar	MakeLeadBars_Hand	R/MakeLeadBars_Hand
+танк		P/Apparel_B1	исследование	B/SimpleResearchBench,P/Apparel_A1,P/Craft_B1
+танк		P/Ballista_B1	исследование	B/SimpleResearchBench,P/Craft_B1,P/RecurveBow
+танк		P/Ceramics_B1	исследование	B/SimpleResearchBench,P/Ceramics_A1
+танк		P/Metallurgy_B2	исследование	B/SimpleResearchBench,P/Craft_B1
+танк		P/Mining_B1	исследование	B/SimpleResearchBench
+танк		P/Research_table_B2	исследование	B/SimpleResearchBench,P/Research_table_B1
+танк		P/Stonecutting	исследование	B/SimpleResearchBench,P/Craft_B1
+танк		R/MakeBronze_Hand	заказ	B/FirePit,M/CopperBar,M/TinBar,P/Craft_B1
+танк		P/Glass_B1	исследование	B/SimpleResearchBench,P/Ceramics_B1
+танк		P/Metallurgy_B3	исследование	B/SimpleResearchBench,P/Metallurgy_B2
+танк		P/Concrete_C1	исследование	B/SimpleResearchBench,P/Stonecutting
+танк		P/GunPowderTech	исследование	B/SimpleResearchBench,P/Craft_B1,P/Stonecutting
+танк		M/Bronze	MakeBronze_Hand	R/MakeBronze_Hand
+танк		P/Construction_B3	исследование	B/SimpleResearchBench,P/Construction_B2,P/Glass_B1
+танк		R/MakeGlassBatch_Process	заказ	B/Vile_CeramicKiln,M/SandResource,P/Glass_B1
+танк		P/Metallurgy_B4	исследование	B/SimpleResearchBench,P/Metallurgy_B3
+танк		P/SteamEngineTech	исследование	B/SimpleResearchBench,P/Metallurgy_B3
+танк		B/TableFurnace	постройка	M/BlocksSandstone,M/ComponentMedieval,M/Leather_Patch,P/Metallurgy_B3
+танк		P/Medieval_Cannons	исследование	B/SimpleResearchBench,P/Ballista_B1,P/GunPowderTech
+танк		P/Muskets_B1	исследование	B/SimpleResearchBench,P/GunPowderTech
+танк		B/FabricationBench	постройка	M/Bronze,M/ComponentMedieval,P/Craft_B1
+танк		M/GlassBatch	MakeGlassBatch_Process	R/MakeGlassBatch_Process
+танк		P/Metallurgy_B5	исследование	B/SimpleResearchBench,P/Metallurgy_B4
+танк		P/Electricity	исследование	B/SimpleResearchBench,P/SteamEngineTech
+танк		R/MakeIronOre_Hand_HMC	заказ	B/TableFurnace,M/IronWoodLogHMC
+танк		P/Field_Guns	исследование	B/SimpleResearchBench,P/Medieval_Cannons
+танк		P/Muskets_B2	исследование	B/SimpleResearchBench,P/Metallurgy_B2,P/Muskets_B1
+танк		R/Make_ComponentIndustrial	заказ	B/FabricationBench,M/Bronze,P/Craft_B1
+танк		R/MakeWires_Hand	заказ	B/FabricationBench,M/GoldBar,P/Craft_B1
+танк		R/MakeGlass	заказ	B/TableFurnace,M/GlassBatch,P/Glass_B1
+танк		R/MakeCeramics_Process	заказ	B/Vile_CeramicKiln,M/GlassBatch,M/SoftClay
+танк		P/Metals_C1	исследование	B/SimpleResearchBench,P/Metallurgy_B5
+танк		P/MicroelectronicsBasics	исследование	B/SimpleResearchBench,P/Electricity
+танк		M/Steel	MakeIronOre_Hand_HMC	R/MakeIronOre_Hand_HMC
+танк		P/Siege_Artillery	исследование	B/SimpleResearchBench,P/Construction_B3,P/Field_Guns
+танк		P/Muskets_B3	исследование	B/SimpleResearchBench,P/Muskets_B2,P/Research_table_B2
+танк		M/ComponentIndustrial	Make_ComponentIndustrial	R/Make_ComponentIndustrial
+танк		M/Wire	MakeWires_Hand	R/MakeWires_Hand
+танк		M/Glass	MakeGlass	R/MakeGlass
+танк		M/Ceramics	MakeCeramics_Process	R/MakeCeramics_Process
+танк		P/Research_table_C1	исследование	B/SimpleResearchBench,P/MicroelectronicsBasics,P/Research_table_B2
+танк		P/Machining	исследование	B/SimpleResearchBench,P/Metals_C1,P/Muskets_B3
+танк		R/MakeSimpleMechanism_Hand	заказ	B/FabricationBench,M/Bronze,M/ComponentIndustrial
+танк		M/Mechanism	MakeSimpleMechanism_Hand	R/MakeSimpleMechanism_Hand
+танк		B/TableElectronics	постройка	M/Bronze,M/ComponentIndustrial,M/CopperBar,M/Mechanism,P/Electricity,P/MicroelectronicsBasics
+танк		B/ConcreteMixer	постройка	M/ComponentIndustrial,M/IronWoodPlankHMC,M/Mechanism,P/Concrete_C1
+танк		R/MakeElectronicComponents	заказ	B/TableElectronics,M/ComponentIndustrial,M/Glass,M/GoldBar,M/SilverBar
+танк		R/MixConcrete	заказ	B/ConcreteMixer,M/CrushedStone,M/SandResource,P/Concrete_C1
+танк		M/ElectronicComponents	MakeElectronicComponents	R/MakeElectronicComponents
+танк		M/ConcreteResource	MixConcrete	R/MixConcrete
+танк		B/ElectricSmithy	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,P/Electricity,P/Metals_C1,P/MicroelectronicsBasics
+танк		B/ElectricSmelter	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,P/Electricity,P/Metals_C1,P/MicroelectronicsBasics
+танк		B/LabTerminal	постройка	M/ComponentIndustrial,M/ElectronicComponents,M/Glass,M/IronWoodPlankHMC,P/Electricity,P/Research_table_C1
+танк		B/WeaponCraftingWorkTable	постройка	M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,M/WoodPlank,P/Electricity,P/Machining
+танк		R/MakeReinforcedConcrete_Hand	заказ	B/ConcreteMixer,M/Bronze,M/ConcreteResource,P/Concrete_C1
+танк		R/MakeSilicon_Electric	заказ	B/ElectricSmelter,M/SandResource,P/Metals_C1,P/MicroelectronicsBasics
+танк		P/Batteries	исследование	B/LabTerminal,B/SimpleResearchBench,P/Electricity
+танк		P/Fabrication	исследование	B/LabTerminal,B/SimpleResearchBench,P/Apparel_B1,P/Electricity
+танк		P/Glass_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Electricity,P/Glass_B1
+танк		P/Gunsmithing	исследование	B/LabTerminal,B/SimpleResearchBench,P/Machining
+танк		P/Metals_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Metals_C1
+танк		P/Mining_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Mining_B1
+танк		P/Stones_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Stonecutting
+танк		R/MakeWeapon_Parts	заказ	B/WeaponCraftingWorkTable,M/Bronze,M/ComponentIndustrial,M/Mechanism,P/Machining
+танк		M/ReinforcedConcrete	MakeReinforcedConcrete_Hand	R/MakeReinforcedConcrete_Hand
+танк		M/Silicon	MakeSilicon_Electric	R/MakeSilicon_Electric
+танк		P/Armor_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Fabrication
+танк		B/GlassworkTable	постройка	M/Bronze,M/ComponentIndustrial,M/Mechanism,P/Electricity,P/Glass_C1
+танк		P/BlowbackOperation	исследование	B/LabTerminal,B/SimpleResearchBench,P/Gunsmithing
+танк		P/Pistols_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Gunsmithing
+танк		P/Rifles_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Gunsmithing
+танк		P/Metals_C3	исследование	B/LabTerminal,B/SimpleResearchBench,P/Metals_C2
+танк		P/Oil_Industry_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Mining_C1
+танк		P/Grenade_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Machining,P/Stones_C1
+танк		M/Weapon_Parts	MakeWeapon_Parts	R/MakeWeapon_Parts
+танк		P/SMG_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/BlowbackOperation,P/Pistols_C2
+танк		B/EAF	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Metals_C3
+танк		P/BiofuelRefining	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C1
+танк		P/Oil_Industry_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C1
+танк		B/OilPipeline	постройка	M/IronWoodPlankHMC,P/Oil_Industry_C1
+танк		B/OilWell	постройка	M/Bronze,M/ComponentIndustrial,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Oil_Industry_C1
+танк		B/OilStorage	постройка	M/Bronze,M/ComponentIndustrial,P/Oil_Industry_C1
+танк		B/ResourceConsole	постройка	M/ComponentIndustrial,M/ElectronicComponents,M/IronWoodPlankHMC,M/Mechanism,P/Electricity,P/Oil_Industry_C1
+танк		R/MakePipe	заказ	B/FabricationBench,M/Bronze,P/Oil_Industry_C1
+танк		R/ProcessNickelOre	заказ	B/EAF,M/Nickel,P/Metals_C3
+танк		R/MakeDepletedUraniumAlloy	заказ	B/EAF,M/Uranium,P/Metals_C3
+танк		R/VulcanizeRubber	заказ	B/Kiln,M/Ash,M/RawCaoutchouc,P/BiofuelRefining
+танк		P/Oil_Industry_C3	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C2
+танк		P/Oil_Industry_C5	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C2
+танк		B/FuelStorage	постройка	M/Bronze,M/ComponentIndustrial,P/Oil_Industry_C2
+танк		B/CrudeCracker	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Oil_Industry_C2
+танк		M/Pipe	MakePipe	R/MakePipe
+танк		M/NickelBar	ProcessNickelOre	R/ProcessNickelOre
+танк		M/DepletedUranium	MakeDepletedUraniumAlloy	R/MakeDepletedUraniumAlloy
+танк		M/Rubber	VulcanizeRubber	R/VulcanizeRubber
+танк		B/RefineryLoadingBay	постройка	M/Bronze,M/ComponentIndustrial,P/Oil_Industry_C3
+танк		B/PolymerRefiner	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,P/Electricity,P/Oil_Industry_C3
+танк		B/SulphateRefiner	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,P/Electricity,P/Oil_Industry_C3
+танк		P/Electronics_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Glass_C1,P/MicroelectronicsBasics,P/Oil_Industry_C5
+танк		P/Oil_Industry_C6	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C5
+танк		P/VVE_BasicVehicles	исследование	B/SimpleResearchBench,P/BiofuelRefining,P/Metals_C1,P/MicroelectronicsBasics,P/Oil_Industry_C3,P/Oil_Industry_C5
+танк		B/TableChemlab	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Glass,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Oil_Industry_C5
+танк		R/MakeFerronickelAlloy	заказ	B/EAF,M/NickelBar,M/Steel,P/Metals_C3
+танк		M/Polymers	Rimefeller/PolymerRefiner	B/CrudeCracker,B/FuelStorage,B/OilPipeline,B/OilStorage,B/OilWell,B/PolymerRefiner,B/RefineryLoadingBay,B/ResourceConsole,M/Pipe
+танк		M/Sulphates	Rimefeller/SulphateRefiner	B/CrudeCracker,B/FuelStorage,B/OilPipeline,B/OilStorage,B/OilWell,B/RefineryLoadingBay,B/ResourceConsole,B/SulphateRefiner,M/Pipe
+танк		P/Research_table_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Electronics_C2,P/Oil_Industry_C6,P/Research_table_C1
+танк		P/VVE_CombatVehicles	исследование	B/SimpleResearchBench,P/Armor_C1,P/Machining,P/VVE_BasicVehicles
+танк		B/VVE_GarageBench	постройка	M/ComponentIndustrial,M/ElectronicComponents,M/IronWoodPlankHMC,P/Electricity,P/VVE_BasicVehicles
+танк		M/SteelBar	MakeFerronickelAlloy	R/MakeFerronickelAlloy
+танк		R/MakePlastic	заказ	B/TableChemlab,M/Polymers
+танк		R/MakeCarbon	заказ	B/TableChemlab,M/Coal,M/Polymers,M/Rubber,P/Oil_Industry_C6
+танк		R/MakeSyntheticFibers	заказ	B/TableChemlab,M/Polymers,M/Sulphates,P/Oil_Industry_C6
+танк		P/HSKV_ArmoredVehicles2	исследование	B/SimpleResearchBench,P/Electronics_C2,P/Metals_C3,P/Oil_Industry_C6,P/VVE_CombatVehicles
+танк		P/HSKV_VehicleArmor	исследование	B/SimpleResearchBench,P/Metals_C3,P/VVE_CombatVehicles
+танк		R/HSKV_Make_VVE_CarAlternator	заказ	B/VVE_GarageBench,M/Bronze,M/ComponentIndustrial,M/GoldBar,M/Wire,P/VVE_BasicVehicles
+танк		R/HSKV_Make_VVE_CarExhaust	заказ	B/VVE_GarageBench,M/Bronze,M/Ceramics,P/VVE_BasicVehicles
+танк		R/HSKV_Make_VVE_CarWheel	заказ	B/VVE_GarageBench,M/Bronze,M/Rubber,P/VVE_BasicVehicles
+танк		R/HSKV_Make_VVE_CarRadiator	заказ	B/VVE_GarageBench,M/Bronze,M/ComponentIndustrial,M/GoldBar,P/VVE_BasicVehicles
+танк		R/HSKV_Make_VVE_EngineBlock	заказ	B/VVE_GarageBench,M/Bronze,M/ComponentIndustrial,M/SteelBar,P/VVE_BasicVehicles
+танк		R/HSKV_Make_VVE_CarSuspension	заказ	B/VVE_GarageBench,M/Bronze,M/ComponentIndustrial,M/SteelBar,P/VVE_BasicVehicles
+танк		R/HSKV_Make_VVE_CarTransmission	заказ	B/VVE_GarageBench,M/Bronze,M/ComponentIndustrial,M/SteelBar,P/VVE_BasicVehicles
+танк		M/Plastic	MakePlastic	R/MakePlastic
+танк		M/Carbon	MakeCarbon	R/MakeCarbon
+танк		M/SyntheticFibers	MakeSyntheticFibers	R/MakeSyntheticFibers
+танк		P/HSKV_CompositeArmor	исследование	B/SimpleResearchBench,P/HSKV_ArmoredVehicles2,P/HSKV_VehicleArmor
+танк		R/HSKV_Make_Armor_Light	заказ	B/ElectricSmithy,M/SteelBar,P/HSKV_VehicleArmor
+танк		M/VVE_CarAlternator	HSKV_Make_VVE_CarAlternator	R/HSKV_Make_VVE_CarAlternator
+танк		M/VVE_CarExhaust	HSKV_Make_VVE_CarExhaust	R/HSKV_Make_VVE_CarExhaust
+танк		M/VVE_CarWheel	HSKV_Make_VVE_CarWheel	R/HSKV_Make_VVE_CarWheel
+танк		M/VVE_CarRadiator	HSKV_Make_VVE_CarRadiator	R/HSKV_Make_VVE_CarRadiator
+танк		M/VVE_EngineBlock	HSKV_Make_VVE_EngineBlock	R/HSKV_Make_VVE_EngineBlock
+танк		M/VVE_CarSuspension	HSKV_Make_VVE_CarSuspension	R/HSKV_Make_VVE_CarSuspension
+танк		M/VVE_CarTransmission	HSKV_Make_VVE_CarTransmission	R/HSKV_Make_VVE_CarTransmission
+танк		R/MakeIntegratedCircuits	заказ	B/TableElectronics,M/ElectronicComponents,M/GoldBar,M/Plastic,M/Silicon,P/Electronics_C2
+танк		R/HSKV_Make_VVE_CarBattery	заказ	B/VVE_GarageBench,M/ComponentIndustrial,M/LeadBar,M/Plastic,P/Batteries,P/VVE_BasicVehicles
+танк		R/HSKV_Make_VVE_CarWiring	заказ	B/VVE_GarageBench,M/ComponentIndustrial,M/GoldBar,M/Plastic,M/Wire,P/VVE_BasicVehicles
+танк		R/MakeCarbonAlloy	заказ	B/TableChemlab,M/Carbon,M/SyntheticFibers,P/Oil_Industry_C6
+танк		R/MakeReinforcedGlass	заказ	B/GlassworkTable,M/Carbon,M/GlassBatch,M/SyntheticFibers,P/Glass_C1
+танк		M/HSKV_Armor_Light	HSKV_Make_Armor_Light	R/HSKV_Make_Armor_Light
+танк		R/HSKV_Make_Engine_Diesel	заказ	B/VVE_GarageBench,M/ComponentIndustrial,M/SteelBar,M/VVE_CarAlternator,M/VVE_CarExhaust,M/VVE_CarRadiator,M/VVE_EngineBlock,P/VVE_BasicVehicles
+танк		R/HSKV_Make_Chassis_Tracked	заказ	B/VVE_GarageBench,M/Mechanism,M/SteelBar,M/VVE_CarSuspension,M/VVE_CarWheel,P/HSKV_ArmoredVehicles2
+танк		M/Electronics	MakeIntegratedCircuits	R/MakeIntegratedCircuits
+танк		M/VVE_CarBattery	HSKV_Make_VVE_CarBattery	R/HSKV_Make_VVE_CarBattery
+танк		M/VVE_CarWiring	HSKV_Make_VVE_CarWiring	R/HSKV_Make_VVE_CarWiring
+танк		M/CarbonAlloy	MakeCarbonAlloy	R/MakeCarbonAlloy
+танк		M/ReinforcedGlass	MakeReinforcedGlass	R/MakeReinforcedGlass
+танк		M/HSKV_Engine_Diesel	HSKV_Make_Engine_Diesel	R/HSKV_Make_Engine_Diesel
+танк		M/HSKV_Chassis_Tracked	HSKV_Make_Chassis_Tracked	R/HSKV_Make_Chassis_Tracked
+танк		B/HiTechResearchBench	постройка	M/ComponentIndustrial,M/Electronics,M/IronWoodPlankHMC,M/Plastic,M/Rubber,P/Electricity,P/Research_table_C2
+танк		R/HSKV_Make_Armor_Heavy	заказ	B/EAF,M/CarbonAlloy,M/Ceramics,M/DepletedUranium,M/SteelBar,P/HSKV_CompositeArmor
+танк		P/MultiAnalyzer	исследование	B/HiTechResearchBench,B/LabTerminal,P/Research_table_C2
+танк		P/Range_C2	исследование	B/HiTechResearchBench,B/LabTerminal,P/Electronics_C2,P/Rifles_C1,P/SMG_C2
+танк		P/Telecommunications_C1	исследование	B/HiTechResearchBench,B/LabTerminal,P/Electronics_C2
+танк		M/HSKV_Armor_Heavy	HSKV_Make_Armor_Heavy	R/HSKV_Make_Armor_Heavy
+танк		B/MultiAnalyzer	постройка	M/ComponentIndustrial,M/Electronics,M/Glass,M/IronWoodPlankHMC,M/Plastic,P/Electricity,P/MultiAnalyzer
+танк		P/HSKV_VehicleWeapons	исследование	B/SimpleResearchBench,P/Range_C2,P/VVE_CombatVehicles
+танк		P/HeavyTurrets	исследование	B/HiTechResearchBench,B/LabTerminal,P/Range_C2
+танк		B/AdvWeaponCraftingWorkTable	постройка	M/Bronze,M/ComponentIndustrial,M/Electronics,M/Mechanism,M/Rubber,P/Electricity,P/Range_C2
+танк		R/HSKV_Make_Electronics_Onboard	заказ	B/TableElectronics,M/ElectronicComponents,M/Plastic,M/VVE_CarBattery,M/VVE_CarWiring,P/Telecommunications_C1
+танк		P/Components_D1	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/Metals_C3,P/Research_table_C2
+танк		P/Electronics_D1	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/Electronics_C2,P/Oil_Industry_C6
+танк		R/HSKV_Make_FireControl	заказ	B/TableElectronics,M/ElectronicComponents,M/Electronics,M/Mechanism,M/ReinforcedGlass,M/VVE_CarWiring,P/HSKV_VehicleWeapons
+танк		P/Grenade_launchers_C1	исследование	B/HiTechResearchBench,B/LabTerminal,P/Grenade_C1,P/HeavyTurrets
+танк		P/Turrets_31	исследование	B/HiTechResearchBench,B/LabTerminal,P/HeavyTurrets,P/Siege_Artillery
+танк		R/MakeHeavy_Component	заказ	B/AdvWeaponCraftingWorkTable,M/Bronze,M/ComponentIndustrial,M/GoldBar,M/Mechanism,M/Wire,P/HeavyTurrets
+танк		M/HSKV_Electronics_Onboard	HSKV_Make_Electronics_Onboard	R/HSKV_Make_Electronics_Onboard
+танк		R/Make_ComponentAdvanced	заказ	B/FabricationBench,M/SteelBar,P/Components_D1
+танк		R/MakeMicrochipIntegratedCircuits	заказ	B/TableElectronics,M/CarbonAlloy,M/Electronics,M/GoldBar,P/Electronics_D1
+танк		M/HSKV_FireControl	HSKV_Make_FireControl	R/HSKV_Make_FireControl
+танк		P/Grenade_launchers_C2	исследование	B/HiTechResearchBench,B/LabTerminal,P/Grenade_launchers_C1,P/Turrets_31
+танк		P/Mortars	исследование	B/HiTechResearchBench,B/LabTerminal,P/Grenade_launchers_C1,P/Turrets_31
+танк		P/SniperTurret	исследование	B/HiTechResearchBench,B/LabTerminal,B/MultiAnalyzer,P/Turrets_31
+танк		B/HeavyArmsBench	постройка	M/Bronze,M/ComponentIndustrial,M/Mechanism,P/Electricity,P/Turrets_31
+танк		M/Heavy_Component	MakeHeavy_Component	R/MakeHeavy_Component
+танк		M/ComponentAdvanced	Make_ComponentAdvanced	R/Make_ComponentAdvanced
+танк		M/Microchips	MakeMicrochipIntegratedCircuits	R/MakeMicrochipIntegratedCircuits
+танк		P/HSKV_TankGuns	исследование	B/SimpleResearchBench,P/HSKV_ArmoredVehicles2,P/HSKV_VehicleWeapons,P/Mortars
+танк		P/Artillery_C2	исследование	B/HiTechResearchBench,B/LabTerminal,P/Grenade_launchers_C2,P/Mortars,P/SniperTurret
+танк		R/MakeAdvMechanism_Hand	заказ	B/FabricationBench,M/ComponentAdvanced,M/SteelBar,M/SyntheticFibers,P/Components_D1
+танк		R/HSKV_Make_EngineControl_Advanced	заказ	B/TableElectronics,M/Electronics,M/GoldBar,M/Microchips,M/VVE_CarWiring,P/Electronics_D1
+танк		P/HSKV_MainBattleTank	исследование	B/HiTechResearchBench,P/Artillery_C2,P/Electronics_D1,P/HSKV_ArmoredVehicles2
+танк		M/AdvMechanism	MakeAdvMechanism_Hand	R/MakeAdvMechanism_Hand
+танк		M/HSKV_EngineControl_Advanced	HSKV_Make_EngineControl_Advanced	R/HSKV_Make_EngineControl_Advanced
+танк		R/MakeCannon_Component	заказ	B/AdvWeaponCraftingWorkTable,M/AdvMechanism,M/Bronze,M/Heavy_Component,P/Turrets_31
+танк		M/Cannon_Component	MakeCannon_Component	R/MakeCannon_Component
+танк		R/HSKV_Make_Mount_TankGun	заказ	B/HeavyArmsBench,M/AdvMechanism,M/Cannon_Component,M/Mechanism,M/Rubber,M/SteelBar,M/Weapon_Parts,P/HSKV_TankGuns,P/Mortars
+танк		M/HSKV_Mount_TankGun	HSKV_Make_Mount_TankGun	R/HSKV_Make_Mount_TankGun
+танк		B/VVE_Bulldog_Blueprint	постройка	M/CarbonAlloy,M/HSKV_Armor_Heavy,M/HSKV_Armor_Light,M/HSKV_Chassis_Tracked,M/HSKV_Electronics_Onboard,M/HSKV_EngineControl_Advanced,M/HSKV_Engine_Diesel,M/HSKV_FireControl,M/HSKV_Mount_TankGun,M/Rubber,M/VVE_CarTransmission,M/Weapon_Parts,P/HSKV_MainBattleTank
+корабль	AIPersonaCore	M/AIPersonaCore	источник	
+корабль	AIPersonaCore	M/Aluminium	источник	
+корабль	AIPersonaCore	M/Bamboo	источник	
+корабль	AIPersonaCore	M/ChunkClaystone	источник	
+корабль	AIPersonaCore	M/ChunkSandstone	источник	
+корабль	AIPersonaCore	M/Coal	источник	
+корабль	AIPersonaCore	M/Copper	источник	
+корабль	AIPersonaCore	M/Corpse_Alpaca	источник	
+корабль	AIPersonaCore	M/Corpse_Bear_Grizzly	источник	
+корабль	AIPersonaCore	M/Gold	источник	
+корабль	AIPersonaCore	M/IronWoodLogHMC	источник	
+корабль	AIPersonaCore	M/Nickel	источник	
+корабль	AIPersonaCore	M/RawDevilstrand	источник	
+корабль	AIPersonaCore	M/Silver	источник	
+корабль	AIPersonaCore	M/Tin	источник	
+корабль	AIPersonaCore	M/Uranium	источник	
+корабль	AIPersonaCore	M/WoodLog	источник	
+корабль	AIPersonaCore	P/Craft_0	источник	
+корабль	AIPersonaCore	P/Food_0	источник	
+корабль	AIPersonaCore	B/TableSawmillHand	постройка	M/Bamboo
+корабль	AIPersonaCore	B/TableStonecutterNeolithic	постройка	M/Bamboo
+корабль	AIPersonaCore	B/ButcherSpot	постройка	P/Food_0
+корабль	AIPersonaCore	R/MakeWoodPlanks_Hand	заказ	B/TableSawmillHand,M/WoodLog,P/Craft_0
+корабль	AIPersonaCore	R/MakeIronWoodPlanks_Hand_HMC	заказ	B/TableSawmillHand,M/IronWoodLogHMC
+корабль	AIPersonaCore	R/Make_StoneBlocksSandstone	заказ	B/TableStonecutterNeolithic,M/ChunkSandstone,P/Craft_0
+корабль	AIPersonaCore	R/ExtractSoftClay	заказ	B/TableStonecutterNeolithic,M/ChunkClaystone
+корабль	AIPersonaCore	R/ButcherCorpseFlesh	заказ	B/ButcherSpot,M/Corpse_Alpaca,P/Food_0
+корабль	AIPersonaCore	M/WoodPlank	MakeWoodPlanks_Hand	R/MakeWoodPlanks_Hand
+корабль	AIPersonaCore	M/IronWoodPlankHMC	MakeIronWoodPlanks_Hand_HMC	R/MakeIronWoodPlanks_Hand_HMC
+корабль	AIPersonaCore	M/BlocksSandstone	Make_StoneBlocksSandstone	R/Make_StoneBlocksSandstone
+корабль	AIPersonaCore	M/SandResource	ExtractSoftClay	R/ExtractSoftClay
+корабль	AIPersonaCore	M/CrushedStone	ExtractSoftClay	R/ExtractSoftClay
+корабль	AIPersonaCore	M/Leather_Heavy	Bear_Grizzly	M/Corpse_Bear_Grizzly,R/ButcherCorpseFlesh
+корабль	AIPersonaCore	R/Make_ComponentMedieval	заказ	B/TableSawmillHand,M/WoodPlank,P/Craft_0
+корабль	AIPersonaCore	B/PrimitiveResearchBench	постройка	M/BlocksSandstone
+корабль	AIPersonaCore	B/LeatherworkerTable	постройка	M/BlocksSandstone
+корабль	AIPersonaCore	B/FirePit	постройка	M/BlocksSandstone
+корабль	AIPersonaCore	M/ComponentMedieval	Make_ComponentMedieval	R/Make_ComponentMedieval
+корабль	AIPersonaCore	P/Apparel_A1	исследование	B/PrimitiveResearchBench
+корабль	AIPersonaCore	P/Beds_A1	исследование	B/PrimitiveResearchBench
+корабль	AIPersonaCore	P/Ceramics_A1	исследование	B/PrimitiveResearchBench
+корабль	AIPersonaCore	P/Craft_B1	исследование	B/PrimitiveResearchBench,P/Craft_0
+корабль	AIPersonaCore	P/Medicine_A1	исследование	B/PrimitiveResearchBench
+корабль	AIPersonaCore	R/Make_Patchleather	заказ	B/LeatherworkerTable,M/Leather_Heavy,P/Apparel_A1
+корабль	AIPersonaCore	B/Vile_CeramicKiln	постройка	M/BlocksSandstone,P/Ceramics_A1
+корабль	AIPersonaCore	P/Research_table_B1	исследование	B/PrimitiveResearchBench,P/Craft_B1
+корабль	AIPersonaCore	R/MakeGoldBars_Hand	заказ	B/FirePit,M/Aluminium,M/Gold,P/Craft_B1
+корабль	AIPersonaCore	R/MakeSilverBars_Hand	заказ	B/FirePit,M/Aluminium,M/Silver,P/Craft_B1
+корабль	AIPersonaCore	R/MakeCopperBars_Hand	заказ	B/FirePit,M/Copper,P/Craft_B1
+корабль	AIPersonaCore	R/MakeTinBars_Hand	заказ	B/FirePit,M/Tin,P/Craft_B1
+корабль	AIPersonaCore	P/Medicine_A2	исследование	B/PrimitiveResearchBench,P/Medicine_A1
+корабль	AIPersonaCore	M/Leather_Patch	Make_Patchleather	R/Make_Patchleather
+корабль	AIPersonaCore	B/SimpleResearchBench	постройка	M/ComponentMedieval,M/WoodPlank,P/Research_table_B1
+корабль	AIPersonaCore	M/GoldBar	MakeGoldBars_Hand	R/MakeGoldBars_Hand
+корабль	AIPersonaCore	M/SilverBar	MakeSilverBars_Hand	R/MakeSilverBars_Hand
+корабль	AIPersonaCore	M/CopperBar	MakeCopperBars_Hand	R/MakeCopperBars_Hand
+корабль	AIPersonaCore	M/TinBar	MakeTinBars_Hand	R/MakeTinBars_Hand
+корабль	AIPersonaCore	P/Apparel_B1	исследование	B/SimpleResearchBench,P/Apparel_A1,P/Craft_B1
+корабль	AIPersonaCore	P/Beds_B1	исследование	B/SimpleResearchBench,P/Beds_A1
+корабль	AIPersonaCore	P/Ceramics_B1	исследование	B/SimpleResearchBench,P/Ceramics_A1
+корабль	AIPersonaCore	P/Clinical_B1	исследование	B/SimpleResearchBench,P/Craft_B1,P/Medicine_A2
+корабль	AIPersonaCore	P/Medicine_B1	исследование	B/SimpleResearchBench,P/Medicine_A2
+корабль	AIPersonaCore	P/Metallurgy_B2	исследование	B/SimpleResearchBench,P/Craft_B1
+корабль	AIPersonaCore	P/Mining_B1	исследование	B/SimpleResearchBench
+корабль	AIPersonaCore	P/Research_table_B2	исследование	B/SimpleResearchBench,P/Research_table_B1
+корабль	AIPersonaCore	P/Stonecutting	исследование	B/SimpleResearchBench,P/Craft_B1
+корабль	AIPersonaCore	R/MakeBronze_Hand	заказ	B/FirePit,M/CopperBar,M/TinBar,P/Craft_B1
+корабль	AIPersonaCore	P/Beds_C1	исследование	B/SimpleResearchBench,P/Beds_B1
+корабль	AIPersonaCore	P/Glass_B1	исследование	B/SimpleResearchBench,P/Ceramics_B1
+корабль	AIPersonaCore	P/Clinical_C1	исследование	B/SimpleResearchBench,P/Clinical_B1
+корабль	AIPersonaCore	P/Medicine_B2	исследование	B/SimpleResearchBench,P/Medicine_B1
+корабль	AIPersonaCore	P/Metallurgy_B3	исследование	B/SimpleResearchBench,P/Metallurgy_B2
+корабль	AIPersonaCore	P/Concrete_C1	исследование	B/SimpleResearchBench,P/Stonecutting
+корабль	AIPersonaCore	M/Bronze	MakeBronze_Hand	R/MakeBronze_Hand
+корабль	AIPersonaCore	R/MakeGlassBatch_Process	заказ	B/Vile_CeramicKiln,M/SandResource,P/Glass_B1
+корабль	AIPersonaCore	P/Metallurgy_B4	исследование	B/SimpleResearchBench,P/Metallurgy_B3
+корабль	AIPersonaCore	P/SteamEngineTech	исследование	B/SimpleResearchBench,P/Metallurgy_B3
+корабль	AIPersonaCore	B/TableFurnace	постройка	M/BlocksSandstone,M/ComponentMedieval,M/Leather_Patch,P/Metallurgy_B3
+корабль	AIPersonaCore	B/FabricationBench	постройка	M/Bronze,M/ComponentMedieval,P/Craft_B1
+корабль	AIPersonaCore	M/GlassBatch	MakeGlassBatch_Process	R/MakeGlassBatch_Process
+корабль	AIPersonaCore	P/Metallurgy_B5	исследование	B/SimpleResearchBench,P/Metallurgy_B4
+корабль	AIPersonaCore	P/Electricity	исследование	B/SimpleResearchBench,P/SteamEngineTech
+корабль	AIPersonaCore	R/MakeIronOre_Hand_HMC	заказ	B/TableFurnace,M/IronWoodLogHMC
+корабль	AIPersonaCore	R/Make_ComponentIndustrial	заказ	B/FabricationBench,M/Bronze,P/Craft_B1
+корабль	AIPersonaCore	R/MakeGlass	заказ	B/TableFurnace,M/GlassBatch,P/Glass_B1
+корабль	AIPersonaCore	P/Metals_C1	исследование	B/SimpleResearchBench,P/Metallurgy_B5
+корабль	AIPersonaCore	P/MicroelectronicsBasics	исследование	B/SimpleResearchBench,P/Electricity
+корабль	AIPersonaCore	M/Steel	MakeIronOre_Hand_HMC	R/MakeIronOre_Hand_HMC
+корабль	AIPersonaCore	M/ComponentIndustrial	Make_ComponentIndustrial	R/Make_ComponentIndustrial
+корабль	AIPersonaCore	M/Glass	MakeGlass	R/MakeGlass
+корабль	AIPersonaCore	P/Research_table_C1	исследование	B/SimpleResearchBench,P/MicroelectronicsBasics,P/Research_table_B2
+корабль	AIPersonaCore	R/MakeSimpleMechanism_Hand	заказ	B/FabricationBench,M/Bronze,M/ComponentIndustrial
+корабль	AIPersonaCore	M/Mechanism	MakeSimpleMechanism_Hand	R/MakeSimpleMechanism_Hand
+корабль	AIPersonaCore	B/TableLoom	постройка	M/ComponentIndustrial,M/ComponentMedieval,M/Mechanism,M/WoodPlank,P/Apparel_B1
+корабль	AIPersonaCore	B/TableElectronics	постройка	M/Bronze,M/ComponentIndustrial,M/CopperBar,M/Mechanism,P/Electricity,P/MicroelectronicsBasics
+корабль	AIPersonaCore	B/ConcreteMixer	постройка	M/ComponentIndustrial,M/IronWoodPlankHMC,M/Mechanism,P/Concrete_C1
+корабль	AIPersonaCore	R/MakeElectronicComponents	заказ	B/TableElectronics,M/ComponentIndustrial,M/Glass,M/GoldBar,M/SilverBar
+корабль	AIPersonaCore	R/MixConcrete	заказ	B/ConcreteMixer,M/CrushedStone,M/SandResource,P/Concrete_C1
+корабль	AIPersonaCore	M/ElectronicComponents	MakeElectronicComponents	R/MakeElectronicComponents
+корабль	AIPersonaCore	M/ConcreteResource	MixConcrete	R/MixConcrete
+корабль	AIPersonaCore	B/ElectricSmelter	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,P/Electricity,P/Metals_C1,P/MicroelectronicsBasics
+корабль	AIPersonaCore	B/LabTerminal	постройка	M/ComponentIndustrial,M/ElectronicComponents,M/Glass,M/IronWoodPlankHMC,P/Electricity,P/Research_table_C1
+корабль	AIPersonaCore	R/MakeReinforcedConcrete_Hand	заказ	B/ConcreteMixer,M/Bronze,M/ConcreteResource,P/Concrete_C1
+корабль	AIPersonaCore	R/MakeSilicon_Electric	заказ	B/ElectricSmelter,M/SandResource,P/Metals_C1,P/MicroelectronicsBasics
+корабль	AIPersonaCore	P/Fabrication	исследование	B/LabTerminal,B/SimpleResearchBench,P/Apparel_B1,P/Electricity
+корабль	AIPersonaCore	P/Glass_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Electricity,P/Glass_B1
+корабль	AIPersonaCore	P/MedicineProduction	исследование	B/LabTerminal,B/SimpleResearchBench,P/Medicine_B2
+корабль	AIPersonaCore	P/Metals_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Metals_C1
+корабль	AIPersonaCore	P/Mining_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Mining_B1
+корабль	AIPersonaCore	M/ReinforcedConcrete	MakeReinforcedConcrete_Hand	R/MakeReinforcedConcrete_Hand
+корабль	AIPersonaCore	M/Silicon	MakeSilicon_Electric	R/MakeSilicon_Electric
+корабль	AIPersonaCore	P/HospitalBed	исследование	B/LabTerminal,B/SimpleResearchBench,P/Beds_C1,P/Clinical_C1,P/Electricity,P/MedicineProduction
+корабль	AIPersonaCore	P/Metals_C3	исследование	B/LabTerminal,B/SimpleResearchBench,P/Metals_C2
+корабль	AIPersonaCore	P/Oil_Industry_C1	исследование	B/LabTerminal,B/SimpleResearchBench,P/Mining_C1
+корабль	AIPersonaCore	B/EAF	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Metals_C3
+корабль	AIPersonaCore	P/Oil_Industry_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C1
+корабль	AIPersonaCore	B/OilPipeline	постройка	M/IronWoodPlankHMC,P/Oil_Industry_C1
+корабль	AIPersonaCore	B/OilWell	постройка	M/Bronze,M/ComponentIndustrial,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Oil_Industry_C1
+корабль	AIPersonaCore	B/OilStorage	постройка	M/Bronze,M/ComponentIndustrial,P/Oil_Industry_C1
+корабль	AIPersonaCore	B/ResourceConsole	постройка	M/ComponentIndustrial,M/ElectronicComponents,M/IronWoodPlankHMC,M/Mechanism,P/Electricity,P/Oil_Industry_C1
+корабль	AIPersonaCore	R/MakePipe	заказ	B/FabricationBench,M/Bronze,P/Oil_Industry_C1
+корабль	AIPersonaCore	R/ProcessNickelOre	заказ	B/EAF,M/Nickel,P/Metals_C3
+корабль	AIPersonaCore	R/MakeDepletedUraniumAlloy	заказ	B/EAF,M/Uranium,P/Metals_C3
+корабль	AIPersonaCore	P/Oil_Industry_C3	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C2
+корабль	AIPersonaCore	P/Oil_Industry_C5	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C2
+корабль	AIPersonaCore	B/FuelStorage	постройка	M/Bronze,M/ComponentIndustrial,P/Oil_Industry_C2
+корабль	AIPersonaCore	B/CrudeCracker	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Oil_Industry_C2
+корабль	AIPersonaCore	M/Pipe	MakePipe	R/MakePipe
+корабль	AIPersonaCore	M/NickelBar	ProcessNickelOre	R/ProcessNickelOre
+корабль	AIPersonaCore	M/DepletedUranium	MakeDepletedUraniumAlloy	R/MakeDepletedUraniumAlloy
+корабль	AIPersonaCore	B/RefineryLoadingBay	постройка	M/Bronze,M/ComponentIndustrial,P/Oil_Industry_C3
+корабль	AIPersonaCore	B/PolymerRefiner	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,P/Electricity,P/Oil_Industry_C3
+корабль	AIPersonaCore	B/SulphateRefiner	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Mechanism,P/Electricity,P/Oil_Industry_C3
+корабль	AIPersonaCore	P/Electronics_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Glass_C1,P/MicroelectronicsBasics,P/Oil_Industry_C5
+корабль	AIPersonaCore	P/Oil_Industry_C6	исследование	B/LabTerminal,B/SimpleResearchBench,P/Oil_Industry_C5
+корабль	AIPersonaCore	B/TableChemlab	постройка	M/Bronze,M/ComponentIndustrial,M/ElectronicComponents,M/Glass,M/Mechanism,M/ReinforcedConcrete,P/Electricity,P/Oil_Industry_C5
+корабль	AIPersonaCore	R/MakeFerronickelAlloy	заказ	B/EAF,M/NickelBar,M/Steel,P/Metals_C3
+корабль	AIPersonaCore	M/Polymers	Rimefeller/PolymerRefiner	B/CrudeCracker,B/FuelStorage,B/OilPipeline,B/OilStorage,B/OilWell,B/PolymerRefiner,B/RefineryLoadingBay,B/ResourceConsole,M/Pipe
+корабль	AIPersonaCore	M/Sulphates	Rimefeller/SulphateRefiner	B/CrudeCracker,B/FuelStorage,B/OilPipeline,B/OilStorage,B/OilWell,B/RefineryLoadingBay,B/ResourceConsole,B/SulphateRefiner,M/Pipe
+корабль	AIPersonaCore	P/Research_table_C2	исследование	B/LabTerminal,B/SimpleResearchBench,P/Electronics_C2,P/Oil_Industry_C6,P/Research_table_C1
+корабль	AIPersonaCore	M/SteelBar	MakeFerronickelAlloy	R/MakeFerronickelAlloy
+корабль	AIPersonaCore	R/MakePlastic	заказ	B/TableChemlab,M/Polymers
+корабль	AIPersonaCore	R/MakeRubber	заказ	B/TableChemlab,M/Polymers,M/Sulphates
+корабль	AIPersonaCore	R/MakeSyntheticFibers	заказ	B/TableChemlab,M/Polymers,M/Sulphates,P/Oil_Industry_C6
+корабль	AIPersonaCore	M/Plastic	MakePlastic	R/MakePlastic
+корабль	AIPersonaCore	M/Rubber	MakeRubber	R/MakeRubber
+корабль	AIPersonaCore	M/SyntheticFibers	MakeSyntheticFibers	R/MakeSyntheticFibers
+корабль	AIPersonaCore	R/MakeIntegratedCircuits	заказ	B/TableElectronics,M/ElectronicComponents,M/GoldBar,M/Plastic,M/Silicon,P/Electronics_C2
+корабль	AIPersonaCore	R/MakeCarbon	заказ	B/TableChemlab,M/Coal,M/Polymers,M/Rubber,P/Oil_Industry_C6
+корабль	AIPersonaCore	M/Electronics	MakeIntegratedCircuits	R/MakeIntegratedCircuits
+корабль	AIPersonaCore	M/Carbon	MakeCarbon	R/MakeCarbon
+корабль	AIPersonaCore	B/HiTechResearchBench	постройка	M/ComponentIndustrial,M/Electronics,M/IronWoodPlankHMC,M/Plastic,M/Rubber,P/Electricity,P/Research_table_C2
+корабль	AIPersonaCore	R/MakeCarbonAlloy	заказ	B/TableChemlab,M/Carbon,M/SyntheticFibers,P/Oil_Industry_C6
+корабль	AIPersonaCore	P/AdvancedFabrication	исследование	B/HiTechResearchBench,B/LabTerminal,P/Fabrication,P/Oil_Industry_C6
+корабль	AIPersonaCore	P/MultiAnalyzer	исследование	B/HiTechResearchBench,B/LabTerminal,P/Research_table_C2
+корабль	AIPersonaCore	P/VitalsMonitor	исследование	B/HiTechResearchBench,B/LabTerminal,P/HospitalBed
+корабль	AIPersonaCore	M/CarbonAlloy	MakeCarbonAlloy	R/MakeCarbonAlloy
+корабль	AIPersonaCore	B/SynthreadRefiner	постройка	M/Bronze,M/ComponentIndustrial,M/Electronics,M/Mechanism,M/Rubber,P/AdvancedFabrication,P/Electricity
+корабль	AIPersonaCore	R/MakeDevilstrand	заказ	B/TableLoom,M/RawDevilstrand,M/SyntheticFibers,P/AdvancedFabrication
+корабль	AIPersonaCore	B/MultiAnalyzer	постройка	M/ComponentIndustrial,M/Electronics,M/Glass,M/IronWoodPlankHMC,M/Plastic,P/Electricity,P/MultiAnalyzer
+корабль	AIPersonaCore	P/Prosthesis_making_D1	исследование	B/HiTechResearchBench,B/LabTerminal,P/VitalsMonitor
+корабль	AIPersonaCore	M/Synthread	Rimefeller/SynthreadRefiner	B/CrudeCracker,B/FuelStorage,B/OilPipeline,B/OilStorage,B/OilWell,B/RefineryLoadingBay,B/ResourceConsole,B/SynthreadRefiner,M/Pipe
+корабль	AIPersonaCore	M/DevilstrandCloth	MakeDevilstrand	R/MakeDevilstrand
+корабль	AIPersonaCore	P/Components_D1	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/Metals_C3,P/Research_table_C2
+корабль	AIPersonaCore	P/Electronics_D1	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/Electronics_C2,P/Oil_Industry_C6
+корабль	AIPersonaCore	P/Research_table_D2	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/MultiAnalyzer
+корабль	AIPersonaCore	B/TableOrganvat	постройка	M/Bronze,M/Electronics,M/Glass,M/Rubber,M/SyntheticFibers,P/Electricity,P/Prosthesis_making_D1
+корабль	AIPersonaCore	P/Apparel_D1	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/AdvancedFabrication,P/Components_D1
+корабль	AIPersonaCore	B/AdvToolBench	постройка	M/ComponentIndustrial,M/Electronics,M/IronWoodPlankHMC,M/Mechanism,M/SyntheticFibers,P/Components_D1,P/Electricity
+корабль	AIPersonaCore	R/Make_ComponentAdvanced	заказ	B/FabricationBench,M/SteelBar,P/Components_D1
+корабль	AIPersonaCore	P/Components_D2	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/Components_D1,P/Electronics_D1
+корабль	AIPersonaCore	P/Super_matter_D1	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/Components_D1,P/Electronics_D1
+корабль	AIPersonaCore	R/MakeMicrochipIntegratedCircuits	заказ	B/TableElectronics,M/CarbonAlloy,M/Electronics,M/GoldBar,P/Electronics_D1
+корабль	AIPersonaCore	R/ExtractBiomatterCorpse	заказ	B/TableOrganvat,M/Corpse_Alpaca
+корабль	AIPersonaCore	R/MakeHyperweaveCloth	заказ	B/TableLoom,M/DevilstrandCloth,M/Synthread,P/Apparel_D1
+корабль	AIPersonaCore	R/Make_ComponentSpacer	заказ	B/AdvToolBench,M/GoldBar,M/SteelBar,P/Components_D1
+корабль	AIPersonaCore	M/ComponentAdvanced	Make_ComponentAdvanced	R/Make_ComponentAdvanced
+корабль	AIPersonaCore	P/Components_D3	исследование	B/HiTechResearchBench,B/MultiAnalyzer,P/Components_D2,P/Super_matter_D1
+корабль	AIPersonaCore	M/Microchips	MakeMicrochipIntegratedCircuits	R/MakeMicrochipIntegratedCircuits
+корабль	AIPersonaCore	M/Biomatter	ExtractBiomatterCorpse	R/ExtractBiomatterCorpse
+корабль	AIPersonaCore	M/Hyperweave	MakeHyperweaveCloth	R/MakeHyperweaveCloth
+корабль	AIPersonaCore	M/ComponentSpacer	Make_ComponentSpacer	R/Make_ComponentSpacer
+корабль	AIPersonaCore	R/MakeAdvMechanism_Hand	заказ	B/FabricationBench,M/ComponentAdvanced,M/SteelBar,M/SyntheticFibers,P/Components_D1
+корабль	AIPersonaCore	B/LabStation	постройка	M/ComponentIndustrial,M/Glass,M/IronWoodPlankHMC,M/Microchips,M/Plastic,P/Electricity,P/Research_table_D2
+корабль	AIPersonaCore	M/AdvMechanism	MakeAdvMechanism_Hand	R/MakeAdvMechanism_Hand
+корабль	AIPersonaCore	P/Components_E1	исследование	B/HiTechResearchBench,B/LabStation,P/Components_D3
+корабль	AIPersonaCore	P/Super_matter_E1	исследование	B/HiTechResearchBench,B/LabStation,P/Components_D3
+корабль	AIPersonaCore	B/RobAssem	постройка	M/AdvMechanism,M/Bronze,M/ComponentSpacer,M/Microchips,M/SyntheticFibers,P/Components_D2,P/Electricity
+корабль	AIPersonaCore	B/MatterConverter	постройка	M/AdvMechanism,M/Bronze,M/ComponentSpacer,M/Microchips,M/SyntheticFibers,P/Electricity,P/Super_matter_D1
+корабль	AIPersonaCore	P/ShipBasics	исследование	B/HiTechResearchBench,B/LabStation,P/Components_E1,P/Research_table_D2
+корабль	AIPersonaCore	P/Super_matter_E2	исследование	B/HiTechResearchBench,B/LabStation,P/Super_matter_E1
+корабль	AIPersonaCore	B/HadronColliderFeeder	постройка	M/ComponentSpacer,M/IronWoodPlankHMC,P/Super_matter_E1
+корабль	AIPersonaCore	R/MakeBioelectronicDevices	заказ	B/RobAssem,M/Biomatter,M/Hyperweave,M/Microchips,P/Components_D3
+корабль	AIPersonaCore	R/BuildBiosyntheticMaterial	заказ	B/RobAssem,M/Biomatter,M/Plastic,M/SyntheticFibers
+корабль	AIPersonaCore	R/Make_ComponentUltra	заказ	B/RobAssem,M/DepletedUranium,M/GoldBar,M/NickelBar,P/Components_E1
+корабль	AIPersonaCore	R/ConvertResourcesRaw	заказ	B/MatterConverter,M/Aluminium,P/Super_matter_D1
+корабль	AIPersonaCore	P/ShipComputerCore	исследование	B/HiTechResearchBench,B/LabStation,P/ShipBasics
+корабль	AIPersonaCore	P/ShipCryptosleep	исследование	B/HiTechResearchBench,B/LabStation,P/ShipBasics
+корабль	AIPersonaCore	P/ShipEngine	исследование	B/HiTechResearchBench,B/LabStation,P/ShipBasics
+корабль	AIPersonaCore	P/ShipReactor	исследование	B/HiTechResearchBench,B/LabStation,P/ShipBasics
+корабль	AIPersonaCore	P/ShipSensorCluster	исследование	B/HiTechResearchBench,B/LabStation,P/ShipBasics
+корабль	AIPersonaCore	M/BioMicrochips	MakeBioelectronicDevices	R/MakeBioelectronicDevices
+корабль	AIPersonaCore	M/BiosyntheticMaterial	BuildBiosyntheticMaterial	R/BuildBiosyntheticMaterial
+корабль	AIPersonaCore	M/ComponentUltra	Make_ComponentUltra	R/Make_ComponentUltra
+корабль	AIPersonaCore	M/Matter	ConvertResourcesRaw	R/ConvertResourcesRaw
+корабль	AIPersonaCore	B/Ship_CryptosleepCasket	постройка	M/BiosyntheticMaterial,M/ComponentUltra,M/DepletedUranium,M/Glass,M/Microchips,P/ShipCryptosleep
+корабль	AIPersonaCore	R/BuildMagneticMaterial	заказ	B/RobAssem,M/Bronze,M/Matter,M/SteelBar,M/Sulphates,P/Components_D3
+корабль	AIPersonaCore	M/MagneticMaterial	BuildMagneticMaterial	R/BuildMagneticMaterial
+корабль	AIPersonaCore	B/Ship_Beam	постройка	M/AdvMechanism,M/BiosyntheticMaterial,M/ComponentUltra,M/DepletedUranium,M/MagneticMaterial,P/ShipBasics
+корабль	AIPersonaCore	B/Ship_Reactor	постройка	M/AdvMechanism,M/BiosyntheticMaterial,M/ComponentUltra,M/DepletedUranium,M/MagneticMaterial,M/Microchips,P/ShipReactor
+корабль	AIPersonaCore	B/Ship_Engine	постройка	M/AdvMechanism,M/BiosyntheticMaterial,M/ComponentUltra,M/DepletedUranium,M/MagneticMaterial,P/ShipEngine
+корабль	AIPersonaCore	B/Ship_SensorCluster	постройка	M/ComponentUltra,M/MagneticMaterial,M/Microchips,P/ShipSensorCluster
+корабль	AIPersonaCore	B/Matterfab	постройка	M/AdvMechanism,M/ComponentSpacer,M/DepletedUranium,M/MagneticMaterial,M/Microchips,P/Electricity,P/Super_matter_E2
+корабль	AIPersonaCore	B/HadronCollider	постройка	M/AdvMechanism,M/BiosyntheticMaterial,M/DepletedUranium,M/MagneticMaterial,M/Microchips,M/ReinforcedConcrete,P/Electricity,P/Super_matter_E1
+корабль	AIPersonaCore	M/Antimatter	AntimatterResourceInfo	B/HadronCollider,B/HadronColliderFeeder,M/Matter
+корабль	AIPersonaCore	R/ProduceAPoly	заказ	B/Matterfab,M/Antimatter,M/CarbonAlloy,M/DepletedUranium
+корабль	AIPersonaCore	M/AlphaPoly	ProduceAPoly	R/ProduceAPoly
+корабль	AIPersonaCore	B/Ship_ComputerCore	постройка	M/AIPersonaCore,M/AlphaPoly,M/BioMicrochips,M/ComponentUltra,M/MagneticMaterial,P/ShipComputerCore

@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BasicBedBase supplies the same quality, assignment and facility components as HSK beds.
+       Clear its default furniture project, fabrics and industrial components before specialising. -->
+  <ThingDef Name="HSK_CribBase" ParentName="BasicBedBase" Abstract="True">
+    <researchPrerequisites Inherit="False" />
+    <costList Inherit="False" />
+    <stuffCategories Inherit="False" />
+    <size>(1,1)</size>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(1.16,1.16)</drawSize>
+      <shadowData>
+        <volume>(0.66,0.2,0.8)</volume>
+        <offset>(0,0,-0.025)</offset>
+      </shadowData>
+    </graphicData>
+    <castEdgeShadows>false</castEdgeShadows>
+    <statBases>
+      <BirthRitualQualityOffset>0</BirthRitualQualityOffset>
+    </statBases>
+    <building>
+      <bed_maxBodySize>0.25</bed_maxBodySize>
+      <bed_crib>true</bed_crib>
+      <bed_emptyCountsForBarracks>false</bed_emptyCountsForBarracks>
+      <bed_showSleeperBody>true</bed_showSleeperBody>
+      <bed_pawnDrawOffset>-0.1</bed_pawnDrawOffset>
+      <bed_DisplayOwnerType>false</bed_DisplayOwnerType>
+      <paintable>true</paintable>
+    </building>
+  </ThingDef>
+
+  <!-- HayBed -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_HayMat</defName>
+    <label>baby hay bed</label>
+    <description>A shallow timber frame filled with hay. Light enough to carry in a caravan.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Hay</texPath>
+    </graphicData>
+    <uiOrder>2021</uiOrder>
+    <techLevel>Neolithic</techLevel>
+    <constructionSkillPrerequisite>2</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>WoodLogs</li>
+    </stuffCategories>
+    <costStuffCount>5</costStuffCount>
+    <costList>
+      <Hay>10</Hay>
+    </costList>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <WorkToBuild>300</WorkToBuild>
+      <Mass>3</Mass>
+      <Bulk>12</Bulk>
+      <Beauty>0</Beauty>
+      <ImmunityGainSpeedFactor>1.0</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>0.8</SurgerySuccessChanceFactor>
+      <Comfort>0.35</Comfort>
+      <BedRestEffectiveness>0.80</BedRestEffectiveness>
+    </statBases>
+    <building>
+      <bed_healPerDay>6</bed_healPerDay>
+      <bed_caravansCanUse>true</bed_caravansCanUse>
+    </building>
+  </ThingDef>
+
+  <!-- SlabBed -->
+  <ThingDef ParentName="HSK_CribBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>HSK_Crib_Slab</defName>
+    <label>slab crib</label>
+    <description>A hard stone sleeping surface with raised edges. Favoured by those who value austerity.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Slab</texPath>
+    </graphicData>
+    <uiOrder>2023</uiOrder>
+    <techLevel>Medieval</techLevel>
+    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+    <researchPrerequisites>
+      <li>Beds_B1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    <costList>
+      <ComponentMedieval>3</ComponentMedieval>
+    </costList>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <WorkToBuild>200</WorkToBuild>
+      <Mass>15</Mass>
+      <Bulk>40</Bulk>
+      <Beauty>0</Beauty>
+      <BedRestEffectiveness>1</BedRestEffectiveness>
+      <ImmunityGainSpeedFactor>1</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>1</SurgerySuccessChanceFactor>
+      <Comfort>0</Comfort>
+    </statBases>
+    <building>
+      <bed_healPerDay>7</bed_healPerDay>
+      <bed_slabBed>true</bed_slabBed>
+    </building>
+  </ThingDef>
+
+  <!-- BagBed -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_Bag</defName>
+    <label>baby sleeping bag</label>
+    <description>A small hooded sleeping bag for an infant. Can be used in a caravan.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Bag</texPath>
+    </graphicData>
+    <uiOrder>2024</uiOrder>
+    <techLevel>Industrial</techLevel>
+    <researchPrerequisites>
+      <li>Beds_C1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <costStuffCount>15</costStuffCount>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <WorkToBuild>150</WorkToBuild>
+      <Mass>1.25</Mass>
+      <Bulk>5</Bulk>
+      <Beauty>1</Beauty>
+      <Flammability>1.5</Flammability>
+      <BedRestEffectiveness>0.82</BedRestEffectiveness>
+      <Comfort>0.55</Comfort>
+      <ImmunityGainSpeedFactor>1.0</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>0.75</SurgerySuccessChanceFactor>
+    </statBases>
+    <building>
+      <bed_healPerDay>6</bed_healPerDay>
+      <bed_caravansCanUse>true</bed_caravansCanUse>
+    </building>
+  </ThingDef>
+
+  <!-- Bed_Industrial_Single -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_Industrial</defName>
+    <label>industrial crib</label>
+    <description>A sturdy crib with a padded headboard, a sprung mattress and high rails.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Industrial</texPath>
+    </graphicData>
+    <uiOrder>2025</uiOrder>
+    <techLevel>Industrial</techLevel>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+      <li>Beds_C1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>HF</li>
+    </stuffCategories>
+    <costStuffCount>33</costStuffCount>
+    <costList>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>700</WorkToBuild>
+      <Mass>17.5</Mass>
+      <Bulk>42</Bulk>
+      <Beauty>7</Beauty>
+      <ImmunityGainSpeedFactor>1.05</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>0.95</SurgerySuccessChanceFactor>
+      <Comfort>0.9</Comfort>
+      <BedRestEffectiveness>1.0</BedRestEffectiveness>
+    </statBases>
+    <building>
+      <bed_healPerDay>7</bed_healPerDay>
+    </building>
+  </ThingDef>
+
+  <!-- RoyalBed -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_Royal</defName>
+    <label>royal crib</label>
+    <description>An ornate crib with a carved headboard and richly embroidered bedding.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Royal</texPath>
+    </graphicData>
+    <uiOrder>2027</uiOrder>
+    <techLevel>Industrial</techLevel>
+    <researchPrerequisites>
+      <li>Beds_C2</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>HF</li>
+    </stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    <costList>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Rubber>10</Rubber>
+      <SyntheticFibers>3</SyntheticFibers>
+    </costList>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>550</WorkToBuild>
+      <Mass>18</Mass>
+      <Bulk>42</Bulk>
+      <Beauty>8</Beauty>
+      <ImmunityGainSpeedFactor>1.07</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>0.97</SurgerySuccessChanceFactor>
+      <Comfort>1.25</Comfort>
+      <BedRestEffectiveness>1.05</BedRestEffectiveness>
+    </statBases>
+    <building>
+      <bed_healPerDay>7</bed_healPerDay>
+    </building>
+  </ThingDef>
+
+  <!-- Bed_Millenium_Single -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_Modern</defName>
+    <label>modern crib</label>
+    <description>Rounded sides and a quilted mattress cradle a sleeping infant.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Modern</texPath>
+    </graphicData>
+    <uiOrder>2028</uiOrder>
+    <techLevel>Industrial</techLevel>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+      <li>Beds_C3</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>13</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>HF</li>
+    </stuffCategories>
+    <costStuffCount>23</costStuffCount>
+    <costList>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Rubber>10</Rubber>
+      <Plastic>13</Plastic>
+    </costList>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>850</WorkToBuild>
+      <Mass>12.5</Mass>
+      <Bulk>30</Bulk>
+      <Beauty>5</Beauty>
+      <ImmunityGainSpeedFactor>1.07</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>0.97</SurgerySuccessChanceFactor>
+      <Comfort>1.07</Comfort>
+      <BedRestEffectiveness>1.05</BedRestEffectiveness>
+    </statBases>
+    <building>
+      <bed_healPerDay>7</bed_healPerDay>
+    </building>
+  </ThingDef>
+
+  <!-- Bed_Cryo_Single -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_Cryo</defName>
+    <label>cryo crib</label>
+    <description>An infant sleep pod that uses short cooling cycles to improve rest.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Cryo</texPath>
+    </graphicData>
+    <uiOrder>2029</uiOrder>
+    <techLevel>Spacer</techLevel>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+      <li>Cryptosleep</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>14</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Plastic</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <SyntheticFibers>5</SyntheticFibers>
+      <Electronics>1</Electronics>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <WorkToBuild>1050</WorkToBuild>
+      <Mass>30</Mass>
+      <Bulk>70</Bulk>
+      <Beauty>7</Beauty>
+      <ImmunityGainSpeedFactor>1.09</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>1.0</SurgerySuccessChanceFactor>
+      <Comfort>1.15</Comfort>
+      <BedRestEffectiveness>1.07</BedRestEffectiveness>
+    </statBases>
+    <building>
+      <bed_healPerDay>8</bed_healPerDay>
+    </building>
+  </ThingDef>
+
+  <!-- Bed_Spacer_Single -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_Spacer</defName>
+    <label>spacer crib</label>
+    <description>An advanced crib with a suspended sleeping surface and a translucent canopy.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Spacer</texPath>
+    </graphicData>
+    <uiOrder>2030</uiOrder>
+    <techLevel>Spacer</techLevel>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+      <li>Beds_E1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>17</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Plastic</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Glass>13</Glass>
+      <BiosyntheticMaterial>3</BiosyntheticMaterial>
+      <MagneticMaterial>3</MagneticMaterial>
+      <Microchips>1</Microchips>
+    </costList>
+    <statBases>
+      <MaxHitPoints>65</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Mass>25</Mass>
+      <Bulk>65</Bulk>
+      <Beauty>12</Beauty>
+      <ImmunityGainSpeedFactor>1.1</ImmunityGainSpeedFactor>
+      <SurgerySuccessChanceFactor>1.0</SurgerySuccessChanceFactor>
+      <Comfort>1.25</Comfort>
+      <BedRestEffectiveness>1.1</BedRestEffectiveness>
+    </statBases>
+    <building>
+      <bed_healPerDay>8</bed_healPerDay>
+    </building>
+  </ThingDef>
+
+  <!-- HospitalBed -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_Hospital</defName>
+    <label>hospital crib</label>
+    <description>A hospital cot with adjustable rails and fittings for medical equipment. Improves infant treatment and recovery.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/Hospital</texPath>
+    </graphicData>
+    <uiOrder>2031</uiOrder>
+    <techLevel>Industrial</techLevel>
+    <researchPrerequisites>
+      <li>HospitalBed</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Plastic</li>
+    </stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    <costList>
+      <Cloth>25</Cloth>
+      <MedicineIndustrial>5</MedicineIndustrial>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Mechanism>1</Mechanism>
+    </costList>
+    <statBases>
+      <MaxHitPoints>65</MaxHitPoints>
+      <WorkToBuild>775</WorkToBuild>
+      <Mass>20</Mass>
+      <Bulk>45</Bulk>
+      <Beauty>0</Beauty>
+      <BedRestEffectiveness>0.9</BedRestEffectiveness>
+      <Comfort>0.6</Comfort>
+      <ImmunityGainSpeedFactor>1.3</ImmunityGainSpeedFactor>
+      <MedicalTendQualityOffset>0.10</MedicalTendQualityOffset>
+      <SurgerySuccessChanceFactor>1.1</SurgerySuccessChanceFactor>
+    </statBases>
+    <building>
+      <bed_healPerDay>12</bed_healPerDay>
+      <bed_defaultMedical>true</bed_defaultMedical>
+    </building>
+  </ThingDef>
+
+  <!-- AdvHospitalBed -->
+  <ThingDef ParentName="HSK_CribBase">
+    <defName>HSK_Crib_ImprovedHospital</defName>
+    <label>advanced hospital crib</label>
+    <description>An intensive care cot with an integrated display. Improves infant care, recovery and surgical outcomes.</description>
+    <graphicData>
+      <texPath>Things/Building/HSKCribs/AdvHospital</texPath>
+    </graphicData>
+    <uiOrder>2032</uiOrder>
+    <techLevel>Spacer</techLevel>
+    <researchPrerequisites>
+      <li>Clinical_D1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>13</constructionSkillPrerequisite>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Plastic</li>
+    </stuffCategories>
+    <costStuffCount>40</costStuffCount>
+    <costList>
+      <Cloth>38</Cloth>
+      <Rubber>8</Rubber>
+      <MedicineUltratech>5</MedicineUltratech>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Electronics>1</Electronics>
+    </costList>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Mass>22.5</Mass>
+      <Bulk>49</Bulk>
+      <Beauty>0</Beauty>
+      <Comfort>0.8</Comfort>
+      <BedRestEffectiveness>0.95</BedRestEffectiveness>
+      <SurgerySuccessChanceFactor>1.15</SurgerySuccessChanceFactor>
+      <ImmunityGainSpeedFactor>1.45</ImmunityGainSpeedFactor>
+      <MedicalTendQualityOffset>0.13</MedicalTendQualityOffset>
+    </statBases>
+    <building>
+      <bed_healPerDay>14</bed_healPerDay>
+      <bed_defaultMedical>true</bed_defaultMedical>
+    </building>
+  </ThingDef>
+</Defs>

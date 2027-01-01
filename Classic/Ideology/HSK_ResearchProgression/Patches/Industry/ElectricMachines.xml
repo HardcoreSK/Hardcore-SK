@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Каждая проверка независима. Кузницы рас и топливные станки остаются у владельцев. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ElectricSmithy"]/researchPrerequisites[li="Metals_C1" and li="MicroelectronicsBasics"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="ElectricSmithy"]/researchPrerequisites[li="Metals_C1" and ../../ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+      <value><li>MicroelectronicsBasics</li></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ElectricSmelter"]/researchPrerequisites[li="Metals_C1" and li="MicroelectronicsBasics"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="ElectricSmelter"]/researchPrerequisites[li="Metals_C1" and ../../ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+      <value><li>MicroelectronicsBasics</li></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="TableSawmillElectric"]/researchPrerequisites[li="Metals_C1" and li="MicroelectronicsBasics"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="TableSawmillElectric"]/researchPrerequisites[li="Metals_C1" and ../../ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+      <value><li>MicroelectronicsBasics</li></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ElectricCrematorium"]/researchPrerequisites[li="Metals_C1" and li="MicroelectronicsBasics"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="ElectricCrematorium"]/researchPrerequisites[li="Metals_C1" and ../../ResearchProjectDef[defName="MicroelectronicsBasics"]]</xpath>
+      <value><li>MicroelectronicsBasics</li></value>
+    </nomatch>
+  </Operation>
+</Patch>

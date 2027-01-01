@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- В ХСК AmmoCraftNerf масштабирует базовые затраты согласно настройкам.
+       При штатном множителе 3 партия из 20 расходует 9 или 6 компонентов. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_30x29mmGrenade_HEDP"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_30x29mmGrenade_HEDP"]/ingredients/li[filter/thingDefs/li="ComponentIndustrial"]/count</xpath>
+      <value><count>3</count></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_30x29mmGrenade_Smoke"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_30x29mmGrenade_Smoke"]/ingredients/li[filter/thingDefs/li="ComponentIndustrial"]/count</xpath>
+      <value><count>2</count></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeLubricant"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeLubricant"]/ingredients/li[filter/thingDefs/li="ComponentIndustrial"]/count</xpath>
+      <value><count>2</count></value>
+    </match>
+  </Operation>
+</Patch>

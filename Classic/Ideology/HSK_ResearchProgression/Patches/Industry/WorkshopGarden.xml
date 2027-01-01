@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- В бочке готовят грибницу пяти культур. Для выращивания готовой грибницы бочка не нужна. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[@Name="HSK_MycProcess" and not(researchPrerequisites)]/researchPrerequisite[.="Fungiponics_B1"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[@Name="HSK_MycProcess" and not(researchPrerequisites)]/researchPrerequisite[.="Fungiponics_B1"]</xpath>
+      <value><researchPrerequisites><li>Fungiponics_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[@Name="HSK_MycPrepare" and @ParentName="HSK_MycProcess" and recipeUsers/li="CompostBarrel"
+      and ../RecipeDef[@Name="HSK_MycProcess"]/researchPrerequisites/li="Fungiponics_B1"
+      and ../ResearchProjectDef[defName="SewageSludgeComposting"]
+      and ../ThingDef[defName="CompostBarrel"]/researchPrerequisites/li="SewageSludgeComposting"
+      and not(researchPrerequisites/li="SewageSludgeComposting")]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/RecipeDef[@Name="HSK_MycPrepare"]/researchPrerequisites</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/RecipeDef[@Name="HSK_MycPrepare"]/researchPrerequisites</xpath>
+        <value><li>SewageSludgeComposting</li></value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/RecipeDef[@Name="HSK_MycPrepare"]</xpath>
+        <value><researchPrerequisites><li>SewageSludgeComposting</li></researchPrerequisites></value>
+      </nomatch>
+    </match>
+  </Operation>
+</Patch>

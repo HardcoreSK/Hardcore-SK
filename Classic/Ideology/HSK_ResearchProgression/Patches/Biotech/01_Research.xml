@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- More Injuries, стартовый тег ClassicStart сохраняется. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Medicine_A1"]]/ResearchProjectDef[defName="BasicAnatomy" and not(prerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="BasicAnatomy" and not(prerequisites)]</xpath>
+      <value><prerequisites><li>Medicine_A1</li></prerequisites></value>
+    </match>
+  </Operation>
+
+  <!-- Если список предков уже создан сторонним пакетом, дополняем его. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Medicine_A1"]]/ResearchProjectDef[defName="BasicAnatomy"]/prerequisites[not(li="Medicine_A1")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="BasicAnatomy"]/prerequisites[not(li="Medicine_A1")]</xpath>
+      <value><li>Medicine_A1</li></value>
+    </match>
+  </Operation>
+
+  <!-- Первая помощь после анатомии. Для СЛР остаётся отдельный путь. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Medicine_A2"]]/ResearchProjectDef[defName="BasicFirstAid"]/prerequisites[li="BasicAnatomy" and not(li="Medicine_A2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="BasicFirstAid"]/prerequisites[li="BasicAnatomy" and not(li="Medicine_A2")]</xpath>
+      <value><li>Medicine_A2</li></value>
+    </match>
+  </Operation>
+
+  <!-- Клиническое оборудование дополняет прежние условия экстренной помощи. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Clinical_B1"]]/ResearchProjectDef[defName="EmergencyMedicine"]/prerequisites[li="Cpr" and li="BasicFirstAid" and li="Electricity" and not(li="Clinical_B1")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="EmergencyMedicine"]/prerequisites[li="Cpr" and li="BasicFirstAid" and li="Electricity" and not(li="Clinical_B1")]</xpath>
+      <value><li>Clinical_B1</li></value>
+    </match>
+  </Operation>
+
+  <!-- Нейрохирургия требует такое же оснащение, как торакальная хирургия. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="VitalsMonitor"]]/ResearchProjectDef[defName="Neurosurgery"]/prerequisites[li="EmergencyMedicine" and not(li="VitalsMonitor")]/li[.="Fabrication"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef[defName="Neurosurgery"]/prerequisites[li="EmergencyMedicine" and not(li="VitalsMonitor")]/li[.="Fabrication"]</xpath>
+      <value><li>VitalsMonitor</li></value>
+    </match>
+  </Operation>
+
+  <!-- Для протезов XIII нужен кибернетический верстак IX. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Prosthesis_making_E1"]]/ResearchProjectDef[defName="Prosthesis_making_E5"]/prerequisites[li="Bionics" and not(li="Prosthesis_making_E1")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="Prosthesis_making_E5"]/prerequisites[li="Bionics" and not(li="Prosthesis_making_E1")]</xpath>
+      <value><li>Prosthesis_making_E1</li></value>
+    </match>
+  </Operation>
+
+  <!-- Biotech. Прямой путь к кремнию для программатора. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Metals_C1"]]/ResearchProjectDef[defName="BasicMechtech"]/prerequisites[li="Electronics_C2" and li="Electrical_engineering_C2" and li="Oil_Industry_C6" and li="Research_table_C1" and li="SolarPanels" and not(li="Metals_C1")]/li[.="Machining"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef[defName="BasicMechtech"]/prerequisites[li="Electronics_C2" and li="Electrical_engineering_C2" and li="Oil_Industry_C6" and li="Research_table_C1" and li="SolarPanels" and not(li="Metals_C1")]/li[.="Machining"]</xpath>
+      <value><li>Metals_C1</li></value>
+    </match>
+  </Operation>
+
+  <!-- Солнечные батареи остаются отдельным проектом. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="BasicMechtech"]/prerequisites[li="Metals_C1" and not(li="Machining")]/li[.="SolarPanels"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ResearchProjectDef[defName="BasicMechtech"]/prerequisites[li="Metals_C1" and not(li="Machining")]/li[.="SolarPanels"]</xpath>
+    </match>
+  </Operation>
+
+  <!-- Лабораторная станция для генетики и ультратехнологий. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Research_table_D2"]]/ResearchProjectDef[defName="Archogenetics" or defName="UltraMechtech"]/prerequisites[(li="GeneProcessor" or li="HighMechtech") and not(li="Research_table_D2")]/li[.="Fabrication"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef[defName="Archogenetics" or defName="UltraMechtech"]/prerequisites[(li="GeneProcessor" or li="HighMechtech") and not(li="Research_table_D2")]/li[.="Fabrication"]</xpath>
+      <value><li>Research_table_D2</li></value>
+    </match>
+  </Operation>
+
+  <!-- Ультракомпоненты включают знания D3. Анализ чипа сохраняется. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Components_E1"]]/ResearchProjectDef[defName="UltraMechtech"]/prerequisites[li="HighMechtech" and not(li="Components_E1")]/li[.="Components_D3"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ResearchProjectDef[defName="UltraMechtech"]/prerequisites[li="HighMechtech" and not(li="Components_E1")]/li[.="Components_D3"]</xpath>
+      <value><li>Components_E1</li></value>
+    </match>
+  </Operation>
+
+  <!-- Слабый ИИ нужен только для сильного. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Mechs_E1"]]/ResearchProjectDef[defName="Mechs_E2"]/prerequisites[li="UltraMechtech" and not(li="Mechs_E1")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="Mechs_E2"]/prerequisites[li="UltraMechtech" and not(li="Mechs_E1")]</xpath>
+      <value><li>Mechs_E1</li></value>
+    </match>
+  </Operation>
+</Patch>

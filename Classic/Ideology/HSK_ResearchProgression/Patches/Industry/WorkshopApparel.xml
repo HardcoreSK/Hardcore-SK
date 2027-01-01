@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Портняжные столы. Отдельные изделия Vile и Royalty выбираются только при наличии. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeCPH" or defName="MakeCPS"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Apparel_C5" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeCPH" or defName="MakeCPS"][not(researchPrerequisites)]
+      /researchPrerequisite[.="Apparel_C5" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><researchPrerequisites><li>Apparel_C5</li><li>Metals_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeCPH" or defName="MakeCPS"]/researchPrerequisites
+      [(li="Apparel_C5" or ../researchPrerequisite="Apparel_C5") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeCPH" or defName="MakeCPS"]/researchPrerequisites
+      [(li="Apparel_C5" or ../researchPrerequisite="Apparel_C5") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><li>Metals_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="CE_Apparel_BallisticShield"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="FlakArmor" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="CE_Apparel_BallisticShield"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="FlakArmor" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><researchPrerequisites><li>FlakArmor</li><li>Metals_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="CE_Apparel_BallisticShield"]/recipeMaker/researchPrerequisites
+      [(li="FlakArmor" or ../researchPrerequisite="FlakArmor") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="CE_Apparel_BallisticShield"]/recipeMaker/researchPrerequisites
+      [(li="FlakArmor" or ../researchPrerequisite="FlakArmor") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><li>Metals_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Tool_Multitool"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Electronics_D1" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Tool_Multitool"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Electronics_D1" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><researchPrerequisites><li>Electronics_D1</li><li>Metals_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Tool_Multitool"]/recipeMaker/researchPrerequisites
+      [(li="Electronics_D1" or ../researchPrerequisite="Electronics_D1") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Tool_Multitool"]/recipeMaker/researchPrerequisites
+      [(li="Electronics_D1" or ../researchPrerequisite="Electronics_D1") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><li>Metals_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Beret"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="NobleApparel" and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_Beret"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="NobleApparel" and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+      <value><researchPrerequisites><li>NobleApparel</li><li>Fabrication</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Beret"]/recipeMaker/researchPrerequisites
+      [(li="NobleApparel" or ../researchPrerequisite="NobleApparel") and not(li="Fabrication") and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Apparel_Beret"]/recipeMaker/researchPrerequisites
+      [(li="NobleApparel" or ../researchPrerequisite="NobleApparel") and not(li="Fabrication") and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+      <value><li>Fabrication</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Earmuff" or defName="Apparel_Sunshades"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Apparel_B1" and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_Earmuff" or defName="Apparel_Sunshades"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Apparel_B1" and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+      <value><researchPrerequisites><li>Apparel_B1</li><li>Fabrication</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Earmuff" or defName="Apparel_Sunshades"]/recipeMaker/researchPrerequisites
+      [(li="Apparel_B1" or ../researchPrerequisite="Apparel_B1") and not(li="Fabrication") and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Apparel_Earmuff" or defName="Apparel_Sunshades"]/recipeMaker/researchPrerequisites
+      [(li="Apparel_B1" or ../researchPrerequisite="Apparel_B1") and not(li="Fabrication") and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+      <value><li>Fabrication</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Hat_BanditScarf"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="ComplexClothing" and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Hat_BanditScarf"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="ComplexClothing" and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+      <value><researchPrerequisites><li>ComplexClothing</li><li>Fabrication</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Hat_BanditScarf"]/recipeMaker/researchPrerequisites
+      [(li="ComplexClothing" or ../researchPrerequisite="ComplexClothing") and not(li="Fabrication") and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Hat_BanditScarf"]/recipeMaker/researchPrerequisites
+      [(li="ComplexClothing" or ../researchPrerequisite="ComplexClothing") and not(li="Fabrication") and /Defs/ResearchProjectDef[defName="Fabrication"]]</xpath>
+      <value><li>Fabrication</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_WandererPlate"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="PlateArmor" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_WandererPlate"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="PlateArmor" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><researchPrerequisites><li>PlateArmor</li><li>Apparel_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_WandererPlate"]/recipeMaker/researchPrerequisites
+      [(li="PlateArmor" or ../researchPrerequisite="PlateArmor") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Apparel_WandererPlate"]/recipeMaker/researchPrerequisites
+      [(li="PlateArmor" or ../researchPrerequisite="PlateArmor") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><li>Apparel_B1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_HuskerHood" or defName="Slag_Plate_Improved"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Armor_Improvised" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_HuskerHood" or defName="Slag_Plate_Improved"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Armor_Improvised" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><researchPrerequisites><li>Armor_Improvised</li><li>Apparel_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_HuskerHood" or defName="Slag_Plate_Improved"]/recipeMaker/researchPrerequisites
+      [(li="Armor_Improvised" or ../researchPrerequisite="Armor_Improvised") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Apparel_HuskerHood" or defName="Slag_Plate_Improved"]/recipeMaker/researchPrerequisites
+      [(li="Armor_Improvised" or ../researchPrerequisite="Armor_Improvised") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><li>Apparel_B1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MedievalArmor_Gambeson" or defName="MedievalTimes_PaddedJacket"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Armor_IronAge" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MedievalArmor_Gambeson" or defName="MedievalTimes_PaddedJacket"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Armor_IronAge" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><researchPrerequisites><li>Armor_IronAge</li><li>Apparel_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MedievalArmor_Gambeson" or defName="MedievalTimes_PaddedJacket"]/recipeMaker/researchPrerequisites
+      [(li="Armor_IronAge" or ../researchPrerequisite="Armor_IronAge") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MedievalArmor_Gambeson" or defName="MedievalTimes_PaddedJacket"]/recipeMaker/researchPrerequisites
+      [(li="Armor_IronAge" or ../researchPrerequisite="Armor_IronAge") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><li>Apparel_B1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MedievalTimes_Shirt_Tunic"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Armor_Rennaisance" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MedievalTimes_Shirt_Tunic"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Armor_Rennaisance" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><researchPrerequisites><li>Armor_Rennaisance</li><li>Apparel_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MedievalTimes_Shirt_Tunic"]/recipeMaker/researchPrerequisites
+      [(li="Armor_Rennaisance" or ../researchPrerequisite="Armor_Rennaisance") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MedievalTimes_Shirt_Tunic"]/recipeMaker/researchPrerequisites
+      [(li="Armor_Rennaisance" or ../researchPrerequisite="Armor_Rennaisance") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><li>Apparel_B1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_FSDesertRobe" or defName="Apparel_RagDressB"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Apparel_A1" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Apparel_FSDesertRobe" or defName="Apparel_RagDressB"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Apparel_A1" and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><researchPrerequisites><li>Apparel_A1</li><li>Apparel_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_FSDesertRobe" or defName="Apparel_RagDressB"]/recipeMaker/researchPrerequisites
+      [(li="Apparel_A1" or ../researchPrerequisite="Apparel_A1") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Apparel_FSDesertRobe" or defName="Apparel_RagDressB"]/recipeMaker/researchPrerequisites
+      [(li="Apparel_A1" or ../researchPrerequisite="Apparel_A1") and not(li="Apparel_B1") and /Defs/ResearchProjectDef[defName="Apparel_B1"]]</xpath>
+      <value><li>Apparel_B1</li></value>
+    </match>
+  </Operation>
+</Patch>

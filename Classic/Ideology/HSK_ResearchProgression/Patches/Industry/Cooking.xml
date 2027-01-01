@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Первая плита. Муку можно купить. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeFriedOnions"]/researchPrerequisite[.="Food_B4"]</xpath>
+    <nomatch Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeFriedOnions"]/researchPrerequisite[.="Food_B1" and /Defs/ResearchProjectDef[defName="Food_B4"]]</xpath>
+      <value><researchPrerequisite>Food_B4</researchPrerequisite></value>
+    </nomatch>
+  </Operation>
+  <!-- Выпечка уже включает гриль. Массовое приготовление сохраняет свою позднюю ступень. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeCheeseGrilled"]/researchPrerequisite[.="Bakery_B1"]</xpath>
+    <nomatch Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeCheeseGrilled"]/researchPrerequisite[.="Food_B3" and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+      <value><researchPrerequisite>Bakery_B1</researchPrerequisite></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeCheeseGrilledBulk"][not(researchPrerequisites)]
+      /researchPrerequisite[.="PackagedSurvivalMeal" and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeCheeseGrilledBulk"][not(researchPrerequisites)]
+      /researchPrerequisite[.="PackagedSurvivalMeal" and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+      <value><researchPrerequisites><li>PackagedSurvivalMeal</li><li>Bakery_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeCheeseGrilledBulk"]/researchPrerequisites
+      [(li="PackagedSurvivalMeal" or ../researchPrerequisite="PackagedSurvivalMeal") and not(li="Bakery_B1") and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="MakeCheeseGrilledBulk"]/researchPrerequisites
+      [(li="PackagedSurvivalMeal" or ../researchPrerequisite="PackagedSurvivalMeal") and not(li="Bakery_B1") and /Defs/ResearchProjectDef[defName="Bakery_B1"]]</xpath>
+      <value><li>Bakery_B1</li></value>
+    </match>
+  </Operation>
+  <!-- Вход и выход одной линии. Электроника входит в Food_C1. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="NutrientPasteDispenser"]/researchPrerequisites/li[.="Food_C2"]</xpath>
+    <nomatch Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="NutrientPasteDispenser"]/researchPrerequisites/li[.="Food_C3" and /Defs/ResearchProjectDef[defName="Food_C2"]]</xpath>
+      <value><li>Food_C2</li></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Hopper"]/researchPrerequisites/li[.="Food_C2"]</xpath>
+    <nomatch Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="Hopper"]/researchPrerequisites/li[.="MicroelectronicsBasics" and /Defs/ResearchProjectDef[defName="Food_C2"]]</xpath>
+      <value><li>Food_C2</li></value>
+    </nomatch>
+  </Operation>
+</Patch>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ScenarioDef[defName="HSKLS_SeventhBowl"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ScenarioDef[defName="HSKLS_SeventhBowl"]/scenario/parts</xpath>
+      <value>
+        <li Class="HSK.ResearchUI.BowlStudies">
+          <def>HSK_BowlStudies</def>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

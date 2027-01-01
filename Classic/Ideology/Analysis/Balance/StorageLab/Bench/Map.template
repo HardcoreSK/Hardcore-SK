@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; base-uri 'none'">
+<title>Семена в Серой Лиге · HSK</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 18px;font:16px/1.45 system-ui,sans-serif;max-width:1070px;background:#101c20;color:#ebf3ee}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,4.2vw,43px);letter-spacing:-1px}h2{font-size:20px}
+.kicker{font-size:12px;font-weight:650;color:#98dfbd;letter-spacing:1.75px;text-transform:uppercase}
+small,.hint{color:#b4c7cd;font-size:14px}button,select{color:inherit;background:#253b42;border:1px solid #455e66;border-radius:6px;font:inherit;cursor:pointer;padding:7px}
+button:focus-visible,select:focus-visible,button:hover{outline:2px solid #ffe6aa;outline-offset:1px}
+.cols{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin-top:16px}
+.pane{padding:18px;background:#192a30;border-radius:12px;border:1px solid #344d54}
+#matrix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:center;text-align:center;margin:15px 0}
+#matrix button{aspect-ratio:1/1;padding:0;min-width:0;font-size:clamp(12px,1.8vw,16px)}
+.gridlabel{font-size:12px;color:#a6bbc2}button.lit{background:#a9dfbf;color:#103126;font-weight:700;border-color:#a9dfbf}
+button[data-active=true]{outline:3px solid #f6bf66;outline-offset:0}
+#stats{display:flex;gap:14px 28px;flex-wrap:wrap;margin:16px 0}
+#stats b{font-size:24px;color:#b1e6c6;display:block}select{max-width:100%;margin-left:4px}
+#outside{margin:8px 0 4px;display:flex;gap:6px;flex-wrap:wrap}
+#outside button{font-size:13px}#detail{min-height:110px}
+.line{display:flex;gap:8px;justify-content:space-between;border-top:1px solid #334951;padding:6px 0;font-size:14px}
+.s{color:#a9dfbf}.separator{margin:18px 0;border-top:1px solid #455e66}
+#impact{color:#ffd291}.summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:770px){.cols{grid-template-columns:1fr}.pane{padding:13px}#matrix{gap:3px}.gridlabel{font-size:10px}select{margin:0;width:100%}}
+</style>
+<body><p class="kicker">Серая Лига · HSK 1.7 · снимок 27.12.2026</p>
+<h1>Где лежат семена</h1>
+<p class="hint">Снимок 82 деревянных ящиков A и B. Зелёным отмечены посевные семена SeedsPlease. Особые семена деревьев из Ideology, например Гауранлен, относятся к другой категории и показаны как обычный груз.</p>
+<div class="summary"><label for="crop">Найти культуру</label><select id="crop"><option value="">Все виды семян</option></select><button id="reset">Сбросить</button></div>
+<div id="stats"></div>
+<div class="cols"><section class="pane"><h2>Главный склад</h2>
+<p class="hint">Север сверху. По горизонтали X, по вертикали Z. Число на ящике показывает количество подходящих стопок. Нажмите на ящик для просмотра.</p>
+<div id="matrix"></div>
+<h2>За пределами склада</h2><p class="hint">Другие ящики на карте. На схеме нет стен и маршрутов пешек.</p><div id="outside"></div></section>
+<section class="pane"><h2 id="title"></h2><p class="hint" id="boxinfo"></p><div id="detail"></div>
+<div class="separator"></div>
+<h2>Если изменить вместимость</h2>
+<label>Стопок на ящик <select id="limit"><option>6</option><option>8</option><option>9</option><option selected>10</option><option>12</option></select></label>
+<p id="impact"></p><p class="hint">Расчёт для всех 82 ящиков с текущим содержимым, без перекладывания. Настройки игры не меняются.</p>
+<div class="separator"></div>
+<h2>Сколько нужно ящиков для семян</h2>
+<p id="packed"></p><p class="hint">Расчёт для прототипа на 16 стопок при свободной сортировке. В игре на результат влияют приоритеты, совместимость стопок, работа грузчиков и расход семян.</p>
+</section></div>
+<script id="data" type="application/json">@@BOXES@@</script>
+<script>
+const $=id=>document.getElementById(id);
+const boxes=JSON.parse($("data").textContent);
+const types=[...new Set(boxes.flatMap(b=>b.seeds.map(s=>s[0])))].sort((a,b)=>a.localeCompare(b,"ru"));
+types.forEach(t=>$("crop").add(new Option(t,t)));
+function el(tag,txt,c=""){const e=document.createElement(tag);e.className=c;e.textContent=txt;return e}
+const picks=b=>b.seeds.filter(s=>!$("crop").value||$("crop").value===s[0]);
+const n=b=>b.seeds.length+b.cargo.length;
+function choose(b){
+ const index=boxes.indexOf(b);
+ document.querySelectorAll("button[data-box]").forEach(x=>{x.dataset.active=String(Number(x.dataset.box)===index)});
+ $("title").textContent="Ящик "+b.kind+" · X "+b.x+"   Z "+b.z;
+ $("boxinfo").textContent="Занято "+n(b)+" из 10 мест. Стопок семян — "+b.seeds.length+".";
+ $("detail").replaceChildren();
+ for(const [name,count] of [...b.seeds,...b.cargo]){
+  const row=el("div","","line");row.append(el("span",name,b.seeds.some(s=>s[0]===name)?"s":""),el("b",String(count)));$("detail").append(row);
+ }
+ if(!n(b))$("detail").append(el("p","Ящик пуст.","hint"));
+}
+function btn(b,out=false){
+ const v=picks(b).length;
+ const text=out?b.x+" / "+b.z+" · "+v:(v?String(v):"·");
+ const k=el("button",text,v?"lit":"");
+ k.dataset.box=boxes.indexOf(b);k.title="Ящик "+b.kind+" · "+b.x+" / "+b.z+" · Стопок "+v;
+ k.setAttribute("aria-label",k.title);k.onclick=()=>choose(b);return k;
+}
+function draw(){
+ const cells=$("matrix"),other=$("outside"),stats=$("stats");
+ cells.replaceChildren(el('div','Z','gridlabel'));other.replaceChildren();stats.replaceChildren();
+ const list=boxes.filter(b=>picks(b).length), stacks=list.flatMap(picks),items=stacks.reduce((t,s)=>t+s[1],0),kinds=new Set(stacks.map(s=>s[0])).size;
+ for(const [v,label] of [[items,"Семян"],[kinds,"Видов"],[stacks.length,"Стопок"],[list.length,"Ящиков с ними"]]){
+  const box=el("div","");box.append(el("b",String(v)),el("small",label));stats.append(box)
+ }
+ for(let x=108;x<=118;x++)cells.append(el("div",String(x),"gridlabel"));
+ const main=new Set();
+ for(let z=126;z>=116;z--){
+  cells.append(el("div",String(z),"gridlabel"));
+  for(let x=108;x<=118;x++){
+   const b=boxes.find(s=>s.x===x && s.z===z);
+   if(b){main.add(b);cells.append(btn(b))}else cells.append(el("div",""));
+  }
+ }
+ boxes.filter(b=>!main.has(b)).forEach(b=>other.append(btn(b,true)));
+ $("packed").textContent="При нынешнем делении на стопки потребуется "+Math.ceil(stacks.length/16)+". При объединении до одной стопки на вид — "+Math.ceil(kinds/16)+".";
+ choose(list.sort((a,b)=>picks(b).length-picks(a).length)[0]||boxes[0]);
+}
+function impact(){
+ const cap=Number($("limit").value),overflow=boxes.filter(b=>n(b)>cap);
+ $("impact").textContent=overflow.length?"Выше лимита окажутся "+overflow.length+" из 82 ящиков. Придётся переложить стопок — "+overflow.reduce((k,b)=>k+n(b)-cap,0)+".":"Все текущие стопки помещаются.";
+}
+$("reset").onclick=()=>{$("crop").value="";$("limit").value="10";draw();impact()};
+$("crop").onchange=draw;$("limit").onchange=impact;draw();impact();
+</script></body></html>

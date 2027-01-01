@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- TribalCrib inherits ComplexFurniture from SansComfortBedBase. Bedroll only needs Beds_A1. -->
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[defName="TribalCrib"]/researchPrerequisites</xpath>
+    <attribute>Inherit</attribute>
+    <value>False</value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ArchitectSense.DesignationSubCategoryDef[defName="SubCategory_KidsBeds"]/defNames</xpath>
+    <value>
+      <li>HSK_Crib_HayMat</li>
+      <li>HSK_Crib_Bag</li>
+      <li>HSK_Crib_Industrial</li>
+      <li>HSK_Crib_Royal</li>
+      <li>HSK_Crib_Modern</li>
+      <li>HSK_Crib_Cryo</li>
+      <li>HSK_Crib_Spacer</li>
+      <li>HSK_Crib_Hospital</li>
+      <li>HSK_Crib_ImprovedHospital</li>
+    </value>
+  </Operation>
+
+  <!-- Like both adult slabs, the crib is a designator supplied by the meme itself. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/MemeDef[defName="PainIsVirtue"]/addDesignators[li="SlabBed"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/MemeDef[defName="PainIsVirtue"]/addDesignators</xpath>
+      <value>
+        <li>HSK_Crib_Slab</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Core + skyarkhangel.hsk. Мультианализатор у тяжёлых турелей I обязателен и для продолжений. -->
+  <Operation Class="PatchOperationTest">
+    <xpath>Defs[count(ResearchProjectDef[defName="SniperTurret"][count(techLevel)=1 and (techLevel="Industrial" or techLevel="Spacer")])=1 and count(ResearchProjectDef[defName="Heavy_turrets_C2"][count(techLevel)=1 and (techLevel="Industrial" or techLevel="Spacer")])=1 and count(ResearchProjectDef[defName="Artillery_C2"][count(techLevel)=1 and (techLevel="Industrial" or techLevel="Spacer")])=1 and count(ResearchProjectDef[defName="Rockets_C2"][count(techLevel)=1 and (techLevel="Industrial" or techLevel="Spacer")])=1]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ResearchProjectDef[defName="SniperTurret" or defName="Heavy_turrets_C2" or defName="Artillery_C2" or defName="Rockets_C2"]/techLevel[.="Industrial" or .="Spacer"]</xpath>
+    <value>
+      <techLevel>Spacer</techLevel>
+    </value>
+  </Operation>
+  <!-- th3fr3d.extendedinjuries. Обе операции требуют высокотехнологичного стола и мультианализатора. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>More Injuries (Continued) — ХСК</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationTest">
+          <xpath>Defs[count(ResearchProjectDef[defName="Neurosurgery"][count(techLevel)=1 and (techLevel="Industrial" or techLevel="Spacer")])=1 and count(ResearchProjectDef[defName="AdvancedThoracicSurgery"][count(techLevel)=1 and (techLevel="Industrial" or techLevel="Spacer")])=1]</xpath>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ResearchProjectDef[defName="Neurosurgery" or defName="AdvancedThoracicSurgery"]/techLevel[.="Industrial" or .="Spacer"]</xpath>
+          <value>
+            <techLevel>Spacer</techLevel>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

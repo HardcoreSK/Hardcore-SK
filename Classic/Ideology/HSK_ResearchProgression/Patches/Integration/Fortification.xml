@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Core + skyarkhangel.hsk.core. IEDs в ХСК открывает амбразуры и фортификацию, а не ловушки.
+       Сохраняем стоимость, Fortification_B2 и все прочие условия строительства и исследований. -->
+  <Operation Class="PatchOperationTest">
+    <xpath>Defs/ResearchProjectDef[defName="IEDs" and prerequisites/li="Fortification_B2" and tab="Buildings_SK"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="IEDs" and prerequisites/li="Fortification_B2" and tab="Buildings_SK"]/hideWhen/trapsDisabled[.="true" or .="True"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ResearchProjectDef[defName="IEDs" and prerequisites/li="Fortification_B2" and tab="Buildings_SK"]/hideWhen/trapsDisabled[.="true" or .="True"]</xpath>
+    </match>
+    <nomatch Class="PatchOperationTest">
+      <xpath>Defs/ResearchProjectDef[defName="IEDs" and prerequisites/li="Fortification_B2" and tab="Buildings_SK"][not(hideWhen/trapsDisabled) or hideWhen/trapsDisabled="false" or hideWhen/trapsDisabled="False"]</xpath>
+    </nomatch>
+  </Operation>
+</Patch>

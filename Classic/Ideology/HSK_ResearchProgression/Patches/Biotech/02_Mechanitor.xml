@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Оружие, в том числе встроенные турели центуриона и королевы. Сохраняем ступень из родительского рецепта. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Machining"] and ResearchProjectDef[defName="BasicMechtech"]]/RecipeDef[(defName="Militor" or defName="Pikeman" or defName="Scorcher" or defName="Lancer" or defName="CentipedeGunner" or defName="CentipedeBurner" or defName="Diabolus" or defName="CentipedeBlaster" or defName="Legionary" or defName="Tesseron" or defName="Centurion" or defName="Warqueen") and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[(defName="Militor" or defName="Pikeman" or defName="Scorcher" or defName="Lancer" or defName="CentipedeGunner" or defName="CentipedeBurner" or defName="Diabolus" or defName="CentipedeBlaster" or defName="Legionary" or defName="Tesseron" or defName="Centurion" or defName="Warqueen") and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>Machining</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+
+  <!-- Оба шлема, гарнитура и костюм на современной портняжной установке. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Apparel_D1"]]/ThingDef[(defName="Apparel_ArmorHelmetMechCommander" or defName="Apparel_ArmorHelmetMechlordHelmet" or defName="Apparel_IntegratorHeadset" or defName="Apparel_MechlordSuit")]/recipeMaker[(researchPrerequisite="StandardMechtech" or researchPrerequisite="HighMechtech") and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Apparel_ArmorHelmetMechCommander" or defName="Apparel_ArmorHelmetMechlordHelmet" or defName="Apparel_IntegratorHeadset" or defName="Apparel_MechlordSuit")]/recipeMaker[(researchPrerequisite="StandardMechtech" or researchPrerequisite="HighMechtech") and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>Apparel_D1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+
+  <!-- Импланты механитора изготавливаются на столе синтетических органов. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Prosthesis_making_D3"]]/ThingDef[(defName="ControlSublink" or defName="ControlSublinkHigh" or defName="RemoteRepairer" or defName="MechFormfeeder" or defName="RemoteShielder" or defName="RepairProbe")]/recipeMaker[(researchPrerequisite="StandardMechtech" or researchPrerequisite="HighMechtech" or researchPrerequisite="UltraMechtech") and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="ControlSublink" or defName="ControlSublinkHigh" or defName="RemoteRepairer" or defName="MechFormfeeder" or defName="RemoteShielder" or defName="RepairProbe")]/recipeMaker[(researchPrerequisite="StandardMechtech" or researchPrerequisite="HighMechtech" or researchPrerequisite="UltraMechtech") and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>Prosthesis_making_D3</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+</Patch>

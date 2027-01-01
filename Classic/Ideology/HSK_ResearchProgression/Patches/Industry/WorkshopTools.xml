@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Заказ на обеих кузницах требует бронзы. Второй станок инструмента тоже требует металлообработку через Components_D1. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_Agriculture"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Ergonomics_C1" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_Agriculture"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Ergonomics_C1" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><researchPrerequisites><li>Ergonomics_C1</li><li>Metals_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_Agriculture"]/recipeMaker/researchPrerequisites
+      [(li="Ergonomics_C1" or ../researchPrerequisite="Ergonomics_C1") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_Agriculture"]/recipeMaker/researchPrerequisites
+      [(li="Ergonomics_C1" or ../researchPrerequisite="Ergonomics_C1") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><li>Metals_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_LeafBlower"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Electrical_engineering_C2" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_LeafBlower"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Electrical_engineering_C2" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><researchPrerequisites><li>Electrical_engineering_C2</li><li>Metals_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_LeafBlower"]/recipeMaker/researchPrerequisites
+      [(li="Electrical_engineering_C2" or ../researchPrerequisite="Electrical_engineering_C2") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_LeafBlower"]/recipeMaker/researchPrerequisites
+      [(li="Electrical_engineering_C2" or ../researchPrerequisite="Electrical_engineering_C2") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><li>Metals_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_ToolBox"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Ergonomics_C2" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_ToolBox"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Ergonomics_C2" and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><researchPrerequisites><li>Ergonomics_C2</li><li>Metals_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_ToolBox"]/recipeMaker/researchPrerequisites
+      [(li="Ergonomics_C2" or ../researchPrerequisite="Ergonomics_C2") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_ToolBox"]/recipeMaker/researchPrerequisites
+      [(li="Ergonomics_C2" or ../researchPrerequisite="Ergonomics_C2") and not(li="Metals_C1") and /Defs/ResearchProjectDef[defName="Metals_C1"]]</xpath>
+      <value><li>Metals_C1</li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_Trowel"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Construction_B1" and /Defs/ResearchProjectDef[defName="Craft_B1"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_Trowel"]/recipeMaker[not(researchPrerequisites)]
+      /researchPrerequisite[.="Construction_B1" and /Defs/ResearchProjectDef[defName="Craft_B1"]]</xpath>
+      <value><researchPrerequisites><li>Construction_B1</li><li>Craft_B1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PEMC_Tool_Trowel"]/recipeMaker/researchPrerequisites
+      [(li="Construction_B1" or ../researchPrerequisite="Construction_B1") and not(li="Craft_B1") and /Defs/ResearchProjectDef[defName="Craft_B1"]]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="PEMC_Tool_Trowel"]/recipeMaker/researchPrerequisites
+      [(li="Construction_B1" or ../researchPrerequisite="Construction_B1") and not(li="Craft_B1") and /Defs/ResearchProjectDef[defName="Craft_B1"]]</xpath>
+      <value><li>Craft_B1</li></value>
+    </match>
+  </Operation>
+</Patch>

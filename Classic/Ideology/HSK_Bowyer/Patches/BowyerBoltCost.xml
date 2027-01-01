@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The optional light recipe comes from HSK More Balance Economy.
+       Keep the heavy bolt at Core SK's 10 metal per 50. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="MakeAmmo_Bolt_Light" and products/Ammo_Bolt_Light=50]/ingredients/li[filter/categories/li="Metallic"]/count</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="MakeAmmo_Bolt_Light" and products/Ammo_Bolt_Light=50]/ingredients/li[filter/categories/li="Metallic"]/count</xpath>
+      <value>
+        <count>5</count>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Skip the additional Economy surcharge for the two plain
+       recipes, including when AmmoCraftNerf reapplies the mod settings.
+       This list contains recipe names, not Def references. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HSKMoreHardcore.HardcoreSettingsDef[defName="HSK_HardcoreSettings"]/ammoCraftExcludedRecipes[not(li="MakeAmmo_Bolt_Metallic")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HSKMoreHardcore.HardcoreSettingsDef[defName="HSK_HardcoreSettings"]/ammoCraftExcludedRecipes</xpath>
+      <value>
+        <li>MakeAmmo_Bolt_Metallic</li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HSKMoreHardcore.HardcoreSettingsDef[defName="HSK_HardcoreSettings"]/ammoCraftExcludedRecipes[not(li="MakeAmmo_Bolt_Light")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/HSKMoreHardcore.HardcoreSettingsDef[defName="HSK_HardcoreSettings"]/ammoCraftExcludedRecipes</xpath>
+      <value>
+        <li>MakeAmmo_Bolt_Light</li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

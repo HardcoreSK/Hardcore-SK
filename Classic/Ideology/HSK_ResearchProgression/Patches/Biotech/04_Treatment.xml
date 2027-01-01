@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Наложение шины требует анатомии. Для изготовления расходника достаточно ремесла. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="BasicAnatomy"]]/RecipeDef[defName="SplintFracture"]/researchPrerequisites[li="Craft_0" and not(li="BasicAnatomy")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="SplintFracture"]/researchPrerequisites[li="Craft_0" and not(li="BasicAnatomy")]</xpath>
+      <value><li>BasicAnatomy</li></value>
+    </match>
+  </Operation>
+
+  <!-- Заказы препаратов More Injuries на медицинской лаборатории. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"] and ResearchProjectDef[defName="BasicFirstAid"]]/ThingDef[(defName="Epinephrine" or defName="Ketamine" or defName="Morphine" or defName="Chloroform")]/recipeMaker[recipeUsers/li="DrugLab"]/researchPrerequisites[not(li="Chemistry_C2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Epinephrine" or defName="Ketamine" or defName="Morphine" or defName="Chloroform")]/recipeMaker[recipeUsers/li="DrugLab"]/researchPrerequisites[not(li="Chemistry_C2")]</xpath>
+      <value><li>Chemistry_C2</li></value>
+    </match>
+  </Operation>
+
+  <!-- Гемостатик и обе партии физраствора на том же столе. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"] and ResearchProjectDef[defName="BasicFirstAid"]]/RecipeDef[(defName="Make_HemostatFive" or defName="Make_SalineBagFive" or defName="Make_SalineBag") and recipeUsers/li="DrugLab"]/researchPrerequisites[not(li="Chemistry_C2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[(defName="Make_HemostatFive" or defName="Make_SalineBagFive" or defName="Make_SalineBag") and recipeUsers/li="DrugLab"]/researchPrerequisites[not(li="Chemistry_C2")]</xpath>
+      <value><li>Chemistry_C2</li></value>
+    </match>
+  </Operation>
+
+  <!-- Дефибриллятор и торакоскоп требуют стол резчика в ХСК. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Stones_C1"] and ResearchProjectDef[defName="EmergencyMedicine"]]/RecipeDef[(defName="Make_Defibrillator" or defName="Make_Thoracoscope") and recipeUsers/li="TableMachining"]/researchPrerequisites[not(li="Stones_C1")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[(defName="Make_Defibrillator" or defName="Make_Thoracoscope") and recipeUsers/li="TableMachining"]/researchPrerequisites[not(li="Stones_C1")]</xpath>
+      <value><li>Stones_C1</li></value>
+    </match>
+  </Operation>
+
+  <!-- Отсос выпускается на том же столе. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Stones_C1"]]/ThingDef[(defName="SuctionDevice")]/recipeMaker[researchPrerequisite="EmergencyMedicine" and recipeUsers/li="TableMachining" and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="SuctionDevice")]/recipeMaker[researchPrerequisite="EmergencyMedicine" and recipeUsers/li="TableMachining" and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>Stones_C1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+
+  <!-- Антисы. HSK Races позже допишет одиночное требование C1 и навыки, сохраняя добавленное условие станка. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="AntyMachining"] and ThingDef[defName="AntyCopyTableMachining"]]/ThingDef[(defName="AT_ExoProstheticArm" or defName="AT_ExoProstheticLeg") and not(recipeMaker)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="AT_ExoProstheticArm" or defName="AT_ExoProstheticLeg") and not(recipeMaker)]</xpath>
+      <value><recipeMaker><researchPrerequisites><li>AntyMachining</li></researchPrerequisites></recipeMaker></value>
+    </match>
+  </Operation>
+
+  <!-- Антисы. Сохраняем профильные знания и размеры партий. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"]]/ThingDef[(defName="Antypheromone_Charge_Fix" or defName="Antypheromone_Shooting")]/recipeMaker[researchPrerequisite="Antypheromonestim" and recipeUsers/li="DrugLab" and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="Antypheromone_Charge_Fix" or defName="Antypheromone_Shooting")]/recipeMaker[researchPrerequisite="Antypheromonestim" and recipeUsers/li="DrugLab" and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>Chemistry_C2</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+
+  <!-- Антисы. Ингалятор последнего уровня также требует крупной колонии. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Chemistry_C2"] and ResearchProjectDef[defName="Antypheromonestim"]]/ThingDef[defName="Antypheromone_Suicide"]/recipeMaker[recipeUsers/li="DrugLab"]/researchPrerequisites[li="Antypheromonestim" and li="Largecolony" and not(li="Chemistry_C2")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Antypheromone_Suicide"]/recipeMaker[recipeUsers/li="DrugLab"]/researchPrerequisites[li="Antypheromonestim" and li="Largecolony" and not(li="Chemistry_C2")]</xpath>
+      <value><li>Chemistry_C2</li></value>
+    </match>
+  </Operation>
+</Patch>

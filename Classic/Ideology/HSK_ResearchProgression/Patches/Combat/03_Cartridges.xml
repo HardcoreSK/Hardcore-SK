@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Промышленные патроны и гильзы Economy. Литьё и ранние заряды Vile не используют гильзы. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Gunsmithing"]]/RecipeDef[(defName="MakeAmmo_45ACP_FMJ" or defName="MakeAmmo_45ACP_AP" or defName="MakeAmmo_45ACP_HP" or defName="MakeAmmo_9x19mmPara_FMJ" or defName="MakeAmmo_9x19mmPara_AP" or defName="MakeAmmo_9x19mmPara_HP")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Gunsmithing"]]/RecipeDef[(defName="MakeAmmo_45ACP_FMJ" or defName="MakeAmmo_45ACP_AP" or defName="MakeAmmo_45ACP_HP" or defName="MakeAmmo_9x19mmPara_FMJ" or defName="MakeAmmo_9x19mmPara_AP" or defName="MakeAmmo_9x19mmPara_HP")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+      <value><researchPrerequisite>Gunsmithing</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="GasOperation"]]/RecipeDef[(defName="MakeAmmo_12Gauge_Buck" or defName="MakeAmmo_12Gauge_Slug" or defName="MakeAmmo_12Gauge_Beanbag" or defName="MakeAmmo_12Gauge_ElectroSlug" or defName="MakeAmmo_12Gauge_Bird")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="GasOperation"]]/RecipeDef[(defName="MakeAmmo_12Gauge_Buck" or defName="MakeAmmo_12Gauge_Slug" or defName="MakeAmmo_12Gauge_Beanbag" or defName="MakeAmmo_12Gauge_ElectroSlug" or defName="MakeAmmo_12Gauge_Bird")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+      <value><researchPrerequisite>GasOperation</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Rifles_C1"]]/RecipeDef[(defName="MakeCartridgeCase_Sniper")]/researchPrerequisite[text()="Sniper_rifles_C1"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Rifles_C1"]]/RecipeDef[(defName="MakeCartridgeCase_Sniper")]/researchPrerequisite[text()="Sniper_rifles_C1"]</xpath>
+      <value><researchPrerequisite>Rifles_C1</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Rifles_C1"]]/RecipeDef[(defName="MakeAmmo_303British_FMJ" or defName="MakeAmmo_303British_AP" or defName="MakeAmmo_303British_HP" or defName="MakeAmmo_762x39mmSoviet_FMJ" or defName="MakeAmmo_762x39mmSoviet_AP" or defName="MakeAmmo_762x39mmSoviet_HP")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs[ResearchProjectDef[defName="Rifles_C1"]]/RecipeDef[(defName="MakeAmmo_303British_FMJ" or defName="MakeAmmo_303British_AP" or defName="MakeAmmo_303British_HP" or defName="MakeAmmo_762x39mmSoviet_FMJ" or defName="MakeAmmo_762x39mmSoviet_AP" or defName="MakeAmmo_762x39mmSoviet_HP")][not(researchPrerequisite) and not(researchPrerequisites/li)]</xpath>
+      <value><researchPrerequisite>Rifles_C1</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Rifles_C1"]]/RecipeDef[(defName="MakeAmmo_556x45mmNATO_FMJ" or defName="MakeAmmo_556x45mmNATO_AP" or defName="MakeAmmo_556x45mmNATO_HP" or defName="MakeAmmo_762x51mmNATO_FMJ" or defName="MakeAmmo_762x51mmNATO_AP" or defName="MakeAmmo_762x51mmNATO_HP")]/researchPrerequisite[text()="Machining"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="Rifles_C1"]]/RecipeDef[(defName="MakeAmmo_556x45mmNATO_FMJ" or defName="MakeAmmo_556x45mmNATO_AP" or defName="MakeAmmo_556x45mmNATO_HP" or defName="MakeAmmo_762x51mmNATO_FMJ" or defName="MakeAmmo_762x51mmNATO_AP" or defName="MakeAmmo_762x51mmNATO_HP")]/researchPrerequisite[text()="Machining"]</xpath>
+      <value><researchPrerequisite>Rifles_C1</researchPrerequisite></value>
+    </match>
+  </Operation>
+  <!-- Снайперская оптика, SSAAP и боеприпасы .277 Fury сохраняют прежние условия. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="HeavyTurrets"]]/RecipeDef[(defName="MakeAmmo_50BMG_FMJ" or defName="MakeAmmo_50BMG_HE" or defName="MakeAmmo_50BMG_Incendiary" or defName="MakeAmmo_145x114mm_FMJ" or defName="MakeAmmo_145x114mm_HE" or defName="MakeAmmo_145x114mm_Incendiary" or defName="MakeAmmo_50BMG_Sabot")]/researchPrerequisite[text()="Range_C2"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs[ResearchProjectDef[defName="HeavyTurrets"]]/RecipeDef[(defName="MakeAmmo_50BMG_FMJ" or defName="MakeAmmo_50BMG_HE" or defName="MakeAmmo_50BMG_Incendiary" or defName="MakeAmmo_145x114mm_FMJ" or defName="MakeAmmo_145x114mm_HE" or defName="MakeAmmo_145x114mm_Incendiary" or defName="MakeAmmo_50BMG_Sabot")]/researchPrerequisite[text()="Range_C2"]</xpath>
+      <value><researchPrerequisite>HeavyTurrets</researchPrerequisite></value>
+    </match>
+  </Operation>
+</Patch>

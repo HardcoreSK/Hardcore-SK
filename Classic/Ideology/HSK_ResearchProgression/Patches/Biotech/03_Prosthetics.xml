@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Только пять конкретных изделий. Старший стол наследуется от MakeSimpleImplantBase. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ThingDef[defName="TablePrimitiveProsthetic"] and RecipeDef[@Name="MakeSimpleImplantBase"]/recipeUsers[li="TableBasicProsthetic"]]/RecipeDef[@ParentName="MakeSimpleImplantBase" and (defName="CreateArtificialNose" or defName="CreateSimpleProstheticHand" or defName="CreateSimpleProstheticArm" or defName="CreateSimpleProstheticFoot" or defName="CreateSimpleProstheticLeg") and researchPrerequisite="Prosthesis_making_B1" and not(recipeUsers)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[@ParentName="MakeSimpleImplantBase" and (defName="CreateArtificialNose" or defName="CreateSimpleProstheticHand" or defName="CreateSimpleProstheticArm" or defName="CreateSimpleProstheticFoot" or defName="CreateSimpleProstheticLeg") and researchPrerequisite="Prosthesis_making_B1" and not(recipeUsers)]</xpath>
+      <value><recipeUsers><li>TablePrimitiveProsthetic</li></recipeUsers></value>
+    </match>
+  </Operation>
+
+  <!-- Стеклянный глаз создаёт рецепт из предмета. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ThingDef[defName="TablePrimitiveProsthetic"]]/ThingDef[defName="GlassEye"]/recipeMaker[researchPrerequisite="Prosthesis_making_B1"]/recipeUsers[li="TableBasicProsthetic" and not(li="TablePrimitiveProsthetic")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="GlassEye"]/recipeMaker[researchPrerequisite="Prosthesis_making_B1"]/recipeUsers[li="TableBasicProsthetic" and not(li="TablePrimitiveProsthetic")]</xpath>
+      <value><li>TablePrimitiveProsthetic</li></value>
+    </match>
+  </Operation>
+
+  <!-- Таз изготавливается на старшем столе вместе с сердцем. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Prosthesis_making_C2"]]/RecipeDef[defName="CreateArtificialPelvis"]/researchPrerequisite[.="Prosthesis_making_C1"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CreateArtificialPelvis"]/researchPrerequisite[.="Prosthesis_making_C1"]</xpath>
+      <value><researchPrerequisite>Prosthesis_making_C2</researchPrerequisite></value>
+    </match>
+  </Operation>
+
+  <!-- Отдельные улучшения CONN требуют тот же UpgradingStation. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="Prosthesis_making_E1"]]/ThingDef[(defName="CONN_Lionheart" or defName="CONN_FlashLight")]/recipeMaker[researchPrerequisite="Prosthesis_making_D4" and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="CONN_Lionheart" or defName="CONN_FlashLight")]/recipeMaker[researchPrerequisite="Prosthesis_making_D4" and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>Prosthesis_making_E1</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+
+  <!-- Медицинская сумка. Навыки и состав задаёт PEMC. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="DrugProduction"]]/ThingDef[(defName="PEMC_Tool_Medbag")]/recipeMaker[researchPrerequisite="Medicine_B2" and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="PEMC_Tool_Medbag")]/recipeMaker[researchPrerequisite="Medicine_B2" and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>DrugProduction</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+
+  <!-- Anomaly. Центрифуга требует и медикаменты, и химию. Условие знаний каждого препарата сохраняется. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[ResearchProjectDef[defName="MedicineProduction"] and ResearchProjectDef[defName="Chemistry_C2"]]/ThingDef[(defName="VoidsightSerum" or defName="MetalbloodSerum" or defName="JuggernautSerum" or defName="MindNumbSerum" or defName="GhoulResurrectionSerum")]/recipeMaker[researchPrerequisite and not(researchPrerequisites)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="VoidsightSerum" or defName="MetalbloodSerum" or defName="JuggernautSerum" or defName="MindNumbSerum" or defName="GhoulResurrectionSerum")]/recipeMaker[researchPrerequisite and not(researchPrerequisites)]</xpath>
+      <value><researchPrerequisites><li>MedicineProduction</li><li>Chemistry_C2</li></researchPrerequisites></value>
+    </match>
+  </Operation>
+</Patch>
