@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Survival Tools Lite registers the four original primitive tools by defName. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods><li>Survival Tools Lite</li></mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="HSK_PrimitiveKnife"]</xpath>
+          <value>
+            <thingClass>SurvivalToolsLite.SurvivalTool</thingClass>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="HSK_PrimitiveKnife"]/statBases</xpath>
+          <value>
+            <ToolEffectivenessFactor>1</ToolEffectivenessFactor>
+          </value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/ThingDef[defName="HSK_PrimitiveKnife"]</xpath>
+          <value>
+            <li Class="SurvivalToolsLite.SurvivalToolProperties">
+              <baseWorkStatFactors>
+                <CookSpeed>1.0</CookSpeed>
+                <ButcheryFleshSpeed>0.95</ButcheryFleshSpeed>
+                <ButcheryFleshEfficiency>0.9</ButcheryFleshEfficiency>
+                <MedicalOperationSpeed>0.9</MedicalOperationSpeed>
+                <MedicalSurgerySuccessChance>0.95</MedicalSurgerySuccessChance>
+              </baseWorkStatFactors>
+              <defaultSurvivalToolAssignmentTags>
+                <li>Cook</li>
+                <li>Tend</li>
+              </defaultSurvivalToolAssignmentTags>
+              <toolWearFactor>3</toolWearFactor>
+            </li>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

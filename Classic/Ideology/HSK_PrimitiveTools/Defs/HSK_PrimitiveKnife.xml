@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseTool">
+    <defName>HSK_PrimitiveKnife</defName>
+    <label>primitive knife</label>
+    <description>A chipped stone blade bound to a wooden handle. It can slice vegetables and dress game, but the brittle edge chips easily against bone.</description>
+    <graphicData>
+      <texPath>Things/Tools/HSK_PrimitiveKnife</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <equippedAngleOffset>25</equippedAngleOffset>
+    <techLevel>Neolithic</techLevel>
+    <statBases>
+      <Mass>0.6</Mass>
+      <Bulk>0.75</Bulk>
+      <MeleeCounterParryBonus>0.1</MeleeCounterParryBonus>
+    </statBases>
+    <soundInteract>InteractMelee</soundInteract>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>handle</label>
+        <capacities>
+          <li>Poke</li>
+        </capacities>
+        <power>2</power>
+        <cooldownTime>1.3</cooldownTime>
+        <chanceFactor>0.1</chanceFactor>
+        <armorPenetrationBlunt>2</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Handle</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>1.5</cooldownTime>
+        <armorPenetrationBlunt>1</armorPenetrationBlunt>
+        <armorPenetrationSharp>1.5</armorPenetrationSharp>
+        <linkedBodyPartsGroup>Point</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>blade</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>5</power>
+        <cooldownTime>1.4</cooldownTime>
+        <armorPenetrationBlunt>1.5</armorPenetrationBlunt>
+        <armorPenetrationSharp>1</armorPenetrationSharp>
+        <linkedBodyPartsGroup>Blade</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <thingCategories>
+      <li>SurvivalToolsPrimitive</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <modExtensions>
+      <li Class="CombatExtended.GunDrawExtension">
+        <DrawSize>0.66,0.66</DrawSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <RecipeDef ParentName="PrimitiveToolRecipeBase">
+    <defName>Make_PrimitiveKnife</defName>
+    <label>make primitive knife</label>
+    <description>Chip a blade from a stone chunk and fit it to a wooden handle.</description>
+    <jobString>Making a primitive knife.</jobString>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <!-- Replace the base recipe's WoodLog slot. Keep both stone filters in sync with IngredientRoles.xml. -->
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <categories>
+            <li>Wooden</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>StoneChunks</li>
+          </categories>
+          <disallowedThingDefs>
+            <li>CollapsedReinforcedConcrete</li>
+            <li>ChunkClaystone</li>
+            <li>ZF_ChunkMudstone</li>
+            <li>ZF_ChunkPegmatite</li>
+            <li>ZF_ChunkDunite</li>
+          </disallowedThingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter Inherit="False">
+      <categories>
+        <li>Wooden</li>
+        <li>StoneChunks</li>
+      </categories>
+      <disallowedThingDefs>
+        <li>CollapsedReinforcedConcrete</li>
+        <li>ChunkClaystone</li>
+        <li>ZF_ChunkMudstone</li>
+        <li>ZF_ChunkPegmatite</li>
+        <li>ZF_ChunkDunite</li>
+      </disallowedThingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <HSK_PrimitiveKnife>1</HSK_PrimitiveKnife>
+    </products>
+  </RecipeDef>
+</Defs>

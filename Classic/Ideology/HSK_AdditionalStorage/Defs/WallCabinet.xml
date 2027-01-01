@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The existing wall remains the edifice. No refrigeration extension. -->
+  <ThingDef ParentName="AdaptiveStorageBase">
+    <defName>HSK_WallCabinet</defName>
+    <label>pass-through wall cabinet</label>
+    <description>Mount on an existing wall between the kitchen and dining room. Holds three stacks, accessible from both sides. Accepts meals by default. Requires no power and provides no refrigeration. Removing the cabinet leaves the wall intact.</description>
+    <uiIconPath>Things/Building/HSKAdditionalStorage/WallCabinet</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/HSKAdditionalStorage/Doors/CabinetDoors</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.25,1.25)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>0.99</fillPercent>
+    <!-- The host wall blocks line of sight. Keep old standalone units solid. -->
+    <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <clearBuildingArea>false</clearBuildingArea>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsFurniture</li></thingCategories>
+    <placeWorkers><li>HskAdditionalStorage.MountPlacement</li></placeWorkers>
+    <modExtensions><li Class="SK.WallAttachmentExtension"/></modExtensions>
+    <blockWind>true</blockWind>
+    <blockLight>true</blockLight>
+    <coversFloor>true</coversFloor>
+    <holdsRoof>false</holdsRoof>
+    <staticSunShadowHeight>0.15</staticSunShadowHeight>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>Storage_B2</li>
+    </researchPrerequisites>
+    <costList>
+      <WoodPlank>45</WoodPlank>
+      <ComponentMedieval>3</ComponentMedieval>
+    </costList>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>750</WorkToBuild>
+      <Mass>24</Mass>
+      <Flammability>1</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <maxItemsInCell>3</maxItemsInCell>
+      <canPlaceOverWall>true</canPlaceOverWall>
+      <paintable>false</paintable>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <categories>
+            <li>FoodMeals</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Root</li>
+          </categories>
+          <disallowedCategories>
+            <li>Corpses</li>
+            <li>Chunks</li>
+            <li>StoneBlocks</li>
+            <li>Buildings</li>
+          </disallowedCategories>
+          <disallowNotEverStorable>true</disallowNotEverStorable>
+        </filter>
+      </fixedStorageSettings>
+    </building>
+  </ThingDef>
+
+  <AdaptiveStorage.GraphicsDef>
+    <defName>HSK_WallCabinetASF</defName>
+    <targetDef>HSK_WallCabinet</targetDef>
+    <graphics>
+      <li>
+        <graphicData>
+          <texPath>Things/Building/HSKAdditionalStorage/Doors/CabinetDoors</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(1.25,1.25)</drawSize>
+          <drawRotated>false</drawRotated>
+        </graphicData>
+      </li>
+    </graphics>
+    <showContainedItems>false</showContainedItems>
+    <contentLabelStyle>None</contentLabelStyle>
+  </AdaptiveStorage.GraphicsDef>
+</Defs>

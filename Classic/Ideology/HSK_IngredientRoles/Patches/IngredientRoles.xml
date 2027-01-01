@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Keep the broad stockpile category. Limit both the bill UI and the actual
+       ingredient slot, so an already saved filter cannot defeat the restriction. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="Make_StoneBlocksAny" or defName="MakeAmmo_Arrow_Stone" or @Name="PrimitiveToolRecipeBase" or defName="MakeAmmo_StoneBall" or defName="MakeAmmo_ExplosiveBall" or defName="MakeAmmo_SlingBall_Stone"]//filter[categories/li="StoneChunks"] | Defs/RecipeDef[defName="Make_StoneBlocksAny" or defName="MakeAmmo_Arrow_Stone" or @Name="PrimitiveToolRecipeBase" or defName="MakeAmmo_StoneBall" or defName="MakeAmmo_ExplosiveBall" or defName="MakeAmmo_SlingBall_Stone"]/fixedIngredientFilter[categories/li="StoneChunks"]</xpath>
+    <value>
+      <disallowedThingDefs>
+        <li>CollapsedReinforcedConcrete</li>
+        <li>ChunkClaystone</li>
+        <li>ZF_ChunkMudstone</li>
+        <li>ZF_ChunkPegmatite</li>
+        <li>ZF_ChunkDunite</li>
+      </disallowedThingDefs>
+    </value>
+  </Operation>
+
+  <!-- Align the filters of single and bulk salads. Default existing saves stay intact. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="CookMealSimpleBulk"]/ingredients/li/filter/thingDefs[not(li="WildRose")] | Defs/RecipeDef[defName="CookMealSimpleBulk"]/fixedIngredientFilter/thingDefs[not(li="WildRose")]</xpath>
+    <value><li>WildRose</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="CookMealSimple"]/defaultIngredientFilter/categories[not(li="ExtraPlantFoodRaw")]</xpath>
+    <value><li>ExtraPlantFoodRaw</li></value>
+  </Operation>
+
+  <!-- The recipe already offers aloe instead of mint in the third slot. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MakeHerbmedicineMix"]/fixedIngredientFilter/thingDefs[not(li="aloe")]</xpath>
+    <value><li>aloe</li></value>
+  </Operation>
+</Patch>

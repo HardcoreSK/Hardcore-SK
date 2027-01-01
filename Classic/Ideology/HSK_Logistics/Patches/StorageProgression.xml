@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The forge and component bench are available by Storage III. Keep both
+       the metal and industrial component costs of this stationary cart. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="JDSwheelbarrow"]/researchPrerequisites/li[text()="Storage_C1"]</xpath>
+    <value><li>Storage_B2</li></value>
+  </Operation>
+
+  <!-- HMC is optional. Only extend what is permitted, never change the
+       live storage filter of a wooden crate that has already been built. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="IronWoodLogHMC"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="JDS_1ResourcesCrate"]/building/fixedStorageSettings/filter/thingDefs[not(li="IronWoodLogHMC")]</xpath>
+      <value><li>IronWoodLogHMC</li></value>
+    </match>
+  </Operation>
+
+  <!-- 2x1 workshop skip. Existing custom filters remain saved per building.
+       The original fixed filter still permits other bulk goods if selected. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="SK_DeepStorage_Skip"]/building/maxItemsInCell[text()="8"]</xpath>
+    <value><maxItemsInCell>12</maxItemsInCell></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="SK_DeepStorage_Skip"]/building/defaultStorageSettings</xpath>
+    <value>
+      <defaultStorageSettings Inherit="False">
+        <priority>Preferred</priority>
+        <filter>
+          <categories>
+            <li>StoneChunks</li>
+            <li>StoneBlocks</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </value>
+  </Operation>
+
+  <!-- Smaller than the dense metal crate. Accessible at workshop entrances. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="IndustrialChest"]/building/maxItemsInCell[text()="7"]</xpath>
+    <value><maxItemsInCell>10</maxItemsInCell></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ClutterLockerA"]/building/maxItemsInCell[text()="8"]</xpath>
+    <value><maxItemsInCell>12</maxItemsInCell></value>
+  </Operation>
+</Patch>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseTool">
+    <defName>HSK_PrimitiveHoe</defName>
+    <label>primitive hoe</label>
+    <description>A broad stone blade lashed across a wooden shaft. It breaks up clods and opens shallow furrows for sowing.</description>
+    <graphicData>
+      <texPath>Things/Tools/HSK_PrimitiveHoe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <equippedAngleOffset>25</equippedAngleOffset>
+    <techLevel>Neolithic</techLevel>
+    <statBases>
+      <Mass>2.5</Mass>
+      <Bulk>3.5</Bulk>
+      <MeleeCounterParryBonus>0.1</MeleeCounterParryBonus>
+    </statBases>
+    <weaponTags>
+      <li>Hoe</li>
+    </weaponTags>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>shaft</label>
+        <capacities>
+          <li>Poke</li>
+        </capacities>
+        <power>3</power>
+        <cooldownTime>1.8</cooldownTime>
+        <chanceFactor>0.3</chanceFactor>
+        <armorPenetrationBlunt>3</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Handle</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2.4</cooldownTime>
+        <chanceFactor>1.33</chanceFactor>
+        <armorPenetrationBlunt>4</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Head</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <thingCategories>
+      <li>SurvivalToolsPrimitive</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <recipeMaker IsNull="True" />
+    <modExtensions>
+      <li Class="CombatExtended.GunDrawExtension">
+        <DrawSize>0.8,0.8</DrawSize>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Make_PrimitiveHoe would collide with the short hash of MakeRubber. -->
+  <RecipeDef ParentName="PrimitiveToolRecipeBase">
+    <defName>HSK_MakePrimitiveHoe</defName>
+    <label>make primitive hoe</label>
+    <description>Shape a flat stone blade and lash it across a wooden shaft.</description>
+    <jobString>Making a primitive hoe.</jobString>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <!-- Match Make_PrimitiveKnife. The base recipe allows only WoodLog. -->
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <categories>
+            <li>Wooden</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>StoneChunks</li>
+          </categories>
+          <disallowedThingDefs>
+            <li>CollapsedReinforcedConcrete</li>
+            <li>ChunkClaystone</li>
+            <li>ZF_ChunkMudstone</li>
+            <li>ZF_ChunkPegmatite</li>
+            <li>ZF_ChunkDunite</li>
+          </disallowedThingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter Inherit="False">
+      <categories>
+        <li>Wooden</li>
+        <li>StoneChunks</li>
+      </categories>
+      <disallowedThingDefs>
+        <li>CollapsedReinforcedConcrete</li>
+        <li>ChunkClaystone</li>
+        <li>ZF_ChunkMudstone</li>
+        <li>ZF_ChunkPegmatite</li>
+        <li>ZF_ChunkDunite</li>
+      </disallowedThingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <HSK_PrimitiveHoe>1</HSK_PrimitiveHoe>
+    </products>
+  </RecipeDef>
+</Defs>
