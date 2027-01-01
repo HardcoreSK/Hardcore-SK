@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Only the duplicate single-option PlayerColony entry. Preserve distinct faction
+       lists, additional kinds, different weights and explicit scenario choices. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.RaceSettings[defName="novaRaceSettings"]/pawnKindSettings/startingColonists/li[count(factionDefs/li)=1 and factionDefs/li="PlayerColony" and count(pawnKindEntries/li)=1 and count(pawnKindEntries/li/kindDefs/li)=1 and pawnKindEntries/li/kindDefs/li="NovaColonist" and pawnKindEntries/li/chance=10][2]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/AlienRace.RaceSettings[defName="novaRaceSettings"]/pawnKindSettings/startingColonists/li[count(factionDefs/li)=1 and factionDefs/li="PlayerColony" and count(pawnKindEntries/li)=1 and count(pawnKindEntries/li/kindDefs/li)=1 and pawnKindEntries/li/kindDefs/li="NovaColonist" and pawnKindEntries/li/chance=10][2]</xpath>
+    </match>
+  </Operation>
+
+  <!-- HAR assigns the generated corpse category from generalSettings. Only machines
+       with the droid body and no diet belong at the existing mech shredding bench.
+       ChjAndroid is a separate, sapient race. Do not change any living pawn or yields. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/AlienRace.ThingDef_AlienRace[(defName="ChjDroid" or defName="ChjBattleDroid") and race/fleshType="ChJDroid" and race/foodType="None"]/alienRace/generalSettings[not(corpseCategory)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[(defName="ChjDroid" or defName="ChjBattleDroid") and race/fleshType="ChJDroid" and race/foodType="None"]/alienRace/generalSettings[not(corpseCategory)]</xpath>
+      <value>
+        <corpseCategory>CorpsesMechanoid</corpseCategory>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- HAR can assign the final category after category-based recipe filters
+       have been materialised. Keep explicit exclusions on the real slots as
+       well as on the configurable bill filters, including existing jobs. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs[AlienRace.ThingDef_AlienRace[defName="ChjDroid" and race/fleshType="ChJDroid"] and AlienRace.ThingDef_AlienRace[defName="ChjBattleDroid" and race/fleshType="ChJDroid"]]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="ButcherCorpseFlesh" or defName="Make_SoylentGreen" or defName="Make_Nitre_Body" or defName="ExtractBiomatterCorpse"]/ingredients/li/filter[(categories/li="Corpses" or categories/li="CorpsesHumanlike") and not(disallowedThingDefs)] | Defs/RecipeDef[defName="ButcherCorpseFlesh" or defName="Make_SoylentGreen" or defName="Make_Nitre_Body" or defName="ExtractBiomatterCorpse"]/fixedIngredientFilter[not(disallowedThingDefs)]</xpath>
+          <value><disallowedThingDefs /></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="ButcherCorpseFlesh" or defName="Make_SoylentGreen" or defName="Make_Nitre_Body" or defName="ExtractBiomatterCorpse"]/ingredients/li/filter[categories/li="Corpses" or categories/li="CorpsesHumanlike"]/disallowedThingDefs | Defs/RecipeDef[defName="ButcherCorpseFlesh" or defName="Make_SoylentGreen" or defName="Make_Nitre_Body" or defName="ExtractBiomatterCorpse"]/fixedIngredientFilter/disallowedThingDefs</xpath>
+          <value><li>Corpse_ChjDroid</li><li>Corpse_ChjBattleDroid</li></value>
+        </li>
+        <!-- Modify the derived recipes individually. Both inherit the shared
+             Corpses input slot, but only powered shredding may recover parts. -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="ButcherCorpseMechanoid"]</xpath>
+          <value>
+            <fixedIngredientFilter>
+              <thingDefs><li>Corpse_ChjDroid</li><li>Corpse_ChjBattleDroid</li></thingDefs>
+            </fixedIngredientFilter>
+            <defaultIngredientFilter>
+              <thingDefs><li>Corpse_ChjDroid</li><li>Corpse_ChjBattleDroid</li></thingDefs>
+            </defaultIngredientFilter>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/RecipeDef[defName="SmashCorpseMechanoid"]</xpath>
+          <value>
+            <fixedIngredientFilter>
+              <disallowedThingDefs><li>Corpse_ChjDroid</li><li>Corpse_ChjBattleDroid</li></disallowedThingDefs>
+            </fixedIngredientFilter>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>
