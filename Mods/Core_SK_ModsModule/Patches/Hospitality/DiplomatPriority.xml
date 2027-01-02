@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperation.FindModByID">
+		<mods>
+			<li>Orion.Hospitality</li>
+		</mods>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/WorkTypeDef[defName="Diplomat"]/naturalPriority</xpath>
+			<value>
+				<naturalPriority>1075</naturalPriority>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>
